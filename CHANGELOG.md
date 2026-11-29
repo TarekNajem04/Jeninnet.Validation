@@ -801,7 +801,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 
 #### Test assertions package
 
-- New packable package `Jeninnet.Validation.Assertions`: stack-agnostic test assertions (no MSTest/xUnit/FluentAssertions dependency) — `ShouldHaveValidationErrors`/`ShouldNotHaveValidationErrors`, result and member matchers (count, message fragment, rule message key, error code, severity, custom state), `TestValidate`/`TestValidateAsync`, and a sealed `ValidationAssertionException` with actionable failure messages.
+- New packable package `Jeninnet.Validation.Assertions`: stack-agnostic test assertions — `ShouldHaveValidationErrors`/`ShouldNotHaveValidationErrors`, result and member matchers (count, message fragment, rule message key, error code, severity, custom state), `TestValidate`/`TestValidateAsync`, and a sealed `ValidationAssertionException` with actionable failure messages.
 - The assertions package builds with `IsAotCompatible`, joins the architecture guards, and has 15 tests; documentation lives in the [testing guide](docs/en/02-guides/14-testing.md) and the package README.
 - Repository counts updated to four packable projects; the coverage baseline was regenerated (55.3% line / 47.6% branch over four assemblies; `Assertions` 84.2%).
 

@@ -1,8 +1,8 @@
 # Jeninnet.Validation.Assertions
 
-Stack-agnostic assertion helpers for the Jeninnet validation framework. The package has no
-dependency on MSTest, xUnit, or FluentAssertions: failures throw `ValidationAssertionException`
-with the failed expectation and the actual errors, so any test framework can consume it.
+Stack-agnostic assertion helpers for the Jeninnet validation framework. Failures throw
+`ValidationAssertionException` with the failed expectation and the actual errors, so any test
+framework can consume it.
 
 ## Requirements
 

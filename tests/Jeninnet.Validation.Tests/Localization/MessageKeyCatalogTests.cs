@@ -272,9 +272,8 @@ public sealed partial class MessageKeyCatalogTests {
     private static List<string> ReadAllowList() {
         using var document = JsonDocument.Parse(File.ReadAllText(AllowListPath));
 
-        if(document.RootElement.ValueKind is not JsonValueKind.Array) {
-            throw new AssertFailedException("The message-key allow-list must be a JSON array.");
-        }
+        MSTestAssertions.That(() => (document.RootElement.ValueKind is JsonValueKind.Array)
+            .Should().BeTrue("The message-key allow-list must be a JSON array."));
 
         return [.. document.RootElement.EnumerateArray().Select(static element => element.GetString() ?? string.Empty)];
     }

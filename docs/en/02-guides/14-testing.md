@@ -1,8 +1,7 @@
 # Testing
 
-The `Jeninnet.Validation.Assertions` package provides stack-agnostic assertions. It does not
-reference MSTest, xUnit, or FluentAssertions; failures throw `ValidationAssertionException` with the
-failed expectation and the actual errors.
+The `Jeninnet.Validation.Assertions` package provides stack-agnostic assertions; failures throw
+`ValidationAssertionException` with the failed expectation and the actual errors.
 
 ## Install
 
