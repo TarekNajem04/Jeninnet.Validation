@@ -15,13 +15,13 @@
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="Jeninnet.Assertions" Version="1.2.0" />
     <PackageVersion Include="Jeninnet.Assertions.MSTest" Version="1.2.0" />
-    <PackageVersion Include="Jeninnet.Localization.Abstractions" Version="1.0.0-preview.2" />
-    <PackageVersion Include="Jeninnet.Localization.Core" Version="1.0.0-preview.2" />
-    <PackageVersion Include="Jeninnet.Localization.Providers.Database.SQLite" Version="1.0.0-preview.2" />
-    <PackageVersion Include="Jeninnet.Localization.Providers.Json" Version="1.0.0-preview.2" />
-    <PackageVersion Include="Jeninnet.Localization.Providers.Memory" Version="1.0.0-preview.2" />
-    <PackageVersion Include="Jeninnet.Localization.Providers.ResX" Version="1.0.0-preview.2" />
-    <PackageVersion Include="Jeninnet.Localization.Providers.Xml" Version="1.0.0-preview.2" />
+    <PackageVersion Include="Jeninnet.Localization.Abstractions" Version="1.0.0-preview.3" />
+    <PackageVersion Include="Jeninnet.Localization.Core" Version="1.0.0-preview.3" />
+    <PackageVersion Include="Jeninnet.Localization.Providers.Database.SQLite" Version="1.0.0-preview.3" />
+    <PackageVersion Include="Jeninnet.Localization.Providers.Json" Version="1.0.0-preview.3" />
+    <PackageVersion Include="Jeninnet.Localization.Providers.Memory" Version="1.0.0-preview.3" />
+    <PackageVersion Include="Jeninnet.Localization.Providers.ResX" Version="1.0.0-preview.3" />
+    <PackageVersion Include="Jeninnet.Localization.Providers.Xml" Version="1.0.0-preview.3" />
     <!--
       The platform baseline is .NET 10 (LTS). The bridge and OpenAPI packages also target
       .NET 11 (STS), so the Roslyn and immutable stack stays on the current line.
