@@ -20,7 +20,7 @@
 | ASP.NET Core | 10.0 and 11.0 (the package selects the matching target) |
 | Microsoft.Extensions.* | 10.0.x on net10; 11.0.x on net11 |
 | MediatR | 15.x |
-| `Jeninnet.Localization.*` | `1.0.0-preview.3` (the sibling localization preview line); only required by the localization packages, not by core validation |
+| `Jeninnet.Localization.*` | `1.0.0` (the sibling localization stable line); only required by the localization packages, not by core validation |
 | Native AOT / trimming | `Jeninnet.Validation`, `Abstractions`, `Assertions`, `ClientRules`, `Diagnostics`, `Extensions.Validation`, `JsonSchema`, `Localization`, `Rules.Domain` |
 | Host integration | `AspNetCore`, `Localization.AspNetCore`, `MediatR`, `OpenApi`, `DataAnnotations`, `Blazor` follow the host’s AOT posture; `DataAnnotations`, `Blazor`, and `Localization.AspNetCore` are not AOT targets |
 

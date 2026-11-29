@@ -6,8 +6,8 @@
       "id": "Jeninnet.Validation",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 189367,
-      "sizeBudgetBytes": 208896,
+      "sizeBytes": 190217,
+      "sizeBudgetBytes": 209920,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -45,7 +45,7 @@
       "id": "Jeninnet.Validation.Abstractions",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 49979,
+      "sizeBytes": 49969,
       "sizeBudgetBytes": 58368,
       "developmentDependency": false,
       "metadata": {
@@ -68,7 +68,7 @@
       "id": "Jeninnet.Validation.Analyzers",
       "kind": "analyzer",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 136805,
+      "sizeBytes": 136798,
       "sizeBudgetBytes": 150528,
       "developmentDependency": true,
       "metadata": {
@@ -92,7 +92,7 @@
       "id": "Jeninnet.Validation.AspNetCore",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 52437,
+      "sizeBytes": 52430,
       "sizeBudgetBytes": 61440,
       "developmentDependency": false,
       "metadata": {
@@ -120,7 +120,7 @@
             },
             {
               "id": "Jeninnet.Localization.Abstractions",
-              "version": "1.0.0-preview.3",
+              "version": "1.0.0",
               "exclude": "Build,Analyzers"
             }
           ]
@@ -131,7 +131,7 @@
       "id": "Jeninnet.Validation.Assertions",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 33820,
+      "sizeBytes": 33804,
       "sizeBudgetBytes": 43008,
       "developmentDependency": false,
       "metadata": {
@@ -175,7 +175,7 @@
       "id": "Jeninnet.Validation.Blazor",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 43498,
+      "sizeBytes": 43485,
       "sizeBudgetBytes": 52224,
       "developmentDependency": false,
       "metadata": {
@@ -209,7 +209,7 @@
       "id": "Jeninnet.Validation.ClientRules",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 34660,
+      "sizeBytes": 34650,
       "sizeBudgetBytes": 43008,
       "developmentDependency": false,
       "metadata": {
@@ -238,7 +238,7 @@
       "id": "Jeninnet.Validation.DataAnnotations",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 51123,
+      "sizeBytes": 51114,
       "sizeBudgetBytes": 59392,
       "developmentDependency": false,
       "metadata": {
@@ -305,7 +305,7 @@
       "id": "Jeninnet.Validation.Diagnostics",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 34308,
+      "sizeBytes": 34295,
       "sizeBudgetBytes": 43008,
       "developmentDependency": false,
       "metadata": {
@@ -339,7 +339,7 @@
       "id": "Jeninnet.Validation.Extensions.Validation",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 45494,
+      "sizeBytes": 45488,
       "sizeBudgetBytes": 54272,
       "developmentDependency": false,
       "metadata": {
@@ -401,7 +401,7 @@
       "id": "Jeninnet.Validation.GraphQL",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 36658,
+      "sizeBytes": 36649,
       "sizeBudgetBytes": 45056,
       "developmentDependency": false,
       "metadata": {
@@ -445,7 +445,7 @@
       "id": "Jeninnet.Validation.Grpc",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 36044,
+      "sizeBytes": 36029,
       "sizeBudgetBytes": 45056,
       "developmentDependency": false,
       "metadata": {
@@ -484,7 +484,7 @@
       "id": "Jeninnet.Validation.JsonSchema",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 42077,
+      "sizeBytes": 42067,
       "sizeBudgetBytes": 51200,
       "developmentDependency": false,
       "metadata": {
@@ -513,7 +513,7 @@
       "id": "Jeninnet.Validation.Localization",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 74734,
+      "sizeBytes": 74729,
       "sizeBudgetBytes": 82944,
       "developmentDependency": false,
       "metadata": {
@@ -536,12 +536,12 @@
             },
             {
               "id": "Jeninnet.Localization.Abstractions",
-              "version": "1.0.0-preview.3",
+              "version": "1.0.0",
               "exclude": "Build,Analyzers"
             },
             {
               "id": "Jeninnet.Localization.Core",
-              "version": "1.0.0-preview.3",
+              "version": "1.0.0",
               "exclude": "Build,Analyzers"
             },
             {
@@ -567,7 +567,7 @@
       "id": "Jeninnet.Validation.Localization.AspNetCore",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 37782,
+      "sizeBytes": 37774,
       "sizeBudgetBytes": 46080,
       "developmentDependency": false,
       "metadata": {
@@ -590,7 +590,7 @@
             },
             {
               "id": "Jeninnet.Localization.Abstractions",
-              "version": "1.0.0-preview.3",
+              "version": "1.0.0",
               "exclude": "Build,Analyzers"
             }
           ]
@@ -601,7 +601,7 @@
       "id": "Jeninnet.Validation.MediatR",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 38117,
+      "sizeBytes": 38110,
       "sizeBudgetBytes": 47104,
       "developmentDependency": false,
       "metadata": {
@@ -645,7 +645,7 @@
       "id": "Jeninnet.Validation.MediatR.CSharpFunctionalExtensions",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 28822,
+      "sizeBytes": 28809,
       "sizeBudgetBytes": 37888,
       "developmentDependency": false,
       "metadata": {
@@ -699,7 +699,7 @@
       "id": "Jeninnet.Validation.MediatR.ErrorOr",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 28960,
+      "sizeBytes": 28950,
       "sizeBudgetBytes": 37888,
       "developmentDependency": false,
       "metadata": {
@@ -753,7 +753,7 @@
       "id": "Jeninnet.Validation.MediatR.FluentResults",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 29040,
+      "sizeBytes": 29033,
       "sizeBudgetBytes": 37888,
       "developmentDependency": false,
       "metadata": {
@@ -807,7 +807,7 @@
       "id": "Jeninnet.Validation.Migration",
       "kind": "tool",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 5637066,
+      "sizeBytes": 5637051,
       "sizeBudgetBytes": 6201344,
       "developmentDependency": false,
       "metadata": {
@@ -862,7 +862,7 @@
       "id": "Jeninnet.Validation.Observable",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 38791,
+      "sizeBytes": 38782,
       "sizeBudgetBytes": 47104,
       "developmentDependency": false,
       "metadata": {
@@ -891,7 +891,7 @@
       "id": "Jeninnet.Validation.OpenApi",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 93080,
+      "sizeBytes": 93075,
       "sizeBudgetBytes": 102400,
       "developmentDependency": false,
       "metadata": {
@@ -963,7 +963,7 @@
       "id": "Jeninnet.Validation.OpenApi.NSwag",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 61971,
+      "sizeBytes": 61966,
       "sizeBudgetBytes": 70656,
       "developmentDependency": false,
       "metadata": {
@@ -1065,7 +1065,7 @@
       "id": "Jeninnet.Validation.OpenApi.Swashbuckle",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 62025,
+      "sizeBytes": 62014,
       "sizeBudgetBytes": 70656,
       "developmentDependency": false,
       "metadata": {
@@ -1167,7 +1167,7 @@
       "id": "Jeninnet.Validation.Rules.Domain",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 47123,
+      "sizeBytes": 47114,
       "sizeBudgetBytes": 56320,
       "developmentDependency": false,
       "metadata": {

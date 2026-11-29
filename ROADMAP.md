@@ -117,7 +117,7 @@ It was published to NuGet on 2026-11-17.
 | Packages | **Verified:** 25 packable packages; package contents and dual-TFM consumer smoke verified |
 | Public API | **Verified:** 25 package baselines with the `RS0016`/`RS0017` gate |
 | Coverage | **Pending:** re-run SonarCloud and ReportGenerator on the preview.2 release commit |
-| Localization | **Available:** 40 cultures; sibling `Jeninnet.Localization.*` packages remain on `1.0.0-preview.1` |
+| Localization | **Available:** 40 cultures; sibling `Jeninnet.Localization.*` packages are on `1.0.0` |
 
 ## Completed in this version
 
