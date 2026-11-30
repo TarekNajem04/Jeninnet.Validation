@@ -14,7 +14,8 @@ import { defaultMessages } from "./messages.js";
  * @param {object} [options] Runtime options.
  * @param {string} [options.validatorName] Select a validator by name; defaults to the first.
  * @param {string} [options.culture] Message culture; defaults to `en`.
- * @param {object} [options.messages] Message packs keyed by culture.
+ * @param {object} [options.messages] Message packs keyed by culture, or a deterministic catalog
+ *  with `schemaVersion`, `defaultCulture`, and `cultures`.
  * @returns {{name: string, type: string|null, validate: (model: unknown) => object}}
  */
 export function createValidator(payload, options = {}) {
@@ -135,7 +136,7 @@ function evaluateRule(rule, memberName, value, context, model, index, outcomes) 
     }
 
     if(!passed) {
-        addError(rule, memberName, context);
+        addError(rule, memberName, value, context);
     }
 
     return { passed };
@@ -399,29 +400,113 @@ function passes(rule, value, model) {
     }
 }
 
-function addError(rule, memberName, context) {
+function addError(rule, memberName, value, context) {
     const messageKey = rule.messageKey ?? rule.rule;
     const params = {
         ...rule.params,
         PropertyName: rule.displayName ?? memberName
     };
 
+    let message = rule.message;
+    if(message === undefined && rule.messageIsAuthored !== true) {
+        message = resolveMessage(context.messages, context.culture, messageKey, params, value);
+    }
+
     context.errors.push({
         member: memberName,
         rule: rule.rule,
         messageKey,
-        message: rule.message ?? resolveMessage(context.messages, context.culture, messageKey, params),
+        message: message ?? messageKey,
         severity: rule.severity ?? "Error",
         params,
         ...(rule.errorCode === undefined ? {} : { errorCode: rule.errorCode })
     });
 }
 
-function resolveMessage(messages, culture, messageKey, params) {
-    const pack = messages?.[culture] ?? messages?.en ?? {};
-    const template = pack[messageKey] ?? messageKey;
+function resolveMessage(messages, culture, messageKey, params, value) {
+    const catalog = messages !== null && typeof messages === "object" &&
+        messages.cultures !== null && typeof messages.cultures === "object" &&
+        !Array.isArray(messages.cultures);
+    const packs = catalog ? messages.cultures : (messages ?? {});
+    const defaultCulture = catalog && typeof messages.defaultCulture === "string"
+        ? messages.defaultCulture
+        : "en";
+    const requested = typeof culture === "string" && culture.length > 0 ? culture : defaultCulture;
+    const selected = selectPack(packs, requested) ?? selectPack(packs, defaultCulture) ?? {};
+    const fallback = selectPack(packs, defaultCulture) ?? {};
+    const template = hasOwn(selected, messageKey)
+        ? selected[messageKey]
+        : hasOwn(fallback, messageKey)
+            ? fallback[messageKey]
+            : messageKey;
 
-    return formatMessage(template, params);
+    return formatMessage(template, buildFormatParams(params, value));
+}
+
+function selectPack(packs, culture) {
+    if(hasOwn(packs, culture)) {
+        return packs[culture];
+    }
+
+    const cultureLower = culture.toLowerCase();
+    for(const [key, pack] of Object.entries(packs)) {
+        if(key.toLowerCase() === cultureLower) {
+            return pack;
+        }
+    }
+
+    const separator = culture.indexOf("-");
+    if(separator <= 0) {
+        return undefined;
+    }
+
+    const language = culture.slice(0, separator);
+    const languageLower = language.toLowerCase();
+    for(const [key, pack] of Object.entries(packs)) {
+        if(key.toLowerCase() === languageLower) {
+            return pack;
+        }
+    }
+
+    return undefined;
+}
+
+function hasOwn(candidate, key) {
+    return candidate !== null && typeof candidate === "object" &&
+        Object.prototype.hasOwnProperty.call(candidate, key);
+}
+
+function buildFormatParams(params, value) {
+    const result = { ...params };
+
+    if(result.Count === undefined || result.Count === null) {
+        if(Array.isArray(value)) {
+            result.Count = value.length;
+        }
+        else if(typeof value === "string") {
+            result.Count = value.length;
+        }
+    }
+
+    const aliases = {
+        "0": ["From", "ComparisonValue", "Min", "Precision", "Value", "Divisor", "EnumType", "Country", "Policy"],
+        "1": ["To", "Max", "Scale"]
+    };
+
+    for(const [token, sources] of Object.entries(aliases)) {
+        if(result[token] !== undefined && result[token] !== null) {
+            continue;
+        }
+
+        for(const source of sources) {
+            if(result[source] !== undefined && result[source] !== null) {
+                result[token] = result[source];
+                break;
+            }
+        }
+    }
+
+    return result;
 }
 
 function formatMessage(template, params) {

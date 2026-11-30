@@ -139,6 +139,28 @@ Payload shape:
   synchronous rule subset. Unsupported or conditional rules carry `serverOnly: true`, and the
   result exposes `needsServer` for an explicit server round trip.
 
+### Localized client message catalog
+
+The default rule payload carries `messageKey` only. To make browser messages match the server,
+export the canonical templates at build time and serve the document with the rules:
+
+```bash
+pwsh scripts/client/export-client-message-catalog.ps1 -Cultures en,ar,fr -OutputPath client-catalog.json
+```
+
+```js
+import catalog from "./client-catalog.json" with { type: "json" };
+
+const validator = createValidator(rules, { culture: "fr-CA", messages: catalog });
+```
+
+The document contains `schemaVersion: 1`, `defaultCulture: "en"`, and an ordinal-sorted `cultures`
+map. Export reads `ValidationMessageKeys.cs` and the server `Resources/*.json` packs; it contains no
+model values, user values, server-only state, or timestamps. Lookup tries the exact culture, a
+case-insensitive match, the language prefix, the default culture, then the key literal. Named
+placeholders and the fixed `{0}`/`{1}` aliases use the rule parameters, and `{Count}` comes from the
+validated collection. The generated rules catalog stays a separate document.
+
 ### Client/server support matrix
 
 The support list is single-sourced in

@@ -90,6 +90,27 @@ back through the normal pipeline and finally to `ValidationError.Message`.
 The catalog is the supported way to extend the built-in provider; do not register a second
 `IInnerMessageProvider` (the platform enforces exactly one).
 
+## Client message catalog
+
+The browser runtime can consume an export of the same canonical packs used by the server. Generate
+it at build time with an explicit culture allow-list:
+
+```bash
+pwsh scripts/client/export-client-message-catalog.ps1 -Cultures en,ar,fr -OutputPath client-catalog.json
+```
+
+```js
+import catalog from "./client-catalog.json" with { type: "json" };
+
+const validator = createValidator(rules, { culture: "fr-CA", messages: catalog });
+```
+
+The exporter reads `ValidationMessageKeys.cs` and `Resources/*.json`, then writes a deterministic
+UTF-8/no-BOM document with `schemaVersion`, `defaultCulture`, and ordinal-sorted culture packs. It
+does not read mutable runtime catalog state or model values. Browser lookup falls back from an
+unknown culture to its language prefix and then to `en`; a missing key falls back to the English
+template and finally to the key itself. No `Jeninnet.Localization.*` package is added to the browser.
+
 ## Localize an error
 
 ```csharp

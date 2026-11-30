@@ -1,5 +1,29 @@
 {
   "schemaVersion": 1,
+  "messageCatalog": {
+    "schemaVersion": 1,
+    "defaultCulture": "en",
+    "cultures": {
+      "ar": {
+        "Email": "{PropertyName} يجب أن يكون بريداً إلكترونياً صالحاً.",
+        "Length": "{PropertyName} طوله غير صالح.",
+        "MultipleOf": "{PropertyName} يجب أن يكون من مضاعفات {0}.",
+        "UniqueItems": "{PropertyName} يجب ألا يحتوي على عناصر مكررة."
+      },
+      "en": {
+        "Email": "{PropertyName} must be a valid email address.",
+        "Length": "{PropertyName} has an invalid length.",
+        "MultipleOf": "{PropertyName} must be a multiple of {0}.",
+        "UniqueItems": "{PropertyName} must not contain duplicate items."
+      },
+      "fr": {
+        "Email": "{PropertyName} doit être une adresse e-mail valide.",
+        "Length": "{PropertyName} a une longueur non valide.",
+        "MultipleOf": "{PropertyName} doit être un multiple de {0}.",
+        "UniqueItems": "{PropertyName} ne doit pas contenir d''éléments en double."
+      }
+    }
+  },
   "cases": [
     {
       "name": "all-supported-rules-valid",
@@ -733,7 +757,39 @@
             "messageKey": "UniqueItems",
             "severity": "Error"
           }
-        ]
+        ],
+        "localizedMessages": {
+          "ar": {
+            "Age|MultipleOf": "Age يجب أن يكون من مضاعفات 2.",
+            "Email|Email": "Email يجب أن يكون بريداً إلكترونياً صالحاً.",
+            "Name|Length": "Name طوله غير صالح.",
+            "Tags|UniqueItems": "Tags يجب ألا يحتوي على عناصر مكررة."
+          },
+          "en": {
+            "Age|MultipleOf": "Age must be a multiple of 2.",
+            "Email|Email": "Email must be a valid email address.",
+            "Name|Length": "Name has an invalid length.",
+            "Tags|UniqueItems": "Tags must not contain duplicate items."
+          },
+          "fr": {
+            "Age|MultipleOf": "Age doit être un multiple de 2.",
+            "Email|Email": "Email doit être une adresse e-mail valide.",
+            "Name|Length": "Name a une longueur non valide.",
+            "Tags|UniqueItems": "Tags ne doit pas contenir d''éléments en double."
+          },
+          "fr-CA": {
+            "Age|MultipleOf": "Age doit être un multiple de 2.",
+            "Email|Email": "Email doit être une adresse e-mail valide.",
+            "Name|Length": "Name a une longueur non valide.",
+            "Tags|UniqueItems": "Tags ne doit pas contenir d''éléments en double."
+          },
+          "xx-ZZ": {
+            "Age|MultipleOf": "Age must be a multiple of 2.",
+            "Email|Email": "Email must be a valid email address.",
+            "Name|Length": "Name has an invalid length.",
+            "Tags|UniqueItems": "Tags must not contain duplicate items."
+          }
+        }
       }
     },
     {

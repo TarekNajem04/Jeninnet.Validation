@@ -74,16 +74,25 @@ the full server-only matrix with reasons is in
 
 ## Messages
 
-The built-in `messages` module contains `en` and `ar` packs. Override them per validator:
+The built-in `messages` module contains small `en` and `ar` packs for callers that do not export a
+catalog. For server parity, export the canonical message templates with
+`scripts/client/export-client-message-catalog.ps1 -Cultures en,ar,fr -OutputPath client-catalog.json`
+and pass the resulting document to `createValidator`:
 
 ```js
+import catalog from "./client-catalog.json" with { type: "json" };
+
 const validator = createValidator(rules, {
-    culture: "ar",
-    messages: {
-        ar: { NotEmpty: "{PropertyName} مطلوب." }
-    }
+    culture: "fr-CA",
+    messages: catalog
 });
 ```
+
+The catalog has the shape `{ schemaVersion: 1, defaultCulture: "en", cultures: { ... } }`. Lookup
+uses the exact culture, a case-insensitive match, the language prefix (`fr-CA` → `fr`), the default
+culture, then the message key. A missing key in the selected culture falls back to the default
+culture template. Authored rules always use their own `message`. The browser package still has no
+runtime dependencies and never evaluates template text as code.
 
 ## Development
 

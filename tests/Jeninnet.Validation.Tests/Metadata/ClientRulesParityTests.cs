@@ -92,13 +92,7 @@ public sealed partial class ClientRulesParityTests {
     public void CSharpValidator_ProducesTheSharedErrorFixtureErrors() {
         var fixture = ReadFixture();
         var fixtureCase = FindCase(fixture, "supported-errors");
-        var modelNode = fixtureCase["model"]!.AsObject();
-        var model = new ClientParityModel {
-            Name = modelNode["Name"]!.GetValue<string>(),
-            Email = modelNode["Email"]!.GetValue<string>(),
-            Age = modelNode["Age"]!.GetValue<int>(),
-            Tags = [.. modelNode["Tags"]!.AsArray().Select(static tag => tag!.GetValue<string>())]
-        };
+        var model = BuildModel(fixtureCase["model"]!.AsObject());
 
         var actualErrors = new JsonArray(
             new ClientParityValidator().Validate(model).Errors
@@ -114,6 +108,66 @@ public sealed partial class ClientRulesParityTests {
 
         MSTestAssertions.That(() => JsonNode.DeepEquals(actualErrors, fixtureCase["expected"]!["errors"]).Should().BeTrue(
             "the C# validator errors must match the shared fixture"));
+    }
+
+    [TestMethod]
+    public void ClientMessageCatalogFixture_MatchesTheCanonicalServerPacks() {
+        var fixture = ReadFixture();
+        var catalog = fixture["messageCatalog"]!;
+
+        catalog["schemaVersion"]!.GetValue<int>().Should().Be(1);
+        catalog["defaultCulture"]!.GetValue<string>().Should().Be("en");
+
+        foreach(var culture in catalog["cultures"]!.AsObject()) {
+            var serverPack = DefaultValidationMessageProvider.GetPack(culture.Key);
+
+            foreach(var message in culture.Value!.AsObject()) {
+                serverPack.TryGetValue(message.Key, out var template).Should().BeTrue(
+                    $"Catalog key '{message.Key}' must exist in the server pack for '{culture.Key}'.");
+                message.Value!.GetValue<string>().Should().Be(template);
+            }
+        }
+    }
+
+    [TestMethod]
+    public async Task ServerLocalizer_MatchesTheSharedLocalizedMessagesAsync() {
+        var fixture = ReadFixture();
+        var fixtureCase = FindCase(fixture, "supported-errors");
+        var model = BuildModel(fixtureCase["model"]!.AsObject());
+        var errors = (await new ClientParityValidator().ValidateAsync(model, CancellationToken.None)).Errors;
+
+        await using var provider = BuildLocalizationProvider();
+        var localizer = provider.GetRequiredService<IMessageLocalizer>();
+
+        foreach(var culture in fixtureCase["expected"]!["localizedMessages"]!.AsObject()) {
+            var actual = new JsonObject();
+
+            foreach(var error in errors.OrderBy(static error => error.MemberName, StringComparer.Ordinal)) {
+                actual[$"{error.MemberName}|{error.MessageKey}"] = await localizer.LocalizeValidationErrorAsync(
+                    error,
+                    new CultureInfo(culture.Key),
+                    CancellationToken.None);
+            }
+
+            MSTestAssertions.That(() => JsonNode.DeepEquals(actual, culture.Value).Should().BeTrue(
+                $"the server localizer must match the shared messages for '{culture.Key}'"));
+        }
+    }
+
+    [TestMethod]
+    public async Task ServerLocalizer_FormatsPositionalAliasesFromRuleParametersAsync() {
+        var model = BuildClientParityModel("valid", "person@example.com", 15, ["item"]);
+        var error = (await new ClientParityValidator().ValidateAsync(model, CancellationToken.None)).Errors
+            .Single(item => item.MessageKey == ValidationMessageKeys.INCLUSIVE_BETWEEN);
+
+        await using var provider = BuildLocalizationProvider();
+        var localizer = provider.GetRequiredService<IMessageLocalizer>();
+        var message = await localizer.LocalizeValidationErrorAsync(
+            error,
+            new CultureInfo("en"),
+            CancellationToken.None);
+
+        MSTestAssertions.That(() => message.Should().Be("Age must be between 18 and 120."));
     }
 
     [TestMethod]
@@ -241,6 +295,28 @@ public sealed partial class ClientRulesParityTests {
 
     private static ValidationRuleDescriptor Rule(string kind, bool hasCondition) =>
         new(kind, hasCondition: hasCondition);
+
+    private static ClientParityModel BuildModel(JsonObject modelNode) =>
+        BuildClientParityModel(
+            modelNode["Name"]!.GetValue<string>(),
+            modelNode["Email"]!.GetValue<string>(),
+            modelNode["Age"]!.GetValue<int>(),
+            [.. modelNode["Tags"]!.AsArray().Select(static tag => tag!.GetValue<string>())]);
+
+    private static ClientParityModel BuildClientParityModel(string name, string email, int age, List<string> tags) =>
+        new() {
+            Name = name,
+            Email = email,
+            Age = age,
+            Tags = tags
+        };
+
+    private static ServiceProvider BuildLocalizationProvider() {
+        var services = new ServiceCollection();
+        services.AddSingleton(new LocalizationOptions { DefaultCulture = "en" });
+        services.AddDefaultMessagePacks();
+        return services.BuildServiceProvider();
+    }
 
     private static string[] ReadManifestRules() =>
         [.. ReadManifest()["supportedRules"]!.AsArray()

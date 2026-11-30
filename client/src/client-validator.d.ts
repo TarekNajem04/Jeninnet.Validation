@@ -68,7 +68,13 @@ export interface ClientValidationResult {
 export interface ClientValidatorOptions {
     readonly validatorName?: string;
     readonly culture?: string;
-    readonly messages?: Readonly<Record<string, Readonly<Record<string, string>>>>;
+    readonly messages?:
+        | Readonly<Record<string, Readonly<Record<string, string>>>>
+        | {
+            readonly schemaVersion: 1;
+            readonly defaultCulture: "en";
+            readonly cultures: Readonly<Record<string, Readonly<Record<string, string>>>>;
+        };
 }
 
 export interface ClientRuntimeValidator {

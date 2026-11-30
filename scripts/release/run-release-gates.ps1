@@ -744,8 +744,9 @@ try {
         $gate.LogPath = Join-Path $logsDirectory '07a-api-diff.log'
         [void]$gates.Add($gate)
 
-        $gate = New-Gate -Name 'message-keys' -Category 'Quality' -Command 'check-message-keys.ps1' -Evidence 'Message-key catalog matches the resource packs.' -Skip:$SkipMessageKeys -Action {
+        $gate = New-Gate -Name 'message-keys' -Category 'Quality' -Command 'check-message-keys.ps1; export-client-message-catalog.ps1 -Check' -Evidence 'Message-key catalog matches the resource packs and the client catalog export is byte-stable.' -Skip:$SkipMessageKeys -Action {
             Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/localization/check-message-keys.ps1') -Arguments @('-ReportDirectory', $messageKeysDirectory)
+            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/client/export-client-message-catalog.ps1') -Arguments @('-Cultures', 'en,ar,fr', '-Check')
         }
         $gate.LogPath = Join-Path $logsDirectory '08-message-keys.log'
         [void]$gates.Add($gate)

@@ -25,13 +25,27 @@ pwsh scripts/client/check-client-rule-support.ps1
 The check fails if either generated file differs from the manifest. CI and the release gate run
 this check.
 
+## Message catalog
+
+Export deterministic browser message templates from the canonical server packs:
+
+```powershell
+pwsh scripts/client/export-client-message-catalog.ps1 -Cultures en,ar,fr -OutputPath client-catalog.json
+pwsh scripts/client/export-client-message-catalog.ps1 -Cultures en,ar,fr -Check
+```
+
+`OutputPath` writes a UTF-8/no-BOM document with `schemaVersion`, `defaultCulture`, and sorted
+culture packs. `Check` rebuilds the document twice and compares bytes and SHA-256. The export is
+wired into the existing `message-keys` release gate.
+
 ## Parity fixtures
 
 The shared corpus is [`client/test/fixtures/client-rules-parity.json`](../../client/test/fixtures/client-rules-parity.json).
 It contains:
 
 - a payload covering every supported rule with a valid model;
-- a representative error payload whose expected errors are asserted by both C# and JavaScript tests;
+- a representative error payload whose expected errors and localized messages are asserted by both
+  C# and JavaScript tests;
 - a server-only payload with a custom rule and a conditional rule that must set `needsServer`.
 
 The C# tests live in `tests/Jeninnet.Validation.Tests/Metadata/ClientRulesParityTests.cs`; the

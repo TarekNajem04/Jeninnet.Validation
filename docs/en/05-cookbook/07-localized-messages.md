@@ -102,6 +102,28 @@ The localization platform enforces one `IInnerMessageProvider`. Registering anot
 alongside the default packs throws. Add custom packs/overrides through the options callback. The
 `Jeninnet.Validation.Localization.AspNetCore` bridge is a reader and does not register a provider.
 
+## Browser catalog
+
+Export the canonical templates for the cultures the client needs and pass the document to the
+dependency-free runtime:
+
+```bash
+pwsh scripts/client/export-client-message-catalog.ps1 -Cultures en,ar -OutputPath client-catalog.json
+```
+
+```js
+import catalog from "./client-catalog.json" with { type: "json" };
+
+const validator = createValidator(clientRules, {
+    culture: navigator.language,
+    messages: catalog
+});
+```
+
+The export is byte-stable and contains only stable keys, culture names, and templates. `fr-CA`
+uses the `fr` pack when present; unknown cultures use `en`. Authored rule messages win over the
+catalog, and the server remains authoritative.
+
 ## Verify
 
 - Request with `Accept-Language: ar` returns Arabic messages.
