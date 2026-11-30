@@ -10,6 +10,8 @@ the validators at compile time, and resolves them through dependency injection.
 - Generated validator registration through `AddGeneratedValidators`.
 - Synchronous and asynchronous validation of an intentionally invalid order.
 - Rule-set selection (`Billing`) and generated error output.
+- Two user-defined validation attributes resolved through compile-time rule factories: a value rule
+  and an `Internal` rule-set rule.
 - Analyzer diagnostics while editing the sample in an IDE or build.
 
 ## Run
@@ -24,8 +26,10 @@ dotnet run --project samples/Jeninnet.Validation.Analyzers.Sample.Console
 |---|---|
 | `Program.cs` | Builds the container and runs the generated validators. |
 | `SampleData.cs` | Creates an invalid order for the demo. |
-| `Models.cs` | Attribute-decorated model types. |
+| `Domain/DataTransfareObjects/Models.cs` | Attribute-decorated model types. |
 | `UserValidatorTask.cs`, `OrderValidatorTask.cs` | Demo scenarios for generated validation. |
+| `UserDefined/UserDefinedAttributes.cs` | Marker-based attributes, factories, and the `Ticket` model. |
+| `UserDefined/UserDefinedRuleTask.cs` | Runs the generated validator for both custom rules. |
 
 ## Related
 

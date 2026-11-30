@@ -44,10 +44,12 @@ tested fix or the reason no automatic fix is safe, see the
 | `VAL0032` | Error | Relative date rule requires a date/time member | — | Intentional — the member type or the rule must change based on intent |
 | `VAL0033` | Error | Exclusive range has equal bounds | — | Intentional — widening or switching to inclusive changes semantics |
 | `VAL0034` | Error | Invalid multiple-of divisor | — | Intentional — the intended positive divisor is user intent |
+| `VAL0035` | Error | Invalid user-defined rule factory | — | Intentional — the factory declaration must be authored |
+| `VAL0036` | Error | Invalid user-defined validation attribute | — | Intentional — the attribute shape or argument value is user intent |
 
-The catalog has 33 diagnostics; `VAL0026` is intentionally unused. Eleven have code fixes; the other
-twenty-two are intentional omissions because the correct change depends on the author's intent (the
-rule, the member type, or the member name). The `Fix status` column records that decision, and
+The catalog has 35 diagnostics; `VAL0026` is intentionally unused. Eleven have code fixes; the other
+twenty-four are intentional omissions because the correct change depends on the author's intent (the
+rule, the member type, the member name, or the factory declaration). The `Fix status` column records that decision, and
 `scripts/quality/check-analyzer-fix-coverage.ps1` verifies that every diagnostic has a row, every
 provider is marked `Available`, and the release-tracking files cover the catalog.
 
@@ -56,13 +58,14 @@ provider is marked `Available`, and the release-tracking files cover the catalog
 | Status | Count |
 |---|---:|
 | Available | 11 |
-| Intentional omission | 22 |
+| Intentional omission | 24 |
 | Missing | 0 |
 
 `VAL0014` (redundant `[NotNull]`) and `VAL0017` (tautological rule) have safe removal fixes. The
 remaining omissions are deliberate: for example, `VAL0002`/`VAL0003` require a rule/member design
-decision, `VAL0018`–`VAL0020` require a method implementation, and `VAL0027`–`VAL0034` require a
-member, value, or intent choice. The analyzer never guesses which change the author intended.
+decision, `VAL0018`–`VAL0020` require a method implementation, `VAL0027`–`VAL0034` require a
+member or value choice, and `VAL0035`–`VAL0036` require a factory or attribute declaration. The
+analyzer never guesses which change the author intended.
 
 The generator emits `[AsyncOnlyValidator]` when every attribute-driven rule is asynchronous. The
 runtime guard throws for async-only validators even when the marker is absent, so `VAL0016` is a
@@ -362,7 +365,35 @@ public decimal Amount { get; init; }
 `MultipleOf` accepts a positive, finite decimal divisor. Zero, negative, `NaN`, and infinite
 literals are rejected at build time; the same rule applies to the fluent overload.
 
-`VAL0029`–`VAL0034` are errors and always block the build.
+### `VAL0035` — invalid user-defined rule factory
+
+```csharp
+[ValidationAttributeRuleFactory(typeof(string))] // VAL0035: not a factory class
+public sealed class CodeAttribute : ValidationAttribute;
+```
+
+The marker's `Type` must name a public, non-generic, non-abstract class with a public parameterless
+constructor. The class must implement `IValidationAttributeRuleFactory` and expose a public instance
+`CreateRule(ValidationAttributeRuleContext)` that returns `UserDefinedRuleDefinition`. Author the
+factory to match that contract; there is no reflection fallback.
+
+### `VAL0036` — invalid user-defined validation attribute
+
+```csharp
+[ValidationAttributeRuleFactory(typeof(Factory))]
+public sealed class CodesAttribute : Attribute { // VAL0036: must derive from ValidationAttribute
+    public CodesAttribute(params string[] codes) => Codes = codes;
+
+    public string[] Codes { get; }
+}
+```
+
+A marked attribute must derive from `Jeninnet.Validation.Attributes.ValidationAttribute`. Its
+constructor and named arguments must be compile-time constants that the generator can emit; arrays,
+`typeof(...)`, and error values are rejected. Change the attribute to a single constant per argument,
+or move the non-constant data into the factory.
+
+`VAL0029`–`VAL0036` are errors and always block the build.
 
 ## Suppression
 

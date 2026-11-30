@@ -92,3 +92,22 @@ internal sealed record CustomRuleDescriptor(
     bool HasServiceProvider,
     bool IsModelRule
 ) : ValidationRuleDescriptor(Kind, PropertyName, PropertyTypeName, Options);
+
+/// <summary>
+/// A rule whose definition is created at validator-construction time by a user-defined attribute's
+/// compile-time factory.
+/// </summary>
+/// <param name="Kind">The rule kind.</param>
+/// <param name="PropertyName">The property the rule applies to.</param>
+/// <param name="PropertyTypeName">The fully-qualified property type.</param>
+/// <param name="Options">Encapsulated rule options.</param>
+/// <param name="FactoryTypeExpression">The fully-qualified factory type expression.</param>
+/// <param name="ArgumentsExpression">The fully-qualified argument-array expression.</param>
+internal sealed record UserDefinedRuleDescriptor(
+    RuleKind Kind,
+    string PropertyName,
+    string PropertyTypeName,
+    RuleOptions Options,
+    string FactoryTypeExpression,
+    string ArgumentsExpression
+) : ValidationRuleDescriptor(Kind, PropertyName, PropertyTypeName, Options);

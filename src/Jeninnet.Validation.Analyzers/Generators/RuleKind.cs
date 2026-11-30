@@ -95,4 +95,8 @@ internal enum RuleKind {
     #region Numeric value rules
     MultipleOf = 55,
     #endregion Numeric value rules
+
+    #region Extensibility
+    UserDefined = 56,
+    #endregion Extensibility
 }

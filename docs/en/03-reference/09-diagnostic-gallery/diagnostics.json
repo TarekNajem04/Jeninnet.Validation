@@ -762,6 +762,50 @@
       "status": "Intentional",
       "reason": "The intended positive divisor is user intent; the generator cannot choose a replacement divisor.",
       "guidance": "Use a positive finite divisor such as [MultipleOf(0.01)] for currency or [MultipleOf(5)] for a required increment."
+    },
+    {
+      "id": "VAL0035",
+      "severity": "Error",
+      "title": "Invalid user-defined rule factory",
+      "principle": "III. Compile-Time Safe & Diagnostic-Rich",
+      "summary": "A user-defined validation attribute names a factory that cannot be constructed directly by generated code.",
+      "trigger": [
+        "[ValidationAttributeRuleFactory(typeof(string))]",
+        "public sealed class CodeAttribute : ValidationAttribute",
+        "{",
+        "}"
+      ],
+      "message": "error VAL0035: The rule factory \"string\" declared by [Code] must be a non-generic, non-abstract, publicly accessible class with a public parameterless constructor and a public CreateRule(ValidationAttributeRuleContext) method returning UserDefinedRuleDefinition",
+      "status": "Intentional",
+      "reason": "The factory declaration is user intent; the generator cannot invent a class, constructor, or method signature.",
+      "guidance": "Declare a public class that implements IValidationAttributeRuleFactory, keep it non-generic and non-abstract, add a public parameterless constructor, and return UserDefinedRuleDefinition from a public instance CreateRule(ValidationAttributeRuleContext)."
+    },
+    {
+      "id": "VAL0036",
+      "severity": "Error",
+      "title": "Invalid user-defined validation attribute",
+      "principle": "III. Compile-Time Safe & Diagnostic-Rich",
+      "summary": "A marked attribute does not derive from ValidationAttribute, or one of its arguments cannot be emitted as a compile-time constant.",
+      "trigger": [
+        "[ValidationAttributeRuleFactory(typeof(Factory))]",
+        "public sealed class CodesAttribute : Attribute",
+        "{",
+        "    public CodesAttribute(params string[] codes) => Codes = codes;",
+        "",
+        "    public string[] Codes { get; }",
+        "}",
+        "",
+        "[Validate]",
+        "public sealed class Request",
+        "{",
+        "    [Codes(\"A\", \"B\")]",
+        "    public string? Code { get; set; }",
+        "}"
+      ],
+      "message": "error VAL0036: The user-defined validation attribute \"Codes\" on \"Code\" is invalid: argument 'codes' is not a supported compile-time constant",
+      "status": "Intentional",
+      "reason": "The attribute shape and argument values are user intent; the generator cannot choose a different base class or rewrite an array into an equivalent rule.",
+      "guidance": "Derive the attribute from Jeninnet.Validation.Attributes.ValidationAttribute and use primitive, string, enum, or other supported constants. Move arrays, typeof values, and computed data into the factory."
     }
   ]
 }

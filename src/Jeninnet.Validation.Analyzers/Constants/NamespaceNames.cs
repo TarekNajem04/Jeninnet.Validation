@@ -12,6 +12,7 @@ namespace Jeninnet.Validation.Constants;
 /// </summary>
 internal static class NamespaceNames {
     public const string Root = "Jeninnet.Validation";
+    public const string Abstractions = $"{Root}.Abstractions";
     public const string Attributes = $"{Root}.Attributes";
     public const string Rules = $"{Root}.Rules";
 }

@@ -20,3 +20,5 @@ VAL0031 | ValidationGenerator | Error    | Conditional attribute targets the sam
 VAL0032 | ValidationGenerator | Error    | Relative-date attribute requires DateTime, DateTimeOffset, or DateOnly
 VAL0033 | ValidationGenerator | Error    | Exclusive range has equal bounds and can never match
 VAL0034 | ValidationGenerator | Error    | Multiple-of divisor must be a positive finite number
+VAL0035 | ValidationGenerator | Error    | User-defined validation attribute factory is invalid
+VAL0036 | ValidationGenerator | Error    | User-defined validation attribute or its compile-time arguments are invalid

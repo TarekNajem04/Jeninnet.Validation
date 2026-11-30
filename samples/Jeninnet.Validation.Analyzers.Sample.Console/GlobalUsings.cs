@@ -9,6 +9,7 @@ global using System.Diagnostics;
 global using Jeninnet.Validation.Abstractions;
 global using Jeninnet.Validation.Analyzers.Sample.Console;
 global using Jeninnet.Validation.Analyzers.Sample.Console.Domain.ValueObjects;
+global using Jeninnet.Validation.Analyzers.Sample.Console.UserDefined;
 global using Jeninnet.Validation.Attributes;
 global using Jeninnet.Validation.Attributes.Common;
 global using Jeninnet.Validation.Attributes.String;

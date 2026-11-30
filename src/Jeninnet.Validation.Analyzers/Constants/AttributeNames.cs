@@ -17,6 +17,7 @@ internal static class AttributeNames {
     // Base
 
     public const string VALIDATION_ATTRIBUTE = $"{BASE}.ValidationAttribute";
+    public const string USER_DEFINED_RULE_FACTORY = $"{NamespaceNames.Abstractions}.ValidationAttributeRuleFactoryAttribute";
 
     // Class-level
 

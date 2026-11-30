@@ -155,7 +155,7 @@ internal static class RuleCombinationValidator {
         Location? attributeLocation
     ) {
         // 7. Duplicate rules
-        var duplicates = rules.Where(static rule => rule.Kind is not RuleKind.Custom)
+        var duplicates = rules.Where(static rule => rule.Kind is not RuleKind.Custom and not RuleKind.UserDefined)
                               .GroupBy(r => r.Kind)
                               .Where(g => g.Count() > 1)
                               .ToList();

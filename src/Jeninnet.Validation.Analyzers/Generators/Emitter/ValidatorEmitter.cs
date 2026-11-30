@@ -315,7 +315,7 @@ internal static class ValidatorEmitter {
 
     internal static string? GetDescriptorMessageKey(RuleKind kind) =>
         kind switch {
-            RuleKind.Nested or RuleKind.ForEach or RuleKind.Custom => null,
+            RuleKind.Nested or RuleKind.ForEach or RuleKind.Custom or RuleKind.UserDefined => null,
             RuleKind.StringNotEmpty => "NotEmpty",
             RuleKind.Length or RuleKind.MaximumLength or RuleKind.MinimumLength => "Length",
             RuleKind.ScalePrecision => "PrecisionScale",

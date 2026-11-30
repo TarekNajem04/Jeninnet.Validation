@@ -53,6 +53,7 @@ internal static class RuleNames {
 
     public const string CUSTOM = $"{BASE}.CustomRule";
     public const string CUSTOM_ASYNC = $"{BASE}.CustomAsyncRule";
+    public const string USER_DEFINED = $"{BASE}.UserDefinedAttributeRule";
 
     // DateTime
 

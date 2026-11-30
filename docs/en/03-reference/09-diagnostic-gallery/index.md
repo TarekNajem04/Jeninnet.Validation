@@ -39,8 +39,10 @@ fix or the reason no automatic fix is safe. The pages are generated from
 | [VAL0032](VAL0032.md) | `Error` | Relative date rule requires a date/time member | Intentional |
 | [VAL0033](VAL0033.md) | `Error` | Exclusive range has equal bounds | Intentional |
 | [VAL0034](VAL0034.md) | `Error` | Invalid multiple-of divisor | Intentional |
+| [VAL0035](VAL0035.md) | `Error` | Invalid user-defined rule factory | Intentional |
+| [VAL0036](VAL0036.md) | `Error` | Invalid user-defined validation attribute | Intentional |
 
-**33 diagnostics:** 11 with a tested code fix and 22 intentional omissions.
+**35 diagnostics:** 11 with a tested code fix and 24 intentional omissions.
 
 The matrix view lives in the [diagnostics reference](../03-diagnostics.md). The analyzer
 package README links here for the before/after learning path.

@@ -40,6 +40,10 @@ internal static class RuleExpressionEmitter {
 
         var accessor = $"ValidatorFactory.Accessor<{typeName}, {simplePropertyType}>(x => x.{rule.PropertyName}, \"{rule.PropertyName}\")";
 
+        if(rule is UserDefinedRuleDescriptor userDefined) {
+            return EmitUserDefinedRule(userDefined, typeName, simplePropertyType, accessor);
+        }
+
         if(rule.Kind is RuleKind.FutureDate or RuleKind.PastDate) {
             return EmitRelativeDateRule(rule, typeName, simplePropertyType, simpleRuleType, accessor, msg);
         }
@@ -89,6 +93,25 @@ internal static class RuleExpressionEmitter {
 
         return $"new {simpleRuleType}<{typeName}, {simplePropertyType}>({accessor}, {now}, {includeToday}, {msg})";
     }
+
+    private static string EmitUserDefinedRule(
+        UserDefinedRuleDescriptor rule,
+        string typeName,
+        string simplePropertyType,
+        string accessor) {
+        var propertyType = simplePropertyType.TrimEnd('?');
+        var propertyName = Quote(rule.PropertyName);
+        var arguments = string.IsNullOrEmpty(rule.ArgumentsExpression)
+            ? "new ValidationAttributeArgument[] { }"
+            : rule.ArgumentsExpression;
+
+        var message = FormatMessage(rule);
+        return $"new UserDefinedAttributeRule<{typeName}, {simplePropertyType}>({accessor}, " +
+               $"new {rule.FactoryTypeExpression}().CreateRule(new ValidationAttributeRuleContext(" +
+               $"{propertyName}, typeof({propertyType}), {arguments})), messageOverride: {message})";
+    }
+
+    private static string Quote(string value) => $"@\"{value.Replace("\"", "\"\"")}\"";
 
     private static string EmitCustomRule(
         CustomRuleDescriptor rule,

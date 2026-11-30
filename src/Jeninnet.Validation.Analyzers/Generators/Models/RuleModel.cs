@@ -45,6 +45,8 @@ internal sealed record ParameterInfo(
 /// <param name="CustomReturnsResult">Whether the custom validator returns a result instead of a predicate.</param>
 /// <param name="CustomHasServiceProvider">Whether the custom validator accepts an <c>IServiceProvider</c>.</param>
 /// <param name="IsModelRule">Whether the rule targets the whole model rather than a member.</param>
+/// <param name="UserDefinedFactoryType">The fully-qualified factory type for a user-defined attribute.</param>
+/// <param name="UserDefinedArgumentsExpression">The emitted argument array for a user-defined attribute.</param>
 internal sealed record RuleModel(
     RuleKind Kind,
     string PropertyName,
@@ -73,5 +75,7 @@ internal sealed record RuleModel(
     string? CustomMethodExpression = null,
     bool CustomReturnsResult = false,
     bool CustomHasServiceProvider = false,
-    bool IsModelRule = false
+    bool IsModelRule = false,
+    string? UserDefinedFactoryType = null,
+    string? UserDefinedArgumentsExpression = null
 );

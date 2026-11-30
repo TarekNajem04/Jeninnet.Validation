@@ -506,7 +506,9 @@ internal static class ValidatorMetadataBuilder {
             rule.CustomMethodExpression,
             rule.CustomReturnsResult,
             rule.CustomHasServiceProvider,
-            rule.IsModelRule);
+            rule.IsModelRule,
+            rule.UserDefinedFactoryType,
+            rule.UserDefinedArgumentsExpression);
 
     private static (string? when, string? unless) GetAsyncConditions(ISymbol symbol) {
         string? when = null;
@@ -1238,6 +1240,17 @@ internal static class ValidatorMetadataBuilder {
             );
         }
 
+        if(model.Kind is RuleKind.UserDefined) {
+            return new UserDefinedRuleDescriptor(
+                model.Kind,
+                model.PropertyName,
+                model.PropertyTypeName,
+                options,
+                model.UserDefinedFactoryType ?? string.Empty,
+                model.UserDefinedArgumentsExpression ?? string.Empty
+            );
+        }
+
         var parameters = new List<RuleParameter>();
         if(model.Parameter1 is not null) {
             parameters.Add(new RuleParameter(model.Parameter1.Name, model.Parameter1.Type));
@@ -1276,7 +1289,28 @@ internal static class ValidatorMetadataBuilder {
         INamedTypeSymbol targetType,
         List<GeneratorDiagnostic> diagnostics) {
         var attributeClass = attribute.AttributeClass;
-        if(attributeClass is null || !IsValidationAttribute(attributeClass)) {
+        if(attributeClass is null) {
+            return null;
+        }
+
+        var factoryMarker = attributeClass.GetAttributes().FirstOrDefault(static candidate =>
+            string.Equals(
+                candidate.AttributeClass?.GetAttributeTypeName(),
+                AttributeNames.USER_DEFINED_RULE_FACTORY,
+                StringComparison.OrdinalIgnoreCase));
+
+        if(factoryMarker is not null) {
+            return UserDefinedRuleBuilder.TryCreate(
+                propertyName,
+                attribute,
+                attributeClass,
+                factoryMarker,
+                propertySymbol,
+                diagnostics,
+                IsValidationAttribute(attributeClass));
+        }
+
+        if(!IsValidationAttribute(attributeClass)) {
             return null;
         }
 

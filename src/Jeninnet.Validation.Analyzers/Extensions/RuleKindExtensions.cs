@@ -104,6 +104,7 @@ internal static class RuleKindExtensions {
 
             // Custom rules
             RuleKind.Custom => AttributeNames.CUSTOM_VALIDATOR,
+            RuleKind.UserDefined => AttributeNames.USER_DEFINED_RULE_FACTORY,
 
             _ => string.Empty,
         };
@@ -188,6 +189,7 @@ internal static class RuleKindExtensions {
 
             // Custom rules
             RuleKind.Custom => RuleNames.CUSTOM,
+            RuleKind.UserDefined => RuleNames.USER_DEFINED,
             _ => string.Empty,
         };
 

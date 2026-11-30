@@ -133,6 +133,8 @@ Jeninnet.Validation.Rules.RuleTemplate<TValue>.WithParameters(System.Collections
 Jeninnet.Validation.Rules.RuleTemplate<TValue>.WithSeverity(Jeninnet.Validation.ValidationErrorSeverity severity) -> Jeninnet.Validation.Rules.RuleTemplate<TValue>!
 Jeninnet.Validation.Rules.UniqueItemsRule<T, TElement>
 Jeninnet.Validation.Rules.UniqueItemsRule<T, TElement>.UniqueItemsRule(Jeninnet.Validation.Core.IPropertyAccessor<T, System.Collections.Generic.IEnumerable<TElement>?>! accessor, string? message = null, string? messageKey = "UniqueItems", System.Collections.Generic.IEqualityComparer<TElement>? comparer = null) -> void
+Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>
+Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>.UserDefinedAttributeRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TProperty>! accessor, Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition! definition, string? messageOverride = null) -> void
 Jeninnet.Validation.Sanitization.ISanitizationStep<T>
 Jeninnet.Validation.Sanitization.ISanitizationStep<T>.Sanitize(T instance) -> void
 Jeninnet.Validation.Sanitization.ISanitizer<T>

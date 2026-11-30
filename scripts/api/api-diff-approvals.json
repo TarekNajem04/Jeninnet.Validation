@@ -524,6 +524,267 @@
       "reason": "P3-027 per-rule decision trace: opt-in diagnostics switch, off by default; approved for preview.3.",
       "approvedBy": "Maintainer",
       "approvedOn": "2026-11-25"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>.UserDefinedAttributeRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TProperty>! accessor, Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition! definition, string? messageOverride = null) -> void",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationAttributeRuleFactory",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationAttributeRuleFactory.CreateRule(Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext! context) -> Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.CustomState.get -> object?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.ErrorCode.get -> string?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.ErrorMessage.get -> string?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.IsValid.get -> System.Func<object?, bool>!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.MessageKey.get -> string!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.Severity.get -> Jeninnet.Validation.ValidationErrorSeverity",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.UserDefinedRuleDefinition(string! messageKey, System.Func<object?, bool>! isValid, string? errorMessage = null, string? errorCode = null, Jeninnet.Validation.ValidationErrorSeverity severity = Jeninnet.Validation.ValidationErrorSeverity.Error, object? customState = null) -> void",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Index.get -> int",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Name.get -> string!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.ValidationAttributeArgument(string! name, int index, object? value) -> void",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Value.get -> object?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.Arguments.get -> System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Abstractions.ValidationAttributeArgument!>!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.GetArgument<T>(int index) -> T?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.GetArgument<T>(string! name) -> T?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.PropertyName.get -> string!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.PropertyType.get -> System.Type!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.ValidationAttributeRuleContext(string! propertyName, System.Type! propertyType, System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Abstractions.ValidationAttributeArgument!>! arguments) -> void",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute.FactoryType.get -> System.Type!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute.ValidationAttributeRuleFactoryAttribute(System.Type! factoryType) -> void",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Analyzers",
+      "tfm": "netstandard2.0",
+      "kind": "added",
+      "signature": "static readonly Jeninnet.Validation.Diagnostics.DiagnosticDescriptors.InvalidUserDefinedRuleAttribute -> Microsoft.CodeAnalysis.DiagnosticDescriptor!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Analyzers",
+      "tfm": "netstandard2.0",
+      "kind": "added",
+      "signature": "static readonly Jeninnet.Validation.Diagnostics.DiagnosticDescriptors.InvalidUserDefinedRuleFactory -> Microsoft.CodeAnalysis.DiagnosticDescriptor!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
     }
   ]
 }
