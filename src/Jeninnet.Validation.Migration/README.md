@@ -38,10 +38,24 @@ jeninnet migrate apply ./src --check     # exits 1 when files would change, writ
 ```
 
 Safe conversions include the source validator base class → `Validator<T>` with `Configure`,
-single-argument `RuleFor(x => x.Name)` → `RuleFor(x => x.Name, nameof(T.Name))`,
-`.WithErrorCode(` → `.WithCode(`, and `[Required]` → `[NotNull]` with a review TODO.
-Constructors with parameters, `Custom(`, `Transform(`, and other unknown patterns are left
-in place and reported. Running `apply` twice changes nothing the second time.
+single-argument `RuleFor(x => x.Name)` → `RuleFor(x => x.Name, nameof(T.Name))`, constructor-only
+validators → `Configure` (including constructors with injected dependencies whose rules do not
+capture constructor-local state), `.WithErrorCode(` → `.WithCode(`, `RuleSet(...)` bodies →
+`builder.RuleSet(...)`, and simple `[Required]`, `[StringLength]`, `[EmailAddress]`, and `[Range]`
+attributes → Jeninnet equivalents with review TODOs.
+
+`Custom(`, `Transform(`, complex selectors, constructor initializers, and other unknown patterns
+are left in place with a `// TODO(Jeninnet):` marker and a report entry. Running `apply` twice
+changes nothing the second time.
+
+## CI gate
+
+Run `jeninnet migrate analyze ./src --check` on source that has not yet been rewritten. It exits
+`1` while files would change or the tool reports a finding, and `0` otherwise; plain `analyze`
+remains informational and exits `0`. After `apply`, existing `TODO(Jeninnet)` markers suppress
+repeat findings, so resolve those markers during review rather than relying only on the check.
+See the [migration codemod guide](https://github.com/TarekNajem04/Jeninnet.Validation/blob/main/docs/en/02-guides/24-migration-codemod.md)
+for the full conversion list and recommended workflow.
 
 ## Exit codes
 
@@ -51,9 +65,10 @@ in place and reported. Running `apply` twice changes nothing the second time.
 
 ## Scope
 
-Attribute-driven and fluent validators plus `[Required]` attributes. The tool matches source API
-names syntactically and says so in the report; it does not resolve project references. Runtime
-shims are out of scope: migrate the code, then delete the old dependency.
+Attribute-driven and fluent validators, constructor-based rules, explicit rule sets, and the
+listed DataAnnotations attributes. The tool matches source API names syntactically and says so in
+the report; it does not resolve project references. Runtime shims are out of scope: migrate the
+code, then delete the old dependency.
 
 ## AOT position
 

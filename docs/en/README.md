@@ -72,6 +72,7 @@ It is written for application developers and library authors.
 19. [INotifyDataErrorInfo (WPF, MAUI, Avalonia)](02-guides/21-inotify-data-error-info.md)
 20. [HotChocolate GraphQL](02-guides/22-graphql.md)
 21. [gRPC](02-guides/23-grpc.md)
+22. [Migration codemod](02-guides/24-migration-codemod.md)
 
 ### Part 3 — Cookbook
 

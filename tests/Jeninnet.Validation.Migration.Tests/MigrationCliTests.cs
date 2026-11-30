@@ -118,6 +118,141 @@ public sealed class MigrationCliTests {
         }
     }
 
+    private const string EXPANDED_CONSTRUCTOR_SOURCE = """
+        using FluentValidation;
+
+        public class Customer {
+            public string? Name { get; set; }
+        }
+
+        public interface INamePolicy {
+            bool IsAllowed(string? name);
+        }
+
+        public class CustomerValidator : AbstractValidator<Customer> {
+            private readonly INamePolicy _policy;
+
+            public CustomerValidator(INamePolicy policy) {
+                _policy = policy;
+                RuleFor(x => x.Name).Must(name => _policy.IsAllowed(name)).WithErrorCode("NAME");
+            }
+        }
+        """;
+
+    private const string EXPANDED_RULESET_SOURCE = """
+        using FluentValidation;
+
+        public class Customer {
+            public string? Name { get; set; }
+        }
+
+        public class CustomerValidator : AbstractValidator<Customer> {
+            public CustomerValidator() {
+                RuleSet("Admin", () => {
+                    RuleFor(x => x.Name).NotEmpty();
+                });
+            }
+        }
+        """;
+
+    private const string EXPANDED_ESCAPE_SOURCE = """
+        using FluentValidation;
+
+        public class Customer {
+            public string? Name { get; set; }
+        }
+
+        public class CustomerValidator : AbstractValidator<Customer> {
+            public CustomerValidator() {
+                RuleFor(x => x.Name).Custom((value, context) => { });
+            }
+        }
+        """;
+
+    private const string EXPANDED_ATTRIBUTE_SOURCE = """
+        using System.ComponentModel.DataAnnotations;
+
+        public class Dto {
+            [Required, StringLength(50), EmailAddress]
+            public string? Email { get; set; }
+        }
+        """;
+
+    [TestMethod]
+    public void Run_Apply_IsIdempotentForExpandedPatterns() {
+        var directory = CreateWorkspace(
+            ("ConstructorValidator.cs", EXPANDED_CONSTRUCTOR_SOURCE),
+            ("RuleSets.cs", EXPANDED_RULESET_SOURCE),
+            ("Escapes.cs", EXPANDED_ESCAPE_SOURCE),
+            ("Attributes.cs", EXPANDED_ATTRIBUTE_SOURCE));
+
+        try {
+            var first = RunCli(out _, "migrate", "apply", directory);
+
+            MSTestAssertions.That(() => first.Should().Be(0));
+
+            var afterFirst = Directory.GetFiles(directory, "*.cs")
+                .ToDictionary(file => Path.GetFileName(file) ?? string.Empty, File.ReadAllText, StringComparer.Ordinal);
+            var second = RunCli(out var secondOutput, "migrate", "apply", directory);
+
+            MSTestAssertions.That(() => second.Should().Be(0));
+            MSTestAssertions.That(() => secondOutput.Should().Contain("Done: 0 file(s) changed"));
+            MSTestAssertions.That(() => Directory.GetFiles(directory, "*.cs")
+                .ToDictionary(file => Path.GetFileName(file) ?? string.Empty, File.ReadAllText, StringComparer.Ordinal)
+                .Should().BeEquivalentTo(afterFirst));
+
+            var check = RunCli(out _, "migrate", "apply", directory, "--check");
+
+            MSTestAssertions.That(() => check.Should().Be(0));
+        }
+        finally {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [TestMethod]
+    public void Run_ApplyCheck_WritesNothingForExpandedPatterns() {
+        var directory = CreateWorkspace(
+            ("ConstructorValidator.cs", EXPANDED_CONSTRUCTOR_SOURCE),
+            ("Attributes.cs", EXPANDED_ATTRIBUTE_SOURCE));
+
+        try {
+            var exit = RunCli(out var output, "migrate", "apply", directory, "--check");
+
+            MSTestAssertions.That(() => exit.Should().Be(1));
+            MSTestAssertions.That(() => output.Should().Contain("Would change"));
+            MSTestAssertions.That(() => File.ReadAllText(Path.Combine(directory, "ConstructorValidator.cs"))
+                .Should().Be(EXPANDED_CONSTRUCTOR_SOURCE));
+            MSTestAssertions.That(() => File.ReadAllText(Path.Combine(directory, "Attributes.cs"))
+                .Should().Be(EXPANDED_ATTRIBUTE_SOURCE));
+        }
+        finally {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [TestMethod]
+    public void Run_AnalyzeCheck_ReportsNeedsReviewForUnconvertedPattern() {
+        var directory = CreateWorkspace(("Escapes.cs", EXPANDED_ESCAPE_SOURCE));
+        var report = Path.Combine(directory, "report.json");
+
+        try {
+            var exit = RunCli(out _, "migrate", "analyze", directory, "--format", "json", "--output", report, "--check");
+
+            MSTestAssertions.That(() => exit.Should().Be(1));
+            MSTestAssertions.That(() => File.Exists(report).Should().BeTrue());
+            MSTestAssertions.That(() => File.ReadAllText(report).Should().Contain("\"kind\": \"needs-review\""));
+            MSTestAssertions.That(() => File.ReadAllText(report).Should().Contain("\"line\": 9"));
+
+            var plain = RunCli(out _, "migrate", "analyze", directory);
+
+            MSTestAssertions.That(() => plain.Should().Be(0));
+        }
+        finally {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
     [TestMethod]
     public void Run_UnknownCommand_ReturnsUsageError() {
         var exit = RunCli(out _, "migrate", "bogus");

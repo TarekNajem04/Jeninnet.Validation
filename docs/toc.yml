@@ -61,6 +61,8 @@
       href: en/02-guides/22-graphql.md
     - name: gRPC
       href: en/02-guides/23-grpc.md
+    - name: Migration codemod
+      href: en/02-guides/24-migration-codemod.md
 
 - name: Cookbook
   items:

@@ -407,3 +407,13 @@ coverage/
 # packs, message fixtures, and the Jeninnet.Validation.Sample.Localization.Xml
 # project itself. If a generated documentation file ever appears outside a
 # build folder, ignore that specific path instead of the XML extension.
+
+# ==========================================
+# Migration codemod fixtures
+# ==========================================
+# P4-005 fixtures are source-controlled; all other artifacts remain ignored.
+!artifacts/
+artifacts/*
+!artifacts/migration/
+artifacts/migration/*
+!artifacts/migration/P4-005/
