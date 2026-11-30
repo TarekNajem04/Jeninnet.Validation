@@ -7,8 +7,6 @@
 #nullable enable
 namespace Jeninnet.Validation.Analyzers.Sample.Console.UserDefined;
 
-using Jeninnet.Validation.Sample.UserDefined;
-
 /// <summary>
 /// Runs the generated validator for the two user-defined attribute rules.
 /// </summary>

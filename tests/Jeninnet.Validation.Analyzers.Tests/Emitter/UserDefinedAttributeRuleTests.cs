@@ -467,15 +467,16 @@ public sealed class UserDefinedAttributeRuleTests {
             typeof(Jeninnet.Validation.Rules.UserDefinedAttributeRule<,>).Assembly
         };
 
-        return requiredAssemblies
-            .Select(static assembly => MetadataReference.CreateFromFile(assembly.Location))
-            .Concat(AppDomain.CurrentDomain
-                .GetAssemblies()
-                .Where(static assembly => !assembly.IsDynamic && !string.IsNullOrEmpty(assembly.Location))
-                .Select(static assembly => MetadataReference.CreateFromFile(assembly.Location)))
-            .GroupBy(static reference => reference.Display, StringComparer.Ordinal)
-            .Select(static group => group.First())
-            .ToArray();
+        return [
+            ..requiredAssemblies
+                .Select(static assembly => MetadataReference.CreateFromFile(assembly.Location))
+                .Concat(AppDomain.CurrentDomain
+                    .GetAssemblies()
+                    .Where(static assembly => !assembly.IsDynamic && !string.IsNullOrEmpty(assembly.Location))
+                    .Select(static assembly => MetadataReference.CreateFromFile(assembly.Location)))
+                .GroupBy(static reference => reference.Display, StringComparer.Ordinal)
+                .Select(static group => group.First())
+        ];
     }
 
     public TestContext? TestContext { get; set; }

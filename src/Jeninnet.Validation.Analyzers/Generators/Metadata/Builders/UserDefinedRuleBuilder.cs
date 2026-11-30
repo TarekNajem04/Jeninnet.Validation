@@ -96,7 +96,7 @@ internal static class UserDefinedRuleBuilder {
     }
 
     private static bool IsPubliclyAccessible(INamedTypeSymbol type) {
-        for(INamedTypeSymbol? current = type; current is not null; current = current.ContainingType) {
+        for(var current = type; current is not null; current = current.ContainingType) {
             if(current.DeclaredAccessibility is not Accessibility.Public) {
                 return false;
             }

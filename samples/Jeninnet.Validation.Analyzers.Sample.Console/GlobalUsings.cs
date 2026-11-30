@@ -17,4 +17,5 @@ global using Jeninnet.Validation.Core;
 global using Jeninnet.Validation.Extensions;
 global using Jeninnet.Validation.Rules;
 global using Jeninnet.Validation.Sample.Domain.DataTransfareObjects;
+global using Jeninnet.Validation.Sample.UserDefined;
 global using Microsoft.Extensions.DependencyInjection;
