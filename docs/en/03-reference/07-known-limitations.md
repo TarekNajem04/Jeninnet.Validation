@@ -151,6 +151,9 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
   throw.
 - `CollectionIndex` is added to errors produced by collection element and child-element rules. It is
   not added to ordinary member errors.
+- Element paths are zero-based and compose through nested collections (`Lines[0].Tags[1]`). Empty
+  or relative custom element errors are normalized to the indexed element path; `OverrideIndexer`
+  remains display text.
 
 ## Input sanitization
 

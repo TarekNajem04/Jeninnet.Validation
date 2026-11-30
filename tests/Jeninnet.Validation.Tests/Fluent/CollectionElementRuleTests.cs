@@ -19,6 +19,14 @@ internal sealed class ElementLine {
     public int Quantity { get; set; }
 }
 
+internal sealed class NestedElementModel {
+    public List<NestedElementLine>? Lines { get; set; }
+}
+
+internal sealed class NestedElementLine {
+    public List<string?>? Tags { get; set; }
+}
+
 file sealed class ElementLineValidator : Validator<ElementLine> {
     protected override void Configure(ValidatorRuleBuilder<ElementLine> builder) {
         ArgumentNullException.ThrowIfNull(builder);
@@ -88,6 +96,37 @@ file sealed class LineCollectionValidator : Validator<ElementModel> {
 
         builder.RuleFor(static x => x.Primary, nameof(ElementModel.Primary))
                .SetValidator(new ElementLineValidator());
+    }
+}
+
+file sealed class RelativeElementErrorValidator : Validator<ElementModel> {
+    protected override void Configure(ValidatorRuleBuilder<ElementModel> builder) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.RuleFor(static x => x.Tags, nameof(ElementModel.Tags))
+               .ForEachElement(static element => element.Custom((value, _, errors) => {
+                   if(value == "bad") {
+                       errors.Add(new ValidationError(string.Empty, "element failed."));
+                   }
+               }));
+    }
+}
+
+file sealed class NestedElementLineValidator : Validator<NestedElementLine> {
+    protected override void Configure(ValidatorRuleBuilder<NestedElementLine> builder) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.RuleFor(static x => x.Tags, nameof(NestedElementLine.Tags))
+               .ForEachElement(static element => element.NotNull());
+    }
+}
+
+file sealed class NestedElementModelValidator : Validator<NestedElementModel> {
+    protected override void Configure(ValidatorRuleBuilder<NestedElementModel> builder) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.RuleFor(static x => x.Lines, nameof(NestedElementModel.Lines))
+               .ForEach(new NestedElementLineValidator());
     }
 }
 
@@ -170,6 +209,31 @@ public sealed class CollectionElementRuleTests {
 
         ValidationAssert.ErrorCount(result, 1);
         ValidationAssert.HasError(result, "Tags[1]");
+    }
+
+    [TestMethod]
+    public void NestedCollections_ComposeParentAndElementIndexes() {
+        var validator = new NestedElementModelValidator();
+
+        var result = validator.Validate(new NestedElementModel {
+            Lines = [
+                new NestedElementLine { Tags = ["ok", null] }
+            ]
+        });
+
+        ValidationAssert.ErrorCount(result, 1);
+        ValidationAssert.HasError(result, "Lines[0].Tags[1]");
+    }
+
+    [TestMethod]
+    public void ForEachElement_EmptyMemberName_UsesTheIndexedElementPath() {
+        var validator = new RelativeElementErrorValidator();
+
+        var result = validator.Validate(new ElementModel { Tags = ["ok", "bad"] });
+
+        ValidationAssert.ErrorCount(result, 1);
+        ValidationAssert.HasError(result, "Tags[1]");
+        MSTestAssertions.That(() => result.Errors[0].MessageParameters!["PropertyPath"].Should().Be("Tags[1]"));
     }
 
     [TestMethod]

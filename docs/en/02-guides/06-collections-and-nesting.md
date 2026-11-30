@@ -45,6 +45,12 @@ Element rules run for `null` elements, so `NotNull` reports a missing entry inst
 it. The path is the collection member plus the element index (`Tags[0]`). Array,
 `IEnumerable<T>`, `ICollection<T>`, `IList<T>`, and `List<T>` members are supported.
 
+If a custom element rule emits an empty or relative member name, the engine prefixes it with the
+indexed element path (`Tags[1]` or `Tags[1].Detail`). The same path is used as the `PropertyPath`
+message parameter. ASP.NET Core ProblemDetails keys, Blazor `FieldIdentifier` resolution, and
+Observable property keys consume this path unchanged. Collection rules remain server-only in the
+JavaScript client; the server path is returned to the client as-is.
+
 `Where` and `OverrideIndexer` work with both `ForEach` and `ForEachElement`:
 
 ```csharp

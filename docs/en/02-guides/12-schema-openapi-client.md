@@ -174,7 +174,7 @@ cover every supported rule and a server-only round trip.
 | Supported | `NotNull`, `NotEmpty`, `StringNotEmpty`, `Length`, `ExactLength`, `Regex`, `Email`, `Url`, `IPAddress`, `Phone`, `CreditCard`, `Base64String`, `FileExtensions`, `Contains`, `StartsWith`, `EndsWith`, `Count`, `MinCount`, `MaxCount`, `UniqueItems`, `MultipleOf`, `GreaterThan`, `GreaterThanOrEqual`, `LessThan`, `LessThanOrEqual`, `InclusiveBetween`, `ExclusiveBetween`, `Range`, `In`, `NotIn`, `ScalePrecision`, `After`, `Before` | Synchronous and representable from descriptor parameters. |
 | Server-only — conditions | `Conditional` | Conditions are opaque delegates. |
 | Server-only — custom/async | `Must`, `MustAsync`, `Custom`, `CustomAsync` | Custom code and async execution cannot run in the browser. |
-| Server-only — nested/collection | `Nested`, `NestedValidator`, `ChildRules`, `Include`, `ForEach`, `ForEachElement` | Requires server-side descriptor composition. |
+| Server-only — nested/collection | `Nested`, `NestedValidator`, `ChildRules`, `Include`, `ForEach`, `ForEachElement` | Requires server-side descriptor composition; server errors keep their indexed paths such as `Lines[0].Name`. |
 | Server-only — cross-field/dependent | `PropertyEqual`, `PropertyNotEqual`, `PropertyGreaterThan`, `PropertyGreaterThanOrEqual`, `PropertyLessThan`, `PropertyLessThanOrEqual`, `Dependent` | Needs the full model and server order. |
 | Server-only — rule sets/templates | `RuleSet`, `RuleTemplate` | Host policy; not an isolated expression. |
 | Server-only — domain/reference data | `Iban`, `VatNumber`, `PostalCode`, `NationalId`, `PasswordStrength`, `Uuid`, `Ulid` | Reference data and checksum logic stay on the server. |

@@ -26,6 +26,21 @@ public sealed class ValidationProblemExtensionsTests {
     }
 
     [TestMethod]
+    public void ToProblemErrors_PreservesIndexedCollectionPaths() {
+        var errors = new[] {
+            new ValidationError("Lines[0].ProductName", new MessageId("NotEmpty"), "NotEmpty", message: "required"),
+            new ValidationError("Lines[1].Quantity", new MessageId("GreaterThan"), "GreaterThan", message: "positive")
+        };
+
+        var map = errors.ToProblemErrors();
+
+        MSTestAssertions.That(() => map.ContainsKey("Lines[0].ProductName").Should().BeTrue());
+        MSTestAssertions.That(() => map.ContainsKey("Lines[1].Quantity").Should().BeTrue());
+        MSTestAssertions.That(() => map["Lines[0].ProductName"][0].Should().Be("required"));
+        MSTestAssertions.That(() => map["Lines[1].Quantity"][0].Should().Be("positive"));
+    }
+
+    [TestMethod]
     public void ToProblemErrors_FallsBackToMessageKeyWhenNoAuthoredMessageExists() {
         var errors = new[] {
             new ValidationError("Name", new MessageId("NotEmpty"), "NotEmpty")

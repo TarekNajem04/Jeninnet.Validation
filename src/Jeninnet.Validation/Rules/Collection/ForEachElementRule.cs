@@ -138,7 +138,7 @@ public sealed class ForEachElementRule<T, TElement>(
                 }
             }
 
-            AddElementErrors(errors, elementErrors, currentIndex, in context);
+            AddElementErrors(errors, elementErrors, currentIndex, elementContext.MemberPath, in context);
         }
     }
 
@@ -179,7 +179,7 @@ public sealed class ForEachElementRule<T, TElement>(
                 effectiveCascadeMode,
                 cancellationToken).ConfigureAwait(false);
 
-            AddElementErrors(errors, elementErrors, currentIndex, in context);
+            AddElementErrors(errors, elementErrors, currentIndex, elementContext.MemberPath, in context);
         }
     }
 
@@ -234,6 +234,7 @@ public sealed class ForEachElementRule<T, TElement>(
         ValidationErrorCollector errors,
         ValidationErrorCollector elementErrors,
         int collectionIndex,
+        string memberPath,
         in ValidationContext<T> context) {
         if(elementErrors.Count is 0) {
             return;
@@ -242,7 +243,7 @@ public sealed class ForEachElementRule<T, TElement>(
         ValidationErrorPath.AddRange(
             errors,
             ValidationResult.FromErrors(elementErrors),
-            string.Empty,
+            memberPath,
             _options.HasAny ? _options : null,
             collectionIndex,
             context.Instance,
