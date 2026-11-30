@@ -1,0 +1,9 @@
+<!--Directory.Build.targets-->
+<Project>
+
+  <!--
+      Keep this file so generated output does not inherit target wiring from a parent repository
+      when it is verified inside artifacts/. The pack project owns its analyzer references.
+  -->
+
+</Project>

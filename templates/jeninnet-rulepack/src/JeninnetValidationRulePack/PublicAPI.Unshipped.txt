@@ -1,0 +1,46 @@
+#nullable enable
+const Jeninnet.Validation.Generated.ClientRulesCatalog.Json = "{\"schemaVersion\":\"1.0\",\"validators\":[{\"name\":\"JeninnetValidationRulePack.Validators.ReferenceRequestValidator\",\"type\":\"JeninnetValidationRulePack.Models.ReferenceRequest\",\"members\":[{\"name\":\"Reference\",\"rules\":[{\"rule\":\"UserDefined\",\"messageKey\":null,\"severity\":\"Error\",\"hasCondition\":false,\"serverOnly\":true,\"params\":{}}]}]}]}" -> string!
+const Jeninnet.Validation.Generated.ClientRulesCatalog.SchemaVersion = "1.0" -> string!
+const JeninnetValidationRulePack.RulePackMessageKeys.REFERENCE_PREFIX = "JeninnetValidationRulePack.ReferencePrefix" -> string!
+Jeninnet.Validation.Generated.ClientRulesCatalog
+JeninnetValidationRulePack.Attributes.ReferencePrefixAttribute
+JeninnetValidationRulePack.Attributes.ReferencePrefixAttribute.Prefix.get -> string!
+JeninnetValidationRulePack.Attributes.ReferencePrefixAttribute.ReferencePrefixAttribute(string! prefix, string? message = null) -> void
+JeninnetValidationRulePack.Attributes.ReferencePrefixRuleFactory
+JeninnetValidationRulePack.Attributes.ReferencePrefixRuleFactory.CreateRule(Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext! context) -> Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition!
+JeninnetValidationRulePack.Attributes.ReferencePrefixRuleFactory.ReferencePrefixRuleFactory() -> void
+JeninnetValidationRulePack.Fluent.ReferenceRequestFluentValidator
+JeninnetValidationRulePack.Fluent.ReferenceRequestFluentValidator.ReferenceRequestFluentValidator() -> void
+JeninnetValidationRulePack.GeneratedValidation.GeneratedValidatorServiceCollectionExtensions
+JeninnetValidationRulePack.Models.ReferenceRequest
+JeninnetValidationRulePack.Models.ReferenceRequest.Reference.get -> string?
+JeninnetValidationRulePack.Models.ReferenceRequest.Reference.init -> void
+JeninnetValidationRulePack.Models.ReferenceRequest.ReferenceRequest() -> void
+JeninnetValidationRulePack.RulePackMessageKeys
+JeninnetValidationRulePack.Validators.ReferenceRequestValidationExtensions
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ClassLevelCascadeMode.get -> Jeninnet.Validation.CascadeMode
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ClassLevelCascadeMode.set -> void
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.Describe() -> Jeninnet.Validation.Metadata.IValidationDescriptor!
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ReferenceRequestValidator() -> void
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.Validate(JeninnetValidationRulePack.Models.ReferenceRequest! instance, Jeninnet.Validation.Core.ValidationContext<JeninnetValidationRulePack.Models.ReferenceRequest!> context) -> Jeninnet.Validation.ValidationResult
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.Validate(JeninnetValidationRulePack.Models.ReferenceRequest! instance, Jeninnet.Validation.ValidationCallOptions! options) -> Jeninnet.Validation.ValidationResult
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.Validate(JeninnetValidationRulePack.Models.ReferenceRequest! instance, System.Action<Jeninnet.Validation.ValidationStrategy!>! configureStrategy) -> Jeninnet.Validation.ValidationResult
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.Validate(JeninnetValidationRulePack.Models.ReferenceRequest! instance, System.Collections.Generic.IEnumerable<string!>? ruleSets) -> Jeninnet.Validation.ValidationResult
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.Validate(JeninnetValidationRulePack.Models.ReferenceRequest! instance) -> Jeninnet.Validation.ValidationResult
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ValidateAndThrow(JeninnetValidationRulePack.Models.ReferenceRequest! instance, Jeninnet.Validation.ValidationCallOptions! options) -> void
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ValidateAndThrow(JeninnetValidationRulePack.Models.ReferenceRequest! instance, System.Collections.Generic.IEnumerable<string!>? ruleSets) -> void
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ValidateAndThrow(JeninnetValidationRulePack.Models.ReferenceRequest! instance) -> void
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ValidateAndThrowAsync(JeninnetValidationRulePack.Models.ReferenceRequest! instance, Jeninnet.Validation.ValidationCallOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ValidateAndThrowAsync(JeninnetValidationRulePack.Models.ReferenceRequest! instance, System.Collections.Generic.IEnumerable<string!>? ruleSets, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ValidateAndThrowAsync(JeninnetValidationRulePack.Models.ReferenceRequest! instance, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ValidateAsync(JeninnetValidationRulePack.Models.ReferenceRequest! instance, Jeninnet.Validation.Core.ValidationContext<JeninnetValidationRulePack.Models.ReferenceRequest!> context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.ValidationResult>
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ValidateAsync(JeninnetValidationRulePack.Models.ReferenceRequest! instance, Jeninnet.Validation.ValidationCallOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.ValidationResult>
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ValidateAsync(JeninnetValidationRulePack.Models.ReferenceRequest! instance, System.Action<Jeninnet.Validation.ValidationStrategy!>! configureStrategy, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.ValidationResult>
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ValidateAsync(JeninnetValidationRulePack.Models.ReferenceRequest! instance, System.Collections.Generic.IEnumerable<string!>? ruleSets, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.ValidationResult>
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ValidateAsync(JeninnetValidationRulePack.Models.ReferenceRequest! instance, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.ValidationResult>
+static JeninnetValidationRulePack.GeneratedValidation.GeneratedValidatorServiceCollectionExtensions.AddGeneratedValidatorsFromThisAssembly(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.DependencyInjection.ServiceLifetime lifetime = Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static JeninnetValidationRulePack.Validators.ReferenceRequestValidationExtensions.Validate(this JeninnetValidationRulePack.Models.ReferenceRequest! model, Jeninnet.Validation.ValidationCallOptions! options) -> Jeninnet.Validation.ValidationResult
+static JeninnetValidationRulePack.Validators.ReferenceRequestValidationExtensions.Validate(this JeninnetValidationRulePack.Models.ReferenceRequest! model) -> Jeninnet.Validation.ValidationResult
+static JeninnetValidationRulePack.Validators.ReferenceRequestValidationExtensions.ValidateAsync(this JeninnetValidationRulePack.Models.ReferenceRequest! model, Jeninnet.Validation.ValidationCallOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.ValidationResult>
+static JeninnetValidationRulePack.Validators.ReferenceRequestValidationExtensions.ValidateAsync(this JeninnetValidationRulePack.Models.ReferenceRequest! model, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.ValidationResult>

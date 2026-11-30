@@ -675,7 +675,7 @@ try {
         $gate.LogPath = Join-Path $logsDirectory '02-build.log'
         [void]$gates.Add($gate)
 
-        $gate = New-Gate -Name 'tests' -Category 'Test' -Command "dotnet test $Solution -c Release --no-build" -Evidence 'Full test suite passed.' -DependsOn @('build') -Skip:$SkipTests -Action {
+        $gate = New-Gate -Name 'tests' -Category 'Test' -Command "dotnet test $Solution -c Release --no-build; verify-rulepack-template.ps1" -Evidence 'Full test suite and generated rule-pack template verification passed.' -DependsOn @('build') -Skip:$SkipTests -Action {
             Invoke-External -FilePath $script:dotnetPath -Arguments @(
                 'test', $Solution,
                 '--configuration', 'Release',
@@ -684,6 +684,10 @@ try {
                 '--blame-hang-timeout', '3m',
                 '--logger', 'trx;LogFileName=release-gates.trx',
                 '--results-directory', $testResultsDirectory
+            )
+
+            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/templates/verify-rulepack-template.ps1') -Arguments @(
+                '-EvidenceDir', (Join-Path $reportDirectory 'template-evidence')
             )
         }
         $gate.LogPath = Join-Path $logsDirectory '03-tests.log'

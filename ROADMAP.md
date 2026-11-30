@@ -28,7 +28,7 @@ and `Not planned`.
 | `1.0.0-preview.1` | **Released 2026-11-13** | .NET 11 (STS) first preview; .NET 11 + C# 15 platform and authoring features |
 | `1.0.0-preview.2` | **Released 2026-11-17** | .NET 10 (LTS) baseline restored; .NET 11 bridge packages and OpenAPI keep net11 assets |
 | `1.0.0-preview.3` | **Current — prepared for publication; not yet published** | Async DataAnnotations and async Options promoted from 1.1.0; release gates, coverage, and examples |
-| `1.0.0-preview.4` … `preview.N` | **Conditional** | Post-preview fixes plus the approved reflection-free registry, user-defined attribute generation, client-side condition/dependency evaluation, localized client message packs, and migration codemod coverage expansion; no other new features |
+| `1.0.0-preview.4` … `preview.N` | **Conditional** | Post-preview fixes plus the approved reflection-free registry, user-defined attribute generation, client-side condition/dependency evaluation, localized client message packs, migration codemod coverage expansion, and a repo-local reusable rule-pack authoring template; no other new features |
 | `1.0.0-rc.1` … `rc.N` | **Conditional** | Release-candidate hardening; release-blocking fixes only |
 | `1.0.0` | **Planned** | First stable release |
 | `1.1.0-preview.1` … `1.1.0` | **Planned** | Follow-up .NET 11 feedback and additive API review (async bridges promoted to preview.3) |
@@ -225,8 +225,8 @@ commitment. The public commitments remain:
 - **`1.0.0-preview.4 … preview.N`:** preview fixes plus the 2026-11-30 scope re-cuts for
   `P4-001` (reflection-free generated-validator registration), `P4-002` (user-defined attribute
   source generation), `P4-003` (client-side conditions and dependent rules), `P4-004`
-  (localized client message packs), and `P4-005` (migration codemod coverage expansion); no other
-  new features.
+  (localized client message packs), `P4-005` (migration codemod coverage expansion), and `P4-006`
+  (repo-local reusable rule-pack authoring template); no other new features.
 - **`1.0.0-rc.1 … rc.N`:** API freeze and release-blocking fixes only.
 - **`1.0.0` stable:** full quality gate, long-run benchmark, SBOM/checksums/signing decision,
   mutation evaluation, and the curated example matrix.

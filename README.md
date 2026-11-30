@@ -1,4 +1,4 @@
-﻿# Jeninnet.Validation
+# Jeninnet.Validation
 
 [![CI](https://img.shields.io/github/actions/workflow/status/TarekNajem04/Jeninnet.Validation/ci.yml?branch=main&label=CI)](https://github.com/TarekNajem04/Jeninnet.Validation/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/github/actions/workflow/status/TarekNajem04/Jeninnet.Validation/docs-build.yml?branch=main&label=docs)](https://tareknajem04.github.io/Jeninnet.Validation/)
@@ -92,7 +92,7 @@ The complete reference book is published at
 | Localization and domain (`src/`) | `Localization`, `Localization.AspNetCore`, `Rules.Domain`, `Diagnostics`, `Assertions` |
 | Tests (`tests/`) | 18 MSTest projects (15 on the net10 baseline plus 3 net11 bridge/OpenAPI suites) covering the engine, analyzers, integrations, architecture, packaging, and the `net10.0`/`net11.0` matrix |
 | Samples (`samples/`) | 26 sample projects, including the Clean Architecture and XML-localization samples |
-| Templates (`templates/`) | `jeninnet-validator` `dotnet new` template |
+| Templates (`templates/`) | `jeninnet-validator` and `jeninnet-rulepack` `dotnet new` templates |
 | Tooling (`scripts/`) | Release gates, build, coverage, Sonar, package, API, localization, badge, template, and cleanup tools; see [`scripts/README.md`](scripts/README.md) |
 | Client (`client/`) | Dependency-free JavaScript/TypeScript client evaluator |
 | Documentation (`docs/`) | The reference book, DocFX site, and release evidence |

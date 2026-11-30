@@ -24,6 +24,7 @@ It is written for application developers and library authors.
 - [INotifyDataErrorInfo (WPF, MAUI, Avalonia)](02-guides/21-inotify-data-error-info.md)
 - [HotChocolate GraphQL](02-guides/22-graphql.md)
 - [gRPC](02-guides/23-grpc.md)
+- [Reusable rule packs](02-guides/25-rule-packs.md)
 - [JSON Schema, OpenAPI, and client rules](02-guides/12-schema-openapi-client.md)
 - [Dependency injection and lifetimes](02-guides/17-dependency-injection.md)
 - [Error handling](02-guides/18-error-handling.md)
@@ -73,6 +74,7 @@ It is written for application developers and library authors.
 20. [HotChocolate GraphQL](02-guides/22-graphql.md)
 21. [gRPC](02-guides/23-grpc.md)
 22. [Migration codemod](02-guides/24-migration-codemod.md)
+23. [Reusable rule packs](02-guides/25-rule-packs.md)
 
 ### Part 3 — Cookbook
 
