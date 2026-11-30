@@ -97,7 +97,8 @@ internal static class ValidatorMetadataBuilder {
         var classOptions = BuildClassRuleOptions(typeSymbol, diagnostics);
         var propertyDescriptors = BuildPropertyDescriptor(typeSymbol, diagnostics, classOptions).ToArray();
         var modelRules = BuildModelRules(typeSymbol, diagnostics, classOptions).Select(Map).ToArray();
-        var (preValidate, preValidateHasErrors, onFailure) = BuildLifecycleHooks(typeSymbol, diagnostics);
+        var (preValidate, preValidateHasErrors, preValidateUsesHookContext, onFailure, onFailureUsesHookContext) =
+            BuildLifecycleHooks(typeSymbol, diagnostics);
         var sanitizers = BuildSanitizers(typeSymbol, diagnostics);
 
         return new ValidatorDescriptor(
@@ -105,10 +106,12 @@ internal static class ValidatorMetadataBuilder {
             targetTypeName,
             propertyDescriptors,
             modelRules,
-            preValidate,
-            preValidateHasErrors,
-            onFailure,
-            diagnostics,
+            PreValidateExpression: preValidate,
+            PreValidateHasErrors: preValidateHasErrors,
+            PreValidateUsesHookContext: preValidateUsesHookContext,
+            OnFailureExpression: onFailure,
+            OnFailureUsesHookContext: onFailureUsesHookContext,
+            Diagnostics: diagnostics,
             Sanitizers: sanitizers,
             GenerateModelExtensions: generateModelExtensions);
     }
@@ -1081,69 +1084,93 @@ internal static class ValidatorMetadataBuilder {
             attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation(),
             [methodName, typeName, expected]));
 
-    private static (string? preValidate, bool preValidateHasErrors, string? onFailure) BuildLifecycleHooks(
-        INamedTypeSymbol typeSymbol,
-        List<GeneratorDiagnostic> diagnostics) {
-        var (preValidate, preValidateHasErrors) = BuildPreValidateHook(typeSymbol, diagnostics);
-        return (preValidate, preValidateHasErrors, BuildOnFailureHook(typeSymbol, diagnostics));
+    private static (string? preValidate, bool preValidateHasErrors, bool preValidateUsesHookContext, string? onFailure, bool onFailureUsesHookContext)
+        BuildLifecycleHooks(
+            INamedTypeSymbol typeSymbol,
+            List<GeneratorDiagnostic> diagnostics) {
+        var (preValidate, preValidateHasErrors, preValidateUsesHookContext) =
+            BuildPreValidateHook(typeSymbol, diagnostics);
+        var (onFailure, onFailureUsesHookContext) = BuildOnFailureHook(typeSymbol, diagnostics);
+        return (preValidate, preValidateHasErrors, preValidateUsesHookContext, onFailure, onFailureUsesHookContext);
     }
 
-    private static (string? Expression, bool HasErrors) BuildPreValidateHook(
+    private static (string? Expression, bool HasErrors, bool UsesHookContext) BuildPreValidateHook(
         INamedTypeSymbol typeSymbol,
         List<GeneratorDiagnostic> diagnostics) {
         var preAttribute = GetLastAttribute(typeSymbol, AttributeNames.PRE_VALIDATE);
         if(preAttribute is null) {
-            return (null, false);
+            return (null, false, false);
         }
 
         var methodName = MetadataHelper.GetConstructorArgument<string>(preAttribute, 0);
         var method = string.IsNullOrWhiteSpace(methodName) ? null : FindMethod(typeSymbol, methodName!);
-        const string expected = "a static bool Method(T instance, ValidationContext<T> context[, ValidationErrorCollector errors])";
+        const string expected =
+            "a static bool Method(T instance, ValidationContext<T> context[, ValidationHookContext hookContext][, ValidationErrorCollector errors])";
 
         if(method?.IsStatic != true || !IsAccessible(method) ||
            method.ReturnType.SpecialType is not SpecialType.System_Boolean) {
             ReportInvalidHook(diagnostics, preAttribute, methodName ?? string.Empty, typeSymbol, expected);
-            return (null, false);
+            return (null, false, false);
         }
 
         if(method.Parameters.Length is 2 &&
            IsTargetType(method.Parameters[0].Type, typeSymbol) &&
            IsValidationContext(method.Parameters[1].Type, typeSymbol)) {
-            return (GetHookExpression(method), false);
+            return (GetHookExpression(method), false, false);
         }
 
         if(method.Parameters.Length is 3 &&
            IsTargetType(method.Parameters[0].Type, typeSymbol) &&
            IsValidationContext(method.Parameters[1].Type, typeSymbol) &&
            IsNamedType(method.Parameters[2].Type, "Jeninnet.Validation.ValidationErrorCollector")) {
-            return (GetHookExpression(method), true);
+            return (GetHookExpression(method), true, false);
+        }
+
+        if(method.Parameters.Length is 3 &&
+           IsTargetType(method.Parameters[0].Type, typeSymbol) &&
+           IsValidationContext(method.Parameters[1].Type, typeSymbol) &&
+           IsHookContext(method.Parameters[2].Type)) {
+            return (GetHookExpression(method), false, true);
+        }
+
+        if(method.Parameters.Length is 4 &&
+           IsTargetType(method.Parameters[0].Type, typeSymbol) &&
+           IsValidationContext(method.Parameters[1].Type, typeSymbol) &&
+           IsHookContext(method.Parameters[2].Type) &&
+           IsNamedType(method.Parameters[3].Type, "Jeninnet.Validation.ValidationErrorCollector")) {
+            return (GetHookExpression(method), true, true);
         }
 
         ReportInvalidHook(diagnostics, preAttribute, methodName!, typeSymbol, expected);
-        return (null, false);
+        return (null, false, false);
     }
 
-    private static string? BuildOnFailureHook(
+    private static (string? Expression, bool UsesHookContext) BuildOnFailureHook(
         INamedTypeSymbol typeSymbol,
         List<GeneratorDiagnostic> diagnostics) {
         var onFailureAttribute = GetLastAttribute(typeSymbol, AttributeNames.ON_FAILURE);
         if(onFailureAttribute is null) {
-            return null;
+            return (null, false);
         }
 
         var methodName = MetadataHelper.GetConstructorArgument<string>(onFailureAttribute, 0);
         var method = string.IsNullOrWhiteSpace(methodName) ? null : FindMethod(typeSymbol, methodName!);
-        const string expected = "a static void Method(ValidationResult result)";
+        const string expected = "a static void Method(ValidationResult result[, ValidationHookContext hookContext])";
 
         if(method?.IsStatic != true || !IsAccessible(method) ||
            !method.ReturnsVoid ||
-           method.Parameters.Length is not 1 ||
+           method.Parameters.Length is < 1 or > 2 ||
            !IsNamedType(method.Parameters[0].Type, "Jeninnet.Validation.ValidationResult")) {
             ReportInvalidHook(diagnostics, onFailureAttribute, methodName ?? string.Empty, typeSymbol, expected);
-            return null;
+            return (null, false);
         }
 
-        return GetHookExpression(method);
+        if(method.Parameters.Length is 2 && !IsHookContext(method.Parameters[1].Type)) {
+            ReportInvalidHook(diagnostics, onFailureAttribute, methodName!, typeSymbol, expected);
+            return (null, false);
+        }
+
+        return (GetHookExpression(method), method.Parameters.Length is 2);
     }
 
     private static string GetHookExpression(IMethodSymbol method) =>
@@ -1179,6 +1206,9 @@ internal static class ValidatorMetadataBuilder {
         named.ContainingNamespace.ToDisplayString() is "Jeninnet.Validation.Core" &&
         named.TypeArguments.Length is 1 &&
         IsTargetType(named.TypeArguments[0], targetType);
+
+    private static bool IsHookContext(ITypeSymbol type) =>
+        IsNamedType(type, "Jeninnet.Validation.Abstractions.ValidationHookContext");
 
     private static bool IsNamedType(ITypeSymbol type, string fullName) =>
         string.Equals(type.ToDisplayString(), fullName, StringComparison.Ordinal);

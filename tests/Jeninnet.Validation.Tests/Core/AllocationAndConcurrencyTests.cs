@@ -66,6 +66,10 @@ file sealed class AsyncAllocationModelValidator : Validator<AsyncAllocationModel
 
 [TestClass]
 public sealed class AllocationAndConcurrencyTests {
+    /// <summary>
+    /// P4-007 keeps the no-hook hot path allocation-neutral; hook-context work is exercised by
+    /// <see cref="Jeninnet.Validation.Tests.Fluent.LifecycleHookTests"/>.
+    /// </summary>
     [TestMethod]
     public void Validate_HappyPath_DoesNotAllocateAfterWarmup() {
         var validator = new AllocationModelValidator();

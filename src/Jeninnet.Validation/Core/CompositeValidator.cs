@@ -151,6 +151,14 @@ public sealed class CompositeValidator<T>(
     /// <inheritdoc />
     public ValidationResult Validate(T instance, ValidationCallOptions options) {
         ArgumentNullException.ThrowIfNull(options);
+
+        return ValidateWithOptions(instance, options, options.RootData);
+    }
+
+    private ValidationResult ValidateWithOptions(
+        T instance,
+        ValidationCallOptions options,
+        RootContextData? rootData) {
         AsyncValidationDeadline.ThrowIfSynchronous(options);
 
         var result = Validate(
@@ -164,7 +172,8 @@ public sealed class CompositeValidator<T>(
                 options.ExcludeRuleSets,
                 options.ServiceProvider,
                 options.IncludeAllRuleSets,
-                options.Selector));
+                options.Selector),
+            rootData);
 
         return ThrowIfRequested(result, options);
     }
@@ -230,7 +239,13 @@ public sealed class CompositeValidator<T>(
         }
     }
 
-    internal ValidationResult Validate(T instance, IEnumerable<string>? ruleSets, CascadeMode? classLevelCascadeMode, bool failFast, ValidationFilter filter) {
+    internal ValidationResult Validate(
+        T instance,
+        IEnumerable<string>? ruleSets,
+        CascadeMode? classLevelCascadeMode,
+        bool failFast,
+        ValidationFilter filter,
+        RootContextData? rootData = null) {
         var diagnostics = ValidationDiagnostics.Sink?.Begin(
             typeof(T), _validatorName, ruleSets, isAsync: false);
 
@@ -249,8 +264,9 @@ public sealed class CompositeValidator<T>(
             RunSanitizers(instance);
 
             var errors = RentCollector();
-            var rootData = RootContextData.Rent();
-            var trace = RuleDecisionTrace.Begin(diagnostics, rootData);
+            var effectiveRootData = rootData ?? RootContextData.Rent();
+            var ownsRootData = rootData is null;
+            var trace = RuleDecisionTrace.Begin(diagnostics, effectiveRootData);
 
             try {
                 var context = CreateFilteredContext(
@@ -258,7 +274,7 @@ public sealed class CompositeValidator<T>(
                     ruleSets,
                     failFast,
                     filter,
-                    rootData,
+                    effectiveRootData,
                     classLevelCascadeMode,
                     out var effectiveClassLevelCascadeMode);
                 var selected = SelectRules(SyncRules, ruleSets, filter, string.Empty, in context);
@@ -272,7 +288,10 @@ public sealed class CompositeValidator<T>(
             finally {
                 trace?.Dispose();
                 ReturnCollector(errors);
-                RootContextData.Return(rootData);
+
+                if(ownsRootData) {
+                    RootContextData.Return(effectiveRootData);
+                }
             }
         }
         catch(Exception exception) {
@@ -290,7 +309,7 @@ public sealed class CompositeValidator<T>(
 
     /// <inheritdoc cref="IAsyncValidator{T}.ValidateAsync(T, IEnumerable{string}, CancellationToken)"/>
     public ValueTask<ValidationResult> ValidateAsync(T instance, IEnumerable<string>? ruleSets, CancellationToken cancellationToken = default) =>
-        ValidateAsync(instance, ruleSets, ExplicitClassLevelCascadeMode, failFast: false, filter: default, cancellationToken);
+        ValidateAsync(instance, ruleSets, ExplicitClassLevelCascadeMode, failFast: false, filter: default, rootData: null, cancellationToken);
 
     /// <inheritdoc />
     public ValueTask<ValidationResult> ValidateAsync(
@@ -298,9 +317,8 @@ public sealed class CompositeValidator<T>(
         ValidationCallOptions options,
         CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(options);
-        AsyncValidationDeadline.Validate(options.Timeout);
 
-        return ValidateWithOptionsAsync(instance, options, cancellationToken);
+        return ValidateWithOptionsAsync(instance, options, options.RootData, cancellationToken);
     }
 
     /// <inheritdoc />
@@ -390,6 +408,7 @@ public sealed class CompositeValidator<T>(
         CascadeMode? classLevelCascadeMode,
         bool failFast,
         ValidationFilter filter,
+        RootContextData? rootData = null,
         CancellationToken cancellationToken = default) {
         var diagnostics = ValidationDiagnostics.Sink?.Begin(
             typeof(T), _validatorName, ruleSets, isAsync: true);
@@ -407,8 +426,9 @@ public sealed class CompositeValidator<T>(
             RunSanitizers(instance);
 
             var errors = RentCollector();
-            var rootData = RootContextData.Rent();
-            var trace = RuleDecisionTrace.Begin(diagnostics, rootData);
+            var effectiveRootData = rootData ?? RootContextData.Rent();
+            var ownsRootData = rootData is null;
+            var trace = RuleDecisionTrace.Begin(diagnostics, effectiveRootData);
 
             try {
                 var context = CreateFilteredContext(
@@ -416,7 +436,7 @@ public sealed class CompositeValidator<T>(
                     ruleSets,
                     failFast,
                     filter,
-                    rootData,
+                    effectiveRootData,
                     classLevelCascadeMode,
                     out var effectiveClassLevelCascadeMode);
                 var stopOnError = failFast || effectiveClassLevelCascadeMode is CascadeMode.Stop;
@@ -441,7 +461,10 @@ public sealed class CompositeValidator<T>(
             finally {
                 trace?.Dispose();
                 ReturnCollector(errors);
-                RootContextData.Return(rootData);
+
+                if(ownsRootData) {
+                    RootContextData.Return(effectiveRootData);
+                }
             }
         }
         catch(Exception exception) {
@@ -456,7 +479,10 @@ public sealed class CompositeValidator<T>(
     private async ValueTask<ValidationResult> ValidateWithOptionsAsync(
         T instance,
         ValidationCallOptions options,
+        RootContextData? rootData,
         CancellationToken cancellationToken) {
+        AsyncValidationDeadline.Validate(options.Timeout);
+
         var result = await AsyncValidationDeadline.ExecuteAsync(
             options,
             token => ValidateAsync(
@@ -471,6 +497,7 @@ public sealed class CompositeValidator<T>(
                     options.ServiceProvider,
                     options.IncludeAllRuleSets,
                     options.Selector),
+                rootData,
                 token),
             cancellationToken).ConfigureAwait(false);
 

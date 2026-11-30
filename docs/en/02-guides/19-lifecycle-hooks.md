@@ -8,11 +8,21 @@ Fluent validators can run code before and after rule evaluation. Hooks are regis
 | Hook | Path | When it runs | Return value |
 |---|---|---|---|
 | `PreValidate(Func<ValidationContext<T>, bool>)` | Sync and async | Before any rule. | `false` short-circuits with `ValidationResult.Success`. |
+| `PreValidate(Func<ValidationContext<T>, ValidationHookContext, bool>)` | Sync and async | Before any rule. | `false` short-circuits with success. |
 | `PreValidateAsync(Func<ValidationContext<T>, CancellationToken, ValueTask<bool>>)` | Async only | After `PreValidate`, before any rule. | `false` short-circuits with success. |
+| `PreValidateAsync(Func<ValidationContext<T>, ValidationHookContext, CancellationToken, ValueTask<bool>>)` | Async only | After `PreValidate`, before any rule. | `false` short-circuits with success. |
 | `OnFailure(Action<ValidationResult>)` | Sync and async | Once after rules, only when invalid. | — |
+| `OnFailure(Action<ValidationResult, ValidationHookContext>)` | Sync and async | Once after rules, only when invalid. | — |
 | `OnFailureAsync(Func<ValidationResult, CancellationToken, ValueTask>)` | Async only | After `OnFailure`, only when invalid. | — |
+| `OnFailureAsync(Func<ValidationResult, ValidationHookContext, CancellationToken, ValueTask>)` | Async only | After `OnFailure`, only when invalid. | — |
 
-A second registration of the same hook replaces the first.
+A second registration of the same hook replaces the first, whichever overload was used.
+
+The hook-context overloads add a `ValidationHookContext` parameter after the existing
+`ValidationContext<T>`. That extra parameter keeps existing one-parameter lambdas unambiguous. The
+context carries `Root`, `RootData`, and `ServiceProvider`; use `GetService<T>()` or
+`GetService(Type)` to resolve from the caller-supplied provider. There is no ambient or static
+service fallback.
 
 ## Declarative hooks on generated validators
 
@@ -21,6 +31,7 @@ Attribute-driven validators can bind static methods on the model with `[PreValid
 
 ```csharp
 using Jeninnet.Validation;
+using Jeninnet.Validation.Abstractions;
 using Jeninnet.Validation.Attributes;
 using Jeninnet.Validation.Core;
 
@@ -43,16 +54,20 @@ public sealed class Order
         return true;
     }
 
-    public static void AfterFailure(ValidationResult result) {
-        // audit, metrics, or a domain event
+    public static void AfterFailure(
+        ValidationResult result,
+        ValidationHookContext hookContext) {
+        // audit or metrics; hookContext.RootData and GetService<T>() are available
     }
 }
 ```
 
-- `PreValidate` is static and returns `bool`; it accepts `(T, ValidationContext<T>)` or
-  `(T, ValidationContext<T>, ValidationErrorCollector)`.
-- `OnFailure` is static `void(ValidationResult)` and runs once after the merged result is known to be
-  invalid.
+- `PreValidate` is static and returns `bool`; it accepts `(T, ValidationContext<T>)`,
+  `(T, ValidationContext<T>, ValidationErrorCollector)`, or the same forms with a
+  `ValidationHookContext` inserted before the optional collector.
+- `OnFailure` is static `void(ValidationResult)` or
+  `void(ValidationResult, ValidationHookContext)` and runs once after the merged result is known to
+  be invalid.
 - Errors added through the collector are merged with rule errors. Returning `false` stops rule
   evaluation; the collected errors still make the result invalid.
 - Generated validators call these hooks directly; no reflection is used. Declarative hooks have no
@@ -83,6 +98,20 @@ public sealed class OrderValidator : Validator<Order>
 When `PreValidate` returns `false`, the result is `ValidationResult.Success` and failure hooks do
 not run. This is a deliberate “nothing to validate” signal, not an error.
 
+Use the hook-context overload when the hook needs shared data or a service:
+
+```csharp
+PreValidate((context, hookContext) =>
+{
+    var tenant = hookContext.GetService<ITenantAccessor>()?.Current;
+    hookContext.RootData!["tenant"] = tenant;
+    return tenant?.IsActive ?? true;
+});
+```
+
+The same `RootData` bag is available to rules, and `OnFailure` can read values written by
+`PreValidate`.
+
 The synchronous `PreValidate` runs on both paths. The async path runs it first, then
 `PreValidateAsync`:
 
@@ -106,6 +135,11 @@ OnFailure(result =>
     _audit.RecordFailure(result.Errors);
 });
 
+OnFailure((result, hookContext) =>
+{
+    hookContext.GetService<IAudit>()?.RecordFailure(result.Errors);
+});
+
 OnFailureAsync(async (result, cancellationToken) =>
 {
     await _metrics.RecordAsync(result.Errors.Count, cancellationToken);
@@ -124,10 +158,17 @@ OnFailureAsync(async (result, cancellationToken) =>
 - `Instance` — the root instance;
 - `MemberPath` — empty at the root;
 - `RuleSets` and `FailFast` — the current call settings;
-- `Root`, `RootData`, and `ServiceProvider` — **not populated** for hooks.
+- `Root`, `RootData`, and `ServiceProvider` — populated when the hook runs through the engine.
 
-If a pre-validation hook needs a service, inject it into the validator or perform the check inside a
-custom rule where `context.ServiceProvider` is available.
+The hook-context overloads receive a `ValidationHookContext` with:
+
+- `Root` — the root instance of the walk;
+- `RootData` — the same per-walk bag the rules receive, when one is available;
+- `ServiceProvider` — the caller-supplied provider, or `null`;
+- `GetService<T>()` / `GetService(Type)` — resolve only from that provider, with no ambient fallback.
+
+When no provider is configured, service resolution returns `null`. When a hook writes a value to
+`RootData`, later rules see the same value for that validation walk.
 
 ## Exceptions
 

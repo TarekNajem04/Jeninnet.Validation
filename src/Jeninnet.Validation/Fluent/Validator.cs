@@ -86,17 +86,33 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
                 "An asynchronous PreValidate hook is configured on this validator; call ValidateAsync instead.");
         }
 
-        if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, context)) {
-            return ValidationResult.Success;
+        var rootData = context.RootData;
+
+        if(HasLifecycleHooks && rootData is null) {
+            rootData = RootContextData.Rent();
         }
 
-        var result = InnerValidator.Validate(instance, context, ExplicitClassLevelCascadeMode);
+        var effectiveContext = CreateEffectiveContext(context, instance, rootData);
+        var hookContext = CreateHookContext(effectiveContext);
 
-        if(!result.IsValid && OnFailureHook is not null) {
-            InvokeOnFailure(OnFailureHook, result);
+        try {
+            if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, effectiveContext, hookContext)) {
+                return ValidationResult.Success;
+            }
+
+            var result = InnerValidator.Validate(instance, effectiveContext, ExplicitClassLevelCascadeMode);
+
+            if(!result.IsValid && OnFailureHook is not null) {
+                InvokeOnFailure(OnFailureHook, result, hookContext);
+            }
+
+            return result;
         }
-
-        return result;
+        finally {
+            if(HasLifecycleHooks && !ReferenceEquals(rootData, context.RootData) && rootData is not null) {
+                RootContextData.Return(rootData);
+            }
+        }
     }
 
     /// <inheritdoc/>
@@ -147,28 +163,44 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
         T instance,
         ValidationContext<T> context,
         CancellationToken cancellationToken = default) {
-        if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, context)) {
-            return ValidationResult.Success;
+        var rootData = context.RootData;
+
+        if(HasLifecycleHooks && rootData is null) {
+            rootData = RootContextData.Rent();
         }
 
-        if(PreValidateAsyncHook is not null &&
-           !await InvokePreValidateAsync(PreValidateAsyncHook, context, cancellationToken).ConfigureAwait(false)) {
-            return ValidationResult.Success;
-        }
+        var effectiveContext = CreateEffectiveContext(context, instance, rootData);
+        var hookContext = CreateHookContext(effectiveContext);
 
-        var result = await InnerValidator.ValidateAsync(instance, context, ExplicitClassLevelCascadeMode, cancellationToken).ConfigureAwait(false);
-
-        if(!result.IsValid) {
-            if(OnFailureHook is not null) {
-                InvokeOnFailure(OnFailureHook, result);
+        try {
+            if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, effectiveContext, hookContext)) {
+                return ValidationResult.Success;
             }
 
-            if(OnFailureAsyncHook is not null) {
-                await InvokeOnFailureAsync(OnFailureAsyncHook, result, cancellationToken).ConfigureAwait(false);
+            if(PreValidateAsyncHook is not null &&
+               !await InvokePreValidateAsync(PreValidateAsyncHook, effectiveContext, hookContext, cancellationToken).ConfigureAwait(false)) {
+                return ValidationResult.Success;
+            }
+
+            var result = await InnerValidator.ValidateAsync(instance, effectiveContext, ExplicitClassLevelCascadeMode, cancellationToken).ConfigureAwait(false);
+
+            if(!result.IsValid) {
+                if(OnFailureHook is not null) {
+                    InvokeOnFailure(OnFailureHook, result, hookContext);
+                }
+
+                if(OnFailureAsyncHook is not null) {
+                    await InvokeOnFailureAsync(OnFailureAsyncHook, result, hookContext, cancellationToken).ConfigureAwait(false);
+                }
+            }
+
+            return result;
+        }
+        finally {
+            if(HasLifecycleHooks && !ReferenceEquals(rootData, context.RootData) && rootData is not null) {
+                RootContextData.Return(rootData);
             }
         }
-
-        return result;
     }
 
     private async ValueTask<ValidationResult> ValidateWithOptionsAsync(
@@ -201,24 +233,36 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
                 "An asynchronous PreValidate hook is configured on this validator; call ValidateAsync instead.");
         }
 
+        var rootData = HasLifecycleHooks ? RootContextData.Rent() : null;
         var context = new ValidationContext<T>(
             instance,
             MemberPath: string.Empty,
             ruleSets,
             failFast,
+            Root: instance,
+            RootData: rootData,
+            ServiceProvider: filter.ServiceProvider,
             Options: ValidationConfiguration.ResolveOptions(filter.ServiceProvider));
+        var hookContext = CreateHookContext(context);
 
-        if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, context)) {
-            return ValidationResult.Success;
+        try {
+            if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, context, hookContext)) {
+                return ValidationResult.Success;
+            }
+
+            var result = InnerValidator.Validate(instance, ruleSets, classLevelCascadeMode, failFast, filter, rootData);
+
+            if(!result.IsValid && OnFailureHook is not null) {
+                InvokeOnFailure(OnFailureHook, result, hookContext);
+            }
+
+            return result;
         }
-
-        var result = InnerValidator.Validate(instance, ruleSets, classLevelCascadeMode, failFast, filter);
-
-        if(!result.IsValid && OnFailureHook is not null) {
-            InvokeOnFailure(OnFailureHook, result);
+        finally {
+            if(rootData is not null) {
+                RootContextData.Return(rootData);
+            }
         }
-
-        return result;
     }
 
     private async ValueTask<ValidationResult> ValidateCoreAsync(
@@ -228,35 +272,47 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
         bool failFast,
         ValidationFilter filter,
         CancellationToken cancellationToken) {
+        var rootData = HasLifecycleHooks ? RootContextData.Rent() : null;
         var context = new ValidationContext<T>(
             instance,
             MemberPath: string.Empty,
             ruleSets,
             failFast,
+            Root: instance,
+            RootData: rootData,
+            ServiceProvider: filter.ServiceProvider,
             Options: ValidationConfiguration.ResolveOptions(filter.ServiceProvider));
+        var hookContext = CreateHookContext(context);
 
-        if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, context)) {
-            return ValidationResult.Success;
-        }
-
-        if(PreValidateAsyncHook is not null &&
-           !await InvokePreValidateAsync(PreValidateAsyncHook, context, cancellationToken).ConfigureAwait(false)) {
-            return ValidationResult.Success;
-        }
-
-        var result = await InnerValidator.ValidateAsync(instance, ruleSets, classLevelCascadeMode, failFast, filter, cancellationToken).ConfigureAwait(false);
-
-        if(!result.IsValid) {
-            if(OnFailureHook is not null) {
-                InvokeOnFailure(OnFailureHook, result);
+        try {
+            if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, context, hookContext)) {
+                return ValidationResult.Success;
             }
 
-            if(OnFailureAsyncHook is not null) {
-                await InvokeOnFailureAsync(OnFailureAsyncHook, result, cancellationToken).ConfigureAwait(false);
+            if(PreValidateAsyncHook is not null &&
+               !await InvokePreValidateAsync(PreValidateAsyncHook, context, hookContext, cancellationToken).ConfigureAwait(false)) {
+                return ValidationResult.Success;
+            }
+
+            var result = await InnerValidator.ValidateAsync(instance, ruleSets, classLevelCascadeMode, failFast, filter, rootData, cancellationToken).ConfigureAwait(false);
+
+            if(!result.IsValid) {
+                if(OnFailureHook is not null) {
+                    InvokeOnFailure(OnFailureHook, result, hookContext);
+                }
+
+                if(OnFailureAsyncHook is not null) {
+                    await InvokeOnFailureAsync(OnFailureAsyncHook, result, hookContext, cancellationToken).ConfigureAwait(false);
+                }
+            }
+
+            return result;
+        }
+        finally {
+            if(rootData is not null) {
+                RootContextData.Return(rootData);
             }
         }
-
-        return result;
     }
 
     private static ValidationResult ThrowIfRequested(ValidationResult result, ValidationCallOptions options) {
@@ -267,9 +323,28 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
         return result;
     }
 
-    private static bool InvokePreValidate(Func<ValidationContext<T>, bool> hook, ValidationContext<T> context) {
+    private static ValidationContext<T> CreateEffectiveContext(
+        ValidationContext<T> context,
+        T instance,
+        RootContextData? rootData) {
+        var root = context.Root ?? instance;
+
+        if(ReferenceEquals(context.Root, root) && ReferenceEquals(context.RootData, rootData)) {
+            return context;
+        }
+
+        return context with { Root = root, RootData = rootData };
+    }
+
+    private static ValidationHookContext CreateHookContext(ValidationContext<T> context) =>
+        new(context.Root ?? context.Instance, context.RootData, context.ServiceProvider);
+
+    private static bool InvokePreValidate(
+        Func<ValidationContext<T>, ValidationHookContext, bool> hook,
+        ValidationContext<T> context,
+        ValidationHookContext hookContext) {
         try {
-            return hook(context);
+            return hook(context, hookContext);
         }
         catch(Exception exception) when(exception is not OperationCanceledException) {
             throw new ValidationException("The PreValidate hook threw an exception.", exception);
@@ -277,20 +352,24 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
     }
 
     private static async ValueTask<bool> InvokePreValidateAsync(
-        Func<ValidationContext<T>, CancellationToken, ValueTask<bool>> hook,
+        Func<ValidationContext<T>, ValidationHookContext, CancellationToken, ValueTask<bool>> hook,
         ValidationContext<T> context,
+        ValidationHookContext hookContext,
         CancellationToken cancellationToken) {
         try {
-            return await hook(context, cancellationToken).ConfigureAwait(false);
+            return await hook(context, hookContext, cancellationToken).ConfigureAwait(false);
         }
         catch(Exception exception) when(exception is not OperationCanceledException) {
             throw new ValidationException("The PreValidateAsync hook threw an exception.", exception);
         }
     }
 
-    private static void InvokeOnFailure(Action<ValidationResult> hook, ValidationResult result) {
+    private static void InvokeOnFailure(
+        Action<ValidationResult, ValidationHookContext> hook,
+        ValidationResult result,
+        ValidationHookContext hookContext) {
         try {
-            hook(result);
+            hook(result, hookContext);
         }
         catch(Exception exception) when(exception is not OperationCanceledException) {
             throw new ValidationException("The OnFailure hook threw an exception.", exception);
@@ -298,11 +377,12 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
     }
 
     private static async ValueTask InvokeOnFailureAsync(
-        Func<ValidationResult, CancellationToken, ValueTask> hook,
+        Func<ValidationResult, ValidationHookContext, CancellationToken, ValueTask> hook,
         ValidationResult result,
+        ValidationHookContext hookContext,
         CancellationToken cancellationToken) {
         try {
-            await hook(result, cancellationToken).ConfigureAwait(false);
+            await hook(result, hookContext, cancellationToken).ConfigureAwait(false);
         }
         catch(Exception exception) when(exception is not OperationCanceledException) {
             throw new ValidationException("The OnFailureAsync hook threw an exception.", exception);

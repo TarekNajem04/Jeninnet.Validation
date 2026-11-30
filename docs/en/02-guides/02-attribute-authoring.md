@@ -464,11 +464,15 @@ public sealed class Order
 }
 ```
 
-- `PreValidate` is static and returns `bool`; it accepts `(T, ValidationContext<T>)` or
-  `(T, ValidationContext<T>, ValidationErrorCollector)`.
+- `PreValidate` is static and returns `bool`; it accepts `(T, ValidationContext<T>)`,
+  `(T, ValidationContext<T>, ValidationErrorCollector)`, or the same forms with a
+  `ValidationHookContext` inserted before the optional collector.
 - Errors added through the collector are merged with rule errors. Returning `false` stops rule
   evaluation.
-- `OnFailure` is static `void(ValidationResult)` and runs once after a failed result is known.
+- `OnFailure` is static `void(ValidationResult)` or
+  `void(ValidationResult, ValidationHookContext)` and runs once after a failed result is known.
+- The hook context exposes `RootData` and `GetService<T>()`; service access is null when no provider
+  is configured.
 - Declarative hooks have no async variants; use fluent `PreValidateAsync`/`OnFailureAsync` when async
   work is required.
 

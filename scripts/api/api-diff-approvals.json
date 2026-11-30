@@ -785,6 +785,195 @@
       "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
       "approvedBy": "Maintainer",
       "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.OnFailure(System.Action<Jeninnet.Validation.ValidationResult, Jeninnet.Validation.Abstractions.ValidationHookContext>! hook) -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.OnFailureAsync(System.Func<Jeninnet.Validation.ValidationResult, Jeninnet.Validation.Abstractions.ValidationHookContext, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask>! hook) -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.PreValidate(System.Func<Jeninnet.Validation.Core.ValidationContext<T>, Jeninnet.Validation.Abstractions.ValidationHookContext, bool>! hook) -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.PreValidateAsync(System.Func<Jeninnet.Validation.Core.ValidationContext<T>, Jeninnet.Validation.Abstractions.ValidationHookContext, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! hook) -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.RootData.get -> Jeninnet.Validation.RootContextData?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.RootData.init -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.Clear() -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.Count.get -> int",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.GetOrAdd<TValue>(string! key, System.Func<TValue>! factory) -> TValue",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.TryGetValue(string! key, out object? value) -> bool",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.this[string! key].get -> object?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.this[string! key].set -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.GetService(System.Type! serviceType) -> object?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.GetService<T>() -> T?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.Root.get -> object?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.RootData.get -> Jeninnet.Validation.Abstractions.IValidationRootData?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ServiceProvider.get -> System.IServiceProvider?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ValidationHookContext() -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    }
+,    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ValidationHookContext(object? root, Jeninnet.Validation.Abstractions.IValidationRootData? rootData, System.IServiceProvider? serviceProvider) -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
     }
   ]
 }

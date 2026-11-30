@@ -456,7 +456,7 @@
       "message": "error VAL0019: Lifecycle hook \"BeforeValidate\" on type \"Order\" must be a static method returning bool",
       "status": "Intentional",
       "reason": "The hook must be authored or its signature chosen; the generator cannot invent lifecycle behavior.",
-      "guidance": "Declare a static PreValidate method accepting (T, ValidationContext<T>) or (T, ValidationContext<T>, ValidationErrorCollector) and returning bool. OnFailure accepts ValidationResult and returns void."
+      "guidance": "Declare a static PreValidate method accepting (T, ValidationContext<T>), (T, ValidationContext<T>, ValidationErrorCollector), or the same forms with a ValidationHookContext before the optional collector, and returning bool. OnFailure accepts ValidationResult or ValidationResult with ValidationHookContext and returns void."
     },
     {
       "id": "VAL0020",

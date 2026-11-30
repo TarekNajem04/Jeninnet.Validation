@@ -9,7 +9,9 @@ namespace Jeninnet.Validation.Attributes;
 
 /// <summary>
 /// Declares a static failure hook for a generated validator. The method must have the signature
-/// <c>void MethodName(ValidationResult result)</c> and is called once when validation fails.
+/// <c>void MethodName(ValidationResult result)</c> or
+/// <c>void MethodName(ValidationResult result, ValidationHookContext hookContext)</c> and is called
+/// once when validation fails.
 /// </summary>
 /// <param name="methodName">The name of the static hook method.</param>
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = false)]

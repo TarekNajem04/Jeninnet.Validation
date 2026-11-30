@@ -48,7 +48,9 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 - Nested validation holds one collector while the outer call holds another; the inner call allocates
   one collector for the nesting duration. Bounded by nesting depth; a stack-based pool is future
   work.
-- Hooks receive `RuleSets` and `FailFast`, but not `RootData` or `ServiceProvider`.
+- Lifecycle hooks receive `RuleSets` and `FailFast` through `ValidationContext<T>`. Use the
+  hook-context overloads for an explicit `RootData`/`ServiceProvider` contract; service resolution
+  returns `null` when the caller supplies no provider.
 - Per-rule decision traces (`ValidationDiagnosticsOptions.EnableRuleTrace`) are opt-in and only
   enabled when an activity is recorded. They report one event per configured rule with kind,
   member path, decision, and a coarse duration bucket. They never carry property values, messages,

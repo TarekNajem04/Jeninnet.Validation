@@ -169,9 +169,10 @@ the method or change its signature; unsupported overloads are not selected impli
 public sealed class Order { /* ... */ }
 ```
 
-`PreValidate` accepts `(T, ValidationContext<T>)` or
-`(T, ValidationContext<T>, ValidationErrorCollector)` and must return `bool`. `OnFailure` accepts
-`(ValidationResult)` and must return `void`. Both hooks must be static.
+`PreValidate` accepts `(T, ValidationContext<T>)`, `(T, ValidationContext<T>,
+ValidationErrorCollector)`, or the same forms with a `ValidationHookContext` inserted before the
+optional collector, and must return `bool`. `OnFailure` accepts `(ValidationResult)` or
+`(ValidationResult, ValidationHookContext)` and must return `void`. Both hooks must be static.
 
 ### `VAL0020` — invalid custom validator
 

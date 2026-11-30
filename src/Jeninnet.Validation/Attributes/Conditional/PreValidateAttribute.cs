@@ -11,8 +11,10 @@ namespace Jeninnet.Validation.Attributes;
 /// Declares a static pre-validation hook for a generated validator. The method must return
 /// <see langword="false"/> to stop validation and may add errors through a
 /// <see cref="ValidationErrorCollector"/>:
-/// <c>bool MethodName(T instance, ValidationContext&lt;T&gt; context)</c> or
-/// <c>bool MethodName(T instance, ValidationContext&lt;T&gt; context, ValidationErrorCollector errors)</c>.
+/// <c>bool MethodName(T instance, ValidationContext&lt;T&gt; context)</c>,
+/// <c>bool MethodName(T instance, ValidationContext&lt;T&gt; context, ValidationErrorCollector errors)</c>,
+/// <c>bool MethodName(T instance, ValidationContext&lt;T&gt; context, ValidationHookContext hookContext)</c>,
+/// or the hook-context variant followed by a <see cref="ValidationErrorCollector"/>.
 /// </summary>
 /// <param name="methodName">The name of the static hook method.</param>
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = false)]

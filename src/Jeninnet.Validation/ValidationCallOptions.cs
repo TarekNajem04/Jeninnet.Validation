@@ -80,6 +80,13 @@ public sealed record ValidationCallOptions {
     public IServiceProvider? ServiceProvider { get; init; }
 
     /// <summary>
+    /// Gets the optional caller-owned root-data bag shared with lifecycle hooks and rules.
+    /// Generated validators set this when a hook requires a shared bag; ordinary callers should
+    /// leave it <see langword="null"/> so the engine can use its pooled bag.
+    /// </summary>
+    public RootContextData? RootData { get; init; }
+
+    /// <summary>
     /// Gets the optional custom selector applied after rule-set and include/exclude filtering.
     /// A rule executes only when the selector returns <see langword="true"/>.
     /// </summary>
