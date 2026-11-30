@@ -5,12 +5,6 @@
 // Licensed under the MIT License.
 //
 
-using Jeninnet.Validation;
-using Jeninnet.Validation.Abstractions;
-using Jeninnet.Validation.Catalog;
-using Microsoft.Extensions.DependencyInjection;
-using JeninnetValidationRulePack.Models;
-
 // Touch a pack type before AddValidation() so the generated module initializer has run.
 _ = typeof(ReferenceRequest);
 
