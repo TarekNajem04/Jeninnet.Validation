@@ -91,7 +91,8 @@ and is therefore also not AOT-safe:
 services.AddGeneratedValidators(typeof(CustomerValidator), typeof(OrderValidator));
 ```
 
-For AOT, register explicitly.
+For AOT, prefer `AddValidation()` (or `AddGeneratedValidatorsFromThisAssembly()` for the current
+assembly); explicit registration is only needed for hand-written validators.
 
 ## Lifetimes
 

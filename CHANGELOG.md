@@ -378,6 +378,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 - Updated the NativeAOT smoke sample to use `AddValidation()`; it still publishes and runs in the AOT workflow.
 - Tests: 4 new tests (catalog populated by the module initializer, one-call DI resolution, catalog-preferred path without fallback, explicit fallback when the catalog is empty); full suite 778 green. Docs: installation, DI guide, core/analyzer/aot READMEs, CHANGELOG, and ROADMAP.
 - No new package; public surface additions (`GeneratedValidatorCatalog`, `GeneratedValidatorRegistration`, `AddValidation`) are staged in `PublicAPI.Unshipped.txt`.
+- Verified cross-assembly registration: a referenced class library contributes its generated validator to the same catalog, and the NativeAOT smoke harness resolves it with zero explicit registrations. Added generator tests for two-assembly aggregation and registry-cache stability; corrected AOT docs that described the catalog as per assembly only.
 
 #### Swashbuckle and NSwag OpenAPI adapters
 

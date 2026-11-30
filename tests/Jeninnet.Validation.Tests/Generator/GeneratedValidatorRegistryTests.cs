@@ -37,6 +37,18 @@ public sealed class GeneratedValidatorRegistryTests {
         }
         """;
 
+    private const string SECOND_ASSEMBLY_SOURCE = """
+        using Jeninnet.Validation.Attributes;
+
+        namespace RemoteModels;
+
+        [Validate("RemoteModels")]
+        public sealed class RemoteModel {
+            [NotEmpty]
+            public string? Code { get; set; }
+        }
+        """;
+
     [TestMethod]
     public void GeneratedRegistry_RegistersValidatorsWithoutReflectionAndIsIdempotent() {
         const string assemblyName = "GeneratedRegistryTestAssembly";
@@ -159,6 +171,49 @@ public sealed class GeneratedValidatorRegistryTests {
             }
 
             ValidationServiceCollectionExtensions.ResetReflectionFallbackCount();
+        }
+    }
+
+    [TestMethod]
+    public void GeneratedRegistry_AggregatesValidatorsFromTwoAssemblies() {
+        const string firstAssembly = "TwoAssemblyFirst";
+        const string secondAssembly = "TwoAssemblySecond";
+        var snapshot = GeneratedValidatorCatalog.Entries;
+
+        GeneratedValidatorCatalog.ClearForTests();
+
+        try {
+            var first = CompileGeneratedAssembly(SOURCE, firstAssembly);
+            var second = CompileGeneratedAssembly(SECOND_ASSEMBLY_SOURCE, secondAssembly);
+            var firstModelType = first.GetType("RegistryModels.FirstModel", throwOnError: true)!;
+            var secondModelType = second.GetType("RemoteModels.RemoteModel", throwOnError: true)!;
+
+            var firstFound = GeneratedValidatorCatalog.TryGet(firstModelType, out var firstRegistration);
+            var secondFound = GeneratedValidatorCatalog.TryGet(secondModelType, out var secondRegistration);
+
+            MSTestAssertions.That(() => firstFound.Should().BeTrue());
+            MSTestAssertions.That(() => secondFound.Should().BeTrue());
+            MSTestAssertions.That(() => firstRegistration!.ValidatorType.Name.Should().Contain("FirstModel"));
+            MSTestAssertions.That(() => secondRegistration!.ValidatorType.Name.Should().Contain("RemoteModel"));
+            MSTestAssertions.That(() => GeneratedValidatorCatalog.Entries.Should().Contain(static entry =>
+                entry.ModelType.Name == "FirstModel"));
+            MSTestAssertions.That(() => GeneratedValidatorCatalog.Entries.Should().Contain(static entry =>
+                entry.ModelType.Name == "RemoteModel"));
+
+            var services = new ServiceCollection();
+            services.AddValidation();
+            using var provider = services.BuildServiceProvider();
+
+            var firstValidator = provider.GetRequiredService(typeof(IValidator<>).MakeGenericType(firstModelType));
+            var secondValidator = provider.GetRequiredService(typeof(IValidator<>).MakeGenericType(secondModelType));
+
+            MSTestAssertions.That(() => firstValidator.Should().NotBeNull());
+            MSTestAssertions.That(() => secondValidator.Should().NotBeNull());
+        }
+        finally {
+            foreach(var entry in snapshot) {
+                GeneratedValidatorCatalog.Register(entry.ModelType, entry.ValidatorType, entry.RegisterAction);
+            }
         }
     }
 

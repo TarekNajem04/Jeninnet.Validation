@@ -29,6 +29,7 @@ clone.
 | **Analyzers.Sample.Console** | Attribute-driven validation and the source generator. |
 | **Localization.\*** | Provider scenarios using the sibling `Jeninnet.Localization` packages. |
 | **AotSmoke** | NativeAOT publish/run harness (not a test project). |
+| **AotModels** | Referenced class library declaring a `[Validate]` model used by the AOT smoke harness. |
 
 ## Run a host sample
 

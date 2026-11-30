@@ -102,6 +102,7 @@
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/Jeninnet.Validation.AotSmoke/Jeninnet.Validation.AotSmoke.csproj" />
+    <Project Path="samples/Jeninnet.Validation.Sample.AotModels/Jeninnet.Validation.Sample.AotModels.csproj" />
     <Project Path="samples/Jeninnet.Validation.Analyzers.Sample.Console/Jeninnet.Validation.Analyzers.Sample.Console.csproj" />
     <Project Path="samples/Jeninnet.Validation.Sample.Console/Jeninnet.Validation.Sample.Console.csproj" />
     <Project Path="samples/Jeninnet.Validation.Sample.Customization/Jeninnet.Validation.Sample.Customization.csproj" />

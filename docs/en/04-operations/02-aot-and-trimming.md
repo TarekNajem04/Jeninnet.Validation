@@ -76,17 +76,19 @@ The registry is generated only when the compilation references
 
 ## Explicit registration
 
-Explicit registration remains supported and is the fallback when generated validators live in
-different assemblies from the registration code:
+Explicit registration remains supported for hand-written validators, which the generator does not
+discover:
 
 ```csharp
 services.AddScoped<CustomerValidator>();
 services.AddScoped<IValidator<Customer>, CustomerValidator>();
 ```
 
-`AddGeneratedValidators(...)` reflection overloads are still available for compatibility but remain
-annotated `[RequiresUnreferencedCode]`; the `Type[]` overload is not AOT-safe either. Prefer the
-generated registry in trimmed and Native AOT applications.
+Generated validators from this and referenced assemblies are aggregated automatically by
+`AddValidation()`; no per-assembly registration is required. `AddGeneratedValidators(...)` reflection
+overloads remain available for compatibility but are annotated `[RequiresUnreferencedCode]`; the
+`Type[]` overload is not AOT-safe either. Prefer `AddValidation()` in trimmed and Native AOT
+applications.
 
 ## Smoke harness
 
@@ -94,6 +96,7 @@ generated registry in trimmed and Native AOT applications.
 
 - generated registry registration (no assembly scanning);
 - generated validator, generated email/range rules, custom rule;
+- a generated validator from a referenced class library, resolved with zero explicit registrations;
 - descriptor generation, JSON Schema output, and client-rules export;
 - Microsoft OpenAPI applier with source-generated JSON metadata;
 - rule sets;

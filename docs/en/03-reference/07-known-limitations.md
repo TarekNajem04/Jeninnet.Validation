@@ -385,9 +385,10 @@ override to change localized default text; the pack remains the fallback for non
 - `AddGeneratedValidators` (assembly and `Type[]` overloads) uses reflection and is annotated
   `[RequiresUnreferencedCode]`. Use the generated registry
   (`AddGeneratedValidatorsFromThisAssembly`) or explicit registration for trimming and Native AOT.
-- The generated registry is per assembly. A host that references validators from several assemblies
-  must call each assembly's generated extension (or register those validators explicitly); there is
-  no cross-assembly discovery.
+- Generated module initializers in every assembly feed the same central catalog, so `AddValidation()`
+  registers validators from several assemblies without per-assembly calls or assembly scanning. A
+  type from a validator assembly must be referenced before the call so its module initializer has
+  run.
 - The generated registry is emitted only when the compilation references
   `Microsoft.Extensions.DependencyInjection`.
 - Integration packages follow their host’s AOT posture; DataAnnotations, Blazor, and Observable UI

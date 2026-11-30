@@ -95,6 +95,55 @@ public sealed class IncrementalGeneratorCacheabilityTests {
         MSTestAssertions.That(() => incremental.Elapsed.TotalMilliseconds.Should().BeGreaterThanOrEqualTo(0));
     }
 
+    [TestMethod]
+    public void RegistrySource_IsStableAcrossUnrelatedEdits() {
+        var compilation = CreateCompilationWithRegistryReference(MODEL_SOURCE, OTHER_SOURCE);
+        var driver = CreateDriver();
+        driver = (CSharpGeneratorDriver)driver.RunGenerators(compilation, TestCancellation);
+        var first = GetRegistrySource(driver);
+
+        var otherTree = compilation.SyntaxTrees.Single(static tree => tree.ToString().Contains("class Other", StringComparison.Ordinal));
+        var updated = compilation.ReplaceSyntaxTree(
+            otherTree,
+            CSharpSyntaxTree.ParseText(OTHER_SOURCE + "\n// unrelated edit", cancellationToken: TestCancellation));
+
+        driver = (CSharpGeneratorDriver)driver.RunGenerators(updated, TestCancellation);
+        var second = GetRegistrySource(driver);
+        var reasons = driver.GetRunResult().Results[0].TrackedSteps.Values
+            .SelectMany(static steps => steps)
+            .SelectMany(static step => step.Outputs)
+            .Select(static output => output.Reason)
+            .ToArray();
+
+        MSTestAssertions.That(() => first.Should().NotBeNullOrEmpty());
+        MSTestAssertions.That(() => second.Should().Be(first));
+        MSTestAssertions.That(() => reasons.Should().Contain(IncrementalStepRunReason.Cached));
+    }
+
+    private static string GetRegistrySource(GeneratorDriver driver) {
+        var result = driver.GetRunResult().Results[0];
+        var registry = result.GeneratedSources.SingleOrDefault(static source =>
+            source.HintName == "GeneratedValidatorRegistry.g.cs");
+
+        return registry.HintName is null ? string.Empty : registry.SourceText.ToString();
+    }
+
+    private CSharpCompilation CreateCompilationWithRegistryReference(params string[] sources) {
+        var trees = sources
+            .Select(source => CSharpSyntaxTree.ParseText(source, cancellationToken: TestCancellation))
+            .ToArray();
+        var references = AnalyzerTestSupport.CreateReferences();
+        references.Add(MetadataReference.CreateFromFile(
+            typeof(Microsoft.Extensions.DependencyInjection.IServiceCollection).Assembly.Location));
+
+        return CSharpCompilation.Create(
+            "RegistryCacheAssembly",
+            trees,
+            references,
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+                .WithNullableContextOptions(NullableContextOptions.Enable));
+    }
+
     private IReadOnlyList<string> RunAndGetSources(Compilation compilation) {
         var result = CreateDriver().RunGenerators(compilation, TestCancellation).GetRunResult().Results[0];
 

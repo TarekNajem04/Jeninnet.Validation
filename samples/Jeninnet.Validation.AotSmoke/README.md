@@ -11,6 +11,8 @@ The harness exits `0` only when all checks pass:
 - generated validator executes
 - generated email and range rules execute
 - generated custom rule executes
+- cross-assembly generated validator resolves without explicit registration
+- cross-assembly generated rule executes
 - descriptor generation, JSON Schema output, and client-rules export work
 - Microsoft OpenAPI applier applies constraints with source-generated JSON metadata
 - rule sets select rules

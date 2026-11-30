@@ -27,5 +27,6 @@ global using Jeninnet.Validation.JsonSchema;
 global using Jeninnet.Validation.Metadata;
 global using Jeninnet.Validation.OpenApi;
 global using Jeninnet.Validation.Rules;
+global using Jeninnet.Validation.Sample.AotModels;
 global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.OpenApi;
