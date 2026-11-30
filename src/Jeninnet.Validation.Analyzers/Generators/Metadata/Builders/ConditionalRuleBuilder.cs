@@ -7,6 +7,8 @@
 
 namespace Jeninnet.Validation.Generators.Metadata.Builders;
 
+using Jeninnet.Validation.Generators.GeneratorModel;
+
 /// <summary>
 /// Builds value-conditional rules for <c>[RequiredIf]</c>, <c>[RequiredUnless]</c>, and
 /// <c>[ConditionalRange]</c>. The condition reuses the generator's existing conditional wrapper;
@@ -43,6 +45,7 @@ internal static class ConditionalRuleBuilder {
             return null;
         }
 
+        var clientCondition = TryCreateClientCondition(otherName!, otherType, value, isUnless);
         var conditionBody = $"x.{otherName} == {literal}";
         ParameterInfo? min = null;
         ParameterInfo? max = null;
@@ -68,7 +71,8 @@ internal static class ConditionalRuleBuilder {
             Parameter2: max,
             Message: MetadataHelper.GetMessageArgument(attribute),
             WhenCondition: isUnless ? null : $"x => {conditionBody}",
-            UnlessCondition: isUnless ? $"x => !({conditionBody})" : null);
+            UnlessCondition: isUnless ? $"x => !({conditionBody})" : null,
+            ClientCondition: clientCondition);
     }
 
     private static ISymbol? ValidateTarget(
@@ -238,6 +242,104 @@ internal static class ConditionalRuleBuilder {
             type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat),
             "global::" + fullName,
             StringComparison.Ordinal);
+
+    private static ClientConditionInfo? TryCreateClientCondition(
+        string member,
+        ITypeSymbol memberType,
+        TypedConstant constant,
+        bool negated) {
+        var unwrapped = memberType.UnwrapNullable();
+        string valueJson;
+        string valueType;
+
+        if(constant.IsNull) {
+            if(!memberType.IsReferenceType && !memberType.IsNullable()) {
+                return null;
+            }
+
+            valueJson = "null";
+            valueType = "null";
+        } else if(unwrapped.IsStringOrNullableString()) {
+            if(constant.Value is not string text) {
+                return null;
+            }
+
+            valueJson = ToJsonString(text);
+            valueType = "string";
+        } else if(unwrapped.SpecialType is SpecialType.System_Boolean) {
+            if(constant.Value is not bool flag) {
+                return null;
+            }
+
+            valueJson = flag ? "true" : "false";
+            valueType = "boolean";
+        } else if(unwrapped.SpecialType is SpecialType.System_Char) {
+            if(constant.Value is not char character) {
+                return null;
+            }
+
+            valueJson = ToJsonString(character.ToString());
+            valueType = "string";
+        } else if(unwrapped.TypeKind is TypeKind.Enum) {
+            if(!IsNumericValue(constant.Value) || HasFraction(constant.Value)) {
+                return null;
+            }
+
+            valueJson = Convert.ToString(constant.Value, CultureInfo.InvariantCulture)!;
+            valueType = "number";
+        } else if(unwrapped.IsNumeric()) {
+            if(!IsIntegral(unwrapped) || !IsNumericValue(constant.Value) || HasFraction(constant.Value)) {
+                return null;
+            }
+
+            valueJson = Convert.ToString(constant.Value, CultureInfo.InvariantCulture)!;
+            valueType = "number";
+        } else {
+            return null;
+        }
+
+        return new ClientConditionInfo(member, "Equal", valueJson, valueType, negated);
+    }
+
+    private static string ToJsonString(string value) {
+        var sb = new StringBuilder(value.Length + 2).Append('"');
+
+        foreach(var character in value) {
+            switch(character) {
+                case '"':
+                    sb.Append("\\\"");
+                    break;
+                case '\\':
+                    sb.Append("\\\\");
+                    break;
+                case '\b':
+                    sb.Append("\\b");
+                    break;
+                case '\f':
+                    sb.Append("\\f");
+                    break;
+                case '\n':
+                    sb.Append("\\n");
+                    break;
+                case '\r':
+                    sb.Append("\\r");
+                    break;
+                case '\t':
+                    sb.Append("\\t");
+                    break;
+                default:
+                    if(character < ' ') {
+                        sb.Append("\\u").Append(((int)character).ToString("x4", CultureInfo.InvariantCulture));
+                    } else {
+                        sb.Append(character);
+                    }
+
+                    break;
+            }
+        }
+
+        return sb.Append('"').ToString();
+    }
 
     private static bool TryFormatComparisonValue(
         ITypeSymbol memberType,

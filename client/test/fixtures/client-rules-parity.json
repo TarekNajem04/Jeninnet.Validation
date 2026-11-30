@@ -456,6 +456,90 @@
                     }
                   }
                 ]
+              },
+              {
+                "name": "Member33_PropertyEqual",
+                "rules": [
+                  {
+                    "rule": "PropertyEqual",
+                    "messageKey": null,
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": {
+                      "Other": "ComparisonSource"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Member34_PropertyNotEqual",
+                "rules": [
+                  {
+                    "rule": "PropertyNotEqual",
+                    "messageKey": null,
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": {
+                      "Other": "ComparisonSource"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Member35_PropertyGreaterThan",
+                "rules": [
+                  {
+                    "rule": "PropertyGreaterThan",
+                    "messageKey": null,
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": {
+                      "Other": "ComparisonSource"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Member36_PropertyGreaterThanOrEqual",
+                "rules": [
+                  {
+                    "rule": "PropertyGreaterThanOrEqual",
+                    "messageKey": null,
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": {
+                      "Other": "ComparisonSource"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Member37_PropertyLessThan",
+                "rules": [
+                  {
+                    "rule": "PropertyLessThan",
+                    "messageKey": null,
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": {
+                      "Other": "ComparisonSource"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Member38_PropertyLessThanOrEqual",
+                "rules": [
+                  {
+                    "rule": "PropertyLessThanOrEqual",
+                    "messageKey": null,
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": {
+                      "Other": "ComparisonSource"
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -505,7 +589,14 @@
         "Member29_NotIn": "c",
         "Member30_ScalePrecision": "12.34",
         "Member31_After": "2026-01-01T00:00:00Z",
-        "Member32_Before": "2024-01-01T00:00:00Z"
+        "Member32_Before": "2024-01-01T00:00:00Z",
+        "ComparisonSource": 1,
+        "Member33_PropertyEqual": 1,
+        "Member34_PropertyNotEqual": 2,
+        "Member35_PropertyGreaterThan": 2,
+        "Member36_PropertyGreaterThanOrEqual": 1,
+        "Member37_PropertyLessThan": 0,
+        "Member38_PropertyLessThanOrEqual": 1
       },
       "expected": {
         "isValid": true,
@@ -691,6 +782,293 @@
         "isValid": true,
         "needsServer": true,
         "errors": []
+      }
+    },
+    {
+      "name": "declarative-condition-client-capable",
+      "payload": {
+        "schemaVersion": "1.0",
+        "validators": [
+          {
+            "name": "Parity.DeclarativeCondition",
+            "members": [
+              {
+                "name": "Name",
+                "rules": [
+                  {
+                    "rule": "NotEmpty",
+                    "messageKey": "NotEmpty",
+                    "severity": "Error",
+                    "hasCondition": true,
+                    "condition": {
+                      "member": "Mode",
+                      "operator": "Equal",
+                      "value": "Express",
+                      "valueType": "string",
+                      "negated": false
+                    },
+                    "params": {}
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "model": {
+        "Mode": "Express",
+        "Name": ""
+      },
+      "expected": {
+        "isValid": false,
+        "needsServer": false,
+        "errors": [
+          {
+            "member": "Name",
+            "rule": "NotEmpty",
+            "messageKey": "NotEmpty",
+            "severity": "Error"
+          }
+        ]
+      }
+    },
+    {
+      "name": "declarative-condition-not-applicable",
+      "payload": {
+        "schemaVersion": "1.0",
+        "validators": [
+          {
+            "name": "Parity.DeclarativeCondition",
+            "members": [
+              {
+                "name": "Name",
+                "rules": [
+                  {
+                    "rule": "NotEmpty",
+                    "messageKey": "NotEmpty",
+                    "severity": "Error",
+                    "hasCondition": true,
+                    "condition": {
+                      "member": "Mode",
+                      "operator": "Equal",
+                      "value": "Express",
+                      "valueType": "string",
+                      "negated": false
+                    },
+                    "params": {}
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "model": {
+        "Mode": "Standard",
+        "Name": ""
+      },
+      "expected": {
+        "isValid": true,
+        "needsServer": false,
+        "errors": []
+      }
+    },
+    {
+      "name": "malformed-condition-fails-closed",
+      "payload": {
+        "schemaVersion": "1.0",
+        "validators": [
+          {
+            "name": "Parity.MalformedCondition",
+            "members": [
+              {
+                "name": "Name",
+                "rules": [
+                  {
+                    "rule": "NotEmpty",
+                    "messageKey": "NotEmpty",
+                    "severity": "Error",
+                    "hasCondition": true,
+                    "condition": {
+                      "member": "Mode",
+                      "operator": "Equal",
+                      "value": "Express",
+                      "valueType": "date",
+                      "negated": false
+                    },
+                    "params": {}
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "model": {
+        "Mode": "Express",
+        "Name": ""
+      },
+      "expected": {
+        "isValid": true,
+        "needsServer": true,
+        "errors": []
+      }
+    },
+    {
+      "name": "property-comparison-client-capable",
+      "payload": {
+        "schemaVersion": "1.0",
+        "validators": [
+          {
+            "name": "Parity.PropertyComparison",
+            "members": [
+              {
+                "name": "Confirmation",
+                "rules": [
+                  {
+                    "rule": "PropertyEqual",
+                    "messageKey": "Equal",
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": { "Other": "Password" }
+                  }
+                ]
+              },
+              {
+                "name": "Minimum",
+                "rules": [
+                  {
+                    "rule": "PropertyGreaterThan",
+                    "messageKey": "GreaterThan",
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": { "Other": "Floor" }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "model": {
+        "Password": "secret",
+        "Confirmation": "different",
+        "Floor": 10,
+        "Minimum": 5
+      },
+      "expected": {
+        "isValid": false,
+        "needsServer": false,
+        "errors": [
+          {
+            "member": "Confirmation",
+            "rule": "PropertyEqual",
+            "messageKey": "Equal",
+            "severity": "Error"
+          },
+          {
+            "member": "Minimum",
+            "rule": "PropertyGreaterThan",
+            "messageKey": "GreaterThan",
+            "severity": "Error"
+          }
+        ]
+      }
+    },
+    {
+      "name": "static-dependent-rules-client-capable",
+      "payload": {
+        "schemaVersion": "1.0",
+        "validators": [
+          {
+            "name": "Parity.Dependent",
+            "members": [
+              {
+                "name": "Name",
+                "rules": [
+                  {
+                    "rule": "NotEmpty",
+                    "messageKey": "NotEmpty",
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": {}
+                  },
+                  {
+                    "rule": "Length",
+                    "messageKey": "Length",
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "dependsOn": 0,
+                    "params": { "Min": 2, "Max": 10 }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "model": {
+        "Name": "a"
+      },
+      "expected": {
+        "isValid": false,
+        "needsServer": false,
+        "errors": [
+          {
+            "member": "Name",
+            "rule": "Length",
+            "messageKey": "Length",
+            "severity": "Error"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dependent-rule-skipped-when-parent-fails",
+      "payload": {
+        "schemaVersion": "1.0",
+        "validators": [
+          {
+            "name": "Parity.Dependent",
+            "members": [
+              {
+                "name": "Name",
+                "rules": [
+                  {
+                    "rule": "NotEmpty",
+                    "messageKey": "NotEmpty",
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": {}
+                  },
+                  {
+                    "rule": "Length",
+                    "messageKey": "Length",
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "dependsOn": 0,
+                    "params": { "Min": 2, "Max": 10 }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "model": {
+        "Name": ""
+      },
+      "expected": {
+        "isValid": false,
+        "needsServer": false,
+        "errors": [
+          {
+            "member": "Name",
+            "rule": "NotEmpty",
+            "messageKey": "NotEmpty",
+            "severity": "Error"
+          }
+        ]
       }
     }
   ]

@@ -11,6 +11,7 @@ namespace Jeninnet.Validation.Generators.Emitter;
 /// </summary>
 internal static class RuleExpressionEmitter {
     private const string FALSE_LITERAL = "false";
+    private const string CLIENT_CONDITION_MARKER_PREFIX = "\u001fJeninnet.ClientCondition.v1:";
 
     public static string EmitRule(
         ValidationRuleDescriptor rule,
@@ -419,7 +420,10 @@ internal static class RuleExpressionEmitter {
             arguments.Add($"memberName: {FormatStringLiteral(options.OverridePropertyName)}");
         }
 
-        if(options.CustomState is not null) {
+        if(options.ClientCondition is { } condition) {
+            var marker = BuildClientConditionMarker(condition, options.CustomState);
+            arguments.Add($"customState: {SymbolDisplay.FormatLiteral(marker, quote: true)}");
+        } else if(options.CustomState is not null) {
             arguments.Add($"customState: {FormatStringLiteral(options.CustomState)}");
         }
 
@@ -430,6 +434,61 @@ internal static class RuleExpressionEmitter {
 
     private static string FormatStringLiteral(string value) =>
         $"@\"{value.Replace("\"", "\"\"")}\"";
+
+    private static string BuildClientConditionMarker(ClientConditionInfo condition, string? customState) {
+        var json = new StringBuilder()
+            .Append("{\"member\":").Append(EscapeJson(condition.Member))
+            .Append(",\"operator\":").Append(EscapeJson(condition.Operator))
+            .Append(",\"value\":").Append(condition.ValueJson)
+            .Append(",\"valueType\":").Append(EscapeJson(condition.ValueType))
+            .Append(",\"negated\":").Append(condition.Negated ? "true" : "false");
+
+        if(customState is not null) {
+            json.Append(",\"customState\":").Append(EscapeJson(customState));
+        }
+
+        return $"{CLIENT_CONDITION_MARKER_PREFIX}{json.Append('}')}";
+    }
+
+    private static string EscapeJson(string value) {
+        var sb = new StringBuilder(value.Length + 2).Append('"');
+
+        foreach(var character in value) {
+            switch(character) {
+                case '"':
+                    sb.Append("\\\"");
+                    break;
+                case '\\':
+                    sb.Append("\\\\");
+                    break;
+                case '\b':
+                    sb.Append("\\b");
+                    break;
+                case '\f':
+                    sb.Append("\\f");
+                    break;
+                case '\n':
+                    sb.Append("\\n");
+                    break;
+                case '\r':
+                    sb.Append("\\r");
+                    break;
+                case '\t':
+                    sb.Append("\\t");
+                    break;
+                default:
+                    if(character < ' ') {
+                        sb.Append("\\u").Append(((int)character).ToString("x4", CultureInfo.InvariantCulture));
+                    } else {
+                        sb.Append(character);
+                    }
+
+                    break;
+            }
+        }
+
+        return sb.Append('"').ToString();
+    }
 
     private static string EmitConditionalWrapper(
         string typeName,

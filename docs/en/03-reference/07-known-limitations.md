@@ -205,6 +205,9 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 - `[RequiredIf]`, `[RequiredUnless]`, and `[ConditionalRange]` compare one simple sibling member to a
   compile-time constant. Nested paths, multiple values in one attribute, and arbitrary expressions are
   not supported; use `[WhenCondition]` or fluent `When` for those.
+- The generated constant-comparison subset is exported to client rules for early feedback. A
+  property-level `[WhenCondition]`/`[UnlessCondition]`, a combined value shortcut, or any other
+  opaque condition remains server-only.
 - A value shortcut combined with `[WhenCondition]`/`[UnlessCondition]` requires both conditions to
   pass. The effective method condition still follows property-over-class precedence.
 - Declarative `PreValidate`/`OnFailure` hooks are static and have no async variants. Use fluent
@@ -244,20 +247,39 @@ OpenAPI schema and never changes `ValidationError.MemberName`.
 - `Enum` maps to `x-enum-type` (the CLR enum name); the actual value list comes from the generated
   model schema. It is not expanded into a literal `enum` array.
 - Conditional rules (`[RequiredIf]`, `[RequiredUnless]`, `[ConditionalRange]`, and any rule gated by a
-  condition) are not emitted as unconditional schema constraints. JSON Schema keeps them as advisory,
-  and the client-rules export marks them `serverOnly: true`; enforce them on the server.
+  condition) are not emitted as unconditional schema constraints. JSON Schema keeps them as advisory.
+  Declarative constant comparisons are exported to client rules for early feedback; opaque conditions
+  remain `serverOnly: true`. Enforce all conditional rules on the server.
 - `FileExtensions` uses the vendor extension `x-file-extensions`, not a JSON Schema keyword.
 - `Nested` rules compose through `$defs`/`$ref`; `ForEach` composes through `items`. The child
   validator must expose a descriptor.
-- `Must`, `Custom`, and conditional rules remain advisory (`x-validation-rules`). Conditions are
-  opaque delegates, so they are not translated into `if/then`.
+- `Must`, `Custom`, and conditional rules remain advisory (`x-validation-rules`). Declarative client
+  conditions are translated by the browser evaluator only; they are never turned into schema
+  constraints, and opaque C# conditions are not translated into `if/then`.
 
 ## Client rules runtime
 
 `ClientRulesWriter` exports rule data. The companion `@jeninnet/validation-client` package evaluates
-the supported synchronous subset and returns `needsServer` for conditional, nested, custom,
-asynchronous, or otherwise unsupported rules. Those rules are marked `serverOnly: true` in the
-payload. The server remains authoritative, and client messages are early feedback only.
+the supported synchronous subset and returns `needsServer` for anything outside it. The newly
+client-capable forms are deliberately narrow:
+
+- Declarative constant comparisons from the generator: `Equal`, `NotEqual`, `GreaterThan`,
+  `GreaterThanOrEqual`, `LessThan`, and `LessThanOrEqual`, including the negated form. The operand must
+  be a direct readable member of the validated model and the constant a compile-time scalar
+  (`null`, boolean, string, `char`, enum, or integral number). Floating-point, decimal, date/time,
+  `Guid`, and collection constants remain server-only.
+- Direct primitive or string member-to-member comparisons using `PropertyEqual`,
+  `PropertyNotEqual`, `PropertyGreaterThan`, `PropertyGreaterThanOrEqual`, `PropertyLessThan`, and
+  `PropertyLessThanOrEqual`. Relational comparisons accept numbers and strings; equality also accepts
+  booleans and `null`. Nested paths and non-primitive members remain server-only.
+- Statically declared synchronous dependencies: a parent rule followed by its synchronous
+  dependents. The payload records the parent rule index; a dependent is skipped when its parent fails
+  and returns `needsServer` when the parent is unsupported.
+
+Custom delegates, async rules, service-dependent rules, relative dates, nested/collection
+composition, rule sets/templates, opaque conditions, and malformed metadata are marked
+`serverOnly: true` and return `needsServer`. The server remains authoritative, and client messages
+are early feedback only.
 
 ## Message precedence
 

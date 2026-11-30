@@ -186,6 +186,18 @@ internal static class ValidatorMetadataBuilder {
                 var (unlessCondition, unlessHasContext) =
                     ResolveUnlessCondition(rule, propSyncUnless, propSyncUnlessContext, classOptions);
 
+                var hasAsyncCondition =
+                    (propWhen ?? classOptions.WhenAsync) is not null ||
+                    (propUnless ?? classOptions.UnlessAsync) is not null;
+                var hasAdditionalCondition =
+                    propSyncWhen is not null || propSyncWhenContext ||
+                    propSyncUnless is not null || propSyncUnlessContext ||
+                    classOptions.When is not null || classOptions.WhenHasContext ||
+                    classOptions.Unless is not null || classOptions.UnlessHasContext ||
+                    hasAsyncCondition ||
+                    (whenCondition is not null && unlessCondition is not null) ||
+                    whenHasContext || unlessHasContext;
+
                 rule = rule with {
                     PropertyTypeName = entry.Property.Type.GetFullTypeName(),
                     WhenAsyncCondition = propWhen ?? classOptions.WhenAsync,
@@ -200,7 +212,8 @@ internal static class ValidatorMetadataBuilder {
                     DisplayName = Normalize(MetadataHelper.GetNamedArgument<string>(attribute, "DisplayName"))
                                   ?? propertyDisplayName,
                     OverridePropertyName = Normalize(MetadataHelper.GetNamedArgument<string>(attribute, "OverridePropertyName")),
-                    CustomState = Normalize(MetadataHelper.GetNamedArgument<string>(attribute, "CustomState"))
+                    CustomState = Normalize(MetadataHelper.GetNamedArgument<string>(attribute, "CustomState")),
+                    ClientCondition = hasAdditionalCondition ? null : rule.ClientCondition
                 };
 
                 if(seen.Add(GetRuleKey(rule))) {
@@ -508,7 +521,12 @@ internal static class ValidatorMetadataBuilder {
             rule.CustomHasServiceProvider,
             rule.IsModelRule,
             rule.UserDefinedFactoryType,
-            rule.UserDefinedArgumentsExpression);
+            rule.UserDefinedArgumentsExpression,
+            rule.ClientCondition?.Member,
+            rule.ClientCondition?.Operator,
+            rule.ClientCondition?.ValueJson,
+            rule.ClientCondition?.ValueType,
+            rule.ClientCondition?.Negated);
 
     private static (string? when, string? unless) GetAsyncConditions(ISymbol symbol) {
         string? when = null;
@@ -1214,7 +1232,8 @@ internal static class ValidatorMetadataBuilder {
             model.WhenCondition,
             model.WhenConditionHasContext,
             model.UnlessCondition,
-            model.UnlessConditionHasContext
+            model.UnlessConditionHasContext,
+            model.ClientCondition
         );
 
         if(model.Kind is RuleKind.Nested or RuleKind.ForEach or RuleKind.UniqueItems) {

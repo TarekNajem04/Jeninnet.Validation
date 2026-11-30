@@ -133,6 +133,89 @@ public sealed partial class ClientRulesParityTests {
             .Should().BeTrue("every rule in the server-only fixture must be marked serverOnly");
     }
 
+    [TestMethod]
+    public void DeclarativeConditionFixture_MatchesTheCSharpExporter() {
+        var fixture = ReadFixture();
+        var fixtureCase = FindCase(fixture, "declarative-condition-client-capable");
+        var descriptor = new ValidationDescriptor(
+            "Parity.DeclarativeCondition",
+            [
+                new ValidationMemberDescriptor(
+                    "Name",
+                    [
+                        new ValidationRuleDescriptor(
+                            "NotEmpty",
+                            "NotEmpty",
+                            hasCondition: true,
+                            parameters: new Dictionary<string, object?> {
+                                ["ClientConditionMember"] = "Mode",
+                                ["ClientConditionOperator"] = "Equal",
+                                ["ClientConditionValueJson"] = "\"Express\"",
+                                ["ClientConditionValueType"] = "string",
+                                ["ClientConditionNegated"] = false
+                            })
+                    ],
+                    typeof(string))
+            ]);
+
+        MSTestAssertions.That(() => JsonNode.DeepEquals(
+            JsonNode.Parse(ClientRulesWriter.WriteToString([descriptor])),
+            fixtureCase["payload"]).Should().BeTrue(
+            "the declarative-condition fixture must match the C# exporter"));
+    }
+
+    [TestMethod]
+    public void PropertyComparisonFixture_MatchesTheCSharpExporter() {
+        var fixture = ReadFixture();
+        var fixtureCase = FindCase(fixture, "property-comparison-client-capable");
+        var descriptor = new ValidationDescriptor(
+            "Parity.PropertyComparison",
+            [
+                new ValidationMemberDescriptor(
+                    "Confirmation",
+                    [new ValidationRuleDescriptor("PropertyEqual", "Equal", parameters: new Dictionary<string, object?> { ["Other"] = "Password" })],
+                    typeof(string)),
+                new ValidationMemberDescriptor(
+                    "Minimum",
+                    [new ValidationRuleDescriptor("PropertyGreaterThan", "GreaterThan", parameters: new Dictionary<string, object?> { ["Other"] = "Floor" })],
+                    typeof(int))
+            ]);
+
+        MSTestAssertions.That(() => JsonNode.DeepEquals(
+            JsonNode.Parse(ClientRulesWriter.WriteToString([descriptor])),
+            fixtureCase["payload"]).Should().BeTrue(
+            "the property-comparison fixture must match the C# exporter"));
+    }
+
+    [TestMethod]
+    public void StaticDependencyFixture_MatchesTheCSharpExporter() {
+        var fixture = ReadFixture();
+        var fixtureCase = FindCase(fixture, "static-dependent-rules-client-capable");
+        var descriptor = new ValidationDescriptor(
+            "Parity.Dependent",
+            [
+                new ValidationMemberDescriptor(
+                    "Name",
+                    [
+                        new ValidationRuleDescriptor("NotEmpty", "NotEmpty"),
+                        new ValidationRuleDescriptor(
+                            "Length",
+                            "Length",
+                            parameters: new Dictionary<string, object?> {
+                                ["ClientDependsOn"] = 0,
+                                ["Min"] = 2,
+                                ["Max"] = 10
+                            })
+                    ],
+                    typeof(string))
+            ]);
+
+        MSTestAssertions.That(() => JsonNode.DeepEquals(
+            JsonNode.Parse(ClientRulesWriter.WriteToString([descriptor])),
+            fixtureCase["payload"]).Should().BeTrue(
+            "the static-dependency fixture must match the C# exporter"));
+    }
+
     private static ValidationDescriptor BuildErrorDescriptor() =>
         new(
             "Parity.CustomerValidator",

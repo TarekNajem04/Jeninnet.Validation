@@ -27,6 +27,33 @@ const serverOnlyRules = JSON.stringify([
     { rule: "FutureDate", messageKey: "FutureDate", severity: "Error", hasCondition: false, serverOnly: true, params: {} }
 ]);
 
+const conditionalRules = JSON.stringify([
+    {
+        rule: "StringNotEmpty",
+        messageKey: "NotEmpty",
+        severity: "Error",
+        hasCondition: true,
+        condition: {
+            member: "Mode",
+            operator: "Equal",
+            value: "Express",
+            valueType: "string",
+            negated: false
+        },
+        params: {}
+    }
+]);
+
+const comparisonRules = JSON.stringify([
+    {
+        rule: "PropertyGreaterThan",
+        messageKey: "GreaterThan",
+        severity: "Error",
+        hasCondition: false,
+        params: { Other: "Floor" }
+    }
+]);
+
 test("parseRules accepts JSON and arrays and rejects malformed payloads", () => {
     assert.deepEqual(parseRules(requiredRules), JSON.parse(requiredRules));
     assert.deepEqual(parseRules([{ rule: "Email" }]), [{ rule: "Email" }]);
@@ -91,6 +118,45 @@ test("validateForm aggregates field results", () => {
 
     assert.equal(valid.valid, true);
     assert.equal(valid.needsServer, true);
+});
+
+test("validateForm uses the full form model for conditions and comparisons", () => {
+    const result = validateForm([
+        { name: "Name", value: "", rules: conditionalRules },
+        { name: "Mode", value: "Express", rules: requiredRules },
+        { name: "Minimum", value: 5, rules: comparisonRules },
+        { name: "Floor", value: 10, rules: requiredRules }
+    ]);
+
+    assert.deepEqual(result.errors.map(error => error.member).sort(), ["Minimum", "Name"]);
+    assert.equal(result.needsServer, false);
+});
+
+test("attach uses the full form model for cross-field conditions", () => {
+    const name = new FakeElement("input", {
+        name: "Name",
+        "data-jeninnet-member": "Name",
+        "data-jeninnet-rules": conditionalRules
+    });
+    name.value = "";
+
+    const mode = new FakeElement("input", {
+        name: "Mode",
+        "data-jeninnet-member": "Mode",
+        "data-jeninnet-rules": requiredRules
+    });
+    mode.value = "Express";
+
+    const form = new FakeForm([name, mode]);
+    name.insertAdjacentElement = (_, element) => form.messages.push(element);
+    attach(form, { document: new FakeDocument() });
+
+    let prevented = false;
+    form.dispatch("submit", { preventDefault: () => { prevented = true; } });
+
+    assert.equal(prevented, true);
+    assert.equal(form.messages.length, 1);
+    assert.equal(form.messages[0].dataset.jeninnetMessageFor, "Name");
 });
 
 test("attach prevents an invalid submit and renders the message next to the field", () => {

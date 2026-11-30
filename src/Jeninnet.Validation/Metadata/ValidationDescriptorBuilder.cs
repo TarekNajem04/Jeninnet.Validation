@@ -6,6 +6,8 @@
 //
 namespace Jeninnet.Validation.Metadata;
 
+using Jeninnet.Validation.Serialization;
+
 /// <summary>
 /// Builds a frozen <see cref="ValidationDescriptor"/> from executable rules and optional
 /// supplemental metadata. This is the supported hook for describing rules added at runtime.
@@ -107,9 +109,24 @@ public sealed class ValidationDescriptorBuilder {
             var combinedMemberName = memberNameOverride ?? container.MemberName;
             var combinedParameters = MergeParameters(inheritedParameters, container.Parameters);
             var combinedCondition = hasCondition || container.HasCondition;
+            var innerRules = container.InnerRules.ToArray();
 
-            foreach(var innerRule in container.InnerRules) {
-                AddRule(innerRule, combinedMemberName, combinedParameters, combinedCondition);
+            if(rule is IClientDependencyContainer { IsClientCapable: true } && innerRules.Length > 0) {
+                var parentIndex = memberBuilder.Rules.Count;
+
+                for(var i = 0; i < innerRules.Length; i++) {
+                    var ruleParameters = i is 0
+                        ? combinedParameters
+                        : MergeParameters(
+                            combinedParameters,
+                            new Dictionary<string, object?> { [ClientRuleMetadataKeys.DependsOnIndex] = parentIndex });
+
+                    AddRule(innerRules[i], combinedMemberName, ruleParameters, combinedCondition);
+                }
+            } else {
+                foreach(var innerRule in innerRules) {
+                    AddRule(innerRule, combinedMemberName, combinedParameters, combinedCondition);
+                }
             }
 
             return;
@@ -117,6 +134,13 @@ public sealed class ValidationDescriptorBuilder {
 
         if(rule is IRuleMetadataProvider metadata) {
             var parameters = MergeParameters(metadata.GetMetadataParameters(), inheritedParameters);
+            var customState = metadata.CustomState;
+
+            if(ClientConditionMarker.TryParse(customState, out var conditionParameters, out var originalCustomState)) {
+                parameters = MergeParameters(parameters, conditionParameters);
+                customState = originalCustomState;
+            }
+
             var kind = rule is IRuleMetadataKindProvider kindProvider
                 ? kindProvider.Kind
                 : metadata.Kind;
@@ -130,7 +154,7 @@ public sealed class ValidationDescriptorBuilder {
                 parameters,
                 metadata.ErrorCode,
                 metadata.DisplayName,
-                metadata.CustomState) {
+                customState) {
                 MessageIsAuthored = metadata.MessageIsAuthored
             });
             return;

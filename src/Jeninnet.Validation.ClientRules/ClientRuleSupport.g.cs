@@ -46,5 +46,11 @@ internal static partial class ClientRuleSupport {
         "ScalePrecision",
         "After",
         "Before",
+        "PropertyEqual",
+        "PropertyNotEqual",
+        "PropertyGreaterThan",
+        "PropertyGreaterThanOrEqual",
+        "PropertyLessThan",
+        "PropertyLessThanOrEqual",
     ];
 }

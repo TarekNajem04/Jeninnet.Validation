@@ -6,6 +6,8 @@
 //
 namespace Jeninnet.Validation.Generators.Models;
 
+using Jeninnet.Validation.Generators.GeneratorModel;
+
 /// <summary>
 /// Represents a rule parameter.
 /// </summary>
@@ -47,6 +49,7 @@ internal sealed record ParameterInfo(
 /// <param name="IsModelRule">Whether the rule targets the whole model rather than a member.</param>
 /// <param name="UserDefinedFactoryType">The fully-qualified factory type for a user-defined attribute.</param>
 /// <param name="UserDefinedArgumentsExpression">The emitted argument array for a user-defined attribute.</param>
+/// <param name="ClientCondition">Optional declarative condition facts for the browser evaluator.</param>
 internal sealed record RuleModel(
     RuleKind Kind,
     string PropertyName,
@@ -77,5 +80,6 @@ internal sealed record RuleModel(
     bool CustomHasServiceProvider = false,
     bool IsModelRule = false,
     string? UserDefinedFactoryType = null,
-    string? UserDefinedArgumentsExpression = null
+    string? UserDefinedArgumentsExpression = null,
+    ClientConditionInfo? ClientCondition = null
 );

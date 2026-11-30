@@ -151,6 +151,132 @@ test("generated support matches the shared manifest", async () => {
     assert.deepEqual(actual, expected);
 });
 
+test("evaluates approved declarative conditions including negation", () => {
+    const validator = createValidator({
+        schemaVersion: "1.0",
+        validators: [{
+            name: "Sample.ConditionalValidator",
+            type: "Sample.Conditional",
+            members: [
+                {
+                    name: "Name",
+                    rules: [{
+                        rule: "NotEmpty",
+                        messageKey: "NotEmpty",
+                        severity: "Error",
+                        hasCondition: true,
+                        condition: {
+                            member: "Mode",
+                            operator: "Equal",
+                            value: "Express",
+                            valueType: "string",
+                            negated: false
+                        },
+                        params: {}
+                    }]
+                },
+                {
+                    name: "Note",
+                    rules: [{
+                        rule: "NotEmpty",
+                        messageKey: "NotEmpty",
+                        severity: "Error",
+                        hasCondition: true,
+                        condition: {
+                            member: "Mode",
+                            operator: "Equal",
+                            value: "Express",
+                            valueType: "string",
+                            negated: true
+                        },
+                        params: {}
+                    }]
+                }
+            ]
+        }]
+    });
+
+    const express = validator.validate({ Mode: "Express", Name: "", Note: "kept" });
+    assert.deepEqual(express.errors.map(error => error.member), ["Name"]);
+    assert.equal(express.needsServer, false);
+
+    const standard = validator.validate({ Mode: "Standard", Name: "", Note: "" });
+    assert.deepEqual(standard.errors.map(error => error.member), ["Note"]);
+    assert.equal(standard.needsServer, false);
+});
+
+test("evaluates approved property comparisons and static dependencies", () => {
+    const result = createValidator({
+        schemaVersion: "1.0",
+        validators: [{
+            name: "Sample.ComparisonValidator",
+            type: "Sample.Comparison",
+            members: [{
+                name: "Confirmation",
+                rules: [
+                    {
+                        rule: "PropertyEqual",
+                        messageKey: "Equal",
+                        severity: "Error",
+                        hasCondition: false,
+                        params: { Other: "Password" }
+                    },
+                    {
+                        rule: "Length",
+                        messageKey: "Length",
+                        severity: "Error",
+                        hasCondition: false,
+                        dependsOn: 0,
+                        params: { Min: 3, Max: 10 }
+                    }
+                ]
+            }]
+        }]
+    }).validate({ Password: "secret", Confirmation: "different" });
+
+    assert.deepEqual(result.errors.map(error => error.rule), ["PropertyEqual"]);
+    assert.equal(result.needsServer, false);
+});
+
+test("requests the server for malformed conditions, dependencies, and comparisons", () => {
+    const result = createValidator({
+        schemaVersion: "1.0",
+        validators: [{
+            name: "Sample.FailClosedValidator",
+            type: "Sample.FailClosed",
+            members: [
+                {
+                    name: "Value",
+                    rules: [
+                        { rule: "Must", messageKey: "Must", severity: "Error", hasCondition: false, serverOnly: true, params: {} },
+                        {
+                            rule: "Length",
+                            messageKey: "Length",
+                            severity: "Error",
+                            hasCondition: false,
+                            dependsOn: 5,
+                            params: { Min: 1, Max: 2 }
+                        }
+                    ]
+                },
+                {
+                    name: "Other",
+                    rules: [{
+                        rule: "PropertyGreaterThan",
+                        messageKey: "GreaterThan",
+                        severity: "Error",
+                        hasCondition: false,
+                        params: {}
+                    }]
+                }
+            ]
+        }]
+    }).validate({ Value: "x", Other: 2 });
+
+    assert.equal(result.needsServer, true);
+    assert.deepEqual(result.errors, []);
+});
+
 test("shared parity fixtures match the client evaluator", async () => {
     const fixture = JSON.parse(await readFile(
         new URL("./fixtures/client-rules-parity.json", import.meta.url),

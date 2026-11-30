@@ -53,6 +53,18 @@ file sealed class OtherClientRulesValidator : Validator<OtherClientRulesModel> {
     }
 }
 
+file sealed class DependencyClientRulesValidator : Validator<ClientRulesModel> {
+    protected override void Configure(ValidatorRuleBuilder<ClientRulesModel> builder) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.RuleFor(static x => x.Name, nameof(ClientRulesModel.Name))
+               .NotEmpty()
+               .DependentRules(dependent => dependent
+                   .RuleFor(static x => x.Name, nameof(ClientRulesModel.Name))
+                   .Length(2, 10));
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
@@ -155,7 +167,7 @@ public sealed class ClientRulesTests {
     }
 
     [TestMethod]
-    public void Writer_MarksUnsupportedAndConditionalRulesAsServerOnly() {
+    public void Writer_MarksUnsupportedAndOpaqueConditionsServerOnly() {
         var descriptor = new ValidationDescriptor(
             "ServerOnly.Validator",
             [
@@ -176,6 +188,152 @@ public sealed class ClientRulesTests {
         MSTestAssertions.That(() => rules[0]!["serverOnly"].Should().BeNull());
         MSTestAssertions.That(() => rules[1]!["serverOnly"]!.GetValue<bool>().Should().BeTrue());
         MSTestAssertions.That(() => rules[2]!["serverOnly"]!.GetValue<bool>().Should().BeTrue());
+        MSTestAssertions.That(() => rules[2]!["condition"].Should().BeNull());
+    }
+
+    [TestMethod]
+    public void Writer_EmitsDeclarativeConditionsAndRestoresOriginalCustomState() {
+        var descriptor = new ValidationDescriptor(
+            "Condition.Validator",
+            [
+                new ValidationMemberDescriptor(
+                    "Name",
+                    [
+                        new ValidationRuleDescriptor(
+                            "NotEmpty",
+                            "NotEmpty",
+                            hasCondition: true,
+                            parameters: new Dictionary<string, object?> {
+                                ["ClientConditionMember"] = "Mode",
+                                ["ClientConditionOperator"] = "Equal",
+                                ["ClientConditionValueJson"] = "\"Express\"",
+                                ["ClientConditionValueType"] = "string",
+                                ["ClientConditionNegated"] = true
+                            },
+                            customState: "original-state")
+                    ],
+                    typeof(string))
+            ],
+            typeof(string));
+
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([descriptor]))!;
+        var rule = document["validators"]![0]!["members"]![0]!["rules"]![0]!;
+
+        MSTestAssertions.That(() => rule["hasCondition"]!.GetValue<bool>().Should().BeTrue());
+        MSTestAssertions.That(() => rule["serverOnly"].Should().BeNull());
+        MSTestAssertions.That(() => rule["customState"]!.GetValue<string>().Should().Be("original-state"));
+        MSTestAssertions.That(() => rule["condition"]!["member"]!.GetValue<string>().Should().Be("Mode"));
+        MSTestAssertions.That(() => rule["condition"]!["value"]!.GetValue<string>().Should().Be("Express"));
+        MSTestAssertions.That(() => rule["condition"]!["valueType"]!.GetValue<string>().Should().Be("string"));
+        MSTestAssertions.That(() => rule["condition"]!["negated"]!.GetValue<bool>().Should().BeTrue());
+        MSTestAssertions.That(() => rule["params"]!.AsObject().Count.Should().Be(0));
+    }
+
+    [TestMethod]
+    public void Writer_MarksMalformedConditionsServerOnly() {
+        var descriptor = new ValidationDescriptor(
+            "Condition.Validator",
+            [
+                new ValidationMemberDescriptor(
+                    "Name",
+                    [
+                        new ValidationRuleDescriptor(
+                            "NotEmpty",
+                            hasCondition: true,
+                            parameters: new Dictionary<string, object?> {
+                                ["ClientConditionMember"] = "Mode",
+                                ["ClientConditionOperator"] = "Equal",
+                                ["ClientConditionValueJson"] = "2026-01-01",
+                                ["ClientConditionValueType"] = "date"
+                            })
+                    ],
+                    typeof(string))
+            ],
+            typeof(string));
+
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([descriptor]))!;
+        var rule = document["validators"]![0]!["members"]![0]!["rules"]![0]!;
+
+        MSTestAssertions.That(() => rule["condition"].Should().BeNull());
+        MSTestAssertions.That(() => rule["serverOnly"]!.GetValue<bool>().Should().BeTrue());
+    }
+
+    [TestMethod]
+    public void Writer_EmitsStaticSynchronousDependenciesAndFailsClosedForServerParents() {
+        var descriptor = new ValidationDescriptor(
+            "Dependency.Validator",
+            [
+                new ValidationMemberDescriptor(
+                    "Name",
+                    [
+                        new ValidationRuleDescriptor("NotEmpty"),
+                        new ValidationRuleDescriptor(
+                            "Length",
+                            parameters: new Dictionary<string, object?> {
+                                ["ClientDependsOn"] = 0,
+                                ["Min"] = 2,
+                                ["Max"] = 10
+                            }),
+                        new ValidationRuleDescriptor("Must"),
+                        new ValidationRuleDescriptor(
+                            "Length",
+                            parameters: new Dictionary<string, object?> {
+                                ["ClientDependsOn"] = 2
+                            })
+                    ],
+                    typeof(string))
+            ],
+            typeof(string));
+
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([descriptor]))!;
+        var rules = document["validators"]![0]!["members"]![0]!["rules"]!.AsArray();
+
+        MSTestAssertions.That(() => rules[0]!["serverOnly"].Should().BeNull());
+        MSTestAssertions.That(() => rules[1]!["dependsOn"]!.GetValue<int>().Should().Be(0));
+        MSTestAssertions.That(() => rules[1]!["serverOnly"].Should().BeNull());
+        MSTestAssertions.That(() => rules[1]!["params"]!.AsObject().Count.Should().Be(2));
+        MSTestAssertions.That(() => rules[3]!["dependsOn"].Should().BeNull());
+        MSTestAssertions.That(() => rules[3]!["serverOnly"]!.GetValue<bool>().Should().BeTrue());
+    }
+
+    [TestMethod]
+    public void Writer_EmitsStaticDependentRulesFromTheFluentBuilder() {
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([new DependencyClientRulesValidator().Describe()]))!;
+        var rules = document["validators"]![0]!["members"]!.AsArray()
+            .Single(static member => member!["name"]!.GetValue<string>() == nameof(ClientRulesModel.Name))!["rules"]!.AsArray();
+
+        MSTestAssertions.That(() => rules.Should().HaveCount(2));
+        MSTestAssertions.That(() => rules[0]!["rule"]!.GetValue<string>().Should().Be("NotEmpty"));
+        MSTestAssertions.That(() => rules[0]!["serverOnly"].Should().BeNull());
+        MSTestAssertions.That(() => rules[1]!["rule"]!.GetValue<string>().Should().Be("Length"));
+        MSTestAssertions.That(() => rules[1]!["dependsOn"]!.GetValue<int>().Should().Be(0));
+        MSTestAssertions.That(() => rules[1]!["serverOnly"].Should().BeNull());
+    }
+
+    [TestMethod]
+    public void Writer_EmitsPropertyComparisonsOnlyWhenTheComparisonMemberIsDirect() {
+        var descriptor = new ValidationDescriptor(
+            "Comparison.Validator",
+            [
+                new ValidationMemberDescriptor(
+                    "Confirmation",
+                    [
+                        new ValidationRuleDescriptor(
+                            "PropertyEqual",
+                            parameters: new Dictionary<string, object?> { ["Other"] = "Password" }),
+                        new ValidationRuleDescriptor(
+                            "PropertyGreaterThan",
+                            parameters: new Dictionary<string, object?> { ["Other"] = "Child.Value" })
+                    ],
+                    typeof(string))
+            ],
+            typeof(string));
+
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([descriptor]))!;
+        var rules = document["validators"]![0]!["members"]![0]!["rules"]!.AsArray();
+
+        MSTestAssertions.That(() => rules[0]!["serverOnly"].Should().BeNull());
+        MSTestAssertions.That(() => rules[1]!["serverOnly"]!.GetValue<bool>().Should().BeTrue());
     }
 
     [TestMethod]
@@ -283,7 +441,7 @@ public sealed class ClientRulesTests {
     }
 
     [TestMethod]
-    public void Generator_ClientCatalogMarksConditionalRulesServerOnly() {
+    public void Generator_ClientCatalogMarksOpaqueConditionsServerOnly() {
         const string source = """
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
@@ -314,6 +472,51 @@ public sealed class ClientRulesTests {
 
         MSTestAssertions.That(() => JsonNode.DeepEquals(JsonNode.Parse(json), JsonNode.Parse(expected))
             .Should().BeTrue("the catalog must mark conditional rules server-only like the runtime writer"));
+
+        var rule = JsonNode.Parse(json)!["validators"]![0]!["members"]![0]!["rules"]![0]!;
+        MSTestAssertions.That(() => rule["hasCondition"]!.GetValue<bool>().Should().BeTrue());
+        MSTestAssertions.That(() => rule["condition"].Should().BeNull());
+        MSTestAssertions.That(() => rule["serverOnly"]!.GetValue<bool>().Should().BeTrue());
+    }
+
+    [TestMethod]
+    public void Generator_ClientCatalogMatchesDeclarativeConditions() {
+        const string source = """
+            using Jeninnet.Validation.Attributes;
+            namespace MyApp;
+
+            [Validate]
+            public sealed class ConditionalCatalogModel {
+                public string? Mode { get; set; }
+
+                [RequiredIf(nameof(Mode), "Express", CustomState = "state-123")]
+                public string? Name { get; init; } = string.Empty;
+            }
+            """;
+
+        var (_, compilation) = RunGenerator(source, emitClientRules: true);
+
+        using var stream = new MemoryStream();
+        var emit = compilation.Emit(stream, cancellationToken: TestCancellation);
+        MSTestAssertions.That(() => emit.Success.Should().BeTrue(
+            string.Join(Environment.NewLine, emit.Diagnostics)));
+
+        var assembly = Assembly.Load(stream.ToArray());
+        var catalog = assembly.GetType("Jeninnet.Validation.Generated.ClientRulesCatalog")!;
+        var json = (string)catalog.GetField("Json")!.GetValue(null)!;
+
+        var validatorType = assembly.GetTypes().Single(static type => type.Name == "ConditionalCatalogModelValidator");
+        var provider = (IValidationDescriptorProvider)Activator.CreateInstance(validatorType)!;
+        var expected = ClientRulesWriter.WriteToString([provider.Describe()]);
+
+        MSTestAssertions.That(() => JsonNode.DeepEquals(JsonNode.Parse(json), JsonNode.Parse(expected))
+            .Should().BeTrue("the catalog must match the writer for declarative conditions"));
+
+        var rule = JsonNode.Parse(json)!["validators"]![0]!["members"]![0]!["rules"]![0]!;
+        MSTestAssertions.That(() => rule["condition"]!["member"]!.GetValue<string>().Should().Be("Mode"));
+        MSTestAssertions.That(() => rule["condition"]!["value"]!.GetValue<string>().Should().Be("Express"));
+        MSTestAssertions.That(() => rule["customState"]!.GetValue<string>().Should().Be("state-123"));
+        MSTestAssertions.That(() => rule["serverOnly"].Should().BeNull());
     }
 
     [TestMethod]

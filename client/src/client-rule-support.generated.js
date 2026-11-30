@@ -40,4 +40,10 @@ export const supportedRules = new Set([
     "ScalePrecision",
     "After",
     "Before",
+    "PropertyEqual",
+    "PropertyNotEqual",
+    "PropertyGreaterThan",
+    "PropertyGreaterThanOrEqual",
+    "PropertyLessThan",
+    "PropertyLessThanOrEqual",
 ]);

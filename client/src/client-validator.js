@@ -43,9 +43,18 @@ export function createValidator(payload, options = {}) {
 
         for(const member of validator.members ?? []) {
             const value = getValue(model, member.name);
+            const memberRules = member.rules ?? [];
+            const outcomes = [];
 
-            for(const rule of member.rules ?? []) {
-                evaluateRule(rule, member.name, value, context);
+            for(let index = 0; index < memberRules.length; index++) {
+                outcomes[index] = evaluateRule(
+                    memberRules[index],
+                    member.name,
+                    value,
+                    context,
+                    model,
+                    index,
+                    outcomes);
             }
         }
 
@@ -79,18 +88,197 @@ export function needsServer(result) {
     return Boolean(result?.needsServer);
 }
 
-function evaluateRule(rule, memberName, value, context) {
-    if(rule.serverOnly === true || rule.hasCondition === true || !supportedRules.has(rule.rule)) {
+function evaluateRule(rule, memberName, value, context, model, index, outcomes) {
+    if(rule.serverOnly === true || !supportedRules.has(rule.rule)) {
         context.needsServer = true;
-        return;
+        return { passed: true, skipped: true };
     }
 
-    if(!passes(rule, value)) {
+    if(rule.dependsOn !== undefined) {
+        if(!Number.isInteger(rule.dependsOn) || rule.dependsOn < 0 || rule.dependsOn >= index) {
+            context.needsServer = true;
+            return { passed: true, skipped: true };
+        }
+
+        const parent = outcomes[rule.dependsOn];
+        if(parent === undefined || parent.skipped) {
+            context.needsServer = true;
+            return { passed: true, skipped: true };
+        }
+
+        if(!parent.passed) {
+            return { passed: true, skipped: true };
+        }
+    }
+
+    if(rule.hasCondition === true) {
+        if(rule.condition === undefined) {
+            context.needsServer = true;
+            return { passed: true, skipped: true };
+        }
+
+        const applies = evaluateCondition(rule.condition, model);
+        if(applies === null) {
+            context.needsServer = true;
+            return { passed: true, skipped: true };
+        }
+
+        if(!applies) {
+            return { passed: true, skipped: true };
+        }
+    }
+
+    const passed = passes(rule, value, model);
+    if(passed === null) {
+        context.needsServer = true;
+        return { passed: true, skipped: true };
+    }
+
+    if(!passed) {
         addError(rule, memberName, context);
+    }
+
+    return { passed };
+}
+
+function evaluateCondition(condition, model) {
+    if(condition === null || typeof condition !== "object") {
+        return null;
+    }
+
+    if(typeof condition.member !== "string" || condition.member.length === 0) {
+        return null;
+    }
+
+    const expectedType = condition.valueType;
+    if(expectedType !== "string" && expectedType !== "number" &&
+       expectedType !== "boolean" && expectedType !== "null") {
+        return null;
+    }
+
+    const left = getValue(model, condition.member);
+    const right = condition.value;
+
+    if(left === undefined) {
+        return null;
+    }
+
+    if(expectedType === "null" ? right !== null : typeof right !== expectedType) {
+        return null;
+    }
+
+    const result = compareValues(left, condition.operator, right);
+    if(result === null) {
+        return null;
+    }
+
+    return condition.negated === true ? !result : result;
+}
+
+function compareValues(left, operator, right) {
+    if(operator !== "Equal" && operator !== "NotEqual" && operator !== "GreaterThan" &&
+       operator !== "GreaterThanOrEqual" && operator !== "LessThan" && operator !== "LessThanOrEqual") {
+        return null;
+    }
+
+    let comparison;
+    if(left === null || left === undefined || right === null || right === undefined) {
+        if(left === right || (left == null && right == null)) {
+            comparison = 0;
+        } else if(left == null) {
+            comparison = -1;
+        } else {
+            comparison = 1;
+        }
+    } else if(typeof left === "number" && typeof right === "number") {
+        comparison = left === right ? 0 : (left < right ? -1 : 1);
+    } else if(typeof left === "string" && typeof right === "string") {
+        comparison = left === right ? 0 : (left < right ? -1 : 1);
+    } else if(typeof left === "boolean" && typeof right === "boolean") {
+        comparison = left === right ? 0 : 1;
+    } else {
+        return null;
+    }
+
+    switch(operator) {
+        case "Equal":
+            return comparison === 0;
+        case "NotEqual":
+            return comparison !== 0;
+        case "GreaterThan":
+            return typeof left === "boolean" ? null : comparison > 0;
+        case "GreaterThanOrEqual":
+            return typeof left === "boolean" ? null : comparison >= 0;
+        case "LessThan":
+            return typeof left === "boolean" ? null : comparison < 0;
+        case "LessThanOrEqual":
+            return typeof left === "boolean" ? null : comparison <= 0;
+        default:
+            return null;
     }
 }
 
-function passes(rule, value) {
+function compareWithMember(rule, value, model) {
+    const operator = propertyComparisonOperator(rule.rule);
+    if(operator === null) {
+        return null;
+    }
+
+    const otherMember = rule.params?.Other;
+    if(typeof otherMember !== "string" || otherMember.length === 0 ||
+       otherMember.includes(".") || otherMember.includes("[")) {
+        return null;
+    }
+
+    const right = getValue(model, otherMember);
+    if(value === undefined || right === undefined) {
+        return null;
+    }
+
+    const relational = operator !== "Equal" && operator !== "NotEqual";
+    if(!isApprovedComparisonValue(value, relational) || !isApprovedComparisonValue(right, relational)) {
+        return null;
+    }
+
+    return compareValues(value, operator, right);
+}
+
+function propertyComparisonOperator(ruleName) {
+    switch(ruleName) {
+        case "PropertyEqual":
+            return "Equal";
+        case "PropertyNotEqual":
+            return "NotEqual";
+        case "PropertyGreaterThan":
+            return "GreaterThan";
+        case "PropertyGreaterThanOrEqual":
+            return "GreaterThanOrEqual";
+        case "PropertyLessThan":
+            return "LessThan";
+        case "PropertyLessThanOrEqual":
+            return "LessThanOrEqual";
+        default:
+            return null;
+    }
+}
+
+function isApprovedComparisonValue(value, relational) {
+    if(relational) {
+        return typeof value === "number" ? Number.isFinite(value) : typeof value === "string";
+    }
+
+    if(value === null) {
+        return true;
+    }
+
+    if(typeof value === "number") {
+        return Number.isFinite(value);
+    }
+
+    return typeof value === "string" || typeof value === "boolean";
+}
+
+function passes(rule, value, model) {
     switch(rule.rule) {
         case "NotNull":
             return value !== null && value !== undefined;
@@ -197,6 +385,14 @@ function passes(rule, value) {
         case "After":
         case "Before":
             return isNil(value) || compareDate(value, rule);
+
+        case "PropertyEqual":
+        case "PropertyNotEqual":
+        case "PropertyGreaterThan":
+        case "PropertyGreaterThanOrEqual":
+        case "PropertyLessThan":
+        case "PropertyLessThanOrEqual":
+            return compareWithMember(rule, value, model);
 
         default:
             return true;
