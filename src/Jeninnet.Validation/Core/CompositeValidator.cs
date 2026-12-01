@@ -141,19 +141,19 @@ public sealed class CompositeValidator<T>(
     /// <inheritdoc cref="ISyncValidator{T}.Validate(T)" />
     public ValidationResult Validate(T instance) => Validate(instance, ruleSets: null);
 
-    /// <inheritdoc cref="ISyncValidator{T}.Validate(T, IEnumerable{string})"/>
-    /// <exception cref="AsyncValidatorInvokedSynchronouslyException">
-    /// Thrown when the composite carries asynchronous rules but no synchronous content.
-    /// </exception>
-    public ValidationResult Validate(T instance, IEnumerable<string>? ruleSets) =>
-        Validate(instance, ruleSets, ExplicitClassLevelCascadeMode, failFast: false, filter: default);
-
     /// <inheritdoc />
     public ValidationResult Validate(T instance, ValidationCallOptions options) {
         ArgumentNullException.ThrowIfNull(options);
 
         return ValidateWithOptions(instance, options, options.RootData);
     }
+
+    /// <inheritdoc cref="ISyncValidator{T}.Validate(T, IEnumerable{string})"/>
+    /// <exception cref="AsyncValidatorInvokedSynchronouslyException">
+    /// Thrown when the composite carries asynchronous rules but no synchronous content.
+    /// </exception>
+    public ValidationResult Validate(T instance, IEnumerable<string>? ruleSets) =>
+        Validate(instance, ruleSets, ExplicitClassLevelCascadeMode, failFast: false, filter: default);
 
     private ValidationResult ValidateWithOptions(
         T instance,

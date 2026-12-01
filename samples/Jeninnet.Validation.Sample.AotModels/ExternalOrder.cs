@@ -17,6 +17,7 @@ namespace Jeninnet.Validation.Sample.AotModels;
 [Validate]
 public sealed class ExternalOrder {
     /// <summary>Gets or sets the external reference.</summary>
+    [NotNull]
     [NotEmpty]
     public string? ExternalReference { get; set; }
 }

@@ -4,9 +4,8 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-namespace Jeninnet.Validation.Generators.Models;
 
-using Jeninnet.Validation.Generators.GeneratorModel;
+namespace Jeninnet.Validation.Generators.Models;
 
 /// <summary>
 /// Represents a rule parameter.

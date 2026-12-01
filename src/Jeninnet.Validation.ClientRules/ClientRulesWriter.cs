@@ -274,10 +274,10 @@ public static class ClientRulesWriter {
 
     private static JsonObject? TryCreateCondition(IValidationRuleDescriptor rule) {
         if(!rule.HasCondition ||
-           !TryGetString(rule, ClientRuleMetadataKeys.ConditionMember, out var member) ||
-           !TryGetString(rule, ClientRuleMetadataKeys.ConditionOperator, out var @operator) ||
-           !TryGetString(rule, ClientRuleMetadataKeys.ConditionValueJson, out var valueJson) ||
-           !TryGetString(rule, ClientRuleMetadataKeys.ConditionValueType, out var valueType) ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_MEMBER, out var member) ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_OPERATOR, out var @operator) ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_VALUE_JSON, out var valueJson) ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_VALUE_TYPE, out var valueType) ||
            member.Contains('.') ||
            member.Contains('[')) {
             return null;
@@ -308,7 +308,7 @@ public static class ClientRulesWriter {
             }
         }
 
-        var negated = rule.Parameters.TryGetValue(ClientRuleMetadataKeys.ConditionNegated, out var negateValue) &&
+        var negated = rule.Parameters.TryGetValue(ClientRuleMetadataKeys.CONDITION_NEGATED, out var negateValue) &&
                       negateValue is bool isNegated && isNegated;
 
         return new JsonObject {
@@ -331,7 +331,7 @@ public static class ClientRulesWriter {
     private static bool TryGetDependsOn(IValidationRuleDescriptor rule, out int index) {
         index = -1;
 
-        if(!rule.Parameters.TryGetValue(ClientRuleMetadataKeys.DependsOnIndex, out var value) ||
+        if(!rule.Parameters.TryGetValue(ClientRuleMetadataKeys.DEPENDS_ON_INDEX, out var value) ||
            value is not int parentIndex ||
            parentIndex < 0) {
             return false;

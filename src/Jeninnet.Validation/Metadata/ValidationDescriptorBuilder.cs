@@ -4,9 +4,8 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-namespace Jeninnet.Validation.Metadata;
 
-using Jeninnet.Validation.Serialization;
+namespace Jeninnet.Validation.Metadata;
 
 /// <summary>
 /// Builds a frozen <see cref="ValidationDescriptor"/> from executable rules and optional
@@ -119,7 +118,7 @@ public sealed class ValidationDescriptorBuilder {
                         ? combinedParameters
                         : MergeParameters(
                             combinedParameters,
-                            new Dictionary<string, object?> { [ClientRuleMetadataKeys.DependsOnIndex] = parentIndex });
+                            new Dictionary<string, object?> { [ClientRuleMetadataKeys.DEPENDS_ON_INDEX] = parentIndex });
 
                     AddRule(innerRules[i], combinedMemberName, ruleParameters, combinedCondition);
                 }

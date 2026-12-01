@@ -123,14 +123,13 @@ internal static class ClientRulesCatalogEmitter {
         AppendRuleParameters(sb, rule);
     }
 
-    private static void AppendCondition(StringBuilder sb, ClientConditionInfo condition) {
+    private static void AppendCondition(StringBuilder sb, ClientConditionInfo condition) =>
         sb.Append(",\"condition\":{\"member\":\"").Append(EscapeJson(condition.Member)).Append('"')
             .Append(",\"operator\":\"").Append(EscapeJson(condition.Operator)).Append('"')
             .Append(",\"value\":").Append(condition.ValueJson)
             .Append(",\"valueType\":\"").Append(EscapeJson(condition.ValueType)).Append('"')
             .Append(",\"negated\":").Append(condition.Negated ? "true" : "false")
             .Append('}');
-    }
 
     private static bool HasCondition(ValidationRuleDescriptor rule) =>
         rule.Options.WhenAsyncCondition is not null ||

@@ -66,9 +66,13 @@ public sealed class InternalDepartmentRuleFactory : IValidationAttributeRuleFact
 /// </summary>
 [Validate]
 public sealed class Ticket {
+    [NotNull]
+    [NotEmpty]
     [ReferencePrefix("JIN-")]
     public string? Reference { get; init; }
 
+    [NotNull]
+    [NotEmpty]
     [InternalDepartment(RuleSet = "Internal")]
     public string? Department { get; init; }
 }

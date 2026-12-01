@@ -87,7 +87,7 @@ internal sealed class JeninnetOptionsValidator<T>(
 internal sealed class JeninnetOptionsCapture<T>
     where T : class {
     private readonly Lock _gate = new();
-    private readonly Dictionary<string, T> _values = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, T> _values = [];
 
     public void Set(string? name, T options) {
         lock(_gate) {

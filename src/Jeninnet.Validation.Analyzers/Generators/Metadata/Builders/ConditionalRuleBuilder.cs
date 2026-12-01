@@ -7,8 +7,6 @@
 
 namespace Jeninnet.Validation.Generators.Metadata.Builders;
 
-using Jeninnet.Validation.Generators.GeneratorModel;
-
 /// <summary>
 /// Builds value-conditional rules for <c>[RequiredIf]</c>, <c>[RequiredUnless]</c>, and
 /// <c>[ConditionalRange]</c>. The condition reuses the generator's existing conditional wrapper;

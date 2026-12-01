@@ -97,17 +97,17 @@ internal static class MigrationEngine {
     }
 
     private sealed class MigrationRewriter(FileMigration migration) : CSharpSyntaxRewriter {
-        private const string RequiredTodo =
+        private const string REQUIRED_TODO =
             "// TODO(Jeninnet): DataAnnotations [Required] became Jeninnet [NotNull]; use [NotEmpty] when empty strings must fail.";
-        private const string AttributeTodo =
+        private const string ATTRIBUTE_TODO =
             "// TODO(Jeninnet): DataAnnotations attributes became Jeninnet equivalents; review each semantic mapping before removing the old dependency.";
-        private const string CustomTodo =
+        private const string CUSTOM_TODO =
             "// TODO(Jeninnet): 'Custom' has no direct Jeninnet equivalent; rewrite it with the (value, context, errors) collector and remove this marker.";
-        private const string TransformTodo =
+        private const string TRANSFORM_TODO =
             "// TODO(Jeninnet): 'Transform' has no Jeninnet equivalent; rewrite the projection explicitly and remove this marker.";
-        private const string ConstructorTodo =
+        private const string CONSTRUCTOR_TODO =
             "// TODO(Jeninnet): This constructor shape cannot become Jeninnet Configure; convert the validator manually and remove this marker.";
-        private const string UnsupportedRuleTodo =
+        private const string UNSUPPORTED_RULE_TODO =
             "// TODO(Jeninnet): This rule pattern cannot be converted safely; rewrite it manually and remove this marker.";
 
         private static int GetLine(SyntaxNode node) =>
@@ -286,13 +286,13 @@ internal static class MigrationEngine {
             node.DescendantNodes().OfType<InvocationExpressionSyntax>().Any(IsUnsupportedRuleInvocation);
 
         private static (string Marker, string Detail) GetUnsupportedRuleInfo(string name) => name switch {
-            "Custom" => (CustomTodo,
+            "Custom" => (CUSTOM_TODO,
                 "'Custom' is a source escape hatch with no safe automatic conversion: rewrite it against Jeninnet's error collector (value, context, errors) and remove this marker."),
-            "Transform" => (TransformTodo,
+            "Transform" => (TRANSFORM_TODO,
                 "'Transform' has no Jeninnet equivalent: rewrite the projection explicitly as a Jeninnet rule and remove this marker."),
-            "RuleSet" => (UnsupportedRuleTodo,
+            "RuleSet" => (UNSUPPORTED_RULE_TODO,
                 "The source RuleSet needs a name and a lambda with a statement block; Jeninnet RuleSet passes a rule builder to that lambda, so convert it manually."),
-            _ => (UnsupportedRuleTodo,
+            _ => (UNSUPPORTED_RULE_TODO,
                 "The source RuleFor uses a selector Jeninnet cannot name automatically; add an explicit member name and convert the rule manually.")
         };
 
@@ -351,12 +351,12 @@ internal static class MigrationEngine {
             }
 
             if(constructorBlockReason is not null) {
-                if(!HasMarker(node, ConstructorTodo)) {
+                if(!HasMarker(node, CONSTRUCTOR_TODO)) {
                     migration.AddNeedsReview(new MigrationFinding(
                         MigrationFinding.NeedsReview,
                         GetLine(node),
                         constructorBlockReason));
-                    return base.VisitClassDeclaration(AddMarker(node, ConstructorTodo));
+                    return base.VisitClassDeclaration(AddMarker(node, CONSTRUCTOR_TODO));
                 }
 
                 return base.VisitClassDeclaration(node);
@@ -656,7 +656,7 @@ internal static class MigrationEngine {
                 return visited;
             }
 
-            var marker = node.Attributes.Any(IsRequiredAttribute) ? RequiredTodo : AttributeTodo;
+            var marker = node.Attributes.Any(IsRequiredAttribute) ? REQUIRED_TODO : ATTRIBUTE_TODO;
             if(HasMarker(node, marker)) {
                 return visited;
             }

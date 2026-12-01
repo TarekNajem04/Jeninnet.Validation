@@ -153,16 +153,15 @@ public sealed class AsyncOptionsValidationTests {
 #endif
     }
 
-    private static async Task ValidateStartupAsync(
+    private static Task ValidateStartupAsync(
         IServiceProvider provider,
-        CancellationToken cancellationToken) {
+        CancellationToken cancellationToken) =>
 #if NET11_0_OR_GREATER
-        await provider.GetRequiredService<IAsyncStartupValidator>()
-                      .ValidateAsync(cancellationToken);
+        provider.GetRequiredService<IAsyncStartupValidator>()
+                .ValidateAsync(cancellationToken);
 #else
-        await Task.Run(
-            () => provider.GetRequiredService<IStartupValidator>().Validate(),
+        Task.Run(
+            provider.GetRequiredService<IStartupValidator>().Validate,
             cancellationToken);
 #endif
-    }
 }

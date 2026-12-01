@@ -11,27 +11,27 @@ namespace Jeninnet.Validation.Serialization;
 /// These keys are consumed by the client-rules writer and hidden from schema/advisory output.
 /// </summary>
 internal static class ClientRuleMetadataKeys {
-    internal const string ConditionMember = "ClientConditionMember";
-    internal const string ConditionOperator = "ClientConditionOperator";
-    internal const string ConditionValueJson = "ClientConditionValueJson";
-    internal const string ConditionValueType = "ClientConditionValueType";
-    internal const string ConditionNegated = "ClientConditionNegated";
-    internal const string ConditionCustomState = "ClientConditionCustomState";
-    internal const string ConditionPayloadMember = "member";
-    internal const string ConditionPayloadOperator = "operator";
-    internal const string ConditionPayloadValue = "value";
-    internal const string ConditionPayloadValueType = "valueType";
-    internal const string ConditionPayloadNegated = "negated";
-    internal const string ConditionPayloadCustomState = "customState";
-    internal const string DependsOnIndex = "ClientDependsOn";
+    internal const string CONDITION_MEMBER = "ClientConditionMember";
+    internal const string CONDITION_OPERATOR = "ClientConditionOperator";
+    internal const string CONDITION_VALUE_JSON = "ClientConditionValueJson";
+    internal const string CONDITION_VALUE_TYPE = "ClientConditionValueType";
+    internal const string CONDITION_NEGATED = "ClientConditionNegated";
+    internal const string CONDITION_CUSTOM_STATE = "ClientConditionCustomState";
+    internal const string CONDITION_PAYLOAD_MEMBER = "member";
+    internal const string CONDITION_PAYLOAD_OPERATOR = "operator";
+    internal const string CONDITION_PAYLOAD_VALUE = "value";
+    internal const string CONDITION_PAYLOAD_VALUE_TYPE = "valueType";
+    internal const string CONDITION_PAYLOAD_NEGATED = "negated";
+    internal const string CONDITION_PAYLOAD_CUSTOM_STATE = "customState";
+    internal const string DEPENDS_ON_INDEX = "ClientDependsOn";
 
     /// <summary>
     /// Prefix used by generated validators to carry a declarative condition through the existing
     /// <c>customState</c> channel. The runtime descriptor builder translates it into the keys above.
     /// </summary>
-    internal const string ConditionMarkerPrefix = "\u001fJeninnet.ClientCondition.v1:";
+    internal const string CONDITION_MARKER_PREFIX = "\u001fJeninnet.ClientCondition.v1:";
 
     internal static bool IsInternal(string name) =>
-        name is DependsOnIndex ||
+        name is DEPENDS_ON_INDEX ||
         name.StartsWith("ClientCondition", StringComparison.Ordinal);
 }

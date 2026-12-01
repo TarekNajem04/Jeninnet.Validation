@@ -562,27 +562,31 @@ internal static class ValidatorEmitter {
               $"{indentation}    instance, string.Empty, ruleSets, FailFast: false, Root: instance, RootData: rootData);\n" +
               $"{indentation}var hookContext = new ValidationHookContext(instance, rootData, null);"
             : $"{indentation}var hookContext = default(ValidationHookContext);";
-        string optionsContextDeclaration;
+        string OptionsContextDeclaration() {
+            if(!hasHooks) {
+                return $"{indentation}var hookContext = default(ValidationHookContext);";
+            }
 
-        if(!hasHooks) {
-            optionsContextDeclaration = $"{indentation}var hookContext = default(ValidationHookContext);";
-        } else if(hasPreValidate) {
-            optionsContextDeclaration = $"{indentation}var rootData = new RootContextData();\n" +
-                $"{indentation}var effectiveOptions = options with {{ RootData = rootData }};\n" +
-                $"{indentation}var context = new ValidationContext<{simpleTypeName}>(\n" +
-                $"{indentation}    instance,\n" +
-                $"{indentation}    string.Empty,\n" +
-                $"{indentation}    effectiveOptions.RuleSets,\n" +
-                $"{indentation}    effectiveOptions.FailFast,\n" +
-                $"{indentation}    Root: instance,\n" +
-                $"{indentation}    RootData: rootData,\n" +
-                $"{indentation}    ServiceProvider: effectiveOptions.ServiceProvider);\n" +
-                $"{indentation}var hookContext = new ValidationHookContext(instance, rootData, effectiveOptions.ServiceProvider);";
-        } else {
-            optionsContextDeclaration = $"{indentation}var rootData = new RootContextData();\n" +
+            if(hasPreValidate) {
+                return $"{indentation}var rootData = new RootContextData();\n" +
+                    $"{indentation}var effectiveOptions = options with {{ RootData = rootData }};\n" +
+                    $"{indentation}var context = new ValidationContext<{simpleTypeName}>(\n" +
+                    $"{indentation}    instance,\n" +
+                    $"{indentation}    string.Empty,\n" +
+                    $"{indentation}    effectiveOptions.RuleSets,\n" +
+                    $"{indentation}    effectiveOptions.FailFast,\n" +
+                    $"{indentation}    Root: instance,\n" +
+                    $"{indentation}    RootData: rootData,\n" +
+                    $"{indentation}    ServiceProvider: effectiveOptions.ServiceProvider);\n" +
+                    $"{indentation}var hookContext = new ValidationHookContext(instance, rootData, effectiveOptions.ServiceProvider);";
+            }
+
+            return $"{indentation}var rootData = new RootContextData();\n" +
                 $"{indentation}var effectiveOptions = options with {{ RootData = rootData }};\n" +
                 $"{indentation}var hookContext = new ValidationHookContext(instance, rootData, effectiveOptions.ServiceProvider);";
         }
+
+        var optionsContextDeclaration = OptionsContextDeclaration();
         var injectedContextDeclaration = hasHooks
             ? $"{indentation}var rootData = context.RootData ?? new RootContextData();\n" +
               $"{indentation}var effectiveContext = context with {{ Root = context.Root ?? instance, RootData = rootData }};\n" +

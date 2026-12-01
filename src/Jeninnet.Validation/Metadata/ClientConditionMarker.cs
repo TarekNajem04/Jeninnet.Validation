@@ -4,11 +4,8 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
+
 namespace Jeninnet.Validation.Metadata;
-
-using System.Text.Json;
-
-using Jeninnet.Validation.Serialization;
 
 /// <summary>
 /// Translates the private marker emitted by generated validators into internal client-condition
@@ -24,21 +21,21 @@ internal static class ClientConditionMarker {
         originalCustomState = null;
 
         if(customState is not string marker ||
-           !marker.StartsWith(ClientRuleMetadataKeys.ConditionMarkerPrefix, StringComparison.Ordinal)) {
+           !marker.StartsWith(ClientRuleMetadataKeys.CONDITION_MARKER_PREFIX, StringComparison.Ordinal)) {
             return false;
         }
 
-        var json = marker[ClientRuleMetadataKeys.ConditionMarkerPrefix.Length..];
+        var json = marker[ClientRuleMetadataKeys.CONDITION_MARKER_PREFIX.Length..];
 
         try {
             using var document = JsonDocument.Parse(json);
             var root = document.RootElement;
 
             if(root.ValueKind is not JsonValueKind.Object ||
-               !TryGetRequiredString(root, ClientRuleMetadataKeys.ConditionPayloadMember, out var member) ||
-               !TryGetRequiredString(root, ClientRuleMetadataKeys.ConditionPayloadOperator, out var @operator) ||
-               !root.TryGetProperty(ClientRuleMetadataKeys.ConditionPayloadValue, out var valueElement) ||
-               !TryGetRequiredString(root, ClientRuleMetadataKeys.ConditionPayloadValueType, out var valueType)) {
+               !TryGetRequiredString(root, ClientRuleMetadataKeys.CONDITION_PAYLOAD_MEMBER, out var member) ||
+               !TryGetRequiredString(root, ClientRuleMetadataKeys.CONDITION_PAYLOAD_OPERATOR, out var @operator) ||
+               !root.TryGetProperty(ClientRuleMetadataKeys.CONDITION_PAYLOAD_VALUE, out var valueElement) ||
+               !TryGetRequiredString(root, ClientRuleMetadataKeys.CONDITION_PAYLOAD_VALUE_TYPE, out var valueType)) {
                 return false;
             }
 
@@ -51,20 +48,20 @@ internal static class ClientConditionMarker {
 
             var valueJson = valueElement.GetRawText();
 
-            var negated = root.TryGetProperty(ClientRuleMetadataKeys.ConditionPayloadNegated, out var negateElement) &&
+            var negated = root.TryGetProperty(ClientRuleMetadataKeys.CONDITION_PAYLOAD_NEGATED, out var negateElement) &&
                           negateElement.ValueKind is JsonValueKind.True;
 
-            if(root.TryGetProperty(ClientRuleMetadataKeys.ConditionPayloadCustomState, out var stateElement) &&
+            if(root.TryGetProperty(ClientRuleMetadataKeys.CONDITION_PAYLOAD_CUSTOM_STATE, out var stateElement) &&
                stateElement.ValueKind is JsonValueKind.String) {
                 originalCustomState = stateElement.GetString();
             }
 
             parameters = new Dictionary<string, object?>(StringComparer.Ordinal) {
-                [ClientRuleMetadataKeys.ConditionMember] = member,
-                [ClientRuleMetadataKeys.ConditionOperator] = @operator,
-                [ClientRuleMetadataKeys.ConditionValueJson] = valueJson,
-                [ClientRuleMetadataKeys.ConditionValueType] = valueType,
-                [ClientRuleMetadataKeys.ConditionNegated] = negated
+                [ClientRuleMetadataKeys.CONDITION_MEMBER] = member,
+                [ClientRuleMetadataKeys.CONDITION_OPERATOR] = @operator,
+                [ClientRuleMetadataKeys.CONDITION_VALUE_JSON] = valueJson,
+                [ClientRuleMetadataKeys.CONDITION_VALUE_TYPE] = valueType,
+                [ClientRuleMetadataKeys.CONDITION_NEGATED] = negated
             };
 
             return true;

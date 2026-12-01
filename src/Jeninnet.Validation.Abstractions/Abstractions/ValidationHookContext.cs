@@ -10,36 +10,27 @@ namespace Jeninnet.Validation.Abstractions;
 /// Supplies lifecycle hooks with the root instance, the shared per-walk data bag, and the
 /// caller-provided service provider.
 /// </summary>
-public readonly struct ValidationHookContext {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="ValidationHookContext"/> struct.
-    /// </summary>
-    /// <param name="root">The root instance of the validation walk.</param>
-    /// <param name="rootData">The shared per-walk data bag, when available.</param>
-    /// <param name="serviceProvider">The caller-provided service provider, when available.</param>
-    public ValidationHookContext(
-        object? root,
-        IValidationRootData? rootData,
-        IServiceProvider? serviceProvider) {
-        Root = root;
-        RootData = rootData;
-        ServiceProvider = serviceProvider;
-    }
-
+/// <param name="root">The root instance of the validation walk.</param>
+/// <param name="rootData">The shared per-walk data bag, when available.</param>
+/// <param name="serviceProvider">The caller-provided service provider, when available.</param>
+public readonly struct ValidationHookContext(
+    object? root,
+    IValidationRootData? rootData,
+    IServiceProvider? serviceProvider) {
     /// <summary>
     /// Gets the root instance of the validation walk.
     /// </summary>
-    public object? Root { get; }
+    public object? Root { get; } = root;
 
     /// <summary>
     /// Gets the shared per-walk data bag, when available.
     /// </summary>
-    public IValidationRootData? RootData { get; }
+    public IValidationRootData? RootData { get; } = rootData;
 
     /// <summary>
     /// Gets the caller-provided service provider, when available.
     /// </summary>
-    public IServiceProvider? ServiceProvider { get; }
+    public IServiceProvider? ServiceProvider { get; } = serviceProvider;
 
     /// <summary>
     /// Resolves a service from the caller-provided provider without an ambient fallback.
