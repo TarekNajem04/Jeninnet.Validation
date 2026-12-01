@@ -67,9 +67,9 @@ added without another explicit re-cut.
 | Build | **Verified:** 0 warnings / 0 errors on a clean Release build |
 | Tests | **Verified:** 1,200/1,200 across 18 test assemblies on `net10.0` and `net11.0` |
 | Format/docs | **Verified:** `dotnet format`, doc links, README claims, Arabic text, source headers, docfx metadata/build, and API reference |
-| AOT/trimming | **Verified:** 10 AOT-compatible packages; 25-package matrix; NativeAOT smoke covers core, JSON Schema, client rules, and the Microsoft OpenAPI applier; CI verifies `linux-x64` |
-| Packages | **Verified:** 25 packable packages; contents, central-version alignment, dual-TFM consumer smoke, and local-feed dry run |
-| Public API | **Verified:** 25 package baselines, including the per-TFM net11 DataAnnotations override |
+| AOT/trimming | **Verified:** 11 AOT-compatible packages; 26-package matrix; NativeAOT smoke covers core, JSON Schema, client rules, and the Microsoft OpenAPI applier; CI verifies `linux-x64` |
+| Packages | **Verified:** 26 packable packages; contents, central-version alignment, dual-TFM consumer smoke, and local-feed dry run |
+| Public API | **Verified:** 26 package baselines, including the per-TFM net11 DataAnnotations override |
 | Release gates | **Verified locally:** 31 gates — 29 passed, 2 reported-only; report under `artifacts/release/local/1.0.0-preview.3/` |
 | API freeze | **Verified:** diff against `v1.0.0-preview.2`; 1 approved additive API, 0 removals, 0 signature changes |
 | Coverage | **Local SonarQube:** 81.6% coverage, 0.0% duplicated lines, 0 open issues; CI SonarCloud/ReportGenerator remains a pre-publication check |

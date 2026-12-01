@@ -97,10 +97,13 @@ The complete reference book is published at
 | Client (`client/`) | Dependency-free JavaScript/TypeScript client evaluator |
 | Documentation (`docs/`) | The reference book, DocFX site, and release evidence |
 
-The repository builds **25 packable projects** (25 packages). See the
-[package map](docs/en/appendix/02-package-map.md) for the complete list and when to use each package. Generated folders such as `bin/`, `obj/`,
-`artifacts/`, `out/`, `BenchmarkDotNet.Artifacts/`, and `TestResults/` are ignored; see
-[`scripts/clean/README.md`](scripts/clean/README.md) before deleting them.
+The repository builds **26 packable projects** (26 packages), including the opt-in
+`Jeninnet.Validation.Quickstart` meta-package. See the
+[package map](docs/en/appendix/02-package-map.md) for the complete list and when to use each package.
+For the one-reference ASP.NET Core start, see
+[One-reference quickstart](docs/en/01-getting-started/05-quickstart-package.md). Generated folders
+such as `bin/`, `obj/`, `artifacts/`, `out/`, `BenchmarkDotNet.Artifacts/`, and `TestResults/` are
+ignored; see [`scripts/clean/README.md`](scripts/clean/README.md) before deleting them.
 
 ## Quick start
 
@@ -188,7 +191,8 @@ details.
 |---|---|
 | [Documentation book](docs/en/README.md) | Full table of contents and reading paths |
 | [Introduction](docs/en/01-getting-started/01-introduction.md) | Problem space, authoring models, and design goals |
-| [Package map](docs/en/appendix/02-package-map.md) | All 25 packages and when to add each one |
+| [Package map](docs/en/appendix/02-package-map.md) | All packages and when to add each one |
+| [One-reference quickstart](docs/en/01-getting-started/05-quickstart-package.md) | Opt-in ASP.NET Core start with one package reference |
 | [Core API](docs/en/03-reference/01-core-api.md) | `IValidator<T>`, options, results, and context |
 | [Rules](docs/en/03-reference/02-rule-reference.md) | Built-in rules, attributes, and fluent methods |
 | [Diagnostics](docs/en/03-reference/03-diagnostics.md) | `VAL` diagnostics and code fixes |

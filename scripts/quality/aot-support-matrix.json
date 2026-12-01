@@ -170,6 +170,13 @@
       "fallback": "Use the JSON Schema writer or the Microsoft OpenAPI applier with source-generated metadata."
     },
     {
+      "package": "Jeninnet.Validation.Quickstart",
+      "targetFrameworks": "net10.0",
+      "position": "aot-compatible",
+      "reason": "The meta-package marker adds no reflection; runtime AOT/trim posture follows the focused packages it references.",
+      "fallback": "Reference only the focused packages needed by an AOT/trim-sensitive application."
+    },
+    {
       "package": "Jeninnet.Validation.Rules.Domain",
       "targetFrameworks": "net10.0",
       "position": "aot-compatible",

@@ -866,7 +866,7 @@ try {
         $gate.LogPath = Join-Path $logsDirectory '17-consumer-smoke.log'
         [void]$gates.Add($gate)
 
-        $gate = New-Gate -Name 'consumer-matrix' -Category 'Packages' -Command 'check-consumer-matrix.ps1' -Evidence 'All 25 packages select the expected assets and build the host scenarios from a clean local feed.' -DependsOn @('package-pack') -Skip:$SkipConsumer -Action {
+        $gate = New-Gate -Name 'consumer-matrix' -Category 'Packages' -Command 'check-consumer-matrix.ps1' -Evidence 'All 26 packages select the expected assets and build the host scenarios from a clean local feed.' -DependsOn @('package-pack') -Skip:$SkipConsumer -Action {
             Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/package/check-consumer-matrix.ps1') -Arguments @(
                 '-PackagesPath', $packagesDirectory,
                 '-Version', $productVersion,

@@ -150,6 +150,7 @@
     <Project Path="src/Jeninnet.Validation.OpenApi/Jeninnet.Validation.OpenApi.csproj" />
     <Project Path="src/Jeninnet.Validation.OpenApi.NSwag/Jeninnet.Validation.OpenApi.NSwag.csproj" />
     <Project Path="src/Jeninnet.Validation.OpenApi.Swashbuckle/Jeninnet.Validation.OpenApi.Swashbuckle.csproj" />
+    <Project Path="src/Jeninnet.Validation.Quickstart/Jeninnet.Validation.Quickstart.csproj" />
     <Project Path="src/Jeninnet.Validation.Rules.Domain/Jeninnet.Validation.Rules.Domain.csproj" />
     <Project Path="src/Jeninnet.Validation.Localization/Jeninnet.Validation.Localization.csproj" />
     <Project Path="src/Jeninnet.Validation.Localization.AspNetCore/Jeninnet.Validation.Localization.AspNetCore.csproj" />

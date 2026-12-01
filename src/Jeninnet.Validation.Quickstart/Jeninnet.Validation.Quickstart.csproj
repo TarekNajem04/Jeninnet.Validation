@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <IsPackable>true</IsPackable>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <AssemblyName>Jeninnet.Validation.Quickstart</AssemblyName>
+        <RootNamespace>Jeninnet.Validation.Quickstart</RootNamespace>
+        <Description>Opt-in one-reference quickstart meta-package for the documented ASP.NET Core validation scenario.</Description>
+        <IsAotCompatible>true</IsAotCompatible>
+        <PackageTags>validation;quickstart;aspnetcore;openapi;json-schema;localization;net10</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Jeninnet.Validation\Jeninnet.Validation.csproj" />
+        <ProjectReference Include="..\Jeninnet.Validation.AspNetCore\Jeninnet.Validation.AspNetCore.csproj" />
+        <ProjectReference Include="..\Jeninnet.Validation.ClientRules\Jeninnet.Validation.ClientRules.csproj" />
+        <ProjectReference Include="..\Jeninnet.Validation.JsonSchema\Jeninnet.Validation.JsonSchema.csproj" />
+        <ProjectReference Include="..\Jeninnet.Validation.Localization\Jeninnet.Validation.Localization.csproj" />
+        <ProjectReference Include="..\Jeninnet.Validation.Localization.AspNetCore\Jeninnet.Validation.Localization.AspNetCore.csproj" />
+        <ProjectReference Include="..\Jeninnet.Validation.OpenApi\Jeninnet.Validation.OpenApi.csproj" />
+    </ItemGroup>
+
+</Project>

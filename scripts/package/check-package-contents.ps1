@@ -7,7 +7,7 @@
 
 param(
     [string]$PackagesPath = "artifacts/packages",
-    [int]$ExpectedCount = 25
+    [int]$ExpectedCount = 26
 )
 
 $ErrorActionPreference = "Stop"

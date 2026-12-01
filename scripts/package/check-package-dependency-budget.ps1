@@ -338,8 +338,8 @@ try {
     }
 
     if ($Update) {
-        if ($actual.Count -ne 25 -and [string]::IsNullOrWhiteSpace($PackageFilter)) {
-            throw "Expected 25 packages, found $($actual.Count)."
+        if ($actual.Count -ne 26 -and [string]::IsNullOrWhiteSpace($PackageFilter)) {
+            throw "Expected 26 packages, found $($actual.Count)."
         }
 
         $baseline = [ordered]@{
@@ -365,8 +365,8 @@ try {
         [void]$errors.Add("Unsupported baseline schemaVersion: $($expected.schemaVersion)")
     }
 
-    if ([string]::IsNullOrWhiteSpace($PackageFilter) -and $expected.packageCount -ne 25) {
-        [void]$errors.Add("Baseline packageCount must be 25, found $($expected.packageCount).")
+    if ([string]::IsNullOrWhiteSpace($PackageFilter) -and $expected.packageCount -ne 26) {
+        [void]$errors.Add("Baseline packageCount must be 26, found $($expected.packageCount).")
     }
 
     foreach ($packageName in @($actual.Keys | Sort-Object)) {

@@ -2,6 +2,7 @@
 
 | Package | Add it when |
 |---|---|
+| `Jeninnet.Validation.Quickstart` | You want the documented ASP.NET Core quickstart with one reference; switch to focused packages for a smaller/AOT-sensitive surface. |
 | `Jeninnet.Validation` | You need the engine and fluent API. |
 | `Jeninnet.Validation.Abstractions` | A library only needs contracts and value types. |
 | `Jeninnet.Validation.Analyzers` | You use attribute authoring. |

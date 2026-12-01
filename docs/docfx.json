@@ -20,6 +20,7 @@
                         "Jeninnet.Validation.OpenApi.NSwag/Jeninnet.Validation.OpenApi.NSwag.csproj",
                         "Jeninnet.Validation.OpenApi.Swashbuckle/Jeninnet.Validation.OpenApi.Swashbuckle.csproj",
                         "Jeninnet.Validation.ClientRules/Jeninnet.Validation.ClientRules.csproj",
+                        "Jeninnet.Validation.Quickstart/Jeninnet.Validation.Quickstart.csproj",
                         "Jeninnet.Validation.Rules.Domain/Jeninnet.Validation.Rules.Domain.csproj",
                         "Jeninnet.Validation.Diagnostics/Jeninnet.Validation.Diagnostics.csproj",
                         "Jeninnet.Validation.MediatR/Jeninnet.Validation.MediatR.csproj",
