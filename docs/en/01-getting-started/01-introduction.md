@@ -59,7 +59,7 @@ identical regardless of how a rule was declared.
 
 ## Project status
 
-The current preview is `1.0.0-preview.3`, implemented on the release branch; it is not yet
+The current preview is `1.0.0-preview.4`, implemented on the release branch; it is not yet
 published. The latest published preview is `1.0.0-preview.2`. The public surface can still
 change before `1.0.0`.
 

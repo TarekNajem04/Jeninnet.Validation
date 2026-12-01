@@ -19,7 +19,7 @@ Install the template from a repository checkout and create a pack:
 ```bash
 dotnet new install ./templates/jeninnet-rulepack
 dotnet new jeninnet-rulepack -n MyCompany.Validation -o src/MyCompany.Validation \
-  --productVersion 1.0.0-preview.3 \
+  --productVersion 1.0.0-preview.4 \
   --repositoryUrl https://github.com/your-org/your-repository
 ```
 

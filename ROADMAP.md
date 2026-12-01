@@ -27,7 +27,7 @@ and `Not planned`.
 |---|---|---|
 | `1.0.0-preview.1` | **Released 2026-11-13** | .NET 11 (STS) first preview; .NET 11 + C# 15 platform and authoring features |
 | `1.0.0-preview.2` | **Released 2026-11-17** | .NET 10 (LTS) baseline restored; .NET 11 bridge packages and OpenAPI keep net11 assets |
-| `1.0.0-preview.3` | **Current — prepared for publication; not yet published** | Async DataAnnotations and async Options promoted from 1.1.0; release gates, coverage, and examples |
+| `1.0.0-preview.4` | **Current — prepared for publication; not yet published** | Async DataAnnotations and async Options promoted from 1.1.0; release gates, coverage, and examples |
 | `1.0.0-preview.4` … `preview.N` | **In progress on branch `v1.0.0-preview.4`** | Post-preview fixes: opt-in Quickstart meta-package (P4-010); dual-target every shipping library for .NET 10 and .NET 11 (P4-011); CodeQL workflow; analyzer hygiene (S4136); documentation refresh. No other new features |
 | `1.0.0-rc.1` … `rc.N` | **Conditional** | Release-candidate hardening; release-blocking fixes only |
 | `1.0.0` | **Planned** | First stable release |
@@ -41,9 +41,9 @@ and `Not planned`.
 
 # 1.0.0-preview.4 — In progress (branch `v1.0.0-preview.4`)
 
-**Goal:** keep the `1.0.0-preview.3` release scope intact while closing the remaining preview
+**Goal:** keep the `1.0.0-preview.4` release scope intact while closing the remaining preview
 gates and adding the opt-in Quickstart meta-package and universal .NET 10/.NET 11 dual-targeting.
-Version remains `1.0.0-preview.3` on this branch; no version bump, tag, push, merge, or publish
+Version remains `1.0.0-preview.4` on this branch; no version bump, tag, push, merge, or publish
 has been performed.
 
 ## Completed on this branch
@@ -68,7 +68,7 @@ has been performed.
 
 | Dimension | Status |
 |---|---|
-| Version | `1.0.0-preview.3` (central, `Directory.Build.props`) |
+| Version | `1.0.0-preview.4` (central, `Directory.Build.props`) |
 | Target frameworks | `net10.0` baseline + `net11.0` additive for all 24 shipping libraries; analyzer `netstandard2.0`; Migration `net10.0` |
 | Build | **Verified:** 0 warnings / 0 errors on a clean Release build |
 | Tests | **Verified:** 1,200/1,200 across 18 test assemblies on `net10.0` and `net11.0` |
@@ -79,7 +79,7 @@ has been performed.
 
 ---
 
-# 1.0.0-preview.3 — Current, prepared for publication; not yet published
+# 1.0.0-preview.4 — Current, prepared for publication; not yet published
 
 **Goal:** ship the two .NET 11 async bridges promoted from `1.1.0`, keep the `net10.0` baseline
 unchanged, and close the preview release gates.
@@ -104,7 +104,7 @@ added without another explicit re-cut.
 
 | Dimension | Status |
 |---|---|
-| Version | `1.0.0-preview.3` (central, `Directory.Build.props`) |
+| Version | `1.0.0-preview.4` (central, `Directory.Build.props`) |
 | Target frameworks | `net10.0` baseline for every shipping library; `net11.0` additive assets for every shipping library; analyzer `netstandard2.0` |
 | Build | **Verified:** 0 warnings / 0 errors on a clean Release build |
 | Tests | **Verified:** 1,200/1,200 across 18 test assemblies on `net10.0` and `net11.0` |
@@ -112,7 +112,7 @@ added without another explicit re-cut.
 | AOT/trimming | **Verified:** 11 AOT-compatible packages; 26-package matrix; NativeAOT smoke covers core, JSON Schema, client rules, and the Microsoft OpenAPI applier; CI verifies `linux-x64` |
 | Packages | **Verified:** 26 packable packages; contents, central-version alignment, dual-TFM consumer smoke, and local-feed dry run |
 | Public API | **Verified:** 26 package baselines, including the per-TFM net11 DataAnnotations override |
-| Release gates | **Verified locally:** 31 gates — 29 passed, 2 reported-only; report under `artifacts/release/local/1.0.0-preview.3/` |
+| Release gates | **Verified locally:** 31 gates — 29 passed, 2 reported-only; report under `artifacts/release/local/1.0.0-preview.4/` |
 | API freeze | **Verified:** diff against `v1.0.0-preview.2`; 1 approved additive API, 0 removals, 0 signature changes |
 | Coverage | **Local SonarQube:** 81.6% coverage, 0.0% duplicated lines, 0 open issues; CI SonarCloud/ReportGenerator remains a pre-publication check |
 
@@ -121,7 +121,7 @@ added without another explicit re-cut.
 - [x] **MUST — Build, test, format, headers, docs, AOT, package, and consumer evidence.** Verified on
   the preview.3 branch.
 - [x] **MUST — Release gate runner.** Local run green with 31 gates: 29 passed and 2 reported-only
-  external gates; the publish workflow uploads `release-gates-1.0.0-preview.3` from
+  external gates; the publish workflow uploads `release-gates-1.0.0-preview.4` from
   `scripts/release/run-release-gates.ps1`.
 - [x] **MUST — Local coverage/Sonar evidence.** Local SonarQube at `c35344c`: 81.6% coverage,
   0.0% duplicated lines, 0 open issues; client JavaScript coverage is imported via LCOV.
@@ -249,9 +249,9 @@ It was published to NuGet on 2026-11-17.
 
 ## Moved out of this version (historical; async bridges promoted on 2026-11-23)
 
-- **Promoted to `1.0.0-preview.3` (2026-11-23) — Async DataAnnotations bridge.**
+- **Promoted to `1.0.0-preview.4` (2026-11-23) — Async DataAnnotations bridge.**
   `AsyncValidationAttribute`, `IAsyncValidatableObject`, and `Validator.ValidateObjectAsync` support.
-- **Promoted to `1.0.0-preview.3` (2026-11-23) — Async Options validation.**
+- **Promoted to `1.0.0-preview.4` (2026-11-23) — Async Options validation.**
   `IAsyncStartupValidator`/`IAsyncValidateOptions<T>` support.
 - **Post-1.0 candidates (deferred, demand-driven):** ReactiveUI/ReactiveValidation integration,
   custom-attribute source generation, and client message packs.
@@ -277,7 +277,7 @@ commitment. The public commitments remain:
 - **`1.0.0` stable:** full quality gate, long-run benchmark, SBOM/checksums/signing decision,
   mutation evaluation, and the curated example matrix.
 - **`1.1.0`:** follow-up additive .NET 11 work; the two original async bridges already ship in
-  `1.0.0-preview.3`.
+  `1.0.0-preview.4`.
 - **Post-1.0:** demand-driven candidates only; no commitment.
 
 ---

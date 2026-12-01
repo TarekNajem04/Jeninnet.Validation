@@ -108,7 +108,7 @@ expose .NET 11-only APIs on those assets. C# 15 is the supported language versio
 
 **Which version should I reference?**
 
-The current preview is `1.0.0-preview.3`, implemented on the release branch; it is not yet
+The current preview is `1.0.0-preview.4`, implemented on the release branch; it is not yet
 published. The latest published preview is `1.0.0-preview.2`. The version is centralized in
 `Directory.Build.props`.
 

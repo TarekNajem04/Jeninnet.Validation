@@ -13,7 +13,7 @@
 
 **📖 Documentation:** [tareknajem04.github.io/Jeninnet.Validation](https://tareknajem04.github.io/Jeninnet.Validation/) — the complete reference book, guides, API reference, and samples.
 
-- **Status:** `1.0.0-preview.3` — prepared for publication on `release/1.0.0-preview.3`; not yet
+- **Status:** `1.0.0-preview.4` — prepared for publication on `release/1.0.0-preview.4`; not yet
   published. The latest published preview is `1.0.0-preview.2` on
   [NuGet](https://www.nuget.org/packages/Jeninnet.Validation/1.0.0-preview.2).
 - **Documentation:** [Jeninnet.Validation reference book](https://tareknajem04.github.io/Jeninnet.Validation/)
@@ -106,8 +106,8 @@ ignored; see [`scripts/clean/README.md`](scripts/clean/README.md) before deletin
 ## Quick start
 
 ```bash
-dotnet add package Jeninnet.Validation --version 1.0.0-preview.3
-dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.3
+dotnet add package Jeninnet.Validation --version 1.0.0-preview.4
+dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.4
 ```
 
 ```csharp
@@ -203,7 +203,7 @@ details.
 | [Roadmap](ROADMAP.md) | Release plan by version |
 | [Changelog](CHANGELOG.md) | Work grouped by release |
 
-Release notes: [.github/release-notes/v1.0.0-preview.3.md](.github/release-notes/v1.0.0-preview.3.md).
+Release notes: [.github/release-notes/v1.0.0-preview.4.md](.github/release-notes/v1.0.0-preview.4.md).
 
 ## Contributing
 

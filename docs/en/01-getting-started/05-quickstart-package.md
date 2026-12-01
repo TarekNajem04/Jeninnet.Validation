@@ -8,7 +8,7 @@ selection pass.
 ## Install
 
 ```bash
-dotnet add package Jeninnet.Validation.Quickstart --version 1.0.0-preview.3
+dotnet add package Jeninnet.Validation.Quickstart --version 1.0.0-preview.4
 ```
 
 The focused packages remain available and remain the right choice for library authors and

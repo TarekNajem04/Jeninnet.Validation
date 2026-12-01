@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "baselineRef": "v1.0.0-preview.2",
-  "targetVersion": "1.0.0-preview.3",
+  "baselineRef": "v1.0.0-preview.3",
+  "targetVersion": "1.0.0-preview.4",
   "approvals": [
     {
       "package": "Jeninnet.Validation.DataAnnotations",

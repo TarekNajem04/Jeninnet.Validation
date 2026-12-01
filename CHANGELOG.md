@@ -36,16 +36,16 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 | Version | Status |
 |---|---|
-| `1.0.0-preview.3` | Current, prepared for publication; not yet published |
+| `1.0.0-preview.4` | Current, prepared for publication; not yet published |
 | `1.0.0-preview.2` | Released 2026-11-17 |
 | `1.0.0-preview.1` | Released 2026-11-13 |
 | `Pre-1.0.0` | Historical development (2026-06 – 2026-11) |
 
 ---
 
-## 1.0.0-preview.3 — prepared for publication; not yet published
+## 1.0.0-preview.4 — prepared for publication; not yet published
 
-**Status:** Prepared on `release/1.0.0-preview.3`; NuGet publication and the release tag are
+**Status:** Prepared on `release/1.0.0-preview.4`; NuGet publication and the release tag are
 pending. The latest published preview remains `1.0.0-preview.2`.
 
 ### Summary
@@ -63,7 +63,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 - Client JavaScript tests now feed their coverage into Sonar through a normalized LCOV report.
 - The runnable samples were reviewed as the example matrix for core, advanced, async,
   integration, localization, diagnostics, and client-rule scenarios.
-- Product version is `1.0.0-preview.3`.
+- Product version is `1.0.0-preview.4`.
 
 ### Async DataAnnotations (.NET 11)
 

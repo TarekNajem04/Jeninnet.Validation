@@ -6,7 +6,7 @@ The `Jeninnet.Validation.Assertions` package provides stack-agnostic assertions;
 ## Install
 
 ```xml
-<PackageReference Include="Jeninnet.Validation.Assertions" Version="1.0.0-preview.3" />
+<PackageReference Include="Jeninnet.Validation.Assertions" Version="1.0.0-preview.4" />
 ```
 
 ## Assert a result
