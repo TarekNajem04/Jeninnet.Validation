@@ -106,8 +106,9 @@ Next: [Installation](02-installation.md), [Quick start](03-quick-start.md), or
 
 - 40 cultures are included; new translations are machine-assisted drafts pending native-speaker
   review.
-- The .NET 11 async DataAnnotations and async Options APIs are implemented on the `net11.0` assets.
-  The `net10.0` baseline remains synchronous for those adapters.
+- The .NET 11 async DataAnnotations API is implemented on the `net11.0` asset. Async Options
+  validation is available on both `net10.0` and `net11.0`; the net10 asset uses the 10.0.x options
+  surface.
 - Generated validators require the model to declare a namespace. Models in the global namespace are
   not supported.
 - Built-in rules are sealed to keep the hot path devirtualizable and the metadata truthful. Extend

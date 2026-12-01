@@ -5,8 +5,6 @@
 // Licensed under the MIT License.
 //
 
-#if NET11_0_OR_GREATER
-
 namespace Jeninnet.Validation.Extensions.Validation.Tests;
 
 internal sealed class MutableOptionsState {
@@ -196,5 +194,3 @@ public sealed class OptionsReloadBoundaryTests {
         return services.BuildServiceProvider();
     }
 }
-
-#endif

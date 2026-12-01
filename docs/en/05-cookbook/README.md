@@ -19,6 +19,7 @@ the deeper guide for the underlying concept.
 ## Conventions
 
 - Examples target .NET 10 (LTS) and the preview package `1.0.0-preview.3`; the .NET 11 bridge and
-  OpenAPI packages add `net11.0` assets, including the async DataAnnotations and Options paths.
+  OpenAPI packages add `net11.0` assets, including async DataAnnotations. Async Options validation
+  is available on both `net10.0` and `net11.0`.
 - Register validators as `IValidator<T>` (scoped or singleton).
 - Use the async path when the validator has async rules.

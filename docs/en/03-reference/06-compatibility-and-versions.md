@@ -26,9 +26,9 @@
 
 The repository ships 25 packable packages. See the [package map](../appendix/02-package-map.md).
 
-Async DataAnnotations (`Validator.ValidateObjectAsync`) and async Options (`IAsyncValidateOptions<T>`
-through `ValidateOnStart`) are `net11.0` capabilities. The `net10.0` assets of those packages remain
-synchronous.
+Async DataAnnotations (`Validator.ValidateObjectAsync`) is a `net11.0` capability. Async Options
+(`IAsyncValidateOptions<T>` through `ValidateOnStart`) is available on both `net10.0` and `net11.0`;
+the `net10.0` asset uses the 10.0.x options surface and does not reference an 11.x package.
 
 ## Target framework selection
 

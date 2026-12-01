@@ -193,7 +193,7 @@ public sealed class OptionsValidationTests {
         MSTestAssertions.That(() => validators.Should().HaveCount(2));
         MSTestAssertions.That(() => validators.OfType<IAsyncValidateOptions<OptionsSettings>>().Should().ContainSingle());
 #else
-        MSTestAssertions.That(() => validators.Should().HaveCount(1));
+        MSTestAssertions.That(() => validators.Should().ContainSingle());
 #endif
         MSTestAssertions.That(() => options.Name.Should().Be("worker"));
     }

@@ -5,6 +5,8 @@
 // Licensed under the MIT License.
 //
 
+#pragma warning disable SYSLIB0066 // net10.0 only exposes IStartupValidator; net11 uses IAsyncStartupValidator.
+
 namespace Jeninnet.Validation.Extensions.Validation.Tests;
 
 internal sealed class AsyncOptionsSettings {
@@ -42,9 +44,8 @@ public sealed class AsyncOptionsValidationTests {
                 .AddValidatedOptions();
 
         await using var provider = services.BuildServiceProvider();
-        var validator = provider.GetRequiredService<IAsyncStartupValidator>();
 
-        await validator.ValidateAsync(TestContext!.CancellationToken);
+        await ValidateStartupAsync(provider, TestContext!.CancellationToken);
     }
 
     [TestMethod]
@@ -56,8 +57,7 @@ public sealed class AsyncOptionsValidationTests {
                 .AddValidatedOptions();
 
         await using var provider = services.BuildServiceProvider();
-        var validator = provider.GetRequiredService<IAsyncStartupValidator>();
-        var act = async () => await validator.ValidateAsync(TestContext!.CancellationToken);
+        var act = async () => await ValidateStartupAsync(provider, TestContext!.CancellationToken);
 
         await MSTestAssertions.ThatAsync(async () => {
             var exception = await act.Should().ThrowAsync<OptionsValidationException>();
@@ -77,8 +77,7 @@ public sealed class AsyncOptionsValidationTests {
                 .AddValidatedOptions();
 
         await using var provider = services.BuildServiceProvider();
-        var validator = provider.GetRequiredService<IAsyncStartupValidator>();
-        var act = async () => await validator.ValidateAsync(TestContext!.CancellationToken);
+        var act = async () => await ValidateStartupAsync(provider, TestContext!.CancellationToken);
 
         await MSTestAssertions.ThatAsync(async () => {
             var exception = await act.Should().ThrowAsync<OptionsValidationException>();
@@ -96,8 +95,7 @@ public sealed class AsyncOptionsValidationTests {
                 .AddValidatedOptions();
 
         await using var provider = services.BuildServiceProvider();
-        var validator = provider.GetRequiredService<IAsyncStartupValidator>();
-        var act = async () => await validator.ValidateAsync(TestContext!.CancellationToken);
+        var act = async () => await ValidateStartupAsync(provider, TestContext!.CancellationToken);
 
         await MSTestAssertions.ThatAsync(async () => {
             var exception = await act.Should().ThrowAsync<OptionsValidationException>();
@@ -116,16 +114,15 @@ public sealed class AsyncOptionsValidationTests {
                 .AddValidatedOptions();
 
         await using var provider = services.BuildServiceProvider();
-        var validator = provider.GetRequiredService<IAsyncStartupValidator>();
         using var cancellation = new CancellationTokenSource();
         await cancellation.CancelAsync();
-        var act = async () => await validator.ValidateAsync(cancellation.Token);
+        var act = async () => await ValidateStartupAsync(provider, cancellation.Token);
 
         await MSTestAssertions.ThatAsync(async () => await act.Should().ThrowAsync<OperationCanceledException>());
     }
 
     [TestMethod]
-    public void SyncPath_OnAsyncOnlyValidator_ReturnsSkipOnNet11() {
+    public void SyncPath_OnAsyncOnlyValidator_ReturnsSkip() {
         var services = new ServiceCollection();
         services.AddScoped<IValidator<AsyncOptionsSettings>, AsyncOptionsSettingsValidator>();
         services.AddOptions<AsyncOptionsSettings>()
@@ -148,7 +145,24 @@ public sealed class AsyncOptionsValidationTests {
         using var provider = services.BuildServiceProvider();
         var validators = provider.GetServices<IValidateOptions<AsyncOptionsSettings>>().ToArray();
 
+#if NET11_0_OR_GREATER
         MSTestAssertions.That(() => validators.Should().HaveCount(2));
         MSTestAssertions.That(() => validators.OfType<IAsyncValidateOptions<AsyncOptionsSettings>>().Should().ContainSingle());
+#else
+        MSTestAssertions.That(() => validators.Should().ContainSingle());
+#endif
+    }
+
+    private static async Task ValidateStartupAsync(
+        IServiceProvider provider,
+        CancellationToken cancellationToken) {
+#if NET11_0_OR_GREATER
+        await provider.GetRequiredService<IAsyncStartupValidator>()
+                      .ValidateAsync(cancellationToken);
+#else
+        await Task.Run(
+            () => provider.GetRequiredService<IStartupValidator>().Validate(),
+            cancellationToken);
+#endif
     }
 }
