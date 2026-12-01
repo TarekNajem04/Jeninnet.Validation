@@ -155,29 +155,6 @@ public sealed class CompositeValidator<T>(
     public ValidationResult Validate(T instance, IEnumerable<string>? ruleSets) =>
         Validate(instance, ruleSets, ExplicitClassLevelCascadeMode, failFast: false, filter: default);
 
-    private ValidationResult ValidateWithOptions(
-        T instance,
-        ValidationCallOptions options,
-        RootContextData? rootData) {
-        AsyncValidationDeadline.ThrowIfSynchronous(options);
-
-        var result = Validate(
-            instance,
-            options.RuleSets,
-            options.CascadeMode ?? ExplicitClassLevelCascadeMode,
-            options.FailFast,
-            new ValidationFilter(
-                options.IncludeProperties,
-                options.ExcludeProperties,
-                options.ExcludeRuleSets,
-                options.ServiceProvider,
-                options.IncludeAllRuleSets,
-                options.Selector),
-            rootData);
-
-        return ThrowIfRequested(result, options);
-    }
-
     /// <inheritdoc />
     public ValidationResult Validate(T instance, ValidationContext<T> context) =>
         Validate(instance, context, ExplicitClassLevelCascadeMode);
@@ -302,6 +279,30 @@ public sealed class CompositeValidator<T>(
             diagnostics?.Dispose();
         }
     }
+
+    private ValidationResult ValidateWithOptions(
+        T instance,
+        ValidationCallOptions options,
+        RootContextData? rootData) {
+        AsyncValidationDeadline.ThrowIfSynchronous(options);
+
+        var result = Validate(
+            instance,
+            options.RuleSets,
+            options.CascadeMode ?? ExplicitClassLevelCascadeMode,
+            options.FailFast,
+            new ValidationFilter(
+                options.IncludeProperties,
+                options.ExcludeProperties,
+                options.ExcludeRuleSets,
+                options.ServiceProvider,
+                options.IncludeAllRuleSets,
+                options.Selector),
+            rootData);
+
+        return ThrowIfRequested(result, options);
+    }
+
 
     /// <inheritdoc cref="IAsyncValidator{T}.ValidateAsync(T, CancellationToken)"/>
     public ValueTask<ValidationResult> ValidateAsync(T instance, CancellationToken cancellationToken = default) =>
