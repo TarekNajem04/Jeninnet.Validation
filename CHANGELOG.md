@@ -4,6 +4,33 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 ---
 
+## Unreleased — 1.0.0-preview.4 (branch `v1.0.0-preview.4`)
+
+### Added
+- Opt-in meta-package `Jeninnet.Validation.Quickstart` (26th package) bundling core, ASP.NET Core,
+  localization, JSON Schema, OpenAPI, and client rules for the documented ASP.NET Core scenario;
+  analyzers stay explicit (P4-010, ADR-P4-010).
+- CodeQL security scanning workflow (`.github/workflows/codeql.yml`).
+- Public API approval mirrors for `net11.0` (97 entries) so the diff gate passes for universal
+  dual-targeting.
+
+### Changed
+- Every shipping library now dual-targets `net10.0;net11.0` (was 5); `Analyzers` stays
+  `netstandard2.0`, `Migration` stays `net10.0`. Quickstart gained a `net11.0` dependency group
+  (OpenAPI 11.0.0 / OpenApi 3.11.1), resolving the original NU1605 downgrade (P4-011, ADR-P4-011).
+- `CompositeValidator`: grouped all `Validate` overloads (S4136 fix).
+- Consumer-matrix and consumer-smoke scripts isolate the NuGet global-packages cache per run.
+- Documentation: README, book introduction, compatibility, package map, AOT matrix, operations docs,
+  ROADMAP, and this changelog updated for universal dual-targeting and Quickstart.
+
+### Restored (intentional)
+- `VAL0011`/`VAL0012` sample diagnostics in `UserDefinedAttributes.cs` and `ExternalOrder.cs`,
+  kept as analyzer-package test fixtures.
+
+### Verified
+- Build: 0 warnings / 0 errors; format: clean; tests: 1,200/1,200; release gates: 31 (29 passed,
+  2 reported-only); consumer matrix: 26 x 2 frameworks, 10 scenarios.
+
 
 ## Versions
 

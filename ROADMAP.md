@@ -28,12 +28,54 @@ and `Not planned`.
 | `1.0.0-preview.1` | **Released 2026-11-13** | .NET 11 (STS) first preview; .NET 11 + C# 15 platform and authoring features |
 | `1.0.0-preview.2` | **Released 2026-11-17** | .NET 10 (LTS) baseline restored; .NET 11 bridge packages and OpenAPI keep net11 assets |
 | `1.0.0-preview.3` | **Current — prepared for publication; not yet published** | Async DataAnnotations and async Options promoted from 1.1.0; release gates, coverage, and examples |
-| `1.0.0-preview.4` … `preview.N` | **Conditional** | Post-preview fixes plus the approved reflection-free registry, user-defined attribute generation, client-side condition/dependency evaluation, localized client message packs, migration codemod coverage expansion, a repo-local reusable rule-pack authoring template, lifecycle hook context with root data and service access, and index-aware collection member paths; no other new features |
+| `1.0.0-preview.4` … `preview.N` | **In progress on branch `v1.0.0-preview.4`** | Post-preview fixes: opt-in Quickstart meta-package (P4-010); dual-target every shipping library for .NET 10 and .NET 11 (P4-011); CodeQL workflow; analyzer hygiene (S4136); documentation refresh. No other new features |
 | `1.0.0-rc.1` … `rc.N` | **Conditional** | Release-candidate hardening; release-blocking fixes only |
 | `1.0.0` | **Planned** | First stable release |
 | `1.1.0-preview.1` … `1.1.0` | **Planned** | Follow-up .NET 11 feedback and additive API review (async bridges promoted to preview.3) |
 | Post-1.0 candidates | **Deferred / demand-driven** | Optional features that are not committed |
 | Explicit exclusions | **Not planned** | Out-of-scope capabilities |
+
+---
+
+---
+
+# 1.0.0-preview.4 — In progress (branch `v1.0.0-preview.4`)
+
+**Goal:** keep the `1.0.0-preview.3` release scope intact while closing the remaining preview
+gates and adding the opt-in Quickstart meta-package and universal .NET 10/.NET 11 dual-targeting.
+Version remains `1.0.0-preview.3` on this branch; no version bump, tag, push, merge, or publish
+has been performed.
+
+## Completed on this branch
+
+- [x] **P4-010 — Opt-in Quickstart meta-package.** `Jeninnet.Validation.Quickstart` (26th package)
+  bundles the core engine, ASP.NET Core integration, localization, JSON Schema, OpenAPI, and
+  client rules for the documented ASP.NET Core scenario; analyzers stay explicit. ADR-P4-010.
+- [x] **P4-011 — Dual-target every shipping library.** All 24 libraries now ship `net10.0` and
+  `net11.0` assets (was 5). Quickstart gained a proper `net11.0` dependency group, resolving the
+  original NU1605 downgrade. `Analyzers` stays `netstandard2.0`; `Migration` stays `net10.0`.
+  ADR-P4-011.
+- [x] **CodeQL workflow.** `.github/workflows/codeql.yml` (manual build mode, .NET 11 SDK +
+  .NET 10 runtime, triggers on `main`/PR/schedule).
+- [x] **Analyzer hygiene.** S4136 overload grouping fixed in `CompositeValidator`; intentional
+  `VAL0011`/`VAL0012` sample diagnostics restored for analyzer-package testing.
+- [x] **Documentation refresh.** README, book introduction, compatibility, package map, AOT matrix,
+  and operations docs updated to reflect universal dual-targeting and Quickstart.
+- [x] **Release gates.** Full gate run: 31 gates, 29 passed, 2 reported-only (coverage/sonar);
+  1,200/1,200 tests; 0 warnings/0 errors; `dotnet format` clean.
+
+## Version snapshot
+
+| Dimension | Status |
+|---|---|
+| Version | `1.0.0-preview.3` (central, `Directory.Build.props`) |
+| Target frameworks | `net10.0` baseline + `net11.0` additive for all 24 shipping libraries; analyzer `netstandard2.0`; Migration `net10.0` |
+| Build | **Verified:** 0 warnings / 0 errors on a clean Release build |
+| Tests | **Verified:** 1,200/1,200 across 18 test assemblies on `net10.0` and `net11.0` |
+| Packages | **Verified:** 26 packable packages; contents, budget, consumer smoke, and consumer matrix (26 x 2 frameworks, 10 scenarios) |
+| Public API | **Verified:** 26 package baselines; 207 approved additive changes (net10.0 + net11.0 mirrors) |
+| Release gates | **Verified locally:** 31 gates — 29 passed, 2 reported-only |
+
 
 ---
 
@@ -227,7 +269,9 @@ commitment. The public commitments remain:
   source generation), `P4-003` (client-side conditions and dependent rules), `P4-004`
   (localized client message packs), `P4-005` (migration codemod coverage expansion), `P4-006`
   (repo-local reusable rule-pack authoring template), `P4-007` (lifecycle hook context with root
-  data and service access), and `P4-008` (index-aware collection member paths); no other new
+  data and service access), `P4-008` (index-aware collection member paths), `P4-009`
+  (opt-in Quickstart meta-package), and `P4-010`/`P4-011` (dual-target every shipping library for
+  .NET 10 and .NET 11); plus CodeQL security scanning and documentation refresh; no other new
   features.
 - **`1.0.0-rc.1 … rc.N`:** API freeze and release-blocking fixes only.
 - **`1.0.0` stable:** full quality gate, long-run benchmark, SBOM/checksums/signing decision,
