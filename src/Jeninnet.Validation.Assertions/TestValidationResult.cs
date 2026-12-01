@@ -51,6 +51,16 @@ public sealed class TestValidationResult<T> {
         Result.ShouldHaveValidationErrors().ForMember(memberName);
 
     /// <summary>
+    /// Asserts that the member selected by the expression has at least one validation error and
+    /// narrows the assertions to it.
+    /// </summary>
+    /// <typeparam name="TProperty">The member type.</typeparam>
+    /// <param name="memberSelector">An expression selecting the member (e.g. <c>x =&gt; x.Name</c>).</param>
+    /// <returns>Member-scoped assertions for chaining.</returns>
+    public MemberAssertions ShouldHaveValidationErrorFor<TProperty>(Expression<Func<T, TProperty>> memberSelector) =>
+        Result.ShouldHaveValidationErrors().ForMember(MemberNameExtractor.GetMemberName(memberSelector));
+
+    /// <summary>
     /// Asserts that the member has no validation errors (other members may still have errors).
     /// </summary>
     /// <param name="memberName">The member name.</param>
@@ -69,5 +79,17 @@ public sealed class TestValidationResult<T> {
         }
 
         return this;
+    }
+
+    /// <summary>
+    /// Asserts that the member selected by the expression has no validation errors (other members
+    /// may still have errors).
+    /// </summary>
+    /// <typeparam name="TProperty">The member type.</typeparam>
+    /// <param name="memberSelector">An expression selecting the member (e.g. <c>x =&gt; x.Name</c>).</param>
+    /// <returns>The same test result for chaining.</returns>
+    public TestValidationResult<T> ShouldNotHaveValidationErrorFor<TProperty>(Expression<Func<T, TProperty>> memberSelector) {
+        var memberName = MemberNameExtractor.GetMemberName(memberSelector);
+        return ShouldNotHaveValidationErrorFor(memberName);
     }
 }

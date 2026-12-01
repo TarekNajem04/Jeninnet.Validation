@@ -95,6 +95,20 @@ public sealed class ValidationResultAssertions {
     }
 
     /// <summary>
+    /// Narrows the assertions to the errors of a specific collection element, using the
+    /// <c>Member[index]</c> path convention.
+    /// </summary>
+    /// <param name="collectionMember">The collection member name.</param>
+    /// <param name="index">The zero-based element index.</param>
+    /// <returns>A member-scoped assertions instance.</returns>
+    public MemberAssertions ForMemberIndex(string collectionMember, int index) {
+        ArgumentException.ThrowIfNullOrWhiteSpace(collectionMember);
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+
+        return ForMember($"{collectionMember}[{index}]");
+    }
+
+    /// <summary>
     /// Asserts that the result contains no validation errors.
     /// </summary>
     /// <returns>The same assertions instance for chaining.</returns>

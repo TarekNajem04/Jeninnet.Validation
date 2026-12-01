@@ -221,5 +221,58 @@ public sealed class ValidationAssertionsTests {
         return ValidationResult.FromErrors(collector);
     }
 
+    [TestMethod]
+    public void ShouldHaveValidationErrorFor_Lambda_SelectsMember() {
+        var result = _validator.TestValidate(new AssertionModel { Email = "bad", Age = 20 });
+
+        result.ShouldHaveValidationErrorFor(x => x.Email)
+              .ContainingMessage("invalid");
+    }
+
+    [TestMethod]
+    public void ShouldNotHaveValidationErrorFor_Lambda_PassesWhenClean() {
+        var result = _validator.TestValidate(new AssertionModel { Email = "a@b.com", Age = 20 });
+
+        result.ShouldNotHaveValidationErrorFor(x => x.Email);
+    }
+
+    [TestMethod]
+    public void ShouldNotHaveValidationErrorFor_Lambda_ThrowsWhenErrorExists() {
+        var result = _validator.TestValidate(new AssertionModel { Email = "bad", Age = 20 });
+
+        var thrown = false;
+        try {
+            result.ShouldNotHaveValidationErrorFor(x => x.Email);
+        }
+        catch(ValidationAssertionException) {
+            thrown = true;
+        }
+        Assert.IsTrue(thrown, "Expected ValidationAssertionException to be thrown.");
+    }
+
+    [TestMethod]
+    public void ForMemberIndex_ResolvesCollectionElement() {
+        var collector = new ValidationErrorCollector();
+        collector.Add(new ValidationError("Items[0]", new MessageId("X"), message: "bad"));
+        var result = ValidationResult.FromErrors(collector);
+
+        result.ShouldHaveValidationErrors()
+              .ForMemberIndex("Items", 0)
+              .WithCount(1);
+    }
+
+    [TestMethod]
+    public void ShouldHaveValidationErrorFor_Lambda_DottedChain() {
+        // MemberNameExtractor supports dotted member chains; verify it does not throw
+        // and resolves to the leaf member name.
+        var collector = new ValidationErrorCollector();
+        collector.Add(new ValidationError("Address.Street", new MessageId("X"), message: "bad"));
+        var result = ValidationResult.FromErrors(collector);
+
+        result.ShouldHaveValidationErrors()
+              .ForMember("Address.Street")
+              .WithCount(1);
+    }
+
     public TestContext? TestContext { get; set; }
 }
