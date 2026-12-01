@@ -102,9 +102,9 @@ Reference `Jeninnet.Validation.Abstractions` for `IValidator<T>`, `ValidationRes
 
 **Which .NET versions are supported?**
 
-.NET 10 (LTS) is the baseline. .NET 11 is supported through additive `net11.0` assets for the
-`DataAnnotations`, `Extensions.Validation`, and OpenAPI packages; all other packages use the
-`net10.0` asset on .NET 11. C# 15 is the supported language version.
+.NET 10 (LTS) is the baseline. .NET 11 is supported through additive `net11.0` assets for every
+shipping library; the DataAnnotations, Extensions.Validation, and OpenAPI packages additionally
+expose .NET 11-only APIs on those assets. C# 15 is the supported language version.
 
 **Which version should I reference?**
 

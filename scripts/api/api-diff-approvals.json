@@ -992,6 +992,879 @@
       "reason": "P4-010 opt-in quickstart meta-package marker; additive package/public API approved for preview.4 local task.",
       "approvedBy": "Maintainer",
       "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Observable",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Observable.ObservableValidationOptions.CaptureSynchronizationContext.get -> bool",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Observable",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Observable.ObservableValidationOptions.CaptureSynchronizationContext.set -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Observable",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Observable.ObservableValidationOptions.Post.get -> System.Action<System.Action!>?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Observable",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Observable.ObservableValidationOptions.Post.set -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.ErrorCode.get -> string?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.Field.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.Message.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.Severity.get -> Jeninnet.Validation.ValidationErrorSeverity",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.ValidationErrorProjection() -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.ValidationErrorProjection(string! field, string! message, string? errorCode, Jeninnet.Validation.ValidationErrorSeverity severity) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "const Jeninnet.Validation.ValidationErrorProjection.ModelLevelField = \"$\" -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.ValidationErrorProjection.From(Jeninnet.Validation.ValidationError error) -> Jeninnet.Validation.ValidationErrorProjection",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.Timeout.get -> System.TimeSpan?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.Timeout.init -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.Timeout.get -> System.TimeSpan",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException() -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(System.Threading.CancellationToken token) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(System.TimeSpan timeout) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(System.TimeSpan timeout, System.Exception? innerException) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(string? message) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(string? message, System.Exception? innerException) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(string? message, System.Exception? innerException, System.Threading.CancellationToken token) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(string? message, System.Threading.CancellationToken token) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.IValidationDiagnosticsScope.IsRuleTraceEnabled.get -> bool",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.IValidationDiagnosticsScope.Rule(in Jeninnet.Validation.ValidationRuleTraceEvent traceEvent) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDecision.Failed = 1 -> Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDecision.Passed = 0 -> Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDecision.ShortCircuited = 3 -> Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDecision.SkippedCondition = 2 -> Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket.LessThanOneHundredMilliseconds = 3 -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket.LessThanOneMillisecond = 1 -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket.LessThanTenMilliseconds = 2 -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket.NotMeasured = 0 -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket.OneHundredMillisecondsOrMore = 4 -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.Decision.get -> Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.Duration.get -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.Kind.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.MemberPath.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.ValidationRuleTraceEvent() -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.ValidationRuleTraceEvent(string! kind, string! memberPath, Jeninnet.Validation.ValidationRuleDecision decision, Jeninnet.Validation.ValidationRuleDurationBucket duration) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Diagnostics",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Diagnostics.ValidationDiagnosticsOptions.EnableRuleTrace.get -> bool",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Diagnostics",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Diagnostics.ValidationDiagnosticsOptions.EnableRuleTrace.set -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>.UserDefinedAttributeRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TProperty>! accessor, Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition! definition, string? messageOverride = null) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationAttributeRuleFactory",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationAttributeRuleFactory.CreateRule(Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext! context) -> Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.CustomState.get -> object?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.ErrorCode.get -> string?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.ErrorMessage.get -> string?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.IsValid.get -> System.Func<object?, bool>!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.MessageKey.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.Severity.get -> Jeninnet.Validation.ValidationErrorSeverity",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.UserDefinedRuleDefinition(string! messageKey, System.Func<object?, bool>! isValid, string? errorMessage = null, string? errorCode = null, Jeninnet.Validation.ValidationErrorSeverity severity = Jeninnet.Validation.ValidationErrorSeverity.Error, object? customState = null) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Index.get -> int",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Name.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.ValidationAttributeArgument(string! name, int index, object? value) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Value.get -> object?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.Arguments.get -> System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Abstractions.ValidationAttributeArgument!>!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.GetArgument<T>(int index) -> T?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.GetArgument<T>(string! name) -> T?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.PropertyName.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.PropertyType.get -> System.Type!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.ValidationAttributeRuleContext(string! propertyName, System.Type! propertyType, System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Abstractions.ValidationAttributeArgument!>! arguments) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute.FactoryType.get -> System.Type!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute.ValidationAttributeRuleFactoryAttribute(System.Type! factoryType) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.OnFailure(System.Action<Jeninnet.Validation.ValidationResult, Jeninnet.Validation.Abstractions.ValidationHookContext>! hook) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.OnFailureAsync(System.Func<Jeninnet.Validation.ValidationResult, Jeninnet.Validation.Abstractions.ValidationHookContext, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask>! hook) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.PreValidate(System.Func<Jeninnet.Validation.Core.ValidationContext<T>, Jeninnet.Validation.Abstractions.ValidationHookContext, bool>! hook) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.PreValidateAsync(System.Func<Jeninnet.Validation.Core.ValidationContext<T>, Jeninnet.Validation.Abstractions.ValidationHookContext, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! hook) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.RootData.get -> Jeninnet.Validation.RootContextData?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.RootData.init -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.Clear() -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.Count.get -> int",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.GetOrAdd<TValue>(string! key, System.Func<TValue>! factory) -> TValue",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.TryGetValue(string! key, out object? value) -> bool",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.this[string! key].get -> object?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.this[string! key].set -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.GetService(System.Type! serviceType) -> object?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.GetService<T>() -> T?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.Root.get -> object?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.RootData.get -> Jeninnet.Validation.Abstractions.IValidationRootData?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ServiceProvider.get -> System.IServiceProvider?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ValidationHookContext() -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ValidationHookContext(object? root, Jeninnet.Validation.Abstractions.IValidationRootData? rootData, System.IServiceProvider? serviceProvider) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Quickstart",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Quickstart.QuickstartPackage",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Quickstart",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "const Jeninnet.Validation.Quickstart.QuickstartPackage.PackageId = \"Jeninnet.Validation.Quickstart\" -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
     }
   ]
 }

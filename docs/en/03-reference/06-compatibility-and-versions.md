@@ -4,9 +4,9 @@
 
 - **.NET 10.0 (LTS)** is the baseline. Every shipping library targets `net10.0`; the analyzer
   targets `netstandard2.0`.
-- **.NET 11.0 (STS)** is additive. `Jeninnet.Validation.DataAnnotations`,
-  `Jeninnet.Validation.Extensions.Validation`, and the three OpenAPI adapters also ship `net11.0`
-  assets for .NET 11-only APIs.
+- **.NET 11.0 (STS)** is additive. Every shipping library also ships `net11.0` assets; the
+  DataAnnotations, Extensions.Validation, and OpenAPI packages additionally expose .NET 11-only
+  APIs on those assets.
 - C# 15, built with the .NET 11 SDK.
 - The current preview is `1.0.0-preview.3`, implemented on the release branch; it is not yet
   published. The latest published preview is `1.0.0-preview.2`.

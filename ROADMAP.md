@@ -63,7 +63,7 @@ added without another explicit re-cut.
 | Dimension | Status |
 |---|---|
 | Version | `1.0.0-preview.3` (central, `Directory.Build.props`) |
-| Target frameworks | `net10.0` baseline; `net11.0` additive for `DataAnnotations`, `Extensions.Validation`, and the three OpenAPI adapters |
+| Target frameworks | `net10.0` baseline for every shipping library; `net11.0` additive assets for every shipping library; analyzer `netstandard2.0` |
 | Build | **Verified:** 0 warnings / 0 errors on a clean Release build |
 | Tests | **Verified:** 1,200/1,200 across 18 test assemblies on `net10.0` and `net11.0` |
 | Format/docs | **Verified:** `dotnet format`, doc links, README claims, Arabic text, source headers, docfx metadata/build, and API reference |
@@ -125,9 +125,9 @@ It was published to NuGet on 2026-11-17.
 
 - [x] **MUST — .NET 10 baseline.** Every shipping library targets `net10.0`; the analyzer stays on
   `netstandard2.0`.
-- [x] **MUST — .NET 11 assets.** `Jeninnet.Validation.DataAnnotations`,
-  `Jeninnet.Validation.Extensions.Validation`, and the three OpenAPI adapters ship both
-  `lib/net10.0` and `lib/net11.0`.
+- [x] **MUST — .NET 11 assets.** Every shipping library now ships both `lib/net10.0` and
+  `lib/net11.0`; the DataAnnotations, Extensions.Validation, and OpenAPI packages additionally
+  expose .NET 11-only APIs on their `net11.0` assets.
 - [x] **MUST — Per-target package versions.** OpenAPI uses Microsoft.AspNetCore.OpenApi 10.0.14 +
   Microsoft.OpenApi 2.x on net10, and 11.0.0 + 3.x on net11; Swashbuckle uses 10.3.1 / 11.0.1.
 - [x] **MUST — Per-target output paths.** `AppendTargetFrameworkToOutputPath=true` prevents net10

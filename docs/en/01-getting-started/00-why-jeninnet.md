@@ -21,8 +21,8 @@ metadata for execution, JSON Schema, OpenAPI, client rules, and host integration
 - **First-class integrations.** ASP.NET Core (minimal API and MVC), MediatR with result adapters,
   DataAnnotations, Blazor, GraphQL, gRPC, OpenAPI adapters, and desktop `INotifyDataErrorInfo`.
 
-This preview targets **.NET 10 (LTS)** as the baseline, adds **.NET 11** assets for the
-`DataAnnotations`, `Extensions.Validation`, and OpenAPI packages, and uses C# 15. The two .NET 11
+This preview targets **.NET 10 (LTS)** as the baseline and adds **.NET 11** assets for every
+shipping library, and uses C# 15. The two .NET 11
 asynchronous APIs — async DataAnnotations and async Options validation — are implemented on the
 `net11.0` assets.
 

@@ -3,14 +3,14 @@
   "packages": [
     {
       "package": "Jeninnet.Validation",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "aot-compatible",
       "reason": "Core engine, generated descriptors, and explicit registration are reflection-free on the validation path; NativeAOT smoke exercises it.",
       "fallback": "Use the generated registry or explicit validator registration."
     },
     {
       "package": "Jeninnet.Validation.Abstractions",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "aot-compatible",
       "reason": "Contracts and value types only; no runtime reflection or dynamic code.",
       "fallback": "None required."
@@ -24,28 +24,28 @@
     },
     {
       "package": "Jeninnet.Validation.AspNetCore",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "reflection-dependent",
       "reason": "The filters resolve IValidator<T> through MakeGenericType and the runtime model type.",
       "fallback": "Use explicit or generated validators; follow the ASP.NET Core host's AOT posture."
     },
     {
       "package": "Jeninnet.Validation.Assertions",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "aot-compatible",
       "reason": "Test assertions use explicit checks and are AOT-compatible, but are not runtime application code.",
       "fallback": "Test-only; do not ship in production applications."
     },
     {
       "package": "Jeninnet.Validation.Blazor",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "reflection-dependent",
       "reason": "FieldIdentifierResolver uses cached reflection to walk nested objects and IList collections.",
       "fallback": "Not an AOT target; use the server or an interactive host that supports reflection."
     },
     {
       "package": "Jeninnet.Validation.ClientRules",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "aot-compatible",
       "reason": "Descriptor-to-JSON projection is deterministic and reflection-free; parity tests cover the shared rule subset.",
       "fallback": "Use the generated client-rules catalog or the runtime writer."
@@ -59,7 +59,7 @@
     },
     {
       "package": "Jeninnet.Validation.Diagnostics",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "aot-compatible",
       "reason": "ActivitySource/Meter integration and explicit sinks use no runtime reflection.",
       "fallback": "None required."
@@ -73,63 +73,63 @@
     },
     {
       "package": "Jeninnet.Validation.GraphQL",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "reflection-dependent",
       "reason": "Middleware resolves IValidator<T> from the runtime model type and generic type construction.",
       "fallback": "Follow the HotChocolate host's AOT posture; use explicit validators where possible."
     },
     {
       "package": "Jeninnet.Validation.Grpc",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "trim-compatible-only",
       "reason": "The interceptor uses explicit request types and does not add reflection on the validation path; trim/AOT posture is inherited from the gRPC host.",
       "fallback": "Use an AOT-capable gRPC host; no independent NativeAOT claim."
     },
     {
       "package": "Jeninnet.Validation.JsonSchema",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "aot-compatible",
       "reason": "Consumes frozen descriptors and writes JsonNode schemas without reflection or expression compilation.",
       "fallback": "None required."
     },
     {
       "package": "Jeninnet.Validation.Localization",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "aot-compatible",
       "reason": "Message packs and catalog access use explicit data and no reflection.",
       "fallback": "None required."
     },
     {
       "package": "Jeninnet.Validation.Localization.AspNetCore",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "trim-compatible-only",
       "reason": "The IStringLocalizer bridge uses host services and adds no reflection; trim/AOT posture follows ASP.NET Core localization.",
       "fallback": "Follow the ASP.NET Core host's AOT posture; no independent NativeAOT claim."
     },
     {
       "package": "Jeninnet.Validation.MediatR",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "trim-compatible-only",
       "reason": "The pipeline behavior uses MediatR's generic pipeline and adds no reflection on the validation path; trim/AOT posture follows the host.",
       "fallback": "Follow the MediatR host's AOT posture; no independent NativeAOT claim."
     },
     {
       "package": "Jeninnet.Validation.MediatR.CSharpFunctionalExtensions",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "trim-compatible-only",
       "reason": "Result mapping is explicit and adds no reflection; trim/AOT posture follows the host.",
       "fallback": "Follow the host's AOT posture; no independent NativeAOT claim."
     },
     {
       "package": "Jeninnet.Validation.MediatR.ErrorOr",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "trim-compatible-only",
       "reason": "Result mapping is explicit and adds no reflection; trim/AOT posture follows the host.",
       "fallback": "Follow the host's AOT posture; no independent NativeAOT claim."
     },
     {
       "package": "Jeninnet.Validation.MediatR.FluentResults",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "trim-compatible-only",
       "reason": "Result mapping is explicit and adds no reflection; trim/AOT posture follows the host.",
       "fallback": "Follow the host's AOT posture; no independent NativeAOT claim."
@@ -143,7 +143,7 @@
     },
     {
       "package": "Jeninnet.Validation.Observable",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "reflection-dependent",
       "reason": "The INotifyDataErrorInfo adapter targets desktop/UI stacks and is not an AOT target.",
       "fallback": "Use a non-AOT desktop/UI host."
@@ -171,14 +171,14 @@
     },
     {
       "package": "Jeninnet.Validation.Quickstart",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "aot-compatible",
       "reason": "The meta-package marker adds no reflection; runtime AOT/trim posture follows the focused packages it references.",
       "fallback": "Reference only the focused packages needed by an AOT/trim-sensitive application."
     },
     {
       "package": "Jeninnet.Validation.Rules.Domain",
-      "targetFrameworks": "net10.0",
+      "targetFrameworks": "net10.0;net11.0",
       "position": "aot-compatible",
       "reason": "Domain rules use explicit checks and reference data; no runtime reflection or dynamic code.",
       "fallback": "None required."

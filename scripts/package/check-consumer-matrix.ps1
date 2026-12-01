@@ -70,6 +70,8 @@ $feed = Join-Path $root 'feed'
 $toolPath = Join-Path $root 'tool'
 New-Item -ItemType Directory -Force -Path $feed | Out-Null
 New-Item -ItemType Directory -Force -Path $toolPath | Out-Null
+$env:NUGET_PACKAGES = Join-Path $root 'nuget-packages'
+New-Item -ItemType Directory -Force -Path $env:NUGET_PACKAGES | Out-Null
 $packages | Copy-Item -Destination $feed
 
 $nugetConfig = @"
@@ -220,7 +222,7 @@ try {
         @{ Name = 'OpenApiNSwag'; Packages = @('Jeninnet.Validation', 'Jeninnet.Validation.OpenApi', 'Jeninnet.Validation.OpenApi.NSwag'); Framework = $false },
         @{ Name = 'JsonSchema'; Packages = @('Jeninnet.Validation', 'Jeninnet.Validation.JsonSchema'); Framework = $false },
         @{ Name = 'ClientRules'; Packages = @('Jeninnet.Validation', 'Jeninnet.Validation.ClientRules'); Framework = $false },
-        @{ Name = 'Quickstart'; Packages = @('Jeninnet.Validation.Quickstart'); Framework = $true; TargetFrameworks = @('net10.0') }
+        @{ Name = 'Quickstart'; Packages = @('Jeninnet.Validation.Quickstart'); Framework = $true }
     )
 
     foreach ($scenario in $scenarios) {

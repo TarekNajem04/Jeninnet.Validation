@@ -80,8 +80,8 @@ Jeninnet.Validation.Localization
 ## Target frameworks
 
 - `net10.0`: the core runtime and every integration package (LTS baseline).
-- `net11.0`: additive assets for `Jeninnet.Validation.DataAnnotations`,
-  `Jeninnet.Validation.Extensions.Validation`, and the three OpenAPI adapters.
+- `net11.0`: additive assets for every shipping library; the DataAnnotations, Extensions.Validation,
+  and OpenAPI packages additionally expose .NET 11-only APIs on those assets.
 - `netstandard2.0`: `Jeninnet.Validation.Analyzers`, so it can run in Roslyn hosts.
 
 ## Version

@@ -20,6 +20,8 @@ $root = Join-Path ([System.IO.Path]::GetTempPath()) ("jeninnet-consumer-" + [Gui
 
 New-Item -ItemType Directory -Path $root | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $root "feed") | Out-Null
+$env:NUGET_PACKAGES = Join-Path $root 'nuget-packages'
+New-Item -ItemType Directory -Force -Path $env:NUGET_PACKAGES | Out-Null
 
 try {
     Get-ChildItem -LiteralPath $resolvedPath -Filter *.nupkg | Copy-Item -Destination (Join-Path $root "feed")

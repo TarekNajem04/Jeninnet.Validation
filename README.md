@@ -19,9 +19,7 @@
 - **Documentation:** [Jeninnet.Validation reference book](https://tareknajem04.github.io/Jeninnet.Validation/)
   ([source](docs/en/README.md)) and the
   [Why Jeninnet?](docs/en/01-getting-started/00-why-jeninnet.md) decision page.
-- **Target frameworks:** `net10.0` (LTS) for every shipping library; `net11.0` is added for the
-  protocols that expose .NET 11-only APIs (`DataAnnotations`, `Extensions.Validation`, and the
-  OpenAPI adapters). The analyzer targets `netstandard2.0`.
+- **Target frameworks:** Every shipping library targets `net10.0` and `net11.0`; the analyzer targets `netstandard2.0`; the Migration tool targets `net10.0` (with roll-forward). The `net10.0` asset is the LTS baseline; the `net11.0` asset adds .NET 11-only API surface where it exists.
 - **Language:** C# 15 (`LangVersion=15.0`), built with the .NET 11 SDK; the `net10.0` assets are
   consumable from .NET 10 applications.
 - **Security:** report privately through [GitHub Security Advisories](.github/SECURITY.md); see

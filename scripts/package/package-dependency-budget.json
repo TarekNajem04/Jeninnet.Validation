@@ -6,8 +6,8 @@
       "id": "Jeninnet.Validation",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 190217,
-      "sizeBudgetBytes": 209920,
+      "sizeBytes": 362163,
+      "sizeBudgetBytes": 399360,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -38,6 +38,24 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.dll",
+            "lib/net11.0/Jeninnet.Validation.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -45,8 +63,8 @@
       "id": "Jeninnet.Validation.Abstractions",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 49969,
-      "sizeBudgetBytes": 58368,
+      "sizeBytes": 80620,
+      "sizeBudgetBytes": 89088,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -61,6 +79,13 @@
             "lib/net10.0/Jeninnet.Validation.Abstractions.xml"
           ],
           "dependencies": []
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.Abstractions.dll",
+            "lib/net11.0/Jeninnet.Validation.Abstractions.xml"
+          ],
+          "dependencies": []
         }
       }
     },
@@ -68,8 +93,8 @@
       "id": "Jeninnet.Validation.Analyzers",
       "kind": "analyzer",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 136798,
-      "sizeBudgetBytes": 150528,
+      "sizeBytes": 143855,
+      "sizeBudgetBytes": 158720,
       "developmentDependency": true,
       "metadata": {
         "readme": "README.md",
@@ -92,8 +117,8 @@
       "id": "Jeninnet.Validation.AspNetCore",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 52430,
-      "sizeBudgetBytes": 61440,
+      "sizeBytes": 78934,
+      "sizeBudgetBytes": 88064,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -124,6 +149,29 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.AspNetCore.dll",
+            "lib/net11.0/Jeninnet.Validation.AspNetCore.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Localization.Abstractions",
+              "version": "1.0.0",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -131,8 +179,8 @@
       "id": "Jeninnet.Validation.Assertions",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 33804,
-      "sizeBudgetBytes": 43008,
+      "sizeBytes": 42045,
+      "sizeBudgetBytes": 51200,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -168,6 +216,29 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.Assertions.dll",
+            "lib/net11.0/Jeninnet.Validation.Assertions.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -175,8 +246,8 @@
       "id": "Jeninnet.Validation.Blazor",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 43485,
-      "sizeBudgetBytes": 52224,
+      "sizeBytes": 60087,
+      "sizeBudgetBytes": 68608,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -202,6 +273,24 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.Blazor.dll",
+            "lib/net11.0/Jeninnet.Validation.Blazor.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation.ClientRules",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -209,8 +298,8 @@
       "id": "Jeninnet.Validation.ClientRules",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 34650,
-      "sizeBudgetBytes": 43008,
+      "sizeBytes": 46942,
+      "sizeBudgetBytes": 55296,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -231,6 +320,19 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.ClientRules.dll",
+            "lib/net11.0/Jeninnet.Validation.ClientRules.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -238,7 +340,7 @@
       "id": "Jeninnet.Validation.DataAnnotations",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 51114,
+      "sizeBytes": 51111,
       "sizeBudgetBytes": 59392,
       "developmentDependency": false,
       "metadata": {
@@ -305,8 +407,8 @@
       "id": "Jeninnet.Validation.Diagnostics",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 34295,
-      "sizeBudgetBytes": 43008,
+      "sizeBytes": 42320,
+      "sizeBudgetBytes": 51200,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -332,6 +434,19 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.Diagnostics.dll",
+            "lib/net11.0/Jeninnet.Validation.Diagnostics.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -339,8 +454,8 @@
       "id": "Jeninnet.Validation.Extensions.Validation",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 45488,
-      "sizeBudgetBytes": 54272,
+      "sizeBytes": 47980,
+      "sizeBudgetBytes": 56320,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -401,8 +516,8 @@
       "id": "Jeninnet.Validation.GraphQL",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 36649,
-      "sizeBudgetBytes": 45056,
+      "sizeBytes": 47743,
+      "sizeBudgetBytes": 56320,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -438,6 +553,34 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.GraphQL.dll",
+            "lib/net11.0/Jeninnet.Validation.GraphQL.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "HotChocolate.AspNetCore",
+              "version": "16.7.7",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "System.IO.Hashing",
+              "version": "11.0.0",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -445,8 +588,8 @@
       "id": "Jeninnet.Validation.Grpc",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 36029,
-      "sizeBudgetBytes": 45056,
+      "sizeBytes": 46179,
+      "sizeBudgetBytes": 55296,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -477,6 +620,29 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.Grpc.dll",
+            "lib/net11.0/Jeninnet.Validation.Grpc.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Google.Api.CommonProtos",
+              "version": "2.17.0",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Grpc.AspNetCore.Server",
+              "version": "2.85.0",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -484,8 +650,8 @@
       "id": "Jeninnet.Validation.JsonSchema",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 42067,
-      "sizeBudgetBytes": 51200,
+      "sizeBytes": 59842,
+      "sizeBudgetBytes": 68608,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -506,6 +672,19 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.JsonSchema.dll",
+            "lib/net11.0/Jeninnet.Validation.JsonSchema.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -513,8 +692,8 @@
       "id": "Jeninnet.Validation.Localization",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 74729,
-      "sizeBudgetBytes": 82944,
+      "sizeBytes": 121576,
+      "sizeBudgetBytes": 134144,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -560,6 +739,29 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.Localization.dll",
+            "lib/net11.0/Jeninnet.Validation.Localization.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Localization.Abstractions",
+              "version": "1.0.0",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Localization.Core",
+              "version": "1.0.0",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -567,8 +769,8 @@
       "id": "Jeninnet.Validation.Localization.AspNetCore",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 37774,
-      "sizeBudgetBytes": 46080,
+      "sizeBytes": 49272,
+      "sizeBudgetBytes": 58368,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -594,6 +796,24 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.Localization.AspNetCore.dll",
+            "lib/net11.0/Jeninnet.Validation.Localization.AspNetCore.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Localization.Abstractions",
+              "version": "1.0.0",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -601,8 +821,8 @@
       "id": "Jeninnet.Validation.MediatR",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 38110,
-      "sizeBudgetBytes": 47104,
+      "sizeBytes": 49961,
+      "sizeBudgetBytes": 58368,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -638,6 +858,24 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.MediatR.dll",
+            "lib/net11.0/Jeninnet.Validation.MediatR.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "MediatR",
+              "version": "15.0.0",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -645,8 +883,8 @@
       "id": "Jeninnet.Validation.MediatR.CSharpFunctionalExtensions",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 28809,
-      "sizeBudgetBytes": 37888,
+      "sizeBytes": 32337,
+      "sizeBudgetBytes": 40960,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -692,6 +930,34 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.MediatR.CSharpFunctionalExtensions.dll",
+            "lib/net11.0/Jeninnet.Validation.MediatR.CSharpFunctionalExtensions.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation.MediatR",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "CSharpFunctionalExtensions",
+              "version": "3.7.0",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "MediatR",
+              "version": "15.0.0",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -699,8 +965,8 @@
       "id": "Jeninnet.Validation.MediatR.ErrorOr",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 28950,
-      "sizeBudgetBytes": 37888,
+      "sizeBytes": 32674,
+      "sizeBudgetBytes": 40960,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -746,6 +1012,34 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.MediatR.ErrorOr.dll",
+            "lib/net11.0/Jeninnet.Validation.MediatR.ErrorOr.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation.MediatR",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "ErrorOr",
+              "version": "2.1.1",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "MediatR",
+              "version": "15.0.0",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -753,8 +1047,8 @@
       "id": "Jeninnet.Validation.MediatR.FluentResults",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 29033,
-      "sizeBudgetBytes": 37888,
+      "sizeBytes": 32853,
+      "sizeBudgetBytes": 41984,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -800,6 +1094,34 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.MediatR.FluentResults.dll",
+            "lib/net11.0/Jeninnet.Validation.MediatR.FluentResults.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation.MediatR",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "FluentResults",
+              "version": "4.0.0",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "MediatR",
+              "version": "15.0.0",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -807,8 +1129,8 @@
       "id": "Jeninnet.Validation.Migration",
       "kind": "tool",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 5637051,
-      "sizeBudgetBytes": 6201344,
+      "sizeBytes": 5643288,
+      "sizeBudgetBytes": 6208512,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -862,8 +1184,8 @@
       "id": "Jeninnet.Validation.Observable",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 38782,
-      "sizeBudgetBytes": 47104,
+      "sizeBytes": 51215,
+      "sizeBudgetBytes": 60416,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -884,6 +1206,19 @@
               "exclude": "Build,Analyzers"
             }
           ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.Observable.dll",
+            "lib/net11.0/Jeninnet.Validation.Observable.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.Abstractions",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            }
+          ]
         }
       }
     },
@@ -891,8 +1226,8 @@
       "id": "Jeninnet.Validation.OpenApi",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 93075,
-      "sizeBudgetBytes": 102400,
+      "sizeBytes": 97837,
+      "sizeBudgetBytes": 108544,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -963,7 +1298,7 @@
       "id": "Jeninnet.Validation.OpenApi.NSwag",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 61966,
+      "sizeBytes": 61962,
       "sizeBudgetBytes": 70656,
       "developmentDependency": false,
       "metadata": {
@@ -1065,7 +1400,7 @@
       "id": "Jeninnet.Validation.OpenApi.Swashbuckle",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 62014,
+      "sizeBytes": 62013,
       "sizeBudgetBytes": 70656,
       "developmentDependency": false,
       "metadata": {
@@ -1163,51 +1498,12 @@
         }
       }
     },
-    "Jeninnet.Validation.Rules.Domain": {
-      "id": "Jeninnet.Validation.Rules.Domain",
-      "kind": "library",
-      "version": "1.0.0-preview.3",
-      "sizeBytes": 47114,
-      "sizeBudgetBytes": 56320,
-      "developmentDependency": false,
-      "metadata": {
-        "readme": "README.md",
-        "icon": "jeninnet-validation-icon-128.png",
-        "license": "MIT",
-        "repositoryUrl": "https://github.com/TarekNajem04/Jeninnet.Validation.git"
-      },
-      "targets": {
-        "net10.0": {
-          "assets": [
-            "lib/net10.0/Jeninnet.Validation.Rules.Domain.dll",
-            "lib/net10.0/Jeninnet.Validation.Rules.Domain.xml"
-          ],
-          "dependencies": [
-            {
-              "id": "Jeninnet.Validation",
-              "version": "1.0.0-preview.3",
-              "exclude": "Build,Analyzers"
-            },
-            {
-              "id": "Microsoft.Extensions.DependencyInjection",
-              "version": "10.0.15",
-              "exclude": "Build,Analyzers"
-            },
-            {
-              "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
-              "version": "10.0.15",
-              "exclude": "Build,Analyzers"
-            }
-          ]
-        }
-      }
-    },
     "Jeninnet.Validation.Quickstart": {
       "id": "Jeninnet.Validation.Quickstart",
       "kind": "library",
       "version": "1.0.0-preview.3",
-      "sizeBytes": 37229,
-      "sizeBudgetBytes": 46080,
+      "sizeBytes": 49756,
+      "sizeBudgetBytes": 58368,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
@@ -1295,6 +1591,136 @@
             {
               "id": "Microsoft.OpenApi",
               "version": "2.13.1",
+              "exclude": "Build,Analyzers"
+            }
+          ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.Quickstart.dll",
+            "lib/net11.0/Jeninnet.Validation.Quickstart.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation.AspNetCore",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation.ClientRules",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation.JsonSchema",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation.Localization.AspNetCore",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation.Localization",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation.OpenApi",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Validation",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Localization.Abstractions",
+              "version": "1.0.0",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Jeninnet.Localization.Core",
+              "version": "1.0.0",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Microsoft.AspNetCore.OpenApi",
+              "version": "11.0.0",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging",
+              "version": "11.0.0",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Microsoft.OpenApi",
+              "version": "3.11.1",
+              "exclude": "Build,Analyzers"
+            }
+          ]
+        }
+      }
+    },
+    "Jeninnet.Validation.Rules.Domain": {
+      "id": "Jeninnet.Validation.Rules.Domain",
+      "kind": "library",
+      "version": "1.0.0-preview.3",
+      "sizeBytes": 68466,
+      "sizeBudgetBytes": 76800,
+      "developmentDependency": false,
+      "metadata": {
+        "readme": "README.md",
+        "icon": "jeninnet-validation-icon-128.png",
+        "license": "MIT",
+        "repositoryUrl": "https://github.com/TarekNajem04/Jeninnet.Validation.git"
+      },
+      "targets": {
+        "net10.0": {
+          "assets": [
+            "lib/net10.0/Jeninnet.Validation.Rules.Domain.dll",
+            "lib/net10.0/Jeninnet.Validation.Rules.Domain.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "10.0.15",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+              "version": "10.0.15",
+              "exclude": "Build,Analyzers"
+            }
+          ]
+        },
+        "net11.0": {
+          "assets": [
+            "lib/net11.0/Jeninnet.Validation.Rules.Domain.dll",
+            "lib/net11.0/Jeninnet.Validation.Rules.Domain.xml"
+          ],
+          "dependencies": [
+            {
+              "id": "Jeninnet.Validation",
+              "version": "1.0.0-preview.3",
+              "exclude": "Build,Analyzers"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0",
               "exclude": "Build,Analyzers"
             }
           ]

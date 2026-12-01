@@ -4,7 +4,7 @@
 
 - .NET 10 SDK or later. The repository builds with the .NET 11 SDK (`11.0.100`) and C# 15.
 - The baseline target is .NET 10 (`net10.0`, LTS); `.NET 11` (`net11.0`) assets are additive for
-  the bridge and OpenAPI packages.
+  every shipping library.
 - Any host: console, ASP.NET Core, worker, Blazor, MAUI, WPF, or Avalonia.
 
 ## Packages
