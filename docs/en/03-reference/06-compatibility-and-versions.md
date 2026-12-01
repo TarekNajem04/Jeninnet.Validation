@@ -15,7 +15,7 @@
 
 | Surface | Supported |
 |---|---|
-| .NET | 10.0 (LTS) baseline; 11.0 (STS) additive for `DataAnnotations`, `Extensions.Validation`, and the OpenAPI adapters; analyzer `netstandard2.0` |
+| .NET | 10.0 (LTS) baseline; 11.0 (STS) additive for every shipping library; analyzer `netstandard2.0` |
 | C# | 15 |
 | ASP.NET Core | 10.0 and 11.0 (the package selects the matching target) |
 | Microsoft.Extensions.* | 10.0.x on net10; 11.0.x on net11 |

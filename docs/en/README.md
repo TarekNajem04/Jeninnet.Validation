@@ -12,6 +12,7 @@ It is written for application developers and library authors.
 3. [Installation](01-getting-started/02-installation.md)
 4. [Quick start](01-getting-started/03-quick-start.md)
 5. [Mental model](01-getting-started/04-mental-model.md)
+6. [One-reference quickstart](01-getting-started/05-quickstart-package.md)
 6. [Fluent authoring](02-guides/01-fluent-authoring.md) or
    [attribute authoring](02-guides/02-attribute-authoring.md)
 
@@ -49,6 +50,7 @@ It is written for application developers and library authors.
 3. [Installation](01-getting-started/02-installation.md)
 4. [Quick start](01-getting-started/03-quick-start.md)
 5. [Mental model](01-getting-started/04-mental-model.md)
+6. [One-reference quickstart](01-getting-started/05-quickstart-package.md)
 
 ### Part 2 — Guides
 

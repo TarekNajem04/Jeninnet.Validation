@@ -69,7 +69,11 @@ The meta-package references:
 - `Jeninnet.Validation.OpenApi` — OpenAPI constraints;
 - `Jeninnet.Validation.ClientRules` — client-rule export.
 
-## AOT and focused installation
+## Target frameworks
+
+The meta-package ships `net10.0` and `net11.0` assets. A `net10.0` application resolves the
+`lib/net10.0` asset; a `net11.0` application resolves the `lib/net11.0` asset, whose dependency
+graph carries the .NET 11 versions of OpenAPI and `Microsoft.Extensions.*`.
 
 The quickstart marker adds no reflection. AOT/trim-sensitive applications should reference only the
 focused packages they need; the [AOT and trimming](../04-operations/02-aot-and-trimming.md) page

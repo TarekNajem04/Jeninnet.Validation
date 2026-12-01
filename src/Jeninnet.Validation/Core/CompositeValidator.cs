@@ -303,7 +303,6 @@ public sealed class CompositeValidator<T>(
         return ThrowIfRequested(result, options);
     }
 
-
     /// <inheritdoc cref="IAsyncValidator{T}.ValidateAsync(T, CancellationToken)"/>
     public ValueTask<ValidationResult> ValidateAsync(T instance, CancellationToken cancellationToken = default) =>
         ValidateAsync(instance, ruleSets: null, cancellationToken);
