@@ -19,8 +19,8 @@ needs a single `using`.
 | `Jeninnet.Validation.Rules` | Built-in rule classes (`NotNullRule`, `LengthRule`, `MustRule`, `ForEachRule`, …), reusable `RuleTemplate` / `RuleTemplate<TValue>` / `RuleTemplate<T, TValue>`, and optional domain rules (`IbanRule`, `VatNumberRule`, `PasswordStrengthRule`, …) | Core / Rules.Domain |
 | `Jeninnet.Validation.Core` | `ValidatorFactory`, `IPropertyAccessor<T, TProperty>`, `ISyncValidationRule<T>`, `IAsyncValidationRule<T>`, `CompositeValidator<T>` | Core |
 | `Jeninnet.Validation.Attributes` | `[Validate]`, `[NotEmpty]`, `[Length]`, `[Email]`, `[Regex]`, `[InclusiveBetween]`, `[PropertyEqual]`, `[ForEach]`, `[UniqueItems]`, `[Nested]`, `[RuleSet]`, and optional domain attributes (`[Iban]`, `[VatNumber]`, `[PostalCode]`, `[NationalId]`, `[PasswordStrength]`, `[Uuid]`, `[Ulid]`) | Core / Rules.Domain |
-| `Jeninnet.Validation.Attributes.Common` | `[NotNull]`, `[Enum]`, `[In]`, `[NotIn]`, `[ScalePrecision]` | Core |
-| `Jeninnet.Validation.Attributes.String` | `[Phone]`, `[Url]`, `[IPAddress]` | Core |
+| `Jeninnet.Validation.Attributes` | `[NotNull]`, `[Enum]`, `[In]`, `[NotIn]`, `[ScalePrecision]` | Core |
+| `Jeninnet.Validation.Attributes` | `[Phone]`, `[Url]`, `[IPAddress]` | Core |
 | `Jeninnet.Validation.Configuration` | `ValidationConfiguration`, `ValidationOptions`, `ValidationMessageKeys` | Core |
 | `Jeninnet.Validation.Extensions` | `AddGeneratedValidators` | Core |
 | `Jeninnet.Validation.Localization` | `AddValidationLocalization`, `AddDefaultMessagePacks`, `ValidationMessagePack`, `ValidationMessagePackOptions`, `IValidationMessageCatalog`, `LocalizeValidationErrorAsync` | Localization |

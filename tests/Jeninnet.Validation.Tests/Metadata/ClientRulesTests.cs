@@ -443,7 +443,6 @@ public sealed class ClientRulesTests {
     [TestMethod]
     public void Generator_ClientCatalogMarksOpaqueConditionsServerOnly() {
         const string source = """
-            using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
             [Validate]
@@ -482,7 +481,6 @@ public sealed class ClientRulesTests {
     [TestMethod]
     public void Generator_ClientCatalogMatchesDeclarativeConditions() {
         const string source = """
-            using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
             [Validate]
@@ -526,8 +524,6 @@ public sealed class ClientRulesTests {
 
         const string source = """
             using System;
-            using Jeninnet.Validation.Attributes;
-            using Jeninnet.Validation.Attributes.Common;
             namespace MyApp;
 
             public enum CatalogKind {
@@ -555,7 +551,7 @@ public sealed class ClientRulesTests {
 
                 public string Password { get; init; } = string.Empty;
 
-                [Jeninnet.Validation.Attributes.Common.Enum]
+                [Jeninnet.Validation.Attributes.Enum]
                 public CatalogKind Kind { get; init; }
 
                 [After("2025-01-01")]
@@ -606,7 +602,6 @@ public sealed class ClientRulesTests {
     [TestMethod]
     public void Generator_DoesNotEmitCatalogByDefault() {
         const string source = """
-            using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
             [Validate]

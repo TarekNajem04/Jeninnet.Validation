@@ -4,7 +4,7 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-namespace Jeninnet.Validation.Attributes.String;
+namespace Jeninnet.Validation.Attributes;
 
 /// <summary>
 /// Specifies that a string member must be a valid URL.

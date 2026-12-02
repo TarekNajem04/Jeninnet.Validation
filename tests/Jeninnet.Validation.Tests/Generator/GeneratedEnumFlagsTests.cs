@@ -16,7 +16,6 @@ public sealed class GeneratedEnumFlagsTests {
     private const string SOURCE = """
         using System;
         using Jeninnet.Validation.Attributes;
-        using Jeninnet.Validation.Attributes.Common;
 
         namespace EnumFlagsModels;
 

@@ -1,22 +1,46 @@
 # Jeninnet.Validation.Localization
 
 Built-in validation message packs for `Jeninnet.Validation`, registered through the sibling
-`Jeninnet.Localization` provider pipeline. The package ships **63 cultures**: Afrikaans (`af`),
-Arabic (`ar`), Azerbaijani (`az`), Belarusian (`be`), Bulgarian (`bg`), Bengali (`bn`),
-Bosnian (`bs`), Catalan (`ca`), Czech (`cs`), Welsh (`cy`), Danish (`da`), German (`de`),
-Greek (`el`), English (`en`), Spanish (`es`), Estonian (`et`), Persian (`fa`), Finnish (`fi`),
-French (`fr`), Hebrew (`he`), Hindi (`hi`), Croatian (`hr`), Hungarian (`hu`), Indonesian (`id`),
-Icelandic (`is`), Italian (`it`), Japanese (`ja`), Georgian (`ka`), Kazakh (`kk`), Khmer (`km`),
-Korean (`ko`), Lithuanian (`lt`), Latvian (`lv`), Macedonian (`mk`), Norwegian Bokmål (`nb`, `no`),
-Dutch (`nl`), Norwegian Nynorsk (`nn`), Polish (`pl`), Portuguese (`pt`), Brazilian Portuguese (`pt-BR`),
-Romansh (`rm`), Romanian (`ro`), Russian (`ru`), Slovak (`sk`), Slovenian (`sl`), Albanian (`sq`),
-Serbian Cyrillic (`sr-Cyrl`), Serbian Latin (`sr-Latn`), Serbian (`sr`), Swedish (`sv`),
-Tamil (`ta`), Telugu (`te`), Tajik (`tg`), Thai (`th`), Turkish (`tr`), Ukrainian (`uk`),
-Urdu (`ur`), Uzbek Cyrillic (`uz-Cyrl`), Uzbek Latin (`uz-Latn`), Vietnamese (`vi`),
-Simplified Chinese (`zh-Hans`), and Traditional Chinese (`zh-Hant`). Initial translations are
-machine-assisted drafts; native-speaker review is tracked before the stable release, and
-corrections are welcome through the contribution path. `no` and `nb` both provide Norwegian
-Bokmål; `nn` provides Norwegian Nynorsk.
+`Jeninnet.Localization` provider pipeline. The package ships **63 cultures**.
+
+| Culture | Code | Culture | Code |
+|---|---|---|---|
+| Afrikaans | `af` | Korean | `ko` |
+| Albanian | `sq` | Latvian | `lv` |
+| Arabic | `ar` | Lithuanian | `lt` |
+| Azerbaijani | `az` | Macedonian | `mk` |
+| Belarusian | `be` | Norwegian Bokmål | `nb`, `no` |
+| Bengali | `bn` | Norwegian Nynorsk | `nn` |
+| Bosnian | `bs` | Persian | `fa` |
+| Brazilian Portuguese | `pt-BR` | Polish | `pl` |
+| Bulgarian | `bg` | Portuguese | `pt` |
+| Catalan | `ca` | Romanian | `ro` |
+| Croatian | `hr` | Romansh | `rm` |
+| Czech | `cs` | Russian | `ru` |
+| Danish | `da` | Serbian | `sr` |
+| Dutch | `nl` | Serbian Cyrillic | `sr-Cyrl` |
+| English | `en` | Serbian Latin | `sr-Latn` |
+| Estonian | `et` | Simplified Chinese | `zh-Hans` |
+| Finnish | `fi` | Slovak | `sk` |
+| French | `fr` | Slovenian | `sl` |
+| Georgian | `ka` | Spanish | `es` |
+| German | `de` | Swedish | `sv` |
+| Greek | `el` | Tajik | `tg` |
+| Hebrew | `he` | Tamil | `ta` |
+| Hindi | `hi` | Telugu | `te` |
+| Hungarian | `hu` | Thai | `th` |
+| Icelandic | `is` | Traditional Chinese | `zh-Hant` |
+| Indonesian | `id` | Turkish | `tr` |
+| Italian | `it` | Ukrainian | `uk` |
+| Japanese | `ja` | Urdu | `ur` |
+| Kazakh | `kk` | Uzbek Cyrillic | `uz-Cyrl` |
+| Khmer | `km` | Uzbek Latin | `uz-Latn` |
+|  |  | Vietnamese | `vi` |
+|  |  | Welsh | `cy` |
+
+> Initial translations are machine-assisted drafts; native-speaker review is tracked before the
+> stable release, and corrections are welcome through the contribution path. `no` and `nb` both
+> provide Norwegian Bokmål; `nn` provides Norwegian Nynorsk.
 
 ## Review status
 

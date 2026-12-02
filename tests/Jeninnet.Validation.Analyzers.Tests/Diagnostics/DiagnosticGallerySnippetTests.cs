@@ -74,8 +74,6 @@ public sealed class DiagnosticGallerySnippetTests {
         using Jeninnet.Validation;
         using Jeninnet.Validation.Abstractions;
         using Jeninnet.Validation.Attributes;
-        using Jeninnet.Validation.Attributes.Common;
-        using Jeninnet.Validation.Attributes.String;
         using Jeninnet.Validation.Core;
         using Jeninnet.Validation.Fluent;
         using Jeninnet.Validation.Metadata;

@@ -248,7 +248,7 @@ public sealed class ValidationAssertionsTests {
             thrown = true;
         }
 
-        Assert.IsTrue(thrown, "Expected ValidationAssertionException to be thrown.");
+        MSTestAssertions.That(() => thrown.Should().BeTrue("Expected ValidationAssertionException to be thrown."));
     }
 
     [TestMethod]

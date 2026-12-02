@@ -14,7 +14,6 @@ namespace Jeninnet.Validation.Tests.Generator;
 public sealed class GeneratedRuleSetTests {
     private const string SOURCE = """
         using Jeninnet.Validation.Attributes;
-        using Jeninnet.Validation.Attributes.Common;
 
         namespace AttributeRuleSets;
 

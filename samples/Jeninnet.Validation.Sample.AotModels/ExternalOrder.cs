@@ -6,7 +6,6 @@
 //
 
 using Jeninnet.Validation.Attributes;
-using Jeninnet.Validation.Attributes.Common;
 
 namespace Jeninnet.Validation.Sample.AotModels;
 

@@ -18,7 +18,6 @@ global using Jeninnet.Validation.Abstractions;
 global using Jeninnet.Validation.AotSmoke;
 global using Jeninnet.Validation.AotSmoke.Validators;
 global using Jeninnet.Validation.Attributes;
-global using Jeninnet.Validation.Attributes.Common;
 global using Jeninnet.Validation.Catalog;
 global using Jeninnet.Validation.ClientRules;
 global using Jeninnet.Validation.Configuration;
