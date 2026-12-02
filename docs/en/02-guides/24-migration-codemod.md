@@ -61,6 +61,22 @@ the migrated source. After `apply`, existing `TODO(Jeninnet)` markers suppress r
 the check is not a replacement for reviewing and removing those markers. `analyze` without
 `--check` remains informational and exits `0`.
 
+## Rule suggestions
+
+`jeninnet suggest` infers deterministic, review-required rule candidates from JSON samples. It never
+modifies existing source and never applies suggestions automatically.
+
+```bash
+jeninnet suggest --samples samples.json --type User --format csharp
+jeninnet suggest --samples samples.json --type User --format markdown --output suggest-report.md
+jeninnet suggest --samples samples.json --check
+```
+
+Input is a JSON object or array of objects. The tool inspects observed property presence,
+nullability, string length, numeric ranges, email/GUID-like strings, and nested object/array
+shapes. Every emitted rule is annotated with a `// TODO(Jeninnet): review suggested rule - ...`
+marker and should be reviewed before use. The tool makes no network or LLM calls.
+
 ## Related
 
 - [Fluent authoring](01-fluent-authoring.md)

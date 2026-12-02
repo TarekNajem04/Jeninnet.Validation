@@ -18,7 +18,7 @@
 | `Jeninnet.Validation.OpenApi.Swashbuckle` | OpenAPI constraints for Swashbuckle. |
 | `Jeninnet.Validation.OpenApi.NSwag` | OpenAPI constraints for NSwag/NJsonSchema. |
 | `Jeninnet.Validation.ClientRules` | Client-side rule export. |
-| `Jeninnet.Validation.Migration` | `jeninnet` migration assistant (dotnet tool). |
+| `Jeninnet.Validation.Migration` | `jeninnet` migration assistant and rule-suggestion tool (dotnet tool). |
 | `Jeninnet.Validation.MediatR` | MediatR request validation. |
 | `Jeninnet.Validation.MediatR.ErrorOr` | MediatR failures as `ErrorOr<T>`. |
 | `Jeninnet.Validation.MediatR.FluentResults` | MediatR failures as `FluentResults.Result<T>`. |

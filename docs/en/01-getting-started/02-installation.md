@@ -36,7 +36,7 @@
 | `Jeninnet.Validation.MediatR.ErrorOr` | MediatR failures as `ErrorOr<T>`. |
 | `Jeninnet.Validation.MediatR.FluentResults` | MediatR failures as `FluentResults.Result<T>`. |
 | `Jeninnet.Validation.MediatR.CSharpFunctionalExtensions` | MediatR failures as `CSharpFunctionalExtensions.Result<T>`. |
-| `Jeninnet.Validation.Migration` | `jeninnet` migration assistant (dotnet tool). |
+| `Jeninnet.Validation.Migration` | `jeninnet` migration assistant and rule-suggestion tool (dotnet tool). |
 
 The current preview is `1.0.0-preview.4`, implemented on the release branch; it is not yet
 published. The latest published preview is `1.0.0-preview.2`. The examples below use
