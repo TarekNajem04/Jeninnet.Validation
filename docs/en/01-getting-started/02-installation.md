@@ -14,7 +14,7 @@
 | `Jeninnet.Validation` | Always; core engine and fluent API. |
 | `Jeninnet.Validation.Abstractions` | When a library only needs contracts (`IValidator<T>`, `ValidationResult`). |
 | `Jeninnet.Validation.Analyzers` | When you use attribute authoring (`[Validate]`). |
-| `Jeninnet.Validation.Localization` | When you want the built-in message packs for 40 cultures and the localization pipeline. `Jeninnet.Validation` itself has no localization dependency. |
+| `Jeninnet.Validation.Localization` | When you want the built-in message packs for 63 cultures and the localization pipeline. `Jeninnet.Validation` itself has no localization dependency. |
 | `Jeninnet.Validation.AspNetCore` | Minimal API or MVC integration. |
 | `Jeninnet.Validation.JsonSchema` | JSON Schema generation. |
 | `Jeninnet.Validation.OpenApi` | OpenAPI schema constraints. |

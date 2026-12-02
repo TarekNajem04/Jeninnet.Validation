@@ -132,7 +132,7 @@ public sealed partial class MessageKeyCatalogTests {
 
         MSTestAssertions.That(() => result.Constants.Should().HaveCount(53,
             "the catalog pins the constant count; update the guard when keys change"));
-        MSTestAssertions.That(() => result.Cultures.Should().HaveCount(40,
+        MSTestAssertions.That(() => result.Cultures.Should().HaveCount(63,
             "the catalog pins the culture count; update the guard when packs change"));
         MSTestAssertions.That(() => result.Missing.Should().BeEmpty(
             $"Missing keys: {Format(result.Missing)}"));

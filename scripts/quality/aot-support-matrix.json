@@ -189,6 +189,13 @@
       "position": "aot-compatible",
       "reason": "Domain rules use explicit checks and reference data; no runtime reflection or dynamic code.",
       "fallback": "None required."
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "targetFrameworks": "net10.0;net11.0",
+      "position": "aot-compatible",
+      "reason": "Builds validators from JSON rule definitions using JsonDocument and explicit property accessors; no runtime reflection or dynamic code.",
+      "fallback": "None required."
     }
   ]
 }

@@ -133,7 +133,7 @@ public sealed record ValidationCallOptions
 | `services.AddValidationDiagnostics()` | Diagnostics | Optional `ActivitySource`/`Meter` instrumentation. |
 | `services.AddMvcValidation()` | AspNetCore | MVC action filter. |
 | `services.AddValidationPipeline()` | MediatR | Pipeline behavior + result accessor. |
-| `services.AddDefaultMessagePacks()` | Localization | Message packs for 40 cultures and the mutable `IValidationMessageCatalog`. |
+| `services.AddDefaultMessagePacks()` | Localization | Message packs for 63 cultures and the mutable `IValidationMessageCatalog`. |
 | `services.AddSchemaConstraintsFromValidators(...)` | OpenApi | Registers descriptors and the `v1` transformer. |
 
 ## Metadata APIs

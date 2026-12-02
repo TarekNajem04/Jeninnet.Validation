@@ -7,7 +7,7 @@
 | `Jeninnet.Validation.Abstractions` | A library only needs contracts and value types. |
 | `Jeninnet.Validation.Analyzers` | You use attribute authoring. |
 | `Jeninnet.Validation.Assertions` | You write tests for validators. |
-| `Jeninnet.Validation.Localization` | You want the built-in message packs for 40 cultures. |
+| `Jeninnet.Validation.Localization` | You want the built-in message packs for 63 cultures. |
 | `Jeninnet.Validation.Diagnostics` | You want OpenTelemetry-compatible validation traces/metrics; ProblemDetails enrichment is configured by AspNetCore. |
 | `Jeninnet.Validation.Rules.Domain` | You need optional IBAN, VAT, postal-code, national-ID, password-strength, UUID, or ULID rules. |
 | `Jeninnet.Validation.Localization.AspNetCore` | You want resx/`IStringLocalizer` messages or explicit culture control in ASP.NET Core. |

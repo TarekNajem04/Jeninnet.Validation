@@ -21,7 +21,7 @@
 | `Jeninnet.Validation.ClientRules` | `ClientRulesWriter` | Descriptor → JSON/TS/JS payload | Stateless |
 | `Jeninnet.Validation.Diagnostics` | `AddValidationDiagnostics` | `ActivitySource`/`Meter` signals for validation duration and errors; ProblemDetails enrichment options live in AspNetCore | Singleton sink |
 | `Jeninnet.Validation.Rules.Domain` | `Iban`, `VatNumber`, `PostalCode`, `NationalId`, `PasswordStrength`, `Uuid`, `Ulid` | Optional structural domain rules with server-side checksums | Stateless |
-| `Jeninnet.Validation.Localization` | `AddDefaultMessagePacks`, `IValidationMessageCatalog` | Message packs for 40 cultures plus runtime overrides/additions | Singleton provider; mutable catalog |
+| `Jeninnet.Validation.Localization` | `AddDefaultMessagePacks`, `IValidationMessageCatalog` | Message packs for 63 cultures plus runtime overrides/additions | Singleton provider; mutable catalog |
 | `Jeninnet.Validation.Localization.AspNetCore` | `AddJeninnetStringLocalizer`, `IValidationMessageResolver` | `IStringLocalizer` → packs → `ValidationError.Message`, with force/default/disable culture control | Resolver singleton; scoped UI-culture lookup |
 | `Jeninnet.Validation.Assertions` | `ShouldHaveValidationErrors`, `TestValidate` | Test assertions | Test-time |
 

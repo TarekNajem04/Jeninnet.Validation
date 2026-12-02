@@ -92,7 +92,7 @@ dotnet test tests/Jeninnet.Validation.Analyzers.Tests/Jeninnet.Validation.Analyz
 dotnet test tests/Jeninnet.Validation.ArchitectureTests/Jeninnet.Validation.ArchitectureTests.csproj
 ```
 
-The full suite is 1,234 tests across 19 test assemblies on `net10.0` and `net11.0`;
+The full suite is 1,250 tests across 20 test assemblies on `net10.0` and `net11.0`;
 the baseline runs on `net10.0`, and the bridge/OpenAPI adapter tests also run on `net11.0`.
 Use `dotnet test Jeninnet.Validation.slnx` to run everything the solution includes.
 

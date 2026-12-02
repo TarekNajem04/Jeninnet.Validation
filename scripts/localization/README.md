@@ -43,7 +43,7 @@ built-in pack. Stale entries fail the check, so remove the entry when the transi
 ## Adding or renaming a key
 
 1. Add or rename the constant in `ValidationMessageKeys.cs`.
-2. Add or rename the entry in every `Resources/*.json` pack (all 40 cultures).
+2. Add or rename the entry in every `Resources/*.json` pack (all 63 cultures).
 3. Run `pwsh scripts/localization/check-message-keys.ps1` and fix what it reports.
 4. Run the catalog tests: `dotnet test tests/Jeninnet.Validation.Tests --filter MessageKeyCatalog`.
 5. Follow the language checklist in the

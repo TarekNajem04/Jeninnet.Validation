@@ -7,7 +7,7 @@
 
 param(
     [string]$PackagesPath = "artifacts/packages",
-    [int]$ExpectedCount = 27
+    [int]$ExpectedCount = 28
 )
 
 $ErrorActionPreference = "Stop"
@@ -104,6 +104,7 @@ foreach ($package in $packages) {
             "Jeninnet.Validation.MediatR.FluentResults",
             "Jeninnet.Validation.Observable",
             "Jeninnet.Validation.Rules.Domain",
+            "Jeninnet.Validation.Rules.Dynamic",
             "Jeninnet.Validation.Quickstart",
             "Jeninnet.Validation.DataAnnotations",
             "Jeninnet.Validation.Extensions.Validation",

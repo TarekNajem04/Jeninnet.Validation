@@ -35,8 +35,8 @@ All notable changes to the Jeninnet.Validation solution are documented here.
   kept as analyzer-package test fixtures.
 
 ### Verified
-- Build: 0 warnings / 0 errors; format: clean; tests: 1,234/1,234; release gates: 31 (29 passed,
-  2 reported-only); consumer matrix: 27 x 2 frameworks, 10 scenarios.
+- Build: 0 warnings / 0 errors; format: clean; tests: 1,250/1,250; release gates: 31 (29 passed,
+  2 reported-only); consumer matrix: 28 x 2 frameworks, 10 scenarios.
 
 
 ## Versions

@@ -34,7 +34,7 @@ the same compile-time metadata.
 - Lifecycle hooks (`PreValidate`, `OnFailure`) and a shared validation context.
 - Frozen validator descriptors that power JSON Schema, OpenAPI, and client-rule export.
 - Optional integrations: ASP.NET Core, MediatR, DataAnnotations, Blazor, GraphQL, and gRPC.
-- Built-in message packs for 40 cultures through the sibling localization platform.
+- Built-in message packs for 63 cultures through the sibling localization platform.
 - AOT-compatible by construction: no runtime reflection on the validation path.
 
 ## What it does not do

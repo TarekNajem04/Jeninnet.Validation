@@ -1,0 +1,12 @@
+#nullable enable
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.BuildValidator(string! json) -> Jeninnet.Validation.Abstractions.IValidator<T>!
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.DynamicRuleRegistry() -> void
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, decimal>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, decimal?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, double>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, double?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, int>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, int?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, long>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, long?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, string?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!

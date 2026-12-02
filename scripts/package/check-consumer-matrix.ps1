@@ -17,7 +17,7 @@
   analyzer runtime leakage, and runs a negative missing-package test.
 
 .PARAMETER PackagesPath
-  Directory containing the 27 .nupkg files.
+  Directory containing the 28 .nupkg files.
 
 .PARAMETER Version
   Package version to reference.
@@ -55,7 +55,7 @@ if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 
 $packages = @(Get-ChildItem -LiteralPath $resolvedPackages -Filter '*.nupkg' -File | Sort-Object Name)
-if ($packages.Count -ne 27) {
+if ($packages.Count -ne 28) {
     throw "Expected 26 packages in '$resolvedPackages', found $($packages.Count)."
 }
 

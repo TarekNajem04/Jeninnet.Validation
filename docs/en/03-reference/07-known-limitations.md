@@ -326,7 +326,7 @@ override to change localized default text; the pack remains the fallback for non
 
 ## Localization packs
 
-- The package ships 40 cultures; additional languages follow the contribution path and require a
+- The package ships 63 cultures; additional languages follow the contribution path and require a
   native-speaker review before merge.
 - Culture packs preserve script and region subtags (`zh-Hans`, `pt-BR`), while the pipeline still
   resolves regional requests such as `fr-FR` through the neutral `fr` pack.
