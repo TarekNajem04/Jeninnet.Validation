@@ -87,15 +87,15 @@ The complete reference book is published at
 | Build-time (`src/`) | `Jeninnet.Validation.Analyzers` (source generator + misuse analyzers) |
 | Integrations (`src/`) | `AspNetCore`, `Extensions.Validation`, `DataAnnotations`, `Blazor`, `Observable`, `MediatR` + result adapters, `GraphQL`, `Grpc` |
 | Metadata and clients (`src/`) | `JsonSchema`, `OpenApi`, `OpenApi.Swashbuckle`, `OpenApi.NSwag`, `ClientRules` |
-| Localization and domain (`src/`) | `Localization`, `Localization.AspNetCore`, `Rules.Domain`, `Diagnostics`, `Assertions` |
-| Tests (`tests/`) | 18 MSTest projects (15 on the net10 baseline plus 3 net11 bridge/OpenAPI suites) covering the engine, analyzers, integrations, architecture, packaging, and the `net10.0`/`net11.0` matrix |
+| Localization and domain (`src/`) | `Localization`, `Localization.AspNetCore`, `Rules.Domain`, `Guards`, `Diagnostics`, `Assertions` |
+| Tests (`tests/`) | 19 MSTest projects (16 on the net10 baseline plus 3 net11 bridge/OpenAPI suites) covering the engine, analyzers, integrations, architecture, packaging, and the `net10.0`/`net11.0` matrix |
 | Samples (`samples/`) | 26 sample projects, including the Clean Architecture and XML-localization samples |
 | Templates (`templates/`) | `jeninnet-validator` and `jeninnet-rulepack` `dotnet new` templates |
 | Tooling (`scripts/`) | Release gates, build, coverage, Sonar, package, API, localization, badge, template, and cleanup tools; see [`scripts/README.md`](scripts/README.md) |
 | Client (`client/`) | Dependency-free JavaScript/TypeScript client evaluator |
 | Documentation (`docs/`) | The reference book, DocFX site, and release evidence |
 
-The repository builds **26 packable projects** (26 packages), including the opt-in
+The repository builds **27 packable projects** (27 packages), including the opt-in
 `Jeninnet.Validation.Quickstart` meta-package. See the
 [package map](docs/en/appendix/02-package-map.md) for the complete list and when to use each package.
 For the one-reference ASP.NET Core start, see
@@ -164,7 +164,7 @@ dotnet test  Jeninnet.Validation.slnx -c Release
 dotnet format Jeninnet.Validation.slnx --verify-no-changes --no-restore --exclude samples/Jeninnet.Validation.Analyzers.Sample.Console samples/Jeninnet.Validation.AotSmoke
 ```
 
-The current suite runs **1,212 tests** across 18 test assemblies on `net10.0` and `net11.0`.
+The current suite runs **1,234 tests** across 19 test assemblies on `net10.0` and `net11.0`.
 Package validation uses the packed local feed:
 
 ```bash

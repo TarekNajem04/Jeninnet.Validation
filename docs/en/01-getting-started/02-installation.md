@@ -32,6 +32,7 @@
 | `Jeninnet.Validation.Observable` | `INotifyDataErrorInfo` adapter for WPF/MAUI/Avalonia. |
 | `Jeninnet.Validation.GraphQL` | HotChocolate GraphQL input validation. |
 | `Jeninnet.Validation.Grpc` | gRPC request validation with status details. |
+| `Jeninnet.Validation.Guards` | Argument guard clauses for method boundaries (not model validation). |
 | `Jeninnet.Validation.MediatR.ErrorOr` | MediatR failures as `ErrorOr<T>`. |
 | `Jeninnet.Validation.MediatR.FluentResults` | MediatR failures as `FluentResults.Result<T>`. |
 | `Jeninnet.Validation.MediatR.CSharpFunctionalExtensions` | MediatR failures as `CSharpFunctionalExtensions.Result<T>`. |

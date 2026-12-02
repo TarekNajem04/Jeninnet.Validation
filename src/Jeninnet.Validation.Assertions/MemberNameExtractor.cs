@@ -33,7 +33,7 @@ internal static class MemberNameExtractor {
                     ? member.Member.Name
                     : $"{prefix}.{member.Member.Name}";
 
-            case UnaryExpression unary when unary.NodeType == ExpressionType.Convert || unary.NodeType == ExpressionType.ConvertChecked:
+            case UnaryExpression unary when unary.NodeType is ExpressionType.Convert or ExpressionType.ConvertChecked:
                 return Extract(unary.Operand);
 
             default:

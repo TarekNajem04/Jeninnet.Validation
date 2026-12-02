@@ -62,18 +62,18 @@ has been performed.
 - [x] **Documentation refresh.** README, book introduction, compatibility, package map, AOT matrix,
   and operations docs updated to reflect universal dual-targeting and Quickstart.
 - [x] **Release gates.** Full gate run: 31 gates, 29 passed, 2 reported-only (coverage/sonar);
-  1,212/1,212 tests; 0 warnings/0 errors; `dotnet format` clean.
+  1,234/1,234 tests; 0 warnings/0 errors; `dotnet format` clean.
 
 ## Version snapshot
 
 | Dimension | Status |
 |---|---|
 | Version | `1.0.0-preview.4` (central, `Directory.Build.props`) |
-| Target frameworks | `net10.0` baseline + `net11.0` additive for all 24 shipping libraries; analyzer `netstandard2.0`; Migration `net10.0` |
+| Target frameworks | `net10.0` baseline + `net11.0` additive for all 25 shipping libraries; analyzer `netstandard2.0`; Migration `net10.0` |
 | Build | **Verified:** 0 warnings / 0 errors on a clean Release build |
-| Tests | **Verified:** 1,212/1,212 across 18 test assemblies on `net10.0` and `net11.0` |
-| Packages | **Verified:** 26 packable packages; contents, budget, consumer smoke, and consumer matrix (26 x 2 frameworks, 10 scenarios) |
-| Public API | **Verified:** 26 package baselines; 207 approved additive changes (net10.0 + net11.0 mirrors) |
+| Tests | **Verified:** 1,234/1,234 across 19 test assemblies on `net10.0` and `net11.0` |
+| Packages | **Verified:** 27 packable packages; contents, budget, consumer smoke, and consumer matrix (27 x 2 frameworks, 10 scenarios) |
+| Public API | **Verified:** 27 package baselines; 207 approved additive changes (net10.0 + net11.0 mirrors) |
 | Release gates | **Verified locally:** 31 gates — 29 passed, 2 reported-only |
 
 
@@ -107,11 +107,11 @@ added without another explicit re-cut.
 | Version | `1.0.0-preview.4` (central, `Directory.Build.props`) |
 | Target frameworks | `net10.0` baseline for every shipping library; `net11.0` additive assets for every shipping library; analyzer `netstandard2.0` |
 | Build | **Verified:** 0 warnings / 0 errors on a clean Release build |
-| Tests | **Verified:** 1,212/1,212 across 18 test assemblies on `net10.0` and `net11.0` |
+| Tests | **Verified:** 1,234/1,234 across 19 test assemblies on `net10.0` and `net11.0` |
 | Format/docs | **Verified:** `dotnet format`, doc links, README claims, Arabic text, source headers, docfx metadata/build, and API reference |
-| AOT/trimming | **Verified:** 11 AOT-compatible packages; 26-package matrix; NativeAOT smoke covers core, JSON Schema, client rules, and the Microsoft OpenAPI applier; CI verifies `linux-x64` |
-| Packages | **Verified:** 26 packable packages; contents, central-version alignment, dual-TFM consumer smoke, and local-feed dry run |
-| Public API | **Verified:** 26 package baselines, including the per-TFM net11 DataAnnotations override |
+| AOT/trimming | **Verified:** 12 AOT-compatible packages; 27-package matrix; NativeAOT smoke covers core, JSON Schema, client rules, and the Microsoft OpenAPI applier; CI verifies `linux-x64` |
+| Packages | **Verified:** 27 packable packages; contents, central-version alignment, dual-TFM consumer smoke, and local-feed dry run |
+| Public API | **Verified:** 27 package baselines, including the per-TFM net11 DataAnnotations override |
 | Release gates | **Verified locally:** 31 gates — 29 passed, 2 reported-only; report under `artifacts/release/local/1.0.0-preview.4/` |
 | API freeze | **Verified:** diff against `v1.0.0-preview.2`; 1 approved additive API, 0 removals, 0 signature changes |
 | Coverage | **Local SonarQube:** 81.6% coverage, 0.0% duplicated lines, 0 open issues; CI SonarCloud/ReportGenerator remains a pre-publication check |

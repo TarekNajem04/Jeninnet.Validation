@@ -37,6 +37,7 @@ needs a single `using`.
 | `Jeninnet.Validation.Observable` | `ObservableValidationAdapter<TModel>`, `ObservableValidationOptions` | Observable |
 | `Jeninnet.Validation.GraphQL` | `GraphQLValidationMiddleware`, `GraphQLValidationOptions`, `[GraphQLValidationRuleSets]` | GraphQL |
 | `Jeninnet.Validation.Grpc` | `ValidationInterceptor`, `GrpcValidationOptions`, `[GrpcValidationRuleSets]` | Grpc |
+| `Jeninnet.Validation.Guards` | `Guard.Against` (`Null`, `NullOrEmpty`, `NullOrWhiteSpace`, `NullOrEmptyCollection`, `OutOfRange`, `Negative`, `NegativeOrZero`, `Default`, `Empty`, `InvalidInput`) | Guards |
 | `Jeninnet.Validation.DataAnnotations` | `[JeninnetValidatable]`, `JeninnetDataAnnotationsAdapter` | DataAnnotations |
 | `Jeninnet.Validation.Blazor` | `<JeninnetValidator TModel>`, `EditContextValidationCoordinator`, `FieldIdentifierResolver` | Blazor |
 | `Jeninnet.Validation.Assertions` | `ShouldHaveValidationErrors`, `TestValidate`, `TestValidateAsync`, `ValidationResultAssertions`, `MemberAssertions` | Assertions |

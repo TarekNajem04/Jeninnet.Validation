@@ -1,0 +1,3 @@
+#nullable enable
+Jeninnet.Validation.Guards.Guard
+Jeninnet.Validation.Guards.Guard.Against

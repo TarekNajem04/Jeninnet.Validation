@@ -1,4 +1,4 @@
-{
+﻿{
   "schemaVersion": 1,
   "packages": [
     {
@@ -84,6 +84,13 @@
       "position": "trim-compatible-only",
       "reason": "The interceptor uses explicit request types and does not add reflection on the validation path; trim/AOT posture is inherited from the gRPC host.",
       "fallback": "Use an AOT-capable gRPC host; no independent NativeAOT claim."
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "targetFrameworks": "net10.0;net11.0",
+      "position": "aot-compatible",
+      "reason": "Argument guards use CallerArgumentExpression and explicit checks; no runtime reflection or dynamic code.",
+      "fallback": "None required."
     },
     {
       "package": "Jeninnet.Validation.JsonSchema",

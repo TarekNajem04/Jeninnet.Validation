@@ -247,13 +247,15 @@ public sealed class ValidationAssertionsTests {
         catch(ValidationAssertionException) {
             thrown = true;
         }
+
         Assert.IsTrue(thrown, "Expected ValidationAssertionException to be thrown.");
     }
 
     [TestMethod]
     public void ForMemberIndex_ResolvesCollectionElement() {
-        var collector = new ValidationErrorCollector();
-        collector.Add(new ValidationError("Items[0]", new MessageId("X"), message: "bad"));
+        var collector = new ValidationErrorCollector {
+            new ValidationError("Items[0]", new MessageId("X"), message: "bad")
+        };
         var result = ValidationResult.FromErrors(collector);
 
         result.ShouldHaveValidationErrors()
@@ -265,8 +267,9 @@ public sealed class ValidationAssertionsTests {
     public void ShouldHaveValidationErrorFor_Lambda_DottedChain() {
         // MemberNameExtractor supports dotted member chains; verify it does not throw
         // and resolves to the leaf member name.
-        var collector = new ValidationErrorCollector();
-        collector.Add(new ValidationError("Address.Street", new MessageId("X"), message: "bad"));
+        var collector = new ValidationErrorCollector {
+            new ValidationError("Address.Street", new MessageId("X"), message: "bad")
+        };
         var result = ValidationResult.FromErrors(collector);
 
         result.ShouldHaveValidationErrors()

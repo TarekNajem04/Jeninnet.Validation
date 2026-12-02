@@ -1,0 +1,11 @@
+#nullable enable
+static Jeninnet.Validation.Guards.Guard.Against.Default<T>(T input, string? parameterName = null) -> T
+static Jeninnet.Validation.Guards.Guard.Against.Empty(System.Guid input, string? parameterName = null) -> System.Guid
+static Jeninnet.Validation.Guards.Guard.Against.InvalidInput(bool condition, string! message, string? parameterName = null) -> void
+static Jeninnet.Validation.Guards.Guard.Against.Negative<T>(T input, string? parameterName = null) -> T
+static Jeninnet.Validation.Guards.Guard.Against.NegativeOrZero<T>(T input, string? parameterName = null) -> T
+static Jeninnet.Validation.Guards.Guard.Against.Null<T>(T? input, string? parameterName = null) -> T
+static Jeninnet.Validation.Guards.Guard.Against.NullOrEmpty(string? input, string? parameterName = null) -> string!
+static Jeninnet.Validation.Guards.Guard.Against.NullOrEmptyCollection<T>(System.Collections.Generic.ICollection<T>? input, string? parameterName = null) -> System.Collections.Generic.ICollection<T>!
+static Jeninnet.Validation.Guards.Guard.Against.NullOrWhiteSpace(string? input, string? parameterName = null) -> string!
+static Jeninnet.Validation.Guards.Guard.Against.OutOfRange<T>(T input, T from, T to, string? parameterName = null) -> T

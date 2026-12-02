@@ -140,6 +140,7 @@
     <Project Path="src/Jeninnet.Validation.Extensions.Validation/Jeninnet.Validation.Extensions.Validation.csproj" />
     <Project Path="src/Jeninnet.Validation.GraphQL/Jeninnet.Validation.GraphQL.csproj" />
     <Project Path="src/Jeninnet.Validation.Grpc/Jeninnet.Validation.Grpc.csproj" />
+    <Project Path="src/Jeninnet.Validation.Guards/Jeninnet.Validation.Guards.csproj" />
     <Project Path="src/Jeninnet.Validation.JsonSchema/Jeninnet.Validation.JsonSchema.csproj" />
     <Project Path="src/Jeninnet.Validation.MediatR/Jeninnet.Validation.MediatR.csproj" />
     <Project Path="src/Jeninnet.Validation.MediatR.CSharpFunctionalExtensions/Jeninnet.Validation.MediatR.CSharpFunctionalExtensions.csproj" />
@@ -265,6 +266,7 @@
     <Project Path="tests/Jeninnet.Validation.Extensions.Validation.Net11.Tests/Jeninnet.Validation.Extensions.Validation.Net11.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.GraphQL.Tests/Jeninnet.Validation.GraphQL.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.Grpc.Tests/Jeninnet.Validation.Grpc.Tests.csproj" />
+    <Project Path="tests/Jeninnet.Validation.Guards.Tests/Jeninnet.Validation.Guards.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.Localization.AspNetCore.Tests/Jeninnet.Validation.Localization.AspNetCore.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.MediatR.Tests/Jeninnet.Validation.MediatR.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.MediatR.ResultAdapters.Tests/Jeninnet.Validation.MediatR.ResultAdapters.Tests.csproj" />

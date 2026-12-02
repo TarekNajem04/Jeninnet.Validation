@@ -13,6 +13,7 @@
 | `Jeninnet.Validation.Observable` | `ObservableValidationAdapter<TModel>` | `INotifyDataErrorInfo` decorator for WPF/MAUI/Avalonia view models | Adapter per view model |
 | `Jeninnet.Validation.GraphQL` | `AddJeninnetGraphQLValidation()` | HotChocolate field middleware that validates input objects and maps errors to GraphQL errors | Middleware per schema |
 | `Jeninnet.Validation.Grpc` | `AddJeninnetGrpcValidation()`, `ValidationInterceptor` | gRPC unary/server-streaming interceptor with `InvalidArgument` and `BadRequest` details | Interceptor singleton |
+| `Jeninnet.Validation.Guards` | `Guard.Against` | Argument guard clauses with caller-argument parameter names; independent of model validation | Stateless |
 | `Jeninnet.Validation.JsonSchema` | `ValidationSchemaWriter` | Descriptor → draft 2020-12 schema | Stateless |
 | `Jeninnet.Validation.OpenApi` | `AddSchemaConstraintsFromValidators` | Descriptor → OpenAPI schema transformer (`Microsoft.AspNetCore.OpenApi`) | Registry singleton |
 | `Jeninnet.Validation.OpenApi.Swashbuckle` | `AddSchemaConstraintsFromValidators` | Descriptor → Swashbuckle `ISchemaFilter` | Registry per filter |

@@ -28,6 +28,7 @@
 | `Jeninnet.Validation.Observable` | WPF/MAUI/Avalonia `INotifyDataErrorInfo` view models. |
 | `Jeninnet.Validation.GraphQL` | HotChocolate GraphQL input validation. |
 | `Jeninnet.Validation.Grpc` | gRPC request validation with status details. |
+| `Jeninnet.Validation.Guards` | You need argument guard clauses at method boundaries (separate from model validation). |
 
 ## Typical combinations
 

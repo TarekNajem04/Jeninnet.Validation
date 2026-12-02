@@ -1,4 +1,4 @@
-#
+﻿#
 # Copyright (c) Jeninnet.
 # Part of the Jeninnet Platform.
 # Repository: https://github.com/TarekNajem04/Jeninnet.Validation
@@ -7,7 +7,7 @@
 
 param(
     [string]$PackagesPath = "artifacts/packages",
-    [int]$ExpectedCount = 26
+    [int]$ExpectedCount = 27
 )
 
 $ErrorActionPreference = "Stop"
@@ -94,6 +94,7 @@ foreach ($package in $packages) {
             "Jeninnet.Validation.Diagnostics",
             "Jeninnet.Validation.GraphQL",
             "Jeninnet.Validation.Grpc",
+            "Jeninnet.Validation.Guards",
             "Jeninnet.Validation.JsonSchema",
             "Jeninnet.Validation.Localization",
             "Jeninnet.Validation.Localization.AspNetCore",
