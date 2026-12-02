@@ -113,6 +113,22 @@ builder.RuleFor(x => x.Lines, nameof(Order.Lines))
 `WhereAsync` is async-path-only. When both filters are present, both must pass. Original indexes are
 preserved, so filtered-out elements do not shift error paths.
 
+## Dictionaries
+
+`ForEach` also accepts `Dictionary<TKey, TValue>`, `IDictionary<TKey, TValue>`, and
+`IReadOnlyDictionary<TKey, TValue>` members. The dictionary key is preserved in error paths:
+
+```csharp
+builder.RuleFor(x => x.Orders, nameof(Customer.Orders))
+       .ForEach(new OrderValidator());
+
+// Example error path: Orders["A-100"].Total
+```
+
+`Where` and `WhereAsync` filter dictionary values; keys never shift. `CollectionIndex` still
+reports the enumeration ordinal, while the path uses the key. Null dictionaries and null values
+are skipped. Keys containing quotes or backslashes are escaped JSON-style in the path.
+
 ## Conditions on collections
 
 `.When(...)` on a collection rule is evaluated against the parent instance, not per element:

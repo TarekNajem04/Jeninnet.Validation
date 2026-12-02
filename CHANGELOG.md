@@ -13,6 +13,13 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 - CodeQL security scanning workflow (`.github/workflows/codeql.yml`).
 - Public API approval mirrors for `net11.0` (97 entries) so the diff gate passes for universal
   dual-targeting.
+- Dictionary validation: `ForEach` accepts `Dictionary<TKey, TValue>`,
+  `IDictionary<TKey, TValue>`, and `IReadOnlyDictionary<TKey, TValue>` members and preserves keys
+  in error paths such as `Orders["A-100"].Total`; `Where`/`WhereAsync` filter values without
+  shifting keys (P4-013).
+- Advanced test assertions: lambda selectors for
+  `ShouldHaveValidationErrorFor`/`ShouldNotHaveValidationErrorFor`, including dotted member chains,
+  and `ForMemberIndex` for collection elements (P4-014).
 
 ### Changed
 - Every shipping library now dual-targets `net10.0;net11.0` (was 5); `Analyzers` stays
@@ -28,7 +35,7 @@ All notable changes to the Jeninnet.Validation solution are documented here.
   kept as analyzer-package test fixtures.
 
 ### Verified
-- Build: 0 warnings / 0 errors; format: clean; tests: 1,200/1,200; release gates: 31 (29 passed,
+- Build: 0 warnings / 0 errors; format: clean; tests: 1,212/1,212; release gates: 31 (29 passed,
   2 reported-only); consumer matrix: 26 x 2 frameworks, 10 scenarios.
 
 
