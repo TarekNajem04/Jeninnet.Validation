@@ -221,7 +221,6 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
         }
 
         var builder = new ValidatorRuleBuilder<T>(SyncRuleList, AsyncRuleList, AddSanitizer) {
-            RuleLevelCascadeMode = RuleLevelCascadeMode,
             RuleLevelCascadeModeOverride = RuleLevelCascadeModeOverride
         };
         Configure(builder);
