@@ -6,6 +6,46 @@ Jeninnet.Validation.Abstractions.IRuleDefinitionOptions.ErrorMessage.get -> stri
 Jeninnet.Validation.Abstractions.IRuleDefinitionOptions.ErrorMessage.set -> void
 Jeninnet.Validation.Abstractions.IRuleDefinitionOptions.Severity.get -> Jeninnet.Validation.ValidationErrorSeverity
 Jeninnet.Validation.Abstractions.IRuleDefinitionOptions.Severity.set -> void
+Jeninnet.Validation.Abstractions.IValidationAttributeRuleFactory
+Jeninnet.Validation.Abstractions.IValidationAttributeRuleFactory.CreateRule(Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext! context) -> Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition!
+Jeninnet.Validation.Abstractions.IValidationRootData
+Jeninnet.Validation.Abstractions.IValidationRootData.Clear() -> void
+Jeninnet.Validation.Abstractions.IValidationRootData.Count.get -> int
+Jeninnet.Validation.Abstractions.IValidationRootData.GetOrAdd<TValue>(string! key, System.Func<TValue>! factory) -> TValue
+Jeninnet.Validation.Abstractions.IValidationRootData.TryGetValue(string! key, out object? value) -> bool
+Jeninnet.Validation.Abstractions.IValidationRootData.this[string! key].get -> object?
+Jeninnet.Validation.Abstractions.IValidationRootData.this[string! key].set -> void
+Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition
+Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.CustomState.get -> object?
+Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.ErrorCode.get -> string?
+Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.ErrorMessage.get -> string?
+Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.IsValid.get -> System.Func<object?, bool>!
+Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.MessageKey.get -> string!
+Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.Severity.get -> Jeninnet.Validation.ValidationErrorSeverity
+Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.UserDefinedRuleDefinition(string! messageKey, System.Func<object?, bool>! isValid, string? errorMessage = null, string? errorCode = null, Jeninnet.Validation.ValidationErrorSeverity severity = Jeninnet.Validation.ValidationErrorSeverity.Error, object? customState = null) -> void
+Jeninnet.Validation.Abstractions.ValidationAttributeArgument
+Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Index.get -> int
+Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Name.get -> string!
+Jeninnet.Validation.Abstractions.ValidationAttributeArgument.ValidationAttributeArgument(string! name, int index, object? value) -> void
+Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Value.get -> object?
+Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext
+Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.Arguments.get -> System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Abstractions.ValidationAttributeArgument!>!
+Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.GetArgument<T>(int index) -> T?
+Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.GetArgument<T>(string! name) -> T?
+Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.PropertyName.get -> string!
+Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.PropertyType.get -> System.Type!
+Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.ValidationAttributeRuleContext(string! propertyName, System.Type! propertyType, System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Abstractions.ValidationAttributeArgument!>! arguments) -> void
+Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute
+Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute.FactoryType.get -> System.Type!
+Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute.ValidationAttributeRuleFactoryAttribute(System.Type! factoryType) -> void
+Jeninnet.Validation.Abstractions.ValidationHookContext
+Jeninnet.Validation.Abstractions.ValidationHookContext.GetService(System.Type! serviceType) -> object?
+Jeninnet.Validation.Abstractions.ValidationHookContext.GetService<T>() -> T?
+Jeninnet.Validation.Abstractions.ValidationHookContext.Root.get -> object?
+Jeninnet.Validation.Abstractions.ValidationHookContext.RootData.get -> Jeninnet.Validation.Abstractions.IValidationRootData?
+Jeninnet.Validation.Abstractions.ValidationHookContext.ServiceProvider.get -> System.IServiceProvider?
+Jeninnet.Validation.Abstractions.ValidationHookContext.ValidationHookContext() -> void
+Jeninnet.Validation.Abstractions.ValidationHookContext.ValidationHookContext(object? root, Jeninnet.Validation.Abstractions.IValidationRootData? rootData, System.IServiceProvider? serviceProvider) -> void
 Jeninnet.Validation.AsyncValidatorInvokedSynchronouslyException.AsyncValidatorInvokedSynchronouslyException() -> void
 Jeninnet.Validation.AsyncValidatorInvokedSynchronouslyException.AsyncValidatorInvokedSynchronouslyException(string? message) -> void
 Jeninnet.Validation.AsyncValidatorInvokedSynchronouslyException.AsyncValidatorInvokedSynchronouslyException(string? message, System.Exception? innerException) -> void

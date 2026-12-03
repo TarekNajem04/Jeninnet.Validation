@@ -1,4 +1,4 @@
-#
+﻿#
 # Copyright (c) Jeninnet.
 # Part of the Jeninnet Platform.
 # Repository: https://github.com/TarekNajem04/Jeninnet.Validation
@@ -675,7 +675,7 @@ try {
         $gate.LogPath = Join-Path $logsDirectory '02-build.log'
         [void]$gates.Add($gate)
 
-        $gate = New-Gate -Name 'tests' -Category 'Test' -Command "dotnet test $Solution -c Release --no-build" -Evidence 'Full test suite passed.' -DependsOn @('build') -Skip:$SkipTests -Action {
+        $gate = New-Gate -Name 'tests' -Category 'Test' -Command "dotnet test $Solution -c Release --no-build; verify-rulepack-template.ps1" -Evidence 'Full test suite and generated rule-pack template verification passed.' -DependsOn @('build') -Skip:$SkipTests -Action {
             Invoke-External -FilePath $script:dotnetPath -Arguments @(
                 'test', $Solution,
                 '--configuration', 'Release',
@@ -684,6 +684,10 @@ try {
                 '--blame-hang-timeout', '3m',
                 '--logger', 'trx;LogFileName=release-gates.trx',
                 '--results-directory', $testResultsDirectory
+            )
+
+            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/templates/verify-rulepack-template.ps1') -Arguments @(
+                '-EvidenceDir', (Join-Path $reportDirectory 'template-evidence')
             )
         }
         $gate.LogPath = Join-Path $logsDirectory '03-tests.log'
@@ -744,8 +748,9 @@ try {
         $gate.LogPath = Join-Path $logsDirectory '07a-api-diff.log'
         [void]$gates.Add($gate)
 
-        $gate = New-Gate -Name 'message-keys' -Category 'Quality' -Command 'check-message-keys.ps1' -Evidence 'Message-key catalog matches the resource packs.' -Skip:$SkipMessageKeys -Action {
+        $gate = New-Gate -Name 'message-keys' -Category 'Quality' -Command 'check-message-keys.ps1; export-client-message-catalog.ps1 -Check' -Evidence 'Message-key catalog matches the resource packs and the client catalog export is byte-stable.' -Skip:$SkipMessageKeys -Action {
             Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/localization/check-message-keys.ps1') -Arguments @('-ReportDirectory', $messageKeysDirectory)
+            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/client/export-client-message-catalog.ps1') -Arguments @('-Cultures', 'en,ar,fr', '-Check')
         }
         $gate.LogPath = Join-Path $logsDirectory '08-message-keys.log'
         [void]$gates.Add($gate)
@@ -825,7 +830,7 @@ try {
         $gate.LogPath = Join-Path $logsDirectory '14-package-pack.log'
         [void]$gates.Add($gate)
 
-        $gate = New-Gate -Name 'package-contents' -Category 'Packages' -Command 'check-package-contents.ps1' -Evidence 'All 25 packages contain the required assets.' -DependsOn @('package-pack') -Action {
+        $gate = New-Gate -Name 'package-contents' -Category 'Packages' -Command 'check-package-contents.ps1' -Evidence 'All 28 packages contain the required assets.' -DependsOn @('package-pack') -Action {
             Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/package/check-package-contents.ps1') -Arguments @('-PackagesPath', $packagesDirectory)
         }
         $gate.LogPath = Join-Path $logsDirectory '15-package-contents.log'
@@ -861,7 +866,7 @@ try {
         $gate.LogPath = Join-Path $logsDirectory '17-consumer-smoke.log'
         [void]$gates.Add($gate)
 
-        $gate = New-Gate -Name 'consumer-matrix' -Category 'Packages' -Command 'check-consumer-matrix.ps1' -Evidence 'All 25 packages select the expected assets and build the host scenarios from a clean local feed.' -DependsOn @('package-pack') -Skip:$SkipConsumer -Action {
+        $gate = New-Gate -Name 'consumer-matrix' -Category 'Packages' -Command 'check-consumer-matrix.ps1' -Evidence 'All 28 packages select the expected assets and build the host scenarios from a clean local feed.' -DependsOn @('package-pack') -Skip:$SkipConsumer -Action {
             Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/package/check-consumer-matrix.ps1') -Arguments @(
                 '-PackagesPath', $packagesDirectory,
                 '-Version', $productVersion,

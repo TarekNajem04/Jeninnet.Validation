@@ -6,7 +6,7 @@ validator.
 ## Enable the generator
 
 ```xml
-<PackageReference Include="Jeninnet.Validation.Analyzers" Version="1.0.0-preview.3"
+<PackageReference Include="Jeninnet.Validation.Analyzers" Version="1.0.0-preview.4"
                   PrivateAssets="all" />
 ```
 
@@ -157,6 +157,93 @@ provider. Validators that require constructor injection (for example nested vali
 path and do not get the shortcut. If the model already declares an instance `Validate` member,
 normal C# overload resolution prefers the instance member. Disable the feature per model with
 `[Validate(GenerateModelExtensions = false)]`.
+
+## User-defined validation attributes
+
+A project can own its validation attribute vocabulary without writing validator wiring by hand. Mark
+the attribute class with `[ValidationAttributeRuleFactory(typeof(MyFactory))]` and derive it from
+`ValidationAttribute`. The generator reads the marker from metadata and emits a direct factory call
+in the validator constructor. There is no runtime attribute scanning, reflection, delegate in an
+attribute argument, rule-definition file, or extra package.
+
+A factory must be a public, non-generic, non-abstract class with a public parameterless constructor.
+It implements `IValidationAttributeRuleFactory` and returns a `UserDefinedRuleDefinition` from
+`CreateRule(ValidationAttributeRuleContext)`. The context exposes the property name, the unwrapped
+property type, and the ordered compile-time attribute arguments. Arguments can be read by constructor
+parameter name, named-property name, or constructor index:
+
+```csharp
+using System;
+using Jeninnet.Validation;
+using Jeninnet.Validation.Abstractions;
+using Jeninnet.Validation.Attributes;
+
+[ValidationAttributeRuleFactory(typeof(ReferencePrefixRuleFactory))]
+public sealed class ReferencePrefixAttribute(string prefix, string? message = null)
+    : ValidationAttribute(message);
+
+public sealed class ReferencePrefixRuleFactory : IValidationAttributeRuleFactory {
+    public UserDefinedRuleDefinition CreateRule(ValidationAttributeRuleContext context) {
+        ArgumentNullException.ThrowIfNull(context);
+        var prefix = context.GetArgument<string>("prefix")
+                     ?? throw new InvalidOperationException("A prefix is required.");
+
+        return new UserDefinedRuleDefinition(
+            messageKey: "Sample.ReferencePrefix",
+            isValid: value => value is string text && text.StartsWith(prefix, StringComparison.Ordinal),
+            errorMessage: $"Reference must start with '{prefix}'.");
+    }
+}
+
+[ValidationAttributeRuleFactory(typeof(InternalDepartmentRuleFactory))]
+public sealed class InternalDepartmentAttribute : ValidationAttribute;
+
+public sealed class InternalDepartmentRuleFactory : IValidationAttributeRuleFactory {
+    public UserDefinedRuleDefinition CreateRule(ValidationAttributeRuleContext context) {
+        ArgumentNullException.ThrowIfNull(context);
+
+        return new UserDefinedRuleDefinition(
+            messageKey: "Sample.InternalDepartment",
+            isValid: static value => value is "Engineering",
+            errorMessage: "The department is not internal.",
+            errorCode: "department_not_allowed",
+            severity: ValidationErrorSeverity.Warning,
+            customState: "internal");
+    }
+}
+
+[Validate]
+public sealed class Ticket {
+    [ReferencePrefix("JIN-")]
+    public string? Reference { get; init; }
+
+    [InternalDepartment(RuleSet = "Internal")]
+    public string? Department { get; init; }
+}
+```
+
+`ReferencePrefixAttribute` is a value rule whose prefix is a compile-time constructor argument.
+`InternalDepartmentAttribute` is a rule-set rule: the named `RuleSet` argument restricts it to
+`Validate(ticket, ["Internal"])`. A validate call without rule sets still runs every rule, including
+rule-set rules. A marker on an attribute class takes precedence over built-in name mapping, so a
+marked `NotEmptyAttribute` uses its factory instead of the built-in rule.
+
+`UserDefinedRuleDefinition` requires a consumer-owned message key. Do not add these keys to the
+framework's message catalog; the generated validator reports the key on the error and resolves it
+through the normal message pipeline. `errorMessage` is the fallback when no message is authored on
+the attribute. A named `Message` argument or a constructor parameter named `message` is forwarded as
+the rule's message override, so the author controls the emitted text without changing the contract.
+The factory can also read the standard named arguments (`ErrorCode`, `Severity`, `DisplayName`,
+`OverridePropertyName`, `CustomState`, and `RuleSet`) from the context; attribute-level metadata is
+applied to the emitted rule.
+
+Only compile-time constants are valid attribute arguments. Arrays, `typeof(...)`, and error values
+cannot be forwarded to a factory and are reported by `VAL0036`. An invalid factory type or signature
+is reported by `VAL0035`. Both are errors, so a broken declaration never reaches runtime. See
+[diagnostics](../03-reference/03-diagnostics.md) for the full catalog.
+
+The runnable version of this example is in `samples/Jeninnet.Validation.Analyzers.Sample.Console`
+under `UserDefined/`.
 
 ## Custom rules in a generated validator
 
@@ -377,11 +464,15 @@ public sealed class Order
 }
 ```
 
-- `PreValidate` is static and returns `bool`; it accepts `(T, ValidationContext<T>)` or
-  `(T, ValidationContext<T>, ValidationErrorCollector)`.
+- `PreValidate` is static and returns `bool`; it accepts `(T, ValidationContext<T>)`,
+  `(T, ValidationContext<T>, ValidationErrorCollector)`, or the same forms with a
+  `ValidationHookContext` inserted before the optional collector.
 - Errors added through the collector are merged with rule errors. Returning `false` stops rule
   evaluation.
-- `OnFailure` is static `void(ValidationResult)` and runs once after a failed result is known.
+- `OnFailure` is static `void(ValidationResult)` or
+  `void(ValidationResult, ValidationHookContext)` and runs once after a failed result is known.
+- The hook context exposes `RootData` and `GetService<T>()`; service access is null when no provider
+  is configured.
 - Declarative hooks have no async variants; use fluent `PreValidateAsync`/`OnFailureAsync` when async
   work is required.
 

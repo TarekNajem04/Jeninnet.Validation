@@ -4,31 +4,31 @@
 
 - **.NET 10.0 (LTS)** is the baseline. Every shipping library targets `net10.0`; the analyzer
   targets `netstandard2.0`.
-- **.NET 11.0 (STS)** is additive. `Jeninnet.Validation.DataAnnotations`,
-  `Jeninnet.Validation.Extensions.Validation`, and the three OpenAPI adapters also ship `net11.0`
-  assets for .NET 11-only APIs.
+- **.NET 11.0 (STS)** is additive. Every shipping library also ships `net11.0` assets; the
+  DataAnnotations, Extensions.Validation, and OpenAPI packages additionally expose .NET 11-only
+  APIs on those assets.
 - C# 15, built with the .NET 11 SDK.
-- The current preview is `1.0.0-preview.3`, implemented on the release branch; it is not yet
+- The current preview is `1.0.0-preview.4`, implemented on the release branch; it is not yet
   published. The latest published preview is `1.0.0-preview.2`.
 
 ## Compatibility matrix
 
 | Surface | Supported |
 |---|---|
-| .NET | 10.0 (LTS) baseline; 11.0 (STS) additive for `DataAnnotations`, `Extensions.Validation`, and the OpenAPI adapters; analyzer `netstandard2.0` |
+| .NET | 10.0 (LTS) baseline; 11.0 (STS) additive for every shipping library; analyzer `netstandard2.0` |
 | C# | 15 |
 | ASP.NET Core | 10.0 and 11.0 (the package selects the matching target) |
 | Microsoft.Extensions.* | 10.0.x on net10; 11.0.x on net11 |
 | MediatR | 15.x |
-| `Jeninnet.Localization.*` | `1.0.0-preview.1` (the sibling localization preview line); only required by the localization packages, not by core validation |
+| `Jeninnet.Localization.*` | `1.0.0` (the sibling localization stable line); only required by the localization packages, not by core validation |
 | Native AOT / trimming | `Jeninnet.Validation`, `Abstractions`, `Assertions`, `ClientRules`, `Diagnostics`, `Extensions.Validation`, `JsonSchema`, `Localization`, `Rules.Domain` |
 | Host integration | `AspNetCore`, `Localization.AspNetCore`, `MediatR`, `OpenApi`, `DataAnnotations`, `Blazor` follow the host’s AOT posture; `DataAnnotations`, `Blazor`, and `Localization.AspNetCore` are not AOT targets |
 
 The repository ships 25 packable packages. See the [package map](../appendix/02-package-map.md).
 
-Async DataAnnotations (`Validator.ValidateObjectAsync`) and async Options (`IAsyncValidateOptions<T>`
-through `ValidateOnStart`) are `net11.0` capabilities. The `net10.0` assets of those packages remain
-synchronous.
+Async DataAnnotations (`Validator.ValidateObjectAsync`) is a `net11.0` capability. Async Options
+(`IAsyncValidateOptions<T>` through `ValidateOnStart`) is available on both `net10.0` and `net11.0`;
+the `net10.0` asset uses the 10.0.x options surface and does not reference an 11.x package.
 
 ## Target framework selection
 
@@ -43,7 +43,7 @@ synchronous.
 The product version is centralized in `Directory.Build.props`:
 
 ```xml
-<Version>1.0.0-preview.3</Version>
+<Version>1.0.0-preview.4</Version>
 <FileVersion>1.0.0.0</FileVersion>
 <AssemblyVersion>1.0.0.0</AssemblyVersion>
 <PackageVersion>$(Version)</PackageVersion>
@@ -75,9 +75,9 @@ NuGet package version is the prerelease value.
 6. Re-generate JSON Schema, OpenAPI, and client rules; the descriptor shape can change.
 
 ```xml
-<PackageReference Include="Jeninnet.Validation" Version="1.0.0-preview.3" />
-<PackageReference Include="Jeninnet.Validation.AspNetCore" Version="1.0.0-preview.3" />
-<PackageReference Include="Jeninnet.Validation.Localization" Version="1.0.0-preview.3" />
+<PackageReference Include="Jeninnet.Validation" Version="1.0.0-preview.4" />
+<PackageReference Include="Jeninnet.Validation.AspNetCore" Version="1.0.0-preview.4" />
+<PackageReference Include="Jeninnet.Validation.Localization" Version="1.0.0-preview.4" />
 ```
 
 ## Public API baselines

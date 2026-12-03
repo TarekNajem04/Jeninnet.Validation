@@ -1,4 +1,4 @@
-#
+﻿#
 # Copyright (c) Jeninnet.
 # Part of the Jeninnet Platform.
 # Repository: https://github.com/TarekNajem04/Jeninnet.Validation
@@ -17,7 +17,7 @@
   analyzer runtime leakage, and runs a negative missing-package test.
 
 .PARAMETER PackagesPath
-  Directory containing the 25 .nupkg files.
+  Directory containing the 28 .nupkg files.
 
 .PARAMETER Version
   Package version to reference.
@@ -36,7 +36,7 @@
 #>
 param(
     [string]$PackagesPath = "artifacts/release/1.0.0-preview.3/packages",
-    [string]$Version = "1.0.0-preview.3",
+    [string]$Version = "1.0.0-preview.4",
     [string[]]$TargetFrameworks = @("net10.0", "net11.0"),
     [string]$OutputDirectory = "",
     [switch]$Keep
@@ -55,8 +55,8 @@ if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 
 $packages = @(Get-ChildItem -LiteralPath $resolvedPackages -Filter '*.nupkg' -File | Sort-Object Name)
-if ($packages.Count -ne 25) {
-    throw "Expected 25 packages in '$resolvedPackages', found $($packages.Count)."
+if ($packages.Count -ne 28) {
+    throw "Expected 26 packages in '$resolvedPackages', found $($packages.Count)."
 }
 
 $budget = Get-Content (Join-Path $repositoryRoot 'scripts/package/package-dependency-budget.json') -Raw | ConvertFrom-Json
@@ -70,6 +70,8 @@ $feed = Join-Path $root 'feed'
 $toolPath = Join-Path $root 'tool'
 New-Item -ItemType Directory -Force -Path $feed | Out-Null
 New-Item -ItemType Directory -Force -Path $toolPath | Out-Null
+$env:NUGET_PACKAGES = Join-Path $root 'nuget-packages'
+New-Item -ItemType Directory -Force -Path $env:NUGET_PACKAGES | Out-Null
 $packages | Copy-Item -Destination $feed
 
 $nugetConfig = @"
@@ -102,7 +104,8 @@ function New-Project {
         [string]$Directory,
         [string]$ProjectName,
         [string[]]$PackageIds,
-        [switch]$AspNetCoreFramework
+        [switch]$AspNetCoreFramework,
+        [string[]]$ProjectTargetFrameworks = $frameworks
     )
 
     New-Item -ItemType Directory -Force -Path $Directory | Out-Null
@@ -119,7 +122,7 @@ function New-Project {
     @"
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>$($frameworks -join ';')</TargetFrameworks>
+    <TargetFrameworks>$($ProjectTargetFrameworks -join ';')</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
@@ -218,18 +221,58 @@ try {
         @{ Name = 'OpenApiSwashbuckle'; Packages = @('Jeninnet.Validation', 'Jeninnet.Validation.OpenApi', 'Jeninnet.Validation.OpenApi.Swashbuckle'); Framework = $false },
         @{ Name = 'OpenApiNSwag'; Packages = @('Jeninnet.Validation', 'Jeninnet.Validation.OpenApi', 'Jeninnet.Validation.OpenApi.NSwag'); Framework = $false },
         @{ Name = 'JsonSchema'; Packages = @('Jeninnet.Validation', 'Jeninnet.Validation.JsonSchema'); Framework = $false },
-        @{ Name = 'ClientRules'; Packages = @('Jeninnet.Validation', 'Jeninnet.Validation.ClientRules'); Framework = $false }
+        @{ Name = 'ClientRules'; Packages = @('Jeninnet.Validation', 'Jeninnet.Validation.ClientRules'); Framework = $false },
+        @{ Name = 'Quickstart'; Packages = @('Jeninnet.Validation.Quickstart'); Framework = $true }
     )
 
     foreach ($scenario in $scenarios) {
         $projectName = "$($scenario.Name)Scenario"
         $directory = Join-Path $root "scenarios/$projectName"
-        New-Project -Directory $directory -ProjectName $projectName -PackageIds $scenario.Packages -AspNetCoreFramework:$scenario.Framework
+        $scenarioFrameworks = if ($scenario.ContainsKey('TargetFrameworks')) { @($scenario.TargetFrameworks) } else { @($frameworks) }
+        New-Project -Directory $directory -ProjectName $projectName -PackageIds $scenario.Packages -AspNetCoreFramework:$scenario.Framework -ProjectTargetFrameworks $scenarioFrameworks
+
+        if ($scenario.Name -eq 'Quickstart') {
+            Set-Content -LiteralPath (Join-Path $directory 'Consumer.cs') -Value @"
+using Jeninnet.Validation;
+using Jeninnet.Validation.Abstractions;
+using Jeninnet.Validation.AspNetCore;
+using Jeninnet.Validation.Fluent;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace ConsumerMatrix;
+
+public sealed class QuickstartConsumer
+{
+    public bool Validate(string? name)
+    {
+        using var provider = new ServiceCollection()
+            .AddScoped<IValidator<QuickstartModel>, QuickstartModelValidator>()
+            .BuildServiceProvider();
+        var validator = provider.GetRequiredService<IValidator<QuickstartModel>>();
+        var result = validator.Validate(new QuickstartModel { Name = name });
+        _ = result.ToProblemErrors();
+        return result.IsValid;
+    }
+}
+
+public sealed class QuickstartModel
+{
+    public string? Name { get; set; }
+}
+
+public sealed class QuickstartModelValidator : Validator<QuickstartModel>
+{
+    protected override void Configure(ValidatorRuleBuilder<QuickstartModel> builder) =>
+        builder.RuleFor(static model => model.Name, nameof(QuickstartModel.Name)).NotEmpty();
+}
+"@ -Encoding utf8
+        }
+
         $project = Join-Path $directory "$projectName.csproj"
         Invoke-Dotnet @('restore', $project, '--configfile', (Join-Path $root 'NuGet.config'), '--force')
         Invoke-Dotnet @('build', $project, '-c', 'Release', '--no-restore')
 
-        foreach ($framework in $frameworks) {
+        foreach ($framework in $scenarioFrameworks) {
             $scenarioRows.Add([pscustomobject]@{
                 Scenario = $scenario.Name
                 Framework = $framework

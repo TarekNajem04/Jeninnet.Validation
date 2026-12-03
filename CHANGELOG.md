@@ -4,21 +4,55 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 ---
 
+## 1.0.0-preview.4 — 2026-12-03
+
+### Added
+- Opt-in meta-package `Jeninnet.Validation.Quickstart` (26th package) bundling core, ASP.NET Core,
+  localization, JSON Schema, OpenAPI, and client rules for the documented ASP.NET Core scenario;
+  analyzers stay explicit (P4-010, ADR-P4-010).
+- CodeQL security scanning workflow (`.github/workflows/codeql.yml`).
+- Public API approval mirrors for `net11.0` (97 entries) so the diff gate passes for universal
+  dual-targeting.
+- Dictionary validation: `ForEach` accepts `Dictionary<TKey, TValue>`,
+  `IDictionary<TKey, TValue>`, and `IReadOnlyDictionary<TKey, TValue>` members and preserves keys
+  in error paths such as `Orders["A-100"].Total`; `Where`/`WhereAsync` filter values without
+  shifting keys (P4-013).
+- Advanced test assertions: lambda selectors for
+  `ShouldHaveValidationErrorFor`/`ShouldNotHaveValidationErrorFor`, including dotted member chains,
+  and `ForMemberIndex` for collection elements (P4-014).
+
+### Changed
+- Every shipping library now dual-targets `net10.0;net11.0` (was 5); `Analyzers` stays
+  `netstandard2.0`, `Migration` stays `net10.0`. Quickstart gained a `net11.0` dependency group
+  (OpenAPI 11.0.0 / OpenApi 3.11.1), resolving the original NU1605 downgrade (P4-011, ADR-P4-011).
+- `CompositeValidator`: grouped all `Validate` overloads (S4136 fix).
+- Consumer-matrix and consumer-smoke scripts isolate the NuGet global-packages cache per run.
+- Documentation: README, book introduction, compatibility, package map, AOT matrix, operations docs,
+  ROADMAP, and this changelog updated for universal dual-targeting and Quickstart.
+
+### Restored (intentional)
+- `VAL0011`/`VAL0012` sample diagnostics in `UserDefinedAttributes.cs` and `ExternalOrder.cs`,
+  kept as analyzer-package test fixtures.
+
+### Verified
+- Build: 0 warnings / 0 errors; format: clean; tests: 1,250/1,250; release gates: 31 (29 passed,
+  2 reported-only); consumer matrix: 28 x 2 frameworks, 10 scenarios.
+
 
 ## Versions
 
 | Version | Status |
 |---|---|
-| `1.0.0-preview.3` | Current, prepared for publication; not yet published |
+| `1.0.0-preview.4` | Released 2026-12-03 |
 | `1.0.0-preview.2` | Released 2026-11-17 |
 | `1.0.0-preview.1` | Released 2026-11-13 |
 | `Pre-1.0.0` | Historical development (2026-06 – 2026-11) |
 
 ---
 
-## 1.0.0-preview.3 — prepared for publication; not yet published
+## 1.0.0-preview.4 — release record
 
-**Status:** Prepared on `release/1.0.0-preview.3`; NuGet publication and the release tag are
+**Status:** Prepared on `release/1.0.0-preview.4`; NuGet publication and the release tag are
 pending. The latest published preview remains `1.0.0-preview.2`.
 
 ### Summary
@@ -36,7 +70,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 - Client JavaScript tests now feed their coverage into Sonar through a normalized LCOV report.
 - The runnable samples were reviewed as the example matrix for core, advanced, async,
   integration, localization, diagnostics, and client-rule scenarios.
-- Product version is `1.0.0-preview.3`.
+- Product version is `1.0.0-preview.4`.
 
 ### Async DataAnnotations (.NET 11)
 
@@ -378,6 +412,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 - Updated the NativeAOT smoke sample to use `AddValidation()`; it still publishes and runs in the AOT workflow.
 - Tests: 4 new tests (catalog populated by the module initializer, one-call DI resolution, catalog-preferred path without fallback, explicit fallback when the catalog is empty); full suite 778 green. Docs: installation, DI guide, core/analyzer/aot READMEs, CHANGELOG, and ROADMAP.
 - No new package; public surface additions (`GeneratedValidatorCatalog`, `GeneratedValidatorRegistration`, `AddValidation`) are staged in `PublicAPI.Unshipped.txt`.
+- Verified cross-assembly registration: a referenced class library contributes its generated validator to the same catalog, and the NativeAOT smoke harness resolves it with zero explicit registrations. Added generator tests for two-assembly aggregation and registry-cache stability; corrected AOT docs that described the catalog as per assembly only.
 
 #### Swashbuckle and NSwag OpenAPI adapters
 
@@ -801,7 +836,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 
 #### Test assertions package
 
-- New packable package `Jeninnet.Validation.Assertions`: stack-agnostic test assertions (no MSTest/xUnit/FluentAssertions dependency) — `ShouldHaveValidationErrors`/`ShouldNotHaveValidationErrors`, result and member matchers (count, message fragment, rule message key, error code, severity, custom state), `TestValidate`/`TestValidateAsync`, and a sealed `ValidationAssertionException` with actionable failure messages.
+- New packable package `Jeninnet.Validation.Assertions`: stack-agnostic test assertions — `ShouldHaveValidationErrors`/`ShouldNotHaveValidationErrors`, result and member matchers (count, message fragment, rule message key, error code, severity, custom state), `TestValidate`/`TestValidateAsync`, and a sealed `ValidationAssertionException` with actionable failure messages.
 - The assertions package builds with `IsAotCompatible`, joins the architecture guards, and has 15 tests; documentation lives in the [testing guide](docs/en/02-guides/14-testing.md) and the package README.
 - Repository counts updated to four packable projects; the coverage baseline was regenerated (55.3% line / 47.6% branch over four assemblies; `Assertions` 84.2%).
 

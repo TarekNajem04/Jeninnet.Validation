@@ -23,6 +23,7 @@ namespace Jeninnet.Validation.Generators.GeneratorModel;
 /// <param name="WhenConditionHasContext">Whether the when-condition receives the validation context.</param>
 /// <param name="UnlessCondition">Optional synchronous unless-condition lambda expression.</param>
 /// <param name="UnlessConditionHasContext">Whether the unless-condition receives the validation context.</param>
+/// <param name="ClientCondition">Optional declarative condition facts for the browser evaluator.</param>
 internal sealed record RuleOptions(
     string? Message = null,
     string? WhenAsyncCondition = null,
@@ -37,5 +38,6 @@ internal sealed record RuleOptions(
     string? WhenCondition = null,
     bool WhenConditionHasContext = false,
     string? UnlessCondition = null,
-    bool UnlessConditionHasContext = false
+    bool UnlessConditionHasContext = false,
+    ClientConditionInfo? ClientCondition = null
 );

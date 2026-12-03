@@ -4,9 +4,6 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-using System.Text.Json;
-using System.Text.RegularExpressions;
-
 namespace Jeninnet.Validation.Tests.Rules;
 
 /// <summary>

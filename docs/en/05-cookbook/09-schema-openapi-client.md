@@ -61,15 +61,22 @@ The analyzer package enables `JeninnetEmitClientRules` and makes it compiler-vis
 packaged props file. Opt out with `<JeninnetEmitClientRules>false</JeninnetEmitClientRules>`.
 
 Then serve `Jeninnet.Validation.Generated.ClientRulesCatalog.Json` (the `Json` constant on the
-generated `ClientRulesCatalog` type).
+generated `ClientRulesCatalog` type). For localized browser messages, also export the catalog:
+
+```bash
+pwsh scripts/client/export-client-message-catalog.ps1 -Cultures en,ar -OutputPath client-catalog.json
+```
 
 Client runtime:
 
 ```js
 import { createValidator } from "@jeninnet/validation-client";
+import catalog from "./client-catalog.json" with { type: "json" };
 
-const result = createValidator(await fetch("/client-rules").then(r => r.json()))
-    .validate(request);
+const result = createValidator(await fetch("/client-rules").then(r => r.json()), {
+    culture: navigator.language,
+    messages: catalog
+}).validate(request);
 
 // result.errors contains client errors; result.needsServer requests server validation.
 ```

@@ -11,7 +11,7 @@ namespace Jeninnet.Validation;
 /// allocated lazily on the first write; read-only probes do not allocate. Instances are pooled per
 /// thread by the engine. Not thread-safe: validation walks are sequential by design.
 /// </summary>
-public sealed class RootContextData {
+public sealed class RootContextData : IValidationRootData {
     [ThreadStatic]
     private static RootContextData? _cachedRootData;
 

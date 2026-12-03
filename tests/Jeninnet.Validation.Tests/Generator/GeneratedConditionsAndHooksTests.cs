@@ -55,6 +55,46 @@ public sealed class GeneratedConditionsAndHooksTests {
         }
         """;
 
+    private const string CONTEXT_HOOK_SOURCE = """
+        using System;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+
+        namespace AttributeConditions;
+
+        [Validate("AttributeConditions")]
+        [PreValidate(nameof(BeforeValidate))]
+        [OnFailure(nameof(AfterFailure))]
+        public sealed class HookContextModel {
+            [NotEmpty] public string? Name { get; set; }
+
+            public static string? ObservedSeed { get; set; }
+            public static int FailureCount { get; set; }
+
+            public static bool BeforeValidate(
+                HookContextModel instance,
+                ValidationContext<HookContextModel> context,
+                ValidationHookContext hookContext) {
+                if(hookContext.RootData is null) {
+                    return false;
+                }
+
+                hookContext.RootData["seed"] = "generated";
+                ObservedSeed = hookContext.RootData["seed"] as string;
+                return hookContext.GetService<TimeProvider>() is not null;
+            }
+
+            public static void AfterFailure(
+                ValidationResult result,
+                ValidationHookContext hookContext) {
+                FailureCount = result.Errors.Count;
+                ObservedSeed = hookContext.RootData?["seed"] as string;
+            }
+        }
+        """;
+
     [TestMethod]
     public void PropertyCondition_OverridesClassConditionAndCanSkipRules() {
         var generated = BuildGenerated(SOURCE);
@@ -107,6 +147,37 @@ public sealed class GeneratedConditionsAndHooksTests {
 
         ValidationAssert.HasError(result, "Code");
         MSTestAssertions.That(() => generated.FailureCount.Should().Be(1));
+    }
+
+    [TestMethod]
+    public void GeneratedHookContext_ReceivesRootDataAndServices() {
+        var generated = BuildGenerated(CONTEXT_HOOK_SOURCE, "AttributeConditions.HookContextModel");
+        var model = generated.CreateModel();
+        generated.SetProperty(model, "Name", string.Empty);
+
+        var result = generated.Validate(
+            model,
+            new ValidationCallOptions { ServiceProvider = new HookContextServiceProvider() });
+
+        MSTestAssertions.That(() => result.IsValid.Should().BeFalse());
+        MSTestAssertions.That(() => result.Errors.Should().HaveCount(1));
+        MSTestAssertions.That(() => generated.GetStatic("ObservedSeed").Should().Be("generated"));
+        MSTestAssertions.That(() => generated.GetStatic("FailureCount").Should().Be(1));
+    }
+
+    [TestMethod]
+    public void GeneratedHookContext_WithoutProvider_ShortCircuitsWithSuccess() {
+        var generated = BuildGenerated(CONTEXT_HOOK_SOURCE, "AttributeConditions.HookContextModel");
+        generated.SetStatic("ObservedSeed", null);
+        generated.SetStatic("FailureCount", 0);
+        var model = generated.CreateModel();
+        generated.SetProperty(model, "Name", string.Empty);
+
+        var result = generated.Validate(model);
+
+        ValidationAssert.IsValid(result);
+        MSTestAssertions.That(() => generated.GetStatic("ObservedSeed").Should().Be("generated"));
+        MSTestAssertions.That(() => generated.GetStatic("FailureCount").Should().Be(0));
     }
 
     [TestMethod]
@@ -215,7 +286,9 @@ public sealed class GeneratedConditionsAndHooksTests {
             string.Join(Environment.NewLine, problems)));
     }
 
-    private static GeneratedConditional BuildGenerated(string source) {
+    private static GeneratedConditional BuildGenerated(
+        string source,
+        string modelTypeName = "AttributeConditions.ConditionalModel") {
         var compilation = CreateCompilation(source, $"GeneratedConditionAssembly_{Guid.NewGuid():N}");
 
         var driver = CSharpGeneratorDriver.Create(new ValidatorGenerator());
@@ -235,8 +308,8 @@ public sealed class GeneratedConditionsAndHooksTests {
             string.Join(Environment.NewLine, emit.Diagnostics)));
 
         var assembly = Assembly.Load(stream.ToArray());
-        var modelType = assembly.GetType("AttributeConditions.ConditionalModel", throwOnError: true)!;
-        var validatorType = assembly.GetType("AttributeConditions.ConditionalModelValidator", throwOnError: true)!;
+        var modelType = assembly.GetType(modelTypeName, throwOnError: true)!;
+        var validatorType = assembly.GetType($"{modelTypeName}Validator", throwOnError: true)!;
         var validator = Activator.CreateInstance(validatorType)!;
 
         return new GeneratedConditional(modelType, validatorType, validator);
@@ -265,20 +338,40 @@ public sealed class GeneratedConditionsAndHooksTests {
                 .WithNullableContextOptions(NullableContextOptions.Enable));
     }
 
+    private sealed class HookContextServiceProvider : IServiceProvider {
+        public object? GetService(Type serviceType) =>
+            serviceType == typeof(TimeProvider) ? TimeProvider.System : null;
+    }
+
     private sealed class GeneratedConditional(Type modelType, Type validatorType, object validator) {
         public Type ValidatorType { get; } = validatorType;
 
         public object Validator { get; } = validator;
 
+        public object CreateModel() => Activator.CreateInstance(modelType)!;
+
         public object CreateModel(string name, string code) {
-            var model = Activator.CreateInstance(modelType)!;
-            modelType.GetProperty("Name")!.SetValue(model, name);
-            modelType.GetProperty("Code")!.SetValue(model, code);
+            var model = CreateModel();
+            SetProperty(model, "Name", name);
+            SetProperty(model, "Code", code);
             return model;
         }
 
+        public void SetProperty(object model, string propertyName, object? value) =>
+            modelType.GetProperty(propertyName)!.SetValue(model, value);
+
+        public object? GetStatic(string propertyName) =>
+            modelType.GetProperty(propertyName)!.GetValue(null);
+
+        public void SetStatic(string propertyName, object? value) =>
+            modelType.GetProperty(propertyName)!.SetValue(null, value);
+
         public ValidationResult Validate(object model) =>
             (ValidationResult)ValidatorType.GetMethod("Validate", [modelType])!.Invoke(Validator, [model])!;
+
+        public ValidationResult Validate(object model, ValidationCallOptions options) =>
+            (ValidationResult)ValidatorType.GetMethod("Validate", [modelType, typeof(ValidationCallOptions)])!
+                .Invoke(Validator, [model, options])!;
 
         public async Task<ValidationResult> ValidateAsync(object model) {
             var valueTask = (ValueTask<ValidationResult>)ValidatorType

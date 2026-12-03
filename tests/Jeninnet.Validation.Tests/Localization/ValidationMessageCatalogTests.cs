@@ -18,7 +18,7 @@ public sealed class ValidationMessageCatalogTests {
         using var provider = BuildProvider();
         var catalog = provider.GetRequiredService<IValidationMessageCatalog>();
 
-        MSTestAssertions.That(() => catalog.Cultures.Should().HaveCount(40));
+        MSTestAssertions.That(() => catalog.Cultures.Should().HaveCount(63));
 
         var found = catalog.TryGetTemplate("en", ValidationMessageKeys.NOT_NULL, out var template);
 

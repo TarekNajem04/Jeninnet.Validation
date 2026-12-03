@@ -81,12 +81,16 @@ public sealed record ValidationCallOptions
     public IReadOnlyCollection<string>? ExcludeProperties { get; init; }
     public IReadOnlyCollection<string>? ExcludeRuleSets { get; init; }
     public IServiceProvider? ServiceProvider { get; init; }
+    public RootContextData? RootData { get; init; }
 }
 ```
 
 `RuleSets = null` or an empty collection runs all rules, including named sets. Use `["default"]` for
 ungrouped rules only, or `IncludeAllRuleSets = true` to select every named set explicitly.
 `ThrowOnFailures = true` throws `ValidationException` with all collected errors.
+
+`RootData` is generated/integration support for sharing a hook-created bag with the rule engine.
+Ordinary callers should leave it `null` so the engine uses its pooled per-walk bag.
 
 `Timeout` adds a cooperative per-run budget to the asynchronous path:
 

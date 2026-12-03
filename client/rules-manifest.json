@@ -33,13 +33,19 @@
     "NotIn",
     "ScalePrecision",
     "After",
-    "Before"
+    "Before",
+    "PropertyEqual",
+    "PropertyNotEqual",
+    "PropertyGreaterThan",
+    "PropertyGreaterThanOrEqual",
+    "PropertyLessThan",
+    "PropertyLessThanOrEqual"
   ],
   "serverOnlyGroups": [
     {
       "name": "conditions",
       "rules": [ "Conditional" ],
-      "reason": "Conditions are opaque delegates; the server must decide whether the rule applies."
+      "reason": "Opaque conditions remain server-only; approved declarative conditions are emitted as condition metadata."
     },
     {
       "name": "custom-and-async",
@@ -52,17 +58,9 @@
       "reason": "Child validators, collection rules, and included validators require server-side descriptor composition."
     },
     {
-      "name": "cross-field-and-dependent",
-      "rules": [
-        "PropertyEqual",
-        "PropertyNotEqual",
-        "PropertyGreaterThan",
-        "PropertyGreaterThanOrEqual",
-        "PropertyLessThan",
-        "PropertyLessThanOrEqual",
-        "Dependent"
-      ],
-      "reason": "Cross-field and dependent rules need the full model and server execution order."
+      "name": "unsupported-dependencies",
+      "rules": [ "Dependent" ],
+      "reason": "Dynamic, asynchronous, and nested dependencies remain server-authoritative; static synchronous dependencies are expressed through dependsOn."
     },
     {
       "name": "rule-sets-and-templates",

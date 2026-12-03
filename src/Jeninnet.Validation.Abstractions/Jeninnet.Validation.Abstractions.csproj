@@ -8,6 +8,9 @@
         2.0.0  breaking change        
     -->
     <PropertyGroup>
+        <TargetFramework></TargetFramework>
+        <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+
         <!-- 
           DisableGlobalFramework:
           This flag allows a project to opt out of the default TargetFramework 

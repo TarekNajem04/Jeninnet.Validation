@@ -4,7 +4,7 @@
 
 - .NET 10 SDK or later. The repository builds with the .NET 11 SDK (`11.0.100`) and C# 15.
 - The baseline target is .NET 10 (`net10.0`, LTS); `.NET 11` (`net11.0`) assets are additive for
-  the bridge and OpenAPI packages.
+  every shipping library.
 - Any host: console, ASP.NET Core, worker, Blazor, MAUI, WPF, or Avalonia.
 
 ## Packages
@@ -14,7 +14,7 @@
 | `Jeninnet.Validation` | Always; core engine and fluent API. |
 | `Jeninnet.Validation.Abstractions` | When a library only needs contracts (`IValidator<T>`, `ValidationResult`). |
 | `Jeninnet.Validation.Analyzers` | When you use attribute authoring (`[Validate]`). |
-| `Jeninnet.Validation.Localization` | When you want the built-in message packs for 40 cultures and the localization pipeline. `Jeninnet.Validation` itself has no localization dependency. |
+| `Jeninnet.Validation.Localization` | When you want the built-in message packs for 63 cultures and the localization pipeline. `Jeninnet.Validation` itself has no localization dependency. |
 | `Jeninnet.Validation.AspNetCore` | Minimal API or MVC integration. |
 | `Jeninnet.Validation.JsonSchema` | JSON Schema generation. |
 | `Jeninnet.Validation.OpenApi` | OpenAPI schema constraints. |
@@ -32,18 +32,19 @@
 | `Jeninnet.Validation.Observable` | `INotifyDataErrorInfo` adapter for WPF/MAUI/Avalonia. |
 | `Jeninnet.Validation.GraphQL` | HotChocolate GraphQL input validation. |
 | `Jeninnet.Validation.Grpc` | gRPC request validation with status details. |
+| `Jeninnet.Validation.Guards` | Argument guard clauses for method boundaries (not model validation). |
 | `Jeninnet.Validation.MediatR.ErrorOr` | MediatR failures as `ErrorOr<T>`. |
 | `Jeninnet.Validation.MediatR.FluentResults` | MediatR failures as `FluentResults.Result<T>`. |
 | `Jeninnet.Validation.MediatR.CSharpFunctionalExtensions` | MediatR failures as `CSharpFunctionalExtensions.Result<T>`. |
-| `Jeninnet.Validation.Migration` | `jeninnet` migration assistant (dotnet tool). |
+| `Jeninnet.Validation.Migration` | `jeninnet` migration assistant and rule-suggestion tool (dotnet tool). |
 
-The current preview is `1.0.0-preview.3`, implemented on the release branch; it is not yet
+The current preview is `1.0.0-preview.4`, implemented on the release branch; it is not yet
 published. The latest published preview is `1.0.0-preview.2`. The examples below use
-`1.0.0-preview.3`; substitute `1.0.0-preview.2` when installing before publication.
+`1.0.0-preview.4`; substitute `1.0.0-preview.2` when installing before publication.
 
 ```bash
-dotnet add package Jeninnet.Validation --version 1.0.0-preview.3
-dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.3
+dotnet add package Jeninnet.Validation --version 1.0.0-preview.4
+dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.4
 ```
 
 ## Create a project from the template
@@ -56,7 +57,7 @@ dotnet new jeninnet-validator -n MyCompany.Validation -o src/MyCompany.Validatio
 ```
 
 The generated class library targets .NET 10 and references `Jeninnet.Validation`
-`1.0.0-preview.3`. Replace the sample `Customer` rules with your own.
+`1.0.0-preview.4`. Replace the sample `Customer` rules with your own.
 
 ## Register validators
 
@@ -99,7 +100,7 @@ should use `AddValidation()` or explicit registration.
 Reference the analyzer project/package:
 
 ```xml
-<PackageReference Include="Jeninnet.Validation.Analyzers" Version="1.0.0-preview.3"
+<PackageReference Include="Jeninnet.Validation.Analyzers" Version="1.0.0-preview.4"
                   PrivateAssets="all" />
 ```
 

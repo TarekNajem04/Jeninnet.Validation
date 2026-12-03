@@ -28,8 +28,8 @@ public sealed partial class PublicApiBaselineTests {
         var violations = new List<string>();
 
         MSTestAssertions.That(() => projects.Count.Should().Be(
-            25,
-            "the repository ships 25 packable packages; update this guard when the package set changes"));
+            28,
+            "the repository ships 28 packable packages; update this guard when the package set changes"));
 
         foreach(var project in projects) {
             CollectBaselineViolations(project, violations);

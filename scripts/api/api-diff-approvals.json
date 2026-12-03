@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "baselineRef": "v1.0.0-preview.2",
-  "targetVersion": "1.0.0-preview.3",
+  "targetVersion": "1.0.0-preview.4",
   "approvals": [
     {
       "package": "Jeninnet.Validation.DataAnnotations",
@@ -524,6 +524,2986 @@
       "reason": "P3-027 per-rule decision trace: opt-in diagnostics switch, off by default; approved for preview.3.",
       "approvedBy": "Maintainer",
       "approvedOn": "2026-11-25"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>.UserDefinedAttributeRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TProperty>! accessor, Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition! definition, string? messageOverride = null) -> void",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationAttributeRuleFactory",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationAttributeRuleFactory.CreateRule(Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext! context) -> Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.CustomState.get -> object?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.ErrorCode.get -> string?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.ErrorMessage.get -> string?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.IsValid.get -> System.Func<object?, bool>!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.MessageKey.get -> string!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.Severity.get -> Jeninnet.Validation.ValidationErrorSeverity",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.UserDefinedRuleDefinition(string! messageKey, System.Func<object?, bool>! isValid, string? errorMessage = null, string? errorCode = null, Jeninnet.Validation.ValidationErrorSeverity severity = Jeninnet.Validation.ValidationErrorSeverity.Error, object? customState = null) -> void",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Index.get -> int",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Name.get -> string!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.ValidationAttributeArgument(string! name, int index, object? value) -> void",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Value.get -> object?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.Arguments.get -> System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Abstractions.ValidationAttributeArgument!>!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.GetArgument<T>(int index) -> T?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.GetArgument<T>(string! name) -> T?",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.PropertyName.get -> string!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.PropertyType.get -> System.Type!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.ValidationAttributeRuleContext(string! propertyName, System.Type! propertyType, System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Abstractions.ValidationAttributeArgument!>! arguments) -> void",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute.FactoryType.get -> System.Type!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute.ValidationAttributeRuleFactoryAttribute(System.Type! factoryType) -> void",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Analyzers",
+      "tfm": "netstandard2.0",
+      "kind": "added",
+      "signature": "static readonly Jeninnet.Validation.Diagnostics.DiagnosticDescriptors.InvalidUserDefinedRuleAttribute -> Microsoft.CodeAnalysis.DiagnosticDescriptor!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Analyzers",
+      "tfm": "netstandard2.0",
+      "kind": "added",
+      "signature": "static readonly Jeninnet.Validation.Diagnostics.DiagnosticDescriptors.InvalidUserDefinedRuleFactory -> Microsoft.CodeAnalysis.DiagnosticDescriptor!",
+      "reason": "P4-002 user-defined attribute source generation; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.OnFailure(System.Action<Jeninnet.Validation.ValidationResult, Jeninnet.Validation.Abstractions.ValidationHookContext>! hook) -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.OnFailureAsync(System.Func<Jeninnet.Validation.ValidationResult, Jeninnet.Validation.Abstractions.ValidationHookContext, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask>! hook) -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.PreValidate(System.Func<Jeninnet.Validation.Core.ValidationContext<T>, Jeninnet.Validation.Abstractions.ValidationHookContext, bool>! hook) -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.PreValidateAsync(System.Func<Jeninnet.Validation.Core.ValidationContext<T>, Jeninnet.Validation.Abstractions.ValidationHookContext, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! hook) -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.RootData.get -> Jeninnet.Validation.RootContextData?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.RootData.init -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.Clear() -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.Count.get -> int",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.GetOrAdd<TValue>(string! key, System.Func<TValue>! factory) -> TValue",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.TryGetValue(string! key, out object? value) -> bool",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.this[string! key].get -> object?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.this[string! key].set -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.GetService(System.Type! serviceType) -> object?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.GetService<T>() -> T?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.Root.get -> object?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.RootData.get -> Jeninnet.Validation.Abstractions.IValidationRootData?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ServiceProvider.get -> System.IServiceProvider?",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ValidationHookContext() -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ValidationHookContext(object? root, Jeninnet.Validation.Abstractions.IValidationRootData? rootData, System.IServiceProvider? serviceProvider) -> void",
+      "reason": "P4-007 lifecycle hook context with root data and service access; additive API approved in the 2026-11-30 preview.4 roadmap re-cut.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-11-30"
+    },
+    {
+      "package": "Jeninnet.Validation.Quickstart",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Quickstart.QuickstartPackage",
+      "reason": "P4-010 opt-in quickstart meta-package marker; additive package/public API approved for preview.4 local task.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Quickstart",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "const Jeninnet.Validation.Quickstart.QuickstartPackage.PackageId = \"Jeninnet.Validation.Quickstart\" -> string!",
+      "reason": "P4-010 opt-in quickstart meta-package marker; additive package/public API approved for preview.4 local task.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Observable",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Observable.ObservableValidationOptions.CaptureSynchronizationContext.get -> bool",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Observable",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Observable.ObservableValidationOptions.CaptureSynchronizationContext.set -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Observable",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Observable.ObservableValidationOptions.Post.get -> System.Action<System.Action!>?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Observable",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Observable.ObservableValidationOptions.Post.set -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.ErrorCode.get -> string?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.Field.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.Message.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.Severity.get -> Jeninnet.Validation.ValidationErrorSeverity",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.ValidationErrorProjection() -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationErrorProjection.ValidationErrorProjection(string! field, string! message, string? errorCode, Jeninnet.Validation.ValidationErrorSeverity severity) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "const Jeninnet.Validation.ValidationErrorProjection.ModelLevelField = \"$\" -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.ValidationErrorProjection.From(Jeninnet.Validation.ValidationError error) -> Jeninnet.Validation.ValidationErrorProjection",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.Timeout.get -> System.TimeSpan?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.Timeout.init -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.Timeout.get -> System.TimeSpan",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException() -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(System.Threading.CancellationToken token) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(System.TimeSpan timeout) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(System.TimeSpan timeout, System.Exception? innerException) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(string? message) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(string? message, System.Exception? innerException) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(string? message, System.Exception? innerException, System.Threading.CancellationToken token) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(string? message, System.Threading.CancellationToken token) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.IValidationDiagnosticsScope.IsRuleTraceEnabled.get -> bool",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.IValidationDiagnosticsScope.Rule(in Jeninnet.Validation.ValidationRuleTraceEvent traceEvent) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDecision.Failed = 1 -> Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDecision.Passed = 0 -> Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDecision.ShortCircuited = 3 -> Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDecision.SkippedCondition = 2 -> Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket.LessThanOneHundredMilliseconds = 3 -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket.LessThanOneMillisecond = 1 -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket.LessThanTenMilliseconds = 2 -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket.NotMeasured = 0 -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleDurationBucket.OneHundredMillisecondsOrMore = 4 -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.Decision.get -> Jeninnet.Validation.ValidationRuleDecision",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.Duration.get -> Jeninnet.Validation.ValidationRuleDurationBucket",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.Kind.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.MemberPath.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.ValidationRuleTraceEvent() -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationRuleTraceEvent.ValidationRuleTraceEvent(string! kind, string! memberPath, Jeninnet.Validation.ValidationRuleDecision decision, Jeninnet.Validation.ValidationRuleDurationBucket duration) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Diagnostics",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Diagnostics.ValidationDiagnosticsOptions.EnableRuleTrace.get -> bool",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Diagnostics",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Diagnostics.ValidationDiagnosticsOptions.EnableRuleTrace.set -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>.UserDefinedAttributeRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TProperty>! accessor, Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition! definition, string? messageOverride = null) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationAttributeRuleFactory",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationAttributeRuleFactory.CreateRule(Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext! context) -> Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.CustomState.get -> object?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.ErrorCode.get -> string?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.ErrorMessage.get -> string?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.IsValid.get -> System.Func<object?, bool>!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.MessageKey.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.Severity.get -> Jeninnet.Validation.ValidationErrorSeverity",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition.UserDefinedRuleDefinition(string! messageKey, System.Func<object?, bool>! isValid, string? errorMessage = null, string? errorCode = null, Jeninnet.Validation.ValidationErrorSeverity severity = Jeninnet.Validation.ValidationErrorSeverity.Error, object? customState = null) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Index.get -> int",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Name.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.ValidationAttributeArgument(string! name, int index, object? value) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeArgument.Value.get -> object?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.Arguments.get -> System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Abstractions.ValidationAttributeArgument!>!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.GetArgument<T>(int index) -> T?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.GetArgument<T>(string! name) -> T?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.PropertyName.get -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.PropertyType.get -> System.Type!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleContext.ValidationAttributeRuleContext(string! propertyName, System.Type! propertyType, System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Abstractions.ValidationAttributeArgument!>! arguments) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute.FactoryType.get -> System.Type!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationAttributeRuleFactoryAttribute.ValidationAttributeRuleFactoryAttribute(System.Type! factoryType) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.OnFailure(System.Action<Jeninnet.Validation.ValidationResult, Jeninnet.Validation.Abstractions.ValidationHookContext>! hook) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.OnFailureAsync(System.Func<Jeninnet.Validation.ValidationResult, Jeninnet.Validation.Abstractions.ValidationHookContext, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask>! hook) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.PreValidate(System.Func<Jeninnet.Validation.Core.ValidationContext<T>, Jeninnet.Validation.Abstractions.ValidationHookContext, bool>! hook) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.ValidatorDefinition<T>.PreValidateAsync(System.Func<Jeninnet.Validation.Core.ValidationContext<T>, Jeninnet.Validation.Abstractions.ValidationHookContext, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! hook) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.RootData.get -> Jeninnet.Validation.RootContextData?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.ValidationCallOptions.RootData.init -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.Clear() -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.Count.get -> int",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.GetOrAdd<TValue>(string! key, System.Func<TValue>! factory) -> TValue",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.TryGetValue(string! key, out object? value) -> bool",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.this[string! key].get -> object?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.IValidationRootData.this[string! key].set -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.GetService(System.Type! serviceType) -> object?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.GetService<T>() -> T?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.Root.get -> object?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.RootData.get -> Jeninnet.Validation.Abstractions.IValidationRootData?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ServiceProvider.get -> System.IServiceProvider?",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ValidationHookContext() -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Abstractions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Abstractions.ValidationHookContext.ValidationHookContext(object? root, Jeninnet.Validation.Abstractions.IValidationRootData? rootData, System.IServiceProvider? serviceProvider) -> void",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Quickstart",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Quickstart.QuickstartPackage",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation.Quickstart",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "const Jeninnet.Validation.Quickstart.QuickstartPackage.PackageId = \"Jeninnet.Validation.Quickstart\" -> string!",
+      "reason": "P4-011 dual-target expansion: net11.0 asset ships the same public surface as the net10.0 asset; additive approval.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-01"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.EnumAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.EnumAttribute.EnumAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.InAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.InAttribute.AllowedValues.get -> object![]!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.InAttribute.InAttribute(object![]! allowedValues, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.NotInAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.NotInAttribute.DisallowedValues.get -> object![]!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.NotInAttribute.NotInAttribute(object![]! disallowedValues, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.NotNullAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.NotNullAttribute.NotNullAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute.IgnoreTrailingZeros.get -> bool",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute.IgnoreTrailingZeros.set -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute.Precision.get -> int",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute.Scale.get -> int",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute.ScalePrecisionAttribute(int precision, int scale, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.IPAddressAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.IPAddressAttribute.IPAddressAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.PhoneAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.PhoneAttribute.PhoneAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.UrlAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.UrlAttribute.UrlAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.EnumAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.EnumAttribute.EnumAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.IPAddressAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.IPAddressAttribute.IPAddressAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.InAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.InAttribute.AllowedValues.get -> object![]!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.InAttribute.InAttribute(object![]! allowedValues, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.NotInAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.NotInAttribute.DisallowedValues.get -> object![]!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.NotInAttribute.NotInAttribute(object![]! disallowedValues, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.NotNullAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.NotNullAttribute.NotNullAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.PhoneAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.PhoneAttribute.PhoneAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute.IgnoreTrailingZeros.get -> bool",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute.IgnoreTrailingZeros.set -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute.Precision.get -> int",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute.Scale.get -> int",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute.ScalePrecisionAttribute(int precision, int scale, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.UrlAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.UrlAttribute.UrlAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>? syncValidator, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>? asyncValidator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>? syncValidator, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>? asyncValidator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>? syncValidator, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>? asyncValidator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.Where<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, System.Func<TElement, bool>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.Where<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, System.Func<TElement, bool>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.Where<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, System.Func<TElement, bool>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.WhereAsync<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, System.Func<TElement, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.WhereAsync<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, System.Func<TElement, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.WhereAsync<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, System.Func<TElement, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.EnumAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.EnumAttribute.EnumAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.InAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.InAttribute.AllowedValues.get -> object![]!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.InAttribute.InAttribute(object![]! allowedValues, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.NotInAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.NotInAttribute.DisallowedValues.get -> object![]!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.NotInAttribute.NotInAttribute(object![]! disallowedValues, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.NotNullAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.NotNullAttribute.NotNullAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute.IgnoreTrailingZeros.get -> bool",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute.IgnoreTrailingZeros.set -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute.Precision.get -> int",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute.Scale.get -> int",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.Common.ScalePrecisionAttribute.ScalePrecisionAttribute(int precision, int scale, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.IPAddressAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.IPAddressAttribute.IPAddressAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.PhoneAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.PhoneAttribute.PhoneAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.UrlAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "removed",
+      "signature": "Jeninnet.Validation.Attributes.String.UrlAttribute.UrlAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.EnumAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.EnumAttribute.EnumAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.IPAddressAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.IPAddressAttribute.IPAddressAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.InAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.InAttribute.AllowedValues.get -> object![]!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.InAttribute.InAttribute(object![]! allowedValues, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.NotInAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.NotInAttribute.DisallowedValues.get -> object![]!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.NotInAttribute.NotInAttribute(object![]! disallowedValues, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.NotNullAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.NotNullAttribute.NotNullAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.PhoneAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.PhoneAttribute.PhoneAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute.IgnoreTrailingZeros.get -> bool",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute.IgnoreTrailingZeros.set -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute.Precision.get -> int",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute.Scale.get -> int",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.ScalePrecisionAttribute.ScalePrecisionAttribute(int precision, int scale, string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.UrlAttribute",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Attributes.UrlAttribute.UrlAttribute(string? message = null) -> void",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>? syncValidator, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>? asyncValidator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>? syncValidator, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>? asyncValidator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>? syncValidator, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>? asyncValidator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.Where<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, System.Func<TElement, bool>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.Where<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, System.Func<TElement, bool>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.Where<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, System.Func<TElement, bool>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.WhereAsync<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, System.Func<TElement, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.WhereAsync<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, System.Func<TElement, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.WhereAsync<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, System.Func<TElement, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!",
+      "reason": "Preview.4 intentional API evolution: attribute namespace normalization and additive validation surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Assertions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Assertions.TestValidationResult<T>.ShouldHaveValidationErrorFor<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! memberSelector) -> Jeninnet.Validation.Assertions.MemberAssertions!",
+      "reason": "Preview.4 additive assertions surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Assertions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Assertions.TestValidationResult<T>.ShouldNotHaveValidationErrorFor<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! memberSelector) -> Jeninnet.Validation.Assertions.TestValidationResult<T>!",
+      "reason": "Preview.4 additive assertions surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Assertions",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Assertions.ValidationResultAssertions.ForMemberIndex(string! collectionMember, int index) -> Jeninnet.Validation.Assertions.MemberAssertions!",
+      "reason": "Preview.4 additive assertions surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Assertions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Assertions.TestValidationResult<T>.ShouldHaveValidationErrorFor<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! memberSelector) -> Jeninnet.Validation.Assertions.MemberAssertions!",
+      "reason": "Preview.4 additive assertions surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Assertions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Assertions.TestValidationResult<T>.ShouldNotHaveValidationErrorFor<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! memberSelector) -> Jeninnet.Validation.Assertions.TestValidationResult<T>!",
+      "reason": "Preview.4 additive assertions surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Assertions",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Assertions.ValidationResultAssertions.ForMemberIndex(string! collectionMember, int index) -> Jeninnet.Validation.Assertions.MemberAssertions!",
+      "reason": "Preview.4 additive assertions surface approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Guards.Guard",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Guards.Guard.Against",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.Default<T>(T input, string? parameterName = null) -> T",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.Empty(System.Guid input, string? parameterName = null) -> System.Guid",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.InvalidInput(bool condition, string! message, string? parameterName = null) -> void",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.Negative<T>(T input, string? parameterName = null) -> T",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.NegativeOrZero<T>(T input, string? parameterName = null) -> T",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.Null<T>(T? input, string? parameterName = null) -> T",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.NullOrEmpty(string? input, string? parameterName = null) -> string!",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.NullOrEmptyCollection<T>(System.Collections.Generic.ICollection<T>? input, string? parameterName = null) -> System.Collections.Generic.ICollection<T>!",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.NullOrWhiteSpace(string? input, string? parameterName = null) -> string!",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.OutOfRange<T>(T input, T from, T to, string? parameterName = null) -> T",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Guards.Guard",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Guards.Guard.Against",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.Default<T>(T input, string? parameterName = null) -> T",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.Empty(System.Guid input, string? parameterName = null) -> System.Guid",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.InvalidInput(bool condition, string! message, string? parameterName = null) -> void",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.Negative<T>(T input, string? parameterName = null) -> T",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.NegativeOrZero<T>(T input, string? parameterName = null) -> T",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.Null<T>(T? input, string? parameterName = null) -> T",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.NullOrEmpty(string? input, string? parameterName = null) -> string!",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.NullOrEmptyCollection<T>(System.Collections.Generic.ICollection<T>? input, string? parameterName = null) -> System.Collections.Generic.ICollection<T>!",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.NullOrWhiteSpace(string? input, string? parameterName = null) -> string!",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Guards",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "static Jeninnet.Validation.Guards.Guard.Against.OutOfRange<T>(T input, T from, T to, string? parameterName = null) -> T",
+      "reason": "New Jeninnet.Validation.Guards package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.BuildValidator(string! json) -> Jeninnet.Validation.Abstractions.IValidator<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.DynamicRuleRegistry() -> void",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, decimal>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, decimal?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, double>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, double?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, int>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, int?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, long>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, long?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, string?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.BuildValidator(string! json) -> Jeninnet.Validation.Abstractions.IValidator<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.DynamicRuleRegistry() -> void",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, decimal>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, decimal?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, double>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, double?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, int>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, int?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, long>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, long?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
+    },
+    {
+      "package": "Jeninnet.Validation.Rules.Dynamic",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>.Property(System.Func<T, string?>! getter, string! memberName) -> Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>!",
+      "reason": "New Jeninnet.Validation.Rules.Dynamic package approved for 1.0.0-preview.4.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-03"
     }
   ]
 }
+

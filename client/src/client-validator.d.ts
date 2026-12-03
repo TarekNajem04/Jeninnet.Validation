@@ -7,15 +7,27 @@
 
 export type ClientRuleSeverity = "Error" | "Warning" | "Info";
 
+export interface ClientRuleCondition {
+    readonly member: string;
+    readonly operator: "Equal" | "NotEqual" | "GreaterThan" | "GreaterThanOrEqual" | "LessThan" | "LessThanOrEqual";
+    readonly value: string | number | boolean | null;
+    readonly valueType: "string" | "number" | "boolean" | "null";
+    readonly negated: boolean;
+}
+
 export interface ClientRule {
     readonly rule: string;
     readonly messageKey: string | null;
     readonly message?: string;
     readonly severity: ClientRuleSeverity;
     readonly hasCondition: boolean;
+    readonly condition?: ClientRuleCondition;
+    readonly dependsOn?: number;
     readonly serverOnly?: boolean;
     readonly errorCode?: string;
     readonly displayName?: string;
+    readonly messageIsAuthored?: boolean;
+    readonly customState?: string | number | boolean | null;
     readonly params: Readonly<Record<string, string | number | boolean | null>>;
 }
 
@@ -56,7 +68,13 @@ export interface ClientValidationResult {
 export interface ClientValidatorOptions {
     readonly validatorName?: string;
     readonly culture?: string;
-    readonly messages?: Readonly<Record<string, Readonly<Record<string, string>>>>;
+    readonly messages?:
+        | Readonly<Record<string, Readonly<Record<string, string>>>>
+        | {
+            readonly schemaVersion: 1;
+            readonly defaultCulture: "en";
+            readonly cultures: Readonly<Record<string, Readonly<Record<string, string>>>>;
+        };
 }
 
 export interface ClientRuntimeValidator {

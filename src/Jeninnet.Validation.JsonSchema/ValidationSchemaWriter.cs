@@ -128,6 +128,10 @@ public static class ValidationSchemaWriter {
             var parameters = new JsonObject();
 
             foreach(var parameter in rule.Parameters) {
+                if(ClientRuleMetadataKeys.IsInternal(parameter.Key)) {
+                    continue;
+                }
+
                 parameters[parameter.Key] = JsonValueFactory.ToNode(parameter.Value);
             }
 

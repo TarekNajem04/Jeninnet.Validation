@@ -1,0 +1,2 @@
+#nullable enable
+Jeninnet.Validation.Rules.Dynamic.DynamicRuleRegistry<T>

@@ -12,6 +12,7 @@ It is written for application developers and library authors.
 3. [Installation](01-getting-started/02-installation.md)
 4. [Quick start](01-getting-started/03-quick-start.md)
 5. [Mental model](01-getting-started/04-mental-model.md)
+6. [One-reference quickstart](01-getting-started/05-quickstart-package.md)
 6. [Fluent authoring](02-guides/01-fluent-authoring.md) or
    [attribute authoring](02-guides/02-attribute-authoring.md)
 
@@ -24,6 +25,7 @@ It is written for application developers and library authors.
 - [INotifyDataErrorInfo (WPF, MAUI, Avalonia)](02-guides/21-inotify-data-error-info.md)
 - [HotChocolate GraphQL](02-guides/22-graphql.md)
 - [gRPC](02-guides/23-grpc.md)
+- [Reusable rule packs](02-guides/25-rule-packs.md)
 - [JSON Schema, OpenAPI, and client rules](02-guides/12-schema-openapi-client.md)
 - [Dependency injection and lifetimes](02-guides/17-dependency-injection.md)
 - [Error handling](02-guides/18-error-handling.md)
@@ -48,6 +50,7 @@ It is written for application developers and library authors.
 3. [Installation](01-getting-started/02-installation.md)
 4. [Quick start](01-getting-started/03-quick-start.md)
 5. [Mental model](01-getting-started/04-mental-model.md)
+6. [One-reference quickstart](01-getting-started/05-quickstart-package.md)
 
 ### Part 2 — Guides
 
@@ -72,6 +75,8 @@ It is written for application developers and library authors.
 19. [INotifyDataErrorInfo (WPF, MAUI, Avalonia)](02-guides/21-inotify-data-error-info.md)
 20. [HotChocolate GraphQL](02-guides/22-graphql.md)
 21. [gRPC](02-guides/23-grpc.md)
+22. [Migration codemod](02-guides/24-migration-codemod.md)
+23. [Reusable rule packs](02-guides/25-rule-packs.md)
 
 ### Part 3 — Cookbook
 
@@ -121,8 +126,8 @@ It is written for application developers and library authors.
 
 ## Conventions
 
-- Code examples target .NET 10 (LTS) and C# 15; the .NET 11 bridge and OpenAPI packages use the same
-  source with additive `net11.0` assets.
+- Code examples target .NET 10 (LTS) and C# 15; every shipping library uses the same source with
+  additive `net11.0` assets.
 - `Validator<T>` is the fluent authoring base class.
 - `IValidator<T>` is the runtime contract shared by fluent and generated validators.
 - “Generated validator” means a validator emitted by the Roslyn source generator from attributes.

@@ -38,6 +38,18 @@ GlobalUsings.cs                  Global using directives
 
 Consumer samples reference this project and add a `global using Jeninnet.Validation.Sample.Localization.Base;` directive. They then use `User`, `Customer`, `Helper`, and `Constants` as if they were defined locally.
 
+## Browser catalog
+
+To reuse these templates in a browser, export the canonical packs at build time:
+
+```bash
+pwsh scripts/client/export-client-message-catalog.ps1 -Cultures en,ar,nl -OutputPath client-catalog.json
+```
+
+Pass the generated document to the dependency-free client runtime as `createValidator(rules, {
+culture, messages: catalog })`. The export reads the same message keys and packs used by
+`Helper.ShowLocalizedErrorsAsync`; it does not duplicate translations in the sample.
+
 ## Related
 
 - [Sample index](https://github.com/TarekNajem04/Jeninnet.Validation/blob/main/docs/en/appendix/03-samples.md)

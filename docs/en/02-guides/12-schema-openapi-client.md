@@ -139,6 +139,28 @@ Payload shape:
   synchronous rule subset. Unsupported or conditional rules carry `serverOnly: true`, and the
   result exposes `needsServer` for an explicit server round trip.
 
+### Localized client message catalog
+
+The default rule payload carries `messageKey` only. To make browser messages match the server,
+export the canonical templates at build time and serve the document with the rules:
+
+```bash
+pwsh scripts/client/export-client-message-catalog.ps1 -Cultures en,ar,fr -OutputPath client-catalog.json
+```
+
+```js
+import catalog from "./client-catalog.json" with { type: "json" };
+
+const validator = createValidator(rules, { culture: "fr-CA", messages: catalog });
+```
+
+The document contains `schemaVersion: 1`, `defaultCulture: "en"`, and an ordinal-sorted `cultures`
+map. Export reads `ValidationMessageKeys.cs` and the server `Resources/*.json` packs; it contains no
+model values, user values, server-only state, or timestamps. Lookup tries the exact culture, a
+case-insensitive match, the language prefix, the default culture, then the key literal. Named
+placeholders and the fixed `{0}`/`{1}` aliases use the rule parameters, and `{Count}` comes from the
+validated collection. The generated rules catalog stays a separate document.
+
 ### Client/server support matrix
 
 The support list is single-sourced in
@@ -152,7 +174,7 @@ cover every supported rule and a server-only round trip.
 | Supported | `NotNull`, `NotEmpty`, `StringNotEmpty`, `Length`, `ExactLength`, `Regex`, `Email`, `Url`, `IPAddress`, `Phone`, `CreditCard`, `Base64String`, `FileExtensions`, `Contains`, `StartsWith`, `EndsWith`, `Count`, `MinCount`, `MaxCount`, `UniqueItems`, `MultipleOf`, `GreaterThan`, `GreaterThanOrEqual`, `LessThan`, `LessThanOrEqual`, `InclusiveBetween`, `ExclusiveBetween`, `Range`, `In`, `NotIn`, `ScalePrecision`, `After`, `Before` | Synchronous and representable from descriptor parameters. |
 | Server-only — conditions | `Conditional` | Conditions are opaque delegates. |
 | Server-only — custom/async | `Must`, `MustAsync`, `Custom`, `CustomAsync` | Custom code and async execution cannot run in the browser. |
-| Server-only — nested/collection | `Nested`, `NestedValidator`, `ChildRules`, `Include`, `ForEach`, `ForEachElement` | Requires server-side descriptor composition. |
+| Server-only — nested/collection | `Nested`, `NestedValidator`, `ChildRules`, `Include`, `ForEach`, `ForEachElement` | Requires server-side descriptor composition; server errors keep their indexed paths such as `Lines[0].Name`. |
 | Server-only — cross-field/dependent | `PropertyEqual`, `PropertyNotEqual`, `PropertyGreaterThan`, `PropertyGreaterThanOrEqual`, `PropertyLessThan`, `PropertyLessThanOrEqual`, `Dependent` | Needs the full model and server order. |
 | Server-only — rule sets/templates | `RuleSet`, `RuleTemplate` | Host policy; not an isolated expression. |
 | Server-only — domain/reference data | `Iban`, `VatNumber`, `PostalCode`, `NationalId`, `PasswordStrength`, `Uuid`, `Ulid` | Reference data and checksum logic stay on the server. |

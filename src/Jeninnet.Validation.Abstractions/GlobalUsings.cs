@@ -6,6 +6,7 @@
 //
 
 global using System.Collections;
+global using System.Collections.ObjectModel;
 global using System.Globalization;
 global using System.Runtime.CompilerServices;
 global using Jeninnet.Validation.Abstractions;

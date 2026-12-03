@@ -27,10 +27,14 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     private CascadeMode _classLevelCascadeMode = ValidationConfiguration.Options.DefaultClassLevelCascadeMode;
     private bool _classLevelCascadeModeSet;
 
-    internal Func<ValidationContext<T>, bool>? PreValidateHook { get; private set; }
-    internal Func<ValidationContext<T>, CancellationToken, ValueTask<bool>>? PreValidateAsyncHook { get; private set; }
-    internal Action<ValidationResult>? OnFailureHook { get; private set; }
-    internal Func<ValidationResult, CancellationToken, ValueTask>? OnFailureAsyncHook { get; private set; }
+    internal ValidatorHooks<T> Hooks { get; } = new();
+
+    internal Func<ValidationContext<T>, ValidationHookContext, bool>? PreValidateHook => Hooks.PreValidate;
+    internal Func<ValidationContext<T>, ValidationHookContext, CancellationToken, ValueTask<bool>>? PreValidateAsyncHook => Hooks.PreValidateAsync;
+    internal Action<ValidationResult, ValidationHookContext>? OnFailureHook => Hooks.OnFailure;
+    internal Func<ValidationResult, ValidationHookContext, CancellationToken, ValueTask>? OnFailureAsyncHook => Hooks.OnFailureAsync;
+
+    internal bool HasLifecycleHooks => Hooks.HasAny;
 
     /// <summary>
     /// Gets or sets the class-level cascade mode for this validator. <see cref="CascadeMode.Stop"/>
@@ -70,7 +74,21 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void PreValidate(Func<ValidationContext<T>, bool> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        PreValidateHook = hook;
+        Hooks.SetPreValidate((context, _) => hook(context));
+    }
+
+    /// <summary>
+    /// Registers a hook that runs once before rule evaluation and also receives the shared root
+    /// data and caller-provided service accessor. Returning <see langword="false"/> short-circuits
+    /// the validation with <see cref="ValidationResult.Success"/>; failure hooks do not run for a
+    /// short-circuited call. A second registration replaces the previous hook.
+    /// </summary>
+    /// <param name="hook">The pre-validation callback.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="hook"/> is null.</exception>
+    protected void PreValidate(Func<ValidationContext<T>, ValidationHookContext, bool> hook) {
+        ArgumentNullException.ThrowIfNull(hook);
+
+        Hooks.SetPreValidate(hook);
     }
 
     /// <summary>
@@ -84,7 +102,21 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void PreValidateAsync(Func<ValidationContext<T>, CancellationToken, ValueTask<bool>> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        PreValidateAsyncHook = hook;
+        Hooks.SetPreValidateAsync((context, _, cancellationToken) => hook(context, cancellationToken));
+    }
+
+    /// <summary>
+    /// Registers an asynchronous hook that runs once before rule evaluation on the asynchronous
+    /// path and also receives the shared root data and caller-provided service accessor. Returning
+    /// <see langword="false"/> short-circuits with <see cref="ValidationResult.Success"/>.
+    /// A second registration replaces the previous hook.
+    /// </summary>
+    /// <param name="hook">The asynchronous pre-validation callback.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="hook"/> is null.</exception>
+    protected void PreValidateAsync(Func<ValidationContext<T>, ValidationHookContext, CancellationToken, ValueTask<bool>> hook) {
+        ArgumentNullException.ThrowIfNull(hook);
+
+        Hooks.SetPreValidateAsync(hook);
     }
 
     /// <summary>
@@ -96,7 +128,20 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void OnFailure(Action<ValidationResult> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        OnFailureHook = hook;
+        Hooks.SetOnFailure((result, _) => hook(result));
+    }
+
+    /// <summary>
+    /// Registers a hook that runs exactly once after rule evaluation when validation fails and
+    /// also receives the shared root data and caller-provided service accessor. A second
+    /// registration replaces the previous hook.
+    /// </summary>
+    /// <param name="hook">The failure callback.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="hook"/> is null.</exception>
+    protected void OnFailure(Action<ValidationResult, ValidationHookContext> hook) {
+        ArgumentNullException.ThrowIfNull(hook);
+
+        Hooks.SetOnFailure(hook);
     }
 
     /// <summary>
@@ -109,7 +154,21 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void OnFailureAsync(Func<ValidationResult, CancellationToken, ValueTask> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        OnFailureAsyncHook = hook;
+        Hooks.SetOnFailureAsync((result, _, cancellationToken) => hook(result, cancellationToken));
+    }
+
+    /// <summary>
+    /// Registers an asynchronous hook that runs exactly once after rule evaluation when validation
+    /// fails on the asynchronous path and also receives the shared root data and caller-provided
+    /// service accessor. It is not invoked by the synchronous path. A second registration replaces
+    /// the previous hook.
+    /// </summary>
+    /// <param name="hook">The asynchronous failure callback.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="hook"/> is null.</exception>
+    protected void OnFailureAsync(Func<ValidationResult, ValidationHookContext, CancellationToken, ValueTask> hook) {
+        ArgumentNullException.ThrowIfNull(hook);
+
+        Hooks.SetOnFailureAsync(hook);
     }
 
     /// <summary>
@@ -162,7 +221,6 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
         }
 
         var builder = new ValidatorRuleBuilder<T>(SyncRuleList, AsyncRuleList, AddSanitizer) {
-            RuleLevelCascadeMode = RuleLevelCascadeMode,
             RuleLevelCascadeModeOverride = RuleLevelCascadeModeOverride
         };
         Configure(builder);

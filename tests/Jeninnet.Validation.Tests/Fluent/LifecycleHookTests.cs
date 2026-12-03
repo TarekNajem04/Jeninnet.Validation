@@ -108,6 +108,66 @@ file sealed class ThrowingOnFailureValidator : Validator<HookModel> {
     }
 }
 
+file sealed class HookService {
+    public string Name { get; } = "hook-service";
+}
+
+file sealed class HookServiceProvider(object service) : IServiceProvider {
+    public object? GetService(Type serviceType) => serviceType == typeof(HookService) ? service : null;
+}
+
+file sealed class ContextAwareHookValidator : Validator<HookModel> {
+    public List<string> Events { get; } = [];
+    public bool AllowValidation { get; set; } = true;
+
+    protected override void Configure(ValidatorRuleBuilder<HookModel> builder) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.RuleFor(static x => x.Name, nameof(HookModel.Name))
+               .NotEmpty()
+               .Custom((_, context, errors) => {
+                   Events.Add($"rule:{context.RootData?["seed"]}");
+
+                   if(!Equals(context.RootData?["seed"], "from-hook")) {
+                       errors.Add(nameof(HookModel.Name), "root data was not shared.");
+                   }
+               });
+
+        PreValidate((context, hookContext) => {
+            Events.Add($"pre:{ReferenceEquals(hookContext.Root, context.Instance)}");
+            hookContext.RootData!["seed"] = "from-hook";
+            Events.Add($"service:{hookContext.GetService<HookService>()?.Name ?? "none"}");
+            return AllowValidation;
+        });
+
+        OnFailure((_, hookContext) =>
+            Events.Add($"failure:{hookContext.RootData?["seed"]}:{hookContext.GetService<HookService>()?.Name ?? "none"}"));
+    }
+}
+
+file sealed class AsyncContextAwareHookValidator : Validator<HookModel> {
+    public List<string> Events { get; } = [];
+
+    protected override void Configure(ValidatorRuleBuilder<HookModel> builder) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.RuleFor(static x => x.Name, nameof(HookModel.Name))
+               .NotEmpty();
+
+        PreValidateAsync(async (_, hookContext, cancellationToken) => {
+            await Task.Delay(1, cancellationToken).ConfigureAwait(false);
+            hookContext.RootData!["seed"] = "async-from-hook";
+            Events.Add($"pre-async:{hookContext.GetService<HookService>()?.Name ?? "none"}");
+            return true;
+        });
+
+        OnFailureAsync(async (result, hookContext, cancellationToken) => {
+            await Task.Delay(1, cancellationToken).ConfigureAwait(false);
+            Events.Add($"failure-async:{hookContext.RootData?["seed"]}:{result.Errors.Count}");
+        });
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
@@ -152,6 +212,57 @@ public sealed class LifecycleHookTests {
 
         ValidationAssert.IsValid(result);
         MSTestAssertions.That(() => string.Join("|", validator.Events).Should().Be("pre:strict"));
+    }
+
+    [TestMethod]
+    public void ContextAwareHooks_ShareRootDataAndResolveServices() {
+        var validator = new ContextAwareHookValidator();
+        var provider = new HookServiceProvider(new HookService());
+
+        var result = validator.Validate(
+            new HookModel { Name = "" },
+            new ValidationCallOptions { ServiceProvider = provider });
+
+        MSTestAssertions.That(() => result.Errors.Should().HaveCount(1));
+        MSTestAssertions.That(() => string.Join("|", validator.Events).Should()
+            .Be("pre:True|service:hook-service|rule:from-hook|failure:from-hook:hook-service"));
+    }
+
+    [TestMethod]
+    public void ContextAwareHooks_NoProvider_ReturnNullServices() {
+        var validator = new ContextAwareHookValidator();
+
+        var result = validator.Validate(new HookModel { Name = "abcd" });
+
+        ValidationAssert.IsValid(result);
+        MSTestAssertions.That(() => string.Join("|", validator.Events).Should()
+            .Be("pre:True|service:none|rule:from-hook"));
+    }
+
+    [TestMethod]
+    public void ContextAwareHooks_CanShortCircuit() {
+        var validator = new ContextAwareHookValidator { AllowValidation = false };
+
+        var result = validator.Validate(new HookModel { Name = "" });
+
+        ValidationAssert.IsValid(result);
+        MSTestAssertions.That(() => string.Join("|", validator.Events).Should()
+            .Be("pre:True|service:none"));
+    }
+
+    [TestMethod]
+    public async Task AsyncContextAwareHooks_ShareRootDataAndResolveServicesAsync() {
+        var validator = new AsyncContextAwareHookValidator();
+        var provider = new HookServiceProvider(new HookService());
+
+        var result = await validator.ValidateAsync(
+            new HookModel { Name = "" },
+            new ValidationCallOptions { ServiceProvider = provider },
+            TestContext?.CancellationToken ?? CancellationToken.None);
+
+        MSTestAssertions.That(() => result.IsValid.Should().BeFalse());
+        MSTestAssertions.That(() => string.Join("|", validator.Events).Should()
+            .Be("pre-async:hook-service|failure-async:async-from-hook:1"));
     }
 
     [TestMethod]

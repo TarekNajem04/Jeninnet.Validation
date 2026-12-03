@@ -14,7 +14,8 @@ import { defaultMessages } from "./messages.js";
  * @param {object} [options] Runtime options.
  * @param {string} [options.validatorName] Select a validator by name; defaults to the first.
  * @param {string} [options.culture] Message culture; defaults to `en`.
- * @param {object} [options.messages] Message packs keyed by culture.
+ * @param {object} [options.messages] Message packs keyed by culture, or a deterministic catalog
+ *  with `schemaVersion`, `defaultCulture`, and `cultures`.
  * @returns {{name: string, type: string|null, validate: (model: unknown) => object}}
  */
 export function createValidator(payload, options = {}) {
@@ -43,9 +44,18 @@ export function createValidator(payload, options = {}) {
 
         for(const member of validator.members ?? []) {
             const value = getValue(model, member.name);
+            const memberRules = member.rules ?? [];
+            const outcomes = [];
 
-            for(const rule of member.rules ?? []) {
-                evaluateRule(rule, member.name, value, context);
+            for(let index = 0; index < memberRules.length; index++) {
+                outcomes[index] = evaluateRule(
+                    memberRules[index],
+                    member.name,
+                    value,
+                    context,
+                    model,
+                    index,
+                    outcomes);
             }
         }
 
@@ -79,18 +89,197 @@ export function needsServer(result) {
     return Boolean(result?.needsServer);
 }
 
-function evaluateRule(rule, memberName, value, context) {
-    if(rule.serverOnly === true || rule.hasCondition === true || !supportedRules.has(rule.rule)) {
+function evaluateRule(rule, memberName, value, context, model, index, outcomes) {
+    if(rule.serverOnly === true || !supportedRules.has(rule.rule)) {
         context.needsServer = true;
-        return;
+        return { passed: true, skipped: true };
     }
 
-    if(!passes(rule, value)) {
-        addError(rule, memberName, context);
+    if(rule.dependsOn !== undefined) {
+        if(!Number.isInteger(rule.dependsOn) || rule.dependsOn < 0 || rule.dependsOn >= index) {
+            context.needsServer = true;
+            return { passed: true, skipped: true };
+        }
+
+        const parent = outcomes[rule.dependsOn];
+        if(parent === undefined || parent.skipped) {
+            context.needsServer = true;
+            return { passed: true, skipped: true };
+        }
+
+        if(!parent.passed) {
+            return { passed: true, skipped: true };
+        }
+    }
+
+    if(rule.hasCondition === true) {
+        if(rule.condition === undefined) {
+            context.needsServer = true;
+            return { passed: true, skipped: true };
+        }
+
+        const applies = evaluateCondition(rule.condition, model);
+        if(applies === null) {
+            context.needsServer = true;
+            return { passed: true, skipped: true };
+        }
+
+        if(!applies) {
+            return { passed: true, skipped: true };
+        }
+    }
+
+    const passed = passes(rule, value, model);
+    if(passed === null) {
+        context.needsServer = true;
+        return { passed: true, skipped: true };
+    }
+
+    if(!passed) {
+        addError(rule, memberName, value, context);
+    }
+
+    return { passed };
+}
+
+function evaluateCondition(condition, model) {
+    if(condition === null || typeof condition !== "object") {
+        return null;
+    }
+
+    if(typeof condition.member !== "string" || condition.member.length === 0) {
+        return null;
+    }
+
+    const expectedType = condition.valueType;
+    if(expectedType !== "string" && expectedType !== "number" &&
+       expectedType !== "boolean" && expectedType !== "null") {
+        return null;
+    }
+
+    const left = getValue(model, condition.member);
+    const right = condition.value;
+
+    if(left === undefined) {
+        return null;
+    }
+
+    if(expectedType === "null" ? right !== null : typeof right !== expectedType) {
+        return null;
+    }
+
+    const result = compareValues(left, condition.operator, right);
+    if(result === null) {
+        return null;
+    }
+
+    return condition.negated === true ? !result : result;
+}
+
+function compareValues(left, operator, right) {
+    if(operator !== "Equal" && operator !== "NotEqual" && operator !== "GreaterThan" &&
+       operator !== "GreaterThanOrEqual" && operator !== "LessThan" && operator !== "LessThanOrEqual") {
+        return null;
+    }
+
+    let comparison;
+    if(left === null || left === undefined || right === null || right === undefined) {
+        if(left === right || (left == null && right == null)) {
+            comparison = 0;
+        } else if(left == null) {
+            comparison = -1;
+        } else {
+            comparison = 1;
+        }
+    } else if(typeof left === "number" && typeof right === "number") {
+        comparison = left === right ? 0 : (left < right ? -1 : 1);
+    } else if(typeof left === "string" && typeof right === "string") {
+        comparison = left === right ? 0 : (left < right ? -1 : 1);
+    } else if(typeof left === "boolean" && typeof right === "boolean") {
+        comparison = left === right ? 0 : 1;
+    } else {
+        return null;
+    }
+
+    switch(operator) {
+        case "Equal":
+            return comparison === 0;
+        case "NotEqual":
+            return comparison !== 0;
+        case "GreaterThan":
+            return typeof left === "boolean" ? null : comparison > 0;
+        case "GreaterThanOrEqual":
+            return typeof left === "boolean" ? null : comparison >= 0;
+        case "LessThan":
+            return typeof left === "boolean" ? null : comparison < 0;
+        case "LessThanOrEqual":
+            return typeof left === "boolean" ? null : comparison <= 0;
+        default:
+            return null;
     }
 }
 
-function passes(rule, value) {
+function compareWithMember(rule, value, model) {
+    const operator = propertyComparisonOperator(rule.rule);
+    if(operator === null) {
+        return null;
+    }
+
+    const otherMember = rule.params?.Other;
+    if(typeof otherMember !== "string" || otherMember.length === 0 ||
+       otherMember.includes(".") || otherMember.includes("[")) {
+        return null;
+    }
+
+    const right = getValue(model, otherMember);
+    if(value === undefined || right === undefined) {
+        return null;
+    }
+
+    const relational = operator !== "Equal" && operator !== "NotEqual";
+    if(!isApprovedComparisonValue(value, relational) || !isApprovedComparisonValue(right, relational)) {
+        return null;
+    }
+
+    return compareValues(value, operator, right);
+}
+
+function propertyComparisonOperator(ruleName) {
+    switch(ruleName) {
+        case "PropertyEqual":
+            return "Equal";
+        case "PropertyNotEqual":
+            return "NotEqual";
+        case "PropertyGreaterThan":
+            return "GreaterThan";
+        case "PropertyGreaterThanOrEqual":
+            return "GreaterThanOrEqual";
+        case "PropertyLessThan":
+            return "LessThan";
+        case "PropertyLessThanOrEqual":
+            return "LessThanOrEqual";
+        default:
+            return null;
+    }
+}
+
+function isApprovedComparisonValue(value, relational) {
+    if(relational) {
+        return typeof value === "number" ? Number.isFinite(value) : typeof value === "string";
+    }
+
+    if(value === null) {
+        return true;
+    }
+
+    if(typeof value === "number") {
+        return Number.isFinite(value);
+    }
+
+    return typeof value === "string" || typeof value === "boolean";
+}
+
+function passes(rule, value, model) {
     switch(rule.rule) {
         case "NotNull":
             return value !== null && value !== undefined;
@@ -198,34 +387,126 @@ function passes(rule, value) {
         case "Before":
             return isNil(value) || compareDate(value, rule);
 
+        case "PropertyEqual":
+        case "PropertyNotEqual":
+        case "PropertyGreaterThan":
+        case "PropertyGreaterThanOrEqual":
+        case "PropertyLessThan":
+        case "PropertyLessThanOrEqual":
+            return compareWithMember(rule, value, model);
+
         default:
             return true;
     }
 }
 
-function addError(rule, memberName, context) {
+function addError(rule, memberName, value, context) {
     const messageKey = rule.messageKey ?? rule.rule;
     const params = {
         ...rule.params,
         PropertyName: rule.displayName ?? memberName
     };
 
+    let message = rule.message;
+    if(message === undefined && rule.messageIsAuthored !== true) {
+        message = resolveMessage(context.messages, context.culture, messageKey, params, value);
+    }
+
     context.errors.push({
         member: memberName,
         rule: rule.rule,
         messageKey,
-        message: rule.message ?? resolveMessage(context.messages, context.culture, messageKey, params),
+        message: message ?? messageKey,
         severity: rule.severity ?? "Error",
         params,
         ...(rule.errorCode === undefined ? {} : { errorCode: rule.errorCode })
     });
 }
 
-function resolveMessage(messages, culture, messageKey, params) {
-    const pack = messages?.[culture] ?? messages?.en ?? {};
-    const template = pack[messageKey] ?? messageKey;
+function resolveMessage(messages, culture, messageKey, params, value) {
+    const catalog = messages !== null && typeof messages === "object" &&
+        messages.cultures !== null && typeof messages.cultures === "object" &&
+        !Array.isArray(messages.cultures);
+    const packs = catalog ? messages.cultures : (messages ?? {});
+    const defaultCulture = catalog && typeof messages.defaultCulture === "string"
+        ? messages.defaultCulture
+        : "en";
+    const requested = typeof culture === "string" && culture.length > 0 ? culture : defaultCulture;
+    const selected = selectPack(packs, requested) ?? selectPack(packs, defaultCulture) ?? {};
+    const fallback = selectPack(packs, defaultCulture) ?? {};
+    const template = hasOwn(selected, messageKey)
+        ? selected[messageKey]
+        : hasOwn(fallback, messageKey)
+            ? fallback[messageKey]
+            : messageKey;
 
-    return formatMessage(template, params);
+    return formatMessage(template, buildFormatParams(params, value));
+}
+
+function selectPack(packs, culture) {
+    if(hasOwn(packs, culture)) {
+        return packs[culture];
+    }
+
+    const cultureLower = culture.toLowerCase();
+    for(const [key, pack] of Object.entries(packs)) {
+        if(key.toLowerCase() === cultureLower) {
+            return pack;
+        }
+    }
+
+    const separator = culture.indexOf("-");
+    if(separator <= 0) {
+        return undefined;
+    }
+
+    const language = culture.slice(0, separator);
+    const languageLower = language.toLowerCase();
+    for(const [key, pack] of Object.entries(packs)) {
+        if(key.toLowerCase() === languageLower) {
+            return pack;
+        }
+    }
+
+    return undefined;
+}
+
+function hasOwn(candidate, key) {
+    return candidate !== null && typeof candidate === "object" &&
+        Object.prototype.hasOwnProperty.call(candidate, key);
+}
+
+function buildFormatParams(params, value) {
+    const result = { ...params };
+
+    if(result.Count === undefined || result.Count === null) {
+        if(Array.isArray(value)) {
+            result.Count = value.length;
+        }
+        else if(typeof value === "string") {
+            result.Count = value.length;
+        }
+    }
+
+    const aliases = {
+        "0": ["From", "ComparisonValue", "Min", "Precision", "Value", "Divisor", "EnumType", "Country", "Policy"],
+        "1": ["To", "Max", "Scale"]
+    };
+
+    for(const [token, sources] of Object.entries(aliases)) {
+        if(result[token] !== undefined && result[token] !== null) {
+            continue;
+        }
+
+        for(const source of sources) {
+            if(result[source] !== undefined && result[source] !== null) {
+                result[token] = result[source];
+                break;
+            }
+        }
+    }
+
+    return result;
 }
 
 function formatMessage(template, params) {

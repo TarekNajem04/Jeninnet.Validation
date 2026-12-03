@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <IsPackable>true</IsPackable>
+        <IsAotCompatible>true</IsAotCompatible>
+        <AssemblyName>JeninnetValidationRulePack</AssemblyName>
+        <RootNamespace>JeninnetValidationRulePack</RootNamespace>
+        <Description>A reusable validation rule pack built with Jeninnet.Validation.</Description>
+        <PackageTags>validation;rule-pack;source-generator;net10</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <RepositoryUrl>https://github.com/your-org/your-repository</RepositoryUrl>
+        <PackageProjectUrl>https://github.com/your-org/your-repository</PackageProjectUrl>
+        <!-- The generated validator contract intentionally has ValidateAsync/ValidateAndThrowAsync overloads with optional parameters. -->
+        <NoWarn>$(NoWarn);RS0026</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Jeninnet.Validation" />
+        <PackageReference Include="Jeninnet.Validation.Abstractions" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+        <PackageReference Include="Jeninnet.Validation.Analyzers" PrivateAssets="all" />
+        <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="README.md" Pack="true" PackagePath="\" />
+        <EmbeddedResource Include="Resources\*.json" />
+    </ItemGroup>
+
+</Project>

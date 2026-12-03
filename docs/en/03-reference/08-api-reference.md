@@ -19,8 +19,8 @@ needs a single `using`.
 | `Jeninnet.Validation.Rules` | Built-in rule classes (`NotNullRule`, `LengthRule`, `MustRule`, `ForEachRule`, …), reusable `RuleTemplate` / `RuleTemplate<TValue>` / `RuleTemplate<T, TValue>`, and optional domain rules (`IbanRule`, `VatNumberRule`, `PasswordStrengthRule`, …) | Core / Rules.Domain |
 | `Jeninnet.Validation.Core` | `ValidatorFactory`, `IPropertyAccessor<T, TProperty>`, `ISyncValidationRule<T>`, `IAsyncValidationRule<T>`, `CompositeValidator<T>` | Core |
 | `Jeninnet.Validation.Attributes` | `[Validate]`, `[NotEmpty]`, `[Length]`, `[Email]`, `[Regex]`, `[InclusiveBetween]`, `[PropertyEqual]`, `[ForEach]`, `[UniqueItems]`, `[Nested]`, `[RuleSet]`, and optional domain attributes (`[Iban]`, `[VatNumber]`, `[PostalCode]`, `[NationalId]`, `[PasswordStrength]`, `[Uuid]`, `[Ulid]`) | Core / Rules.Domain |
-| `Jeninnet.Validation.Attributes.Common` | `[NotNull]`, `[Enum]`, `[In]`, `[NotIn]`, `[ScalePrecision]` | Core |
-| `Jeninnet.Validation.Attributes.String` | `[Phone]`, `[Url]`, `[IPAddress]` | Core |
+| `Jeninnet.Validation.Attributes` | `[NotNull]`, `[Enum]`, `[In]`, `[NotIn]`, `[ScalePrecision]` | Core |
+| `Jeninnet.Validation.Attributes` | `[Phone]`, `[Url]`, `[IPAddress]` | Core |
 | `Jeninnet.Validation.Configuration` | `ValidationConfiguration`, `ValidationOptions`, `ValidationMessageKeys` | Core |
 | `Jeninnet.Validation.Extensions` | `AddGeneratedValidators` | Core |
 | `Jeninnet.Validation.Localization` | `AddValidationLocalization`, `AddDefaultMessagePacks`, `ValidationMessagePack`, `ValidationMessagePackOptions`, `IValidationMessageCatalog`, `LocalizeValidationErrorAsync` | Localization |
@@ -37,6 +37,7 @@ needs a single `using`.
 | `Jeninnet.Validation.Observable` | `ObservableValidationAdapter<TModel>`, `ObservableValidationOptions` | Observable |
 | `Jeninnet.Validation.GraphQL` | `GraphQLValidationMiddleware`, `GraphQLValidationOptions`, `[GraphQLValidationRuleSets]` | GraphQL |
 | `Jeninnet.Validation.Grpc` | `ValidationInterceptor`, `GrpcValidationOptions`, `[GrpcValidationRuleSets]` | Grpc |
+| `Jeninnet.Validation.Guards` | `Guard.Against` (`Null`, `NullOrEmpty`, `NullOrWhiteSpace`, `NullOrEmptyCollection`, `OutOfRange`, `Negative`, `NegativeOrZero`, `Default`, `Empty`, `InvalidInput`) | Guards |
 | `Jeninnet.Validation.DataAnnotations` | `[JeninnetValidatable]`, `JeninnetDataAnnotationsAdapter` | DataAnnotations |
 | `Jeninnet.Validation.Blazor` | `<JeninnetValidator TModel>`, `EditContextValidationCoordinator`, `FieldIdentifierResolver` | Blazor |
 | `Jeninnet.Validation.Assertions` | `ShouldHaveValidationErrors`, `TestValidate`, `TestValidateAsync`, `ValidationResultAssertions`, `MemberAssertions` | Assertions |
@@ -132,7 +133,7 @@ public sealed record ValidationCallOptions
 | `services.AddValidationDiagnostics()` | Diagnostics | Optional `ActivitySource`/`Meter` instrumentation. |
 | `services.AddMvcValidation()` | AspNetCore | MVC action filter. |
 | `services.AddValidationPipeline()` | MediatR | Pipeline behavior + result accessor. |
-| `services.AddDefaultMessagePacks()` | Localization | Message packs for 40 cultures and the mutable `IValidationMessageCatalog`. |
+| `services.AddDefaultMessagePacks()` | Localization | Message packs for 63 cultures and the mutable `IValidationMessageCatalog`. |
 | `services.AddSchemaConstraintsFromValidators(...)` | OpenApi | Registers descriptors and the `v1` transformer. |
 
 ## Metadata APIs

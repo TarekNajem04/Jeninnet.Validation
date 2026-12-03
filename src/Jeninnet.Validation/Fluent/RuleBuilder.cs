@@ -213,6 +213,36 @@ public sealed class RuleBuilder<T, TProperty> : IRuleBuilder<T, TProperty>, IRul
         throw new InvalidOperationException("Where/WhereAsync must directly follow ForEach or ForEachElement.");
     }
 
+    internal void ApplyForEachDictionaryFilter<TKey, TElement>(
+        Func<TElement, bool>? filter,
+        Func<TElement, CancellationToken, ValueTask<bool>>? asyncFilter) {
+        if(_lastAddedSyncRule is ForEachDictionaryRule<T, TKey, TElement> syncRule) {
+            ApplyForEachDictionary(syncRule, filter, asyncFilter);
+            return;
+        }
+
+        if(_lastAddedAsyncRule is ForEachDictionaryRule<T, TKey, TElement> asyncRule) {
+            ApplyForEachDictionary(asyncRule, filter, asyncFilter);
+            return;
+        }
+
+        throw new InvalidOperationException("Where/WhereAsync must directly follow ForEach.");
+    }
+
+    private void ApplyForEachDictionary<TKey, TElement>(
+        ForEachDictionaryRule<T, TKey, TElement> rule,
+        Func<TElement, bool>? filter,
+        Func<TElement, CancellationToken, ValueTask<bool>>? asyncFilter) {
+        if(filter is not null) {
+            rule.Where(filter);
+        }
+
+        if(asyncFilter is not null) {
+            ParkOnAsyncList(rule);
+            rule.WhereAsync(asyncFilter);
+        }
+    }
+
     private void ApplyForEach<TElement>(
         ForEachRule<T, TElement> rule,
         Func<TElement, bool>? filter,

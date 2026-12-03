@@ -168,7 +168,7 @@ Use the `MessageParameterNames` constants instead of string literals. The old po
 ## Localization
 
 Message keys resolve through the sibling `Jeninnet.Localization` pipeline. The
-`Jeninnet.Validation.Localization` package supplies packs for 40 cultures. See
+`Jeninnet.Validation.Localization` package supplies packs for 63 cultures. See
 [Localization](13-localization.md).
 
 ## Related

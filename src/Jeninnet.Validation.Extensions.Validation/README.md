@@ -67,12 +67,11 @@ from a new scope per validation, so scoped dependencies work.
 
 If no `IValidator<T>` is registered, startup fails with a message that names the missing validator.
 
-On .NET 10, options validation is synchronous: async-only validators throw
-`AsyncValidatorInvokedSynchronouslyException`, which is surfaced as a configuration failure.
-
-On .NET 11, `AddValidatedOptions<T>()` registers both the synchronous and asynchronous validators.
-The only path that runs async validators is `IAsyncStartupValidator.ValidateAsync(token)`; it runs
-the synchronous pass, then the async pass, and honors the token.
+On both .NET 10 and .NET 11, `AddValidatedOptions<T>()` registers both the synchronous and
+asynchronous validators. The only path that runs async validators is
+`IAsyncStartupValidator.ValidateAsync(token)`; it runs the synchronous pass, then the async pass, and
+honors the token. The net10 asset uses the 10.0.x `Microsoft.Extensions.Options` surface and does
+not reference 11.x packages.
 
 The options access paths are synchronous: `IOptions<T>.Value`, `IOptionsSnapshot<T>.Value`, and
 `IOptionsMonitor<T>.CurrentValue` / `Get(name)` call `IValidateOptions<T>.Validate` only. An

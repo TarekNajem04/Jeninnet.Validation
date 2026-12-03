@@ -10,6 +10,7 @@ global using System.Diagnostics;
 global using System.Globalization;
 global using System.Reflection;
 global using System.Text;
+global using System.Text.Json;
 global using Jeninnet.Assertions;
 global using Jeninnet.Assertions.MSTest;
 global using Jeninnet.Validation;

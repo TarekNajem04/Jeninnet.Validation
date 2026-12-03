@@ -63,7 +63,7 @@ src/
     Jeninnet.Validation.Abstractions/     Interfaces + value types
     Jeninnet.Validation.Analyzers/        Roslyn source generator + misuse analyzers
     Jeninnet.Validation.Assertions/       Stack-agnostic test assertions
-    Jeninnet.Validation.Localization/     Built-in message packs for 40 cultures
+    Jeninnet.Validation.Localization/     Built-in message packs for 63 cultures
     Jeninnet.Validation.Localization.AspNetCore/  IStringLocalizer bridge
     Jeninnet.Validation.AspNetCore/       Minimal API + MVC integration
     Jeninnet.Validation.Extensions.Validation/  Microsoft.Extensions.Validation bridge

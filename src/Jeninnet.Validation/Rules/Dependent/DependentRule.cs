@@ -4,7 +4,6 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-#pragma warning disable IDE0130 // Namespace does not match folder structure
 namespace Jeninnet.Validation.Rules;
 
 /// <summary>
@@ -20,7 +19,7 @@ namespace Jeninnet.Validation.Rules;
 /// asynchronous phase can read it without re-running the parent. A validator whose only content is
 /// an asynchronous parent still throws on the synchronous path (the parent never runs there).
 /// </remarks>
-public sealed class DependentRule<T> : IValidationRule<T>, IRuleMetadataProvider, IValidationMemberRule, IValidationRuleContainer {
+public sealed class DependentRule<T> : IValidationRule<T>, IRuleMetadataProvider, IValidationMemberRule, IValidationRuleContainer, IClientDependencyContainer {
     private static readonly object _passedState = new();
     private static readonly object _failedState = new();
 
@@ -241,6 +240,25 @@ public sealed class DependentRule<T> : IValidationRule<T>, IRuleMetadataProvider
     bool IValidationRuleContainer.HasCondition => false;
 
     string? IValidationRuleContainer.MemberName => _parentGroup.MemberName;
+
+    bool IClientDependencyContainer.IsClientCapable =>
+        ParentSync is not null &&
+        ParentSync is not IValidationRuleContainer &&
+        !HasAsyncContent(_asyncRules) &&
+        _syncRules.All(IsStaticSyncRule);
+
+    private bool IsStaticSyncRule(object rule) {
+        if(rule is MemberRuleGroup<T> group) {
+            return group.AsyncRules.Count is 0 &&
+                   !((IValidationRuleContainer)group).HasCondition &&
+                   group.SyncRules.All(IsStaticSyncRule);
+        }
+
+        return rule is not IValidationRuleContainer &&
+               rule is not IAsyncValidationRule<T> &&
+               rule is IValidationMemberRule member &&
+               string.Equals(member.MemberName, _parentGroup.MemberName, StringComparison.Ordinal);
+    }
 
     string IRuleMetadataProvider.Kind => "Dependent";
 

@@ -4,7 +4,7 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-namespace Jeninnet.Validation.Attributes.Common;
+namespace Jeninnet.Validation.Attributes;
 
 /// <summary>
 /// Specifies that a member value must be contained within a specified set of allowed values.

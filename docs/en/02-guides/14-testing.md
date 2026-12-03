@@ -1,13 +1,12 @@
 # Testing
 
-The `Jeninnet.Validation.Assertions` package provides stack-agnostic assertions. It does not
-reference MSTest, xUnit, or FluentAssertions; failures throw `ValidationAssertionException` with the
-failed expectation and the actual errors.
+The `Jeninnet.Validation.Assertions` package provides stack-agnostic assertions; failures throw
+`ValidationAssertionException` with the failed expectation and the actual errors.
 
 ## Install
 
 ```xml
-<PackageReference Include="Jeninnet.Validation.Assertions" Version="1.0.0-preview.3" />
+<PackageReference Include="Jeninnet.Validation.Assertions" Version="1.0.0-preview.4" />
 ```
 
 ## Assert a result
@@ -42,6 +41,27 @@ asyncTest.ShouldNotHaveValidationErrors();
 `TestValidate` uses the synchronous contract. Use `TestValidateAsync` for async rules; async-only
 validators throw on the synchronous path by design.
 
+Member selectors are also available, including dotted chains:
+
+```csharp
+test.ShouldHaveValidationErrorFor(x => x.Email)
+    .ContainsRule(ValidationMessageKeys.EMAIL);
+test.ShouldNotHaveValidationErrorFor(x => x.Address.City);
+```
+
+## Collection elements
+
+Use `ForMemberIndex` on any result to narrow to the errors of one collection element. The helper
+builds the `Member[index]` path, so it matches arrays, lists, and collections validated through
+`ForEach` or `ForEachElement`:
+
+```csharp
+validator.Validate(order)
+         .ShouldHaveValidationErrors()
+         .ForMemberIndex(nameof(Order.Lines), 0)
+         .ContainingMessage("required");
+```
+
 ## Matchers
 
 | Method | Scope | Matches |
@@ -53,6 +73,7 @@ validators throw on the synchronous path by design.
 | `WithSeverity(ValidationErrorSeverity)` | result / member | error severity |
 | `WithCustomState(object?)` | member | custom state (`Equals`) |
 | `ForMember(string)` | result | narrows to one member and requires at least one error |
+| `ForMemberIndex(string, int)` | result | narrows to `Member[index]` and requires at least one error |
 | `ShouldNotHaveErrors()` | result | the result is valid |
 | `ShouldNotHaveValidationErrorFor(string)` | test result | no errors for the member |
 
@@ -67,8 +88,8 @@ validators throw on the synchronous path by design.
 
 `GeneratedConformanceTests` compiles a real source-generated validator and a hand-written fluent
 validator for the same model in one assembly, then compares `IsValid`, error count, member name,
-message key, error code, severity, and custom state across a 23-case matrix. The old simulated
-The earlier hand-built comparison harness was removed; generated behavior is asserted against the real fluent validator.
+message key, error code, severity, and custom state across a 23-case matrix. The earlier hand-built
+comparison harness was removed; generated behavior is asserted against the real fluent validator.
 
 ## Test strategy
 

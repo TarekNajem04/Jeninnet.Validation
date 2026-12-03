@@ -383,14 +383,6 @@ public sealed class RuleTemplateTests {
             _ = new RuleTemplate<string>("Name", static _ => true, errorCode: " ")));
     }
 
-    private static void Throws<TException>(Action action) where TException : Exception {
-        try {
-            action();
-        }
-        catch(TException) {
-            return;
-        }
-
-        throw new AssertFailedException($"Expected {typeof(TException).Name}.");
-    }
+    private static void Throws<TException>(Action action) where TException : Exception =>
+        MSTestAssertions.That(() => action.Should().Throw<TException>());
 }

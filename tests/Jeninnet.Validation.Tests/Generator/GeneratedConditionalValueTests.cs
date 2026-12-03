@@ -48,6 +48,9 @@ public sealed class GeneratedConditionalValueTests {
 
             [RequiredIf(nameof(Count), 1L)]
             public int? Extra { get; set; }
+
+            [RequiredIf(nameof(Mode), "Express", CustomState = "state-123")]
+            public string? Stateful { get; set; }
         }
         """;
 
@@ -144,15 +147,48 @@ public sealed class GeneratedConditionalValueTests {
     }
 
     [TestMethod]
-    public void ClientRules_MarkConditionalRulesAsServerOnly() {
+    public void ClientRules_EmitsDeclarativeConditionsAndRemovesThePrivateMarker() {
         var generated = BuildGenerated(SOURCE);
         var validator = Activator.CreateInstance(generated.ValidatorType)!;
         var descriptor = ((IValidationDescriptorProvider)validator).Describe();
         var json = ClientRulesWriter.WriteToString([descriptor]);
+        var document = JsonNode.Parse(json)!;
+        var members = document["validators"]![0]!["members"]!.AsArray();
 
-        MSTestAssertions.That(() => json.Should().Contain("\"name\": \"Name\""));
-        MSTestAssertions.That(() => json.Should().Contain("\"hasCondition\": true"));
-        MSTestAssertions.That(() => json.Should().Contain("\"serverOnly\": true"));
+        JsonNode RuleFor(string memberName) =>
+            members.Single(member => member!["name"]!.GetValue<string>() == memberName)!["rules"]!.AsArray().Single()!;
+
+        var name = RuleFor("Name");
+        MSTestAssertions.That(() => name["hasCondition"]!.GetValue<bool>().Should().BeTrue());
+        MSTestAssertions.That(() => name["serverOnly"].Should().BeNull());
+        MSTestAssertions.That(() => name["condition"]!["member"]!.GetValue<string>().Should().Be("Mode"));
+        MSTestAssertions.That(() => name["condition"]!["operator"]!.GetValue<string>().Should().Be("Equal"));
+        MSTestAssertions.That(() => name["condition"]!["value"]!.GetValue<string>().Should().Be("Express"));
+        MSTestAssertions.That(() => name["condition"]!["valueType"]!.GetValue<string>().Should().Be("string"));
+        MSTestAssertions.That(() => name["condition"]!["negated"]!.GetValue<bool>().Should().BeFalse());
+
+        var note = RuleFor("Note");
+        MSTestAssertions.That(() => note["condition"]!["negated"]!.GetValue<bool>().Should().BeTrue());
+
+        var activatedAt = RuleFor("ActivatedAt");
+        MSTestAssertions.That(() => activatedAt["condition"]!["valueType"]!.GetValue<string>().Should().Be("boolean"));
+        MSTestAssertions.That(() => activatedAt["condition"]!["value"]!.GetValue<bool>().Should().BeTrue());
+
+        var channelNote = RuleFor("ChannelNote");
+        MSTestAssertions.That(() => channelNote["condition"]!["valueType"]!.GetValue<string>().Should().Be("number"));
+        MSTestAssertions.That(() => channelNote["condition"]!["value"]!.GetValue<int>().Should().Be(1));
+
+        var quantity = RuleFor("Quantity");
+        MSTestAssertions.That(() => quantity["params"]!["Min"]!.GetValue<int>().Should().Be(1));
+        MSTestAssertions.That(() => quantity["params"]!["Max"]!.GetValue<int>().Should().Be(10));
+
+        var stateful = RuleFor("Stateful");
+        MSTestAssertions.That(() => stateful["customState"]!.GetValue<string>().Should().Be("state-123"));
+        MSTestAssertions.That(() => stateful["condition"]!["member"]!.GetValue<string>().Should().Be("Mode"));
+
+        MSTestAssertions.That(() => json.Should().NotContain("Jeninnet.ClientCondition.v1"));
+        MSTestAssertions.That(() => json.Should().NotContain("ClientCondition"));
+        MSTestAssertions.That(() => json.Should().NotContain("\"serverOnly\": true"));
     }
 
     [TestMethod]

@@ -21,3 +21,9 @@ global using Microsoft.Extensions.DependencyInjection.Extensions;
 global using Microsoft.Extensions.Options;
 global using Microsoft.Extensions.Validation;
 global using JeninnetValidationResult = Jeninnet.Validation.ValidationResult;
+
+#if NET11_0_OR_GREATER
+global using ValidatableTypeInfo = Microsoft.Extensions.Validation.IValidatableTypeInfo;
+#else
+global using ValidatableTypeInfo = Microsoft.Extensions.Validation.IValidatableInfo;
+#endif

@@ -22,11 +22,10 @@ public sealed class ValidatorRuleBuilder<T>(
     internal List<IAsyncValidationRule<T>> AsyncRules { get; } = asyncRules;
 
     /// <summary>
-    /// Gets or sets the cascade mode used as the default for rule groups created by this builder.
+    /// Gets or sets an explicit rule-level cascade mode override applied to rule groups created by
+    /// this builder. When <see langword="null"/>, groups inherit the effective
+    /// <see cref="ValidationOptions.DefaultRuleLevelCascadeMode"/> at validation time.
     /// </summary>
-    internal CascadeMode RuleLevelCascadeMode { get; set; } =
-        ValidationConfiguration.Options.DefaultRuleLevelCascadeMode;
-
     internal CascadeMode? RuleLevelCascadeModeOverride { get; set; }
 
     /// <summary>

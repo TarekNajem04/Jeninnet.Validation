@@ -102,6 +102,7 @@
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/Jeninnet.Validation.AotSmoke/Jeninnet.Validation.AotSmoke.csproj" />
+    <Project Path="samples/Jeninnet.Validation.Sample.AotModels/Jeninnet.Validation.Sample.AotModels.csproj" />
     <Project Path="samples/Jeninnet.Validation.Analyzers.Sample.Console/Jeninnet.Validation.Analyzers.Sample.Console.csproj" />
     <Project Path="samples/Jeninnet.Validation.Sample.Console/Jeninnet.Validation.Sample.Console.csproj" />
     <Project Path="samples/Jeninnet.Validation.Sample.Customization/Jeninnet.Validation.Sample.Customization.csproj" />
@@ -139,6 +140,7 @@
     <Project Path="src/Jeninnet.Validation.Extensions.Validation/Jeninnet.Validation.Extensions.Validation.csproj" />
     <Project Path="src/Jeninnet.Validation.GraphQL/Jeninnet.Validation.GraphQL.csproj" />
     <Project Path="src/Jeninnet.Validation.Grpc/Jeninnet.Validation.Grpc.csproj" />
+    <Project Path="src/Jeninnet.Validation.Guards/Jeninnet.Validation.Guards.csproj" />
     <Project Path="src/Jeninnet.Validation.JsonSchema/Jeninnet.Validation.JsonSchema.csproj" />
     <Project Path="src/Jeninnet.Validation.MediatR/Jeninnet.Validation.MediatR.csproj" />
     <Project Path="src/Jeninnet.Validation.MediatR.CSharpFunctionalExtensions/Jeninnet.Validation.MediatR.CSharpFunctionalExtensions.csproj" />
@@ -149,7 +151,9 @@
     <Project Path="src/Jeninnet.Validation.OpenApi/Jeninnet.Validation.OpenApi.csproj" />
     <Project Path="src/Jeninnet.Validation.OpenApi.NSwag/Jeninnet.Validation.OpenApi.NSwag.csproj" />
     <Project Path="src/Jeninnet.Validation.OpenApi.Swashbuckle/Jeninnet.Validation.OpenApi.Swashbuckle.csproj" />
+    <Project Path="src/Jeninnet.Validation.Quickstart/Jeninnet.Validation.Quickstart.csproj" />
     <Project Path="src/Jeninnet.Validation.Rules.Domain/Jeninnet.Validation.Rules.Domain.csproj" />
+    <Project Path="src/Jeninnet.Validation.Rules.Dynamic/Jeninnet.Validation.Rules.Dynamic.csproj" />
     <Project Path="src/Jeninnet.Validation.Localization/Jeninnet.Validation.Localization.csproj" />
     <Project Path="src/Jeninnet.Validation.Localization.AspNetCore/Jeninnet.Validation.Localization.AspNetCore.csproj" />
     <Project Path="src/Jeninnet.Validation/Jeninnet.Validation.csproj" />
@@ -263,10 +267,12 @@
     <Project Path="tests/Jeninnet.Validation.Extensions.Validation.Net11.Tests/Jeninnet.Validation.Extensions.Validation.Net11.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.GraphQL.Tests/Jeninnet.Validation.GraphQL.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.Grpc.Tests/Jeninnet.Validation.Grpc.Tests.csproj" />
+    <Project Path="tests/Jeninnet.Validation.Guards.Tests/Jeninnet.Validation.Guards.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.Localization.AspNetCore.Tests/Jeninnet.Validation.Localization.AspNetCore.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.MediatR.Tests/Jeninnet.Validation.MediatR.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.MediatR.ResultAdapters.Tests/Jeninnet.Validation.MediatR.ResultAdapters.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.Migration.Tests/Jeninnet.Validation.Migration.Tests.csproj" />
+    <Project Path="tests/Jeninnet.Validation.Rules.Dynamic.Tests/Jeninnet.Validation.Rules.Dynamic.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.Observable.Tests/Jeninnet.Validation.Observable.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.OpenApi.Adapters.Tests/Jeninnet.Validation.OpenApi.Adapters.Tests.csproj" />
     <Project Path="tests/Jeninnet.Validation.OpenApi.Adapters.Net11.Tests/Jeninnet.Validation.OpenApi.Adapters.Net11.Tests.csproj" />

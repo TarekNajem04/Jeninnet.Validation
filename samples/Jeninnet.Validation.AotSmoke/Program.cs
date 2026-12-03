@@ -32,8 +32,13 @@ services.AddSingleton<IInnerMessageProvider>(
                 }),
         }));
 
-// One-call registration: the generated module initializer fills the catalog with typeof pairs,
-// so AddValidation() registers every generated validator without assembly scanning.
+// Touch a type from the referenced validator assembly so its module initializer has run before
+// the catalog is read. This is not a validator registration.
+_ = typeof(ExternalOrder);
+
+// One-call registration: generated module initializers in this assembly and in referenced
+// assemblies fill the catalog with typeof pairs, so AddValidation() registers every generated
+// validator without assembly scanning.
 Jeninnet.Validation.Catalog.ValidationCatalogServiceCollectionExtensions.AddValidation(services);
 
 // Fluent validators are not generated from [Validate]; register them explicitly.
@@ -54,6 +59,12 @@ await CheckAsync("generated range rule executes", orderResult.Errors.Any(static 
 await CheckAsync("custom rule executes", orderResult.Errors.Any(static e =>
     e.MemberName == nameof(Order.Reference) &&
     e.Message?.Contains("digit", StringComparison.OrdinalIgnoreCase) == true));
+
+var externalValidator = provider.GetRequiredService<IValidator<ExternalOrder>>();
+var externalResult = externalValidator.Validate(new ExternalOrder { ExternalReference = string.Empty });
+await CheckAsync("cross-assembly validator resolves without registration", !externalResult.IsValid);
+await CheckAsync("cross-assembly generated rule executes",
+    externalResult.Errors.Any(static e => e.MemberName == nameof(ExternalOrder.ExternalReference)));
 
 var flagsValidator = provider.GetRequiredService<IValidator<FlagsOrder>>();
 var flagsValid = flagsValidator.Validate(new FlagsOrder { Access = OrderAccess.Read | OrderAccess.Write });

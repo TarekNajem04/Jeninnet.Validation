@@ -339,4 +339,24 @@ public static class DiagnosticDescriptors {
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true
     );
+
+    /// <summary>Reported when a user-defined attribute declares an invalid rule factory.</summary>
+    public static readonly DiagnosticDescriptor InvalidUserDefinedRuleFactory = new(
+        id: "VAL0035",
+        title: "Invalid user-defined rule factory",
+        messageFormat: "The rule factory \"{0}\" declared by [{1}] must be a non-generic, non-abstract, publicly accessible class with a public parameterless constructor and a public CreateRule(ValidationAttributeRuleContext) method returning UserDefinedRuleDefinition",
+        category: CATEGORY_VALIDATION_GENERATOR,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true
+    );
+
+    /// <summary>Reported when a marked user-defined attribute or its arguments are invalid.</summary>
+    public static readonly DiagnosticDescriptor InvalidUserDefinedRuleAttribute = new(
+        id: "VAL0036",
+        title: "Invalid user-defined validation attribute",
+        messageFormat: "The user-defined validation attribute \"{0}\" on \"{1}\" is invalid: {2}",
+        category: CATEGORY_VALIDATION_GENERATOR,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true
+    );
 }

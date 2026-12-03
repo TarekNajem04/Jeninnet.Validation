@@ -134,7 +134,7 @@ The repository ships modular packages. Install only the integrations you need:
 | `Jeninnet.Validation.Abstractions` | Public contracts and value types. |
 | `Jeninnet.Validation.Analyzers` | Source generator and compile-time misuse analyzers. |
 | `Jeninnet.Validation.Assertions` | Stack-agnostic test assertions. |
-| `Jeninnet.Validation.Localization` | Built-in message packs for 40 cultures. |
+| `Jeninnet.Validation.Localization` | Built-in message packs for 63 cultures. |
 | `Jeninnet.Validation.AspNetCore` | Minimal API and MVC validation integration. |
 | `Jeninnet.Validation.Blazor` | `EditContext` and static SSR integration. |
 | `Jeninnet.Validation.MediatR` | MediatR validation pipeline and result adapters. |

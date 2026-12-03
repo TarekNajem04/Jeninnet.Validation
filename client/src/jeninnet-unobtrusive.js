@@ -50,8 +50,8 @@ export function buildPayload(memberName, rules) {
 /**
  * Evaluates one field using the shared client-rules evaluator.
  *
- * @param {{name: string, value: unknown, rules?: string|object[], attributes?: Record<string, string>}} field The field.
- * @param {object} [options] Evaluator options (`culture`, `messages`).
+ * @param {{name: string, value: unknown, rules?: string|object[], attributes?: Record<string, string>, model?: object}} field The field.
+ * @param {object} [options] Evaluator options (`culture`, `messages`, `model`).
  * @returns {{valid: boolean, errors: object[], needsServer: boolean}} The field result.
  */
 export function validateField(field, options = {}) {
@@ -66,7 +66,8 @@ export function validateField(field, options = {}) {
     }
 
     const validator = createValidator(buildPayload(memberName, rules), options);
-    const result = validator.validate({ [memberName]: field.value });
+    const model = options.model ?? field.model ?? { [memberName]: field.value };
+    const result = validator.validate(model);
     const errors = (result.errors ?? []).filter(error => error.member === memberName || !error.member);
 
     return {
@@ -84,7 +85,9 @@ export function validateField(field, options = {}) {
  * @returns {{valid: boolean, errors: object[], needsServer: boolean}} The aggregate result.
  */
 export function validateForm(fields, options = {}) {
-    const results = (fields ?? []).map(field => validateField(field, options));
+    const sourceFields = fields ?? [];
+    const model = buildFormModel(sourceFields, options.model);
+    const results = sourceFields.map(field => validateField(field, { ...options, model }));
 
     return {
         valid: results.every(result => result.valid),
@@ -136,9 +139,11 @@ export function attach(form, options = {}) {
 
     const validate = () => {
         let valid = true;
+        const currentFields = fields();
+        const model = buildFormModel(currentFields, options.model);
 
-        for(const field of fields()) {
-            const result = validateField(field, options);
+        for(const field of currentFields) {
+            const result = validateField(field, { ...options, model });
             render(field, result);
             valid = valid && result.valid;
         }
@@ -162,8 +167,16 @@ export function attach(form, options = {}) {
         }
 
         const name = target.dataset.jeninnetMember ?? target.name;
-        render({ element: target, name, value: target.value, rules: target.dataset.jeninnetRules },
-            validateField({ name, value: target.value, rules: target.dataset.jeninnetRules }, options));
+        const currentFields = fields();
+        const model = buildFormModel(currentFields, options.model);
+        const targetField = currentFields.find(field => field.element === target) ?? {
+            element: target,
+            name,
+            value: target.value,
+            rules: target.dataset.jeninnetRules
+        };
+
+        render(targetField, validateField(targetField, { ...options, model }));
     });
 }
 
@@ -178,6 +191,22 @@ export function attachAll(root = globalThis.document, options = {}) {
     for(const form of root.querySelectorAll("form[data-jeninnet-validation]")) {
         attach(form, options);
     }
+}
+
+function buildFormModel(fields, explicitModel) {
+    const model = explicitModel !== null && typeof explicitModel === "object"
+        ? { ...explicitModel }
+        : {};
+
+    for(const field of fields) {
+        const name = field?.name ?? field?.attributes?.["data-jeninnet-member"];
+
+        if(typeof name === "string" && name.length > 0) {
+            model[name] = field.value;
+        }
+    }
+
+    return model;
 }
 
 function findMessage(form, memberName) {

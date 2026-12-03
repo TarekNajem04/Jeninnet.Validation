@@ -111,11 +111,25 @@ internal static class ClientRulesCatalogEmitter {
 
     private static void AppendRule(StringBuilder sb, ValidationRuleDescriptor rule) {
         var hasCondition = HasCondition(rule);
+        var clientCondition = hasCondition ? rule.Options.ClientCondition : null;
 
         AppendRuleHeader(sb, rule, hasCondition);
-        AppendRuleMetadata(sb, rule, hasCondition);
+
+        if(clientCondition is not null) {
+            AppendCondition(sb, clientCondition);
+        }
+
+        AppendRuleMetadata(sb, rule, hasCondition, clientCondition is not null);
         AppendRuleParameters(sb, rule);
     }
+
+    private static void AppendCondition(StringBuilder sb, ClientConditionInfo condition) =>
+        sb.Append(",\"condition\":{\"member\":\"").Append(EscapeJson(condition.Member)).Append('"')
+            .Append(",\"operator\":\"").Append(EscapeJson(condition.Operator)).Append('"')
+            .Append(",\"value\":").Append(condition.ValueJson)
+            .Append(",\"valueType\":\"").Append(EscapeJson(condition.ValueType)).Append('"')
+            .Append(",\"negated\":").Append(condition.Negated ? "true" : "false")
+            .Append('}');
 
     private static bool HasCondition(ValidationRuleDescriptor rule) =>
         rule.Options.WhenAsyncCondition is not null ||
@@ -149,12 +163,16 @@ internal static class ClientRulesCatalogEmitter {
         sb.Append('"').Append(EscapeJson(messageKey)).Append('"');
     }
 
-    private static void AppendRuleMetadata(StringBuilder sb, ValidationRuleDescriptor rule, bool hasCondition) {
+    private static void AppendRuleMetadata(
+        StringBuilder sb,
+        ValidationRuleDescriptor rule,
+        bool hasCondition,
+        bool hasDeclarativeCondition) {
         if(rule.Options.Message is not null) {
             sb.Append(",\"messageIsAuthored\":true");
         }
 
-        if(hasCondition || !IsClientSupported(rule.Kind)) {
+        if((hasCondition && !hasDeclarativeCondition) || !IsClientSupportedRule(rule)) {
             sb.Append(",\"serverOnly\":true");
         }
 
@@ -295,6 +313,14 @@ internal static class ClientRulesCatalogEmitter {
         return string.Join(", ", extensions);
     }
 
+    private static bool IsClientSupportedRule(ValidationRuleDescriptor rule) =>
+        IsClientSupported(rule.Kind) &&
+        (!rule.Kind.IsPropertyComparisonRule() ||
+         (rule is ParametricRuleDescriptor { Parameters.Count: > 0 } propertyRule &&
+          !string.IsNullOrEmpty(propertyRule.Parameters[0].Value) &&
+          !propertyRule.Parameters[0].Value.Contains('.') &&
+          !propertyRule.Parameters[0].Value.Contains('[')));
+
     private static bool IsClientSupported(RuleKind kind) =>
         kind is RuleKind.NotNull or RuleKind.NotEmpty or RuleKind.StringNotEmpty or
             RuleKind.Length or RuleKind.MaximumLength or RuleKind.MinimumLength or RuleKind.ExactLength or
@@ -306,7 +332,10 @@ internal static class ClientRulesCatalogEmitter {
             RuleKind.GreaterThan or RuleKind.GreaterThanOrEqual or RuleKind.LessThan or
             RuleKind.LessThanOrEqual or RuleKind.InclusiveBetween or RuleKind.ExclusiveBetween or
             RuleKind.Range or RuleKind.In or RuleKind.NotIn or RuleKind.ScalePrecision or
-            RuleKind.After or RuleKind.Before;
+            RuleKind.After or RuleKind.Before or
+            RuleKind.PropertyEqual or RuleKind.PropertyNotEqual or
+            RuleKind.PropertyGreaterThan or RuleKind.PropertyGreaterThanOrEqual or
+            RuleKind.PropertyLessThan or RuleKind.PropertyLessThanOrEqual;
 
     private static void AppendParameterValue(StringBuilder sb, string? value, string? typeName) {
         if(value is null) {

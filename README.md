@@ -1,4 +1,4 @@
-﻿# Jeninnet.Validation
+# Jeninnet.Validation
 
 [![CI](https://img.shields.io/github/actions/workflow/status/TarekNajem04/Jeninnet.Validation/ci.yml?branch=main&label=CI)](https://github.com/TarekNajem04/Jeninnet.Validation/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/github/actions/workflow/status/TarekNajem04/Jeninnet.Validation/docs-build.yml?branch=main&label=docs)](https://tareknajem04.github.io/Jeninnet.Validation/)
@@ -13,15 +13,13 @@
 
 **📖 Documentation:** [tareknajem04.github.io/Jeninnet.Validation](https://tareknajem04.github.io/Jeninnet.Validation/) — the complete reference book, guides, API reference, and samples.
 
-- **Status:** `1.0.0-preview.3` — prepared for publication on `release/1.0.0-preview.3`; not yet
+- **Status:** `1.0.0-preview.4` — prepared for publication on `release/1.0.0-preview.4`; not yet
   published. The latest published preview is `1.0.0-preview.2` on
   [NuGet](https://www.nuget.org/packages/Jeninnet.Validation/1.0.0-preview.2).
 - **Documentation:** [Jeninnet.Validation reference book](https://tareknajem04.github.io/Jeninnet.Validation/)
   ([source](docs/en/README.md)) and the
   [Why Jeninnet?](docs/en/01-getting-started/00-why-jeninnet.md) decision page.
-- **Target frameworks:** `net10.0` (LTS) for every shipping library; `net11.0` is added for the
-  protocols that expose .NET 11-only APIs (`DataAnnotations`, `Extensions.Validation`, and the
-  OpenAPI adapters). The analyzer targets `netstandard2.0`.
+- **Target frameworks:** Every shipping library targets `net10.0` and `net11.0`; the analyzer targets `netstandard2.0`; the Migration tool targets `net10.0` (with roll-forward). The `net10.0` asset is the LTS baseline; the `net11.0` asset adds .NET 11-only API surface where it exists.
 - **Language:** C# 15 (`LangVersion=15.0`), built with the .NET 11 SDK; the `net10.0` assets are
   consumable from .NET 10 applications.
 - **Security:** report privately through [GitHub Security Advisories](.github/SECURITY.md); see
@@ -61,7 +59,7 @@ The complete reference book is published at
   the metadata truthful; extend through `Custom`/`CustomAsync`, `RuleTemplate`,
   `SyncValidateRule`/`AsyncValidateRule`, or the rule interfaces
   ([custom rules](docs/en/02-guides/07-custom-rules.md#why-built-in-rules-are-sealed)).
-- **40 cultures and real integrations.** Multi-source localization, ICU plural/select, ASP.NET Core,
+- **63 cultures and real integrations.** Multi-source localization, ICU plural/select, ASP.NET Core,
   MediatR, DataAnnotations, Blazor, GraphQL, gRPC, and desktop `INotifyDataErrorInfo`.
 - **Adoption tooling.** The optional `jeninnet` tool reports a readiness score, applies safe
   codemods, and marks every uncertain pattern for review.
@@ -89,24 +87,27 @@ The complete reference book is published at
 | Build-time (`src/`) | `Jeninnet.Validation.Analyzers` (source generator + misuse analyzers) |
 | Integrations (`src/`) | `AspNetCore`, `Extensions.Validation`, `DataAnnotations`, `Blazor`, `Observable`, `MediatR` + result adapters, `GraphQL`, `Grpc` |
 | Metadata and clients (`src/`) | `JsonSchema`, `OpenApi`, `OpenApi.Swashbuckle`, `OpenApi.NSwag`, `ClientRules` |
-| Localization and domain (`src/`) | `Localization`, `Localization.AspNetCore`, `Rules.Domain`, `Diagnostics`, `Assertions` |
-| Tests (`tests/`) | 18 MSTest projects (15 on the net10 baseline plus 3 net11 bridge/OpenAPI suites) covering the engine, analyzers, integrations, architecture, packaging, and the `net10.0`/`net11.0` matrix |
+| Localization and domain (`src/`) | `Localization`, `Localization.AspNetCore`, `Rules.Domain`, `Rules.Dynamic`, `Guards`, `Diagnostics`, `Assertions` |
+| Tests (`tests/`) | 20 MSTest projects (17 on the net10 baseline plus 3 net11 bridge/OpenAPI suites) covering the engine, analyzers, integrations, architecture, packaging, and the `net10.0`/`net11.0` matrix |
 | Samples (`samples/`) | 26 sample projects, including the Clean Architecture and XML-localization samples |
-| Templates (`templates/`) | `jeninnet-validator` `dotnet new` template |
+| Templates (`templates/`) | `jeninnet-validator` and `jeninnet-rulepack` `dotnet new` templates |
 | Tooling (`scripts/`) | Release gates, build, coverage, Sonar, package, API, localization, badge, template, and cleanup tools; see [`scripts/README.md`](scripts/README.md) |
 | Client (`client/`) | Dependency-free JavaScript/TypeScript client evaluator |
 | Documentation (`docs/`) | The reference book, DocFX site, and release evidence |
 
-The repository builds **25 packable projects** (25 packages). See the
-[package map](docs/en/appendix/02-package-map.md) for the complete list and when to use each package. Generated folders such as `bin/`, `obj/`,
-`artifacts/`, `out/`, `BenchmarkDotNet.Artifacts/`, and `TestResults/` are ignored; see
-[`scripts/clean/README.md`](scripts/clean/README.md) before deleting them.
+The repository builds **28 packable projects** (28 packages), including the opt-in
+`Jeninnet.Validation.Quickstart` meta-package. See the
+[package map](docs/en/appendix/02-package-map.md) for the complete list and when to use each package.
+For the one-reference ASP.NET Core start, see
+[One-reference quickstart](docs/en/01-getting-started/05-quickstart-package.md). Generated folders
+such as `bin/`, `obj/`, `artifacts/`, `out/`, `BenchmarkDotNet.Artifacts/`, and `TestResults/` are
+ignored; see [`scripts/clean/README.md`](scripts/clean/README.md) before deleting them.
 
 ## Quick start
 
 ```bash
-dotnet add package Jeninnet.Validation --version 1.0.0-preview.3
-dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.3
+dotnet add package Jeninnet.Validation --version 1.0.0-preview.4
+dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.4
 ```
 
 ```csharp
@@ -163,7 +164,7 @@ dotnet test  Jeninnet.Validation.slnx -c Release
 dotnet format Jeninnet.Validation.slnx --verify-no-changes --no-restore --exclude samples/Jeninnet.Validation.Analyzers.Sample.Console samples/Jeninnet.Validation.AotSmoke
 ```
 
-The current suite runs **1,142 tests** across 18 test assemblies on `net10.0` and `net11.0`.
+The current suite runs **1,250 tests** across 20 test assemblies on `net10.0` and `net11.0`.
 Package validation uses the packed local feed:
 
 ```bash
@@ -188,7 +189,8 @@ details.
 |---|---|
 | [Documentation book](docs/en/README.md) | Full table of contents and reading paths |
 | [Introduction](docs/en/01-getting-started/01-introduction.md) | Problem space, authoring models, and design goals |
-| [Package map](docs/en/appendix/02-package-map.md) | All 25 packages and when to add each one |
+| [Package map](docs/en/appendix/02-package-map.md) | All packages and when to add each one |
+| [One-reference quickstart](docs/en/01-getting-started/05-quickstart-package.md) | Opt-in ASP.NET Core start with one package reference |
 | [Core API](docs/en/03-reference/01-core-api.md) | `IValidator<T>`, options, results, and context |
 | [Rules](docs/en/03-reference/02-rule-reference.md) | Built-in rules, attributes, and fluent methods |
 | [Diagnostics](docs/en/03-reference/03-diagnostics.md) | `VAL` diagnostics and code fixes |
@@ -201,7 +203,7 @@ details.
 | [Roadmap](ROADMAP.md) | Release plan by version |
 | [Changelog](CHANGELOG.md) | Work grouped by release |
 
-Release notes: [.github/release-notes/v1.0.0-preview.3.md](.github/release-notes/v1.0.0-preview.3.md).
+Release notes: [.github/release-notes/v1.0.0-preview.4.md](.github/release-notes/v1.0.0-preview.4.md).
 
 ## Contributing
 

@@ -67,6 +67,13 @@ public sealed class CompositeValidator<T>(
     private CascadeMode? ExplicitClassLevelCascadeMode =>
         _classLevelCascadeModeSet ? _classLevelCascadeMode : null;
 
+    /// <summary>
+    /// Resolves effective options. Precedence (most specific wins): context options, DI-registered
+    /// options, validator-captured options, then process-wide <see cref="ValidationConfiguration.Options"/>.
+    /// </summary>
+    /// <param name="serviceProvider">The optional service provider.</param>
+    /// <param name="contextOptions">The options carried by the validation context.</param>
+    /// <returns>The effective validation options.</returns>
     private ValidationOptions ResolveOptions(IServiceProvider? serviceProvider, ValidationOptions? contextOptions) =>
         contextOptions ??
         serviceProvider?.GetService<ValidationOptions>() ??
@@ -105,19 +112,6 @@ public sealed class CompositeValidator<T>(
         return result;
     }
 
-    [ThreadStatic]
-    private static ValidationErrorCollector? _cachedCollector;
-
-    private static ValidationErrorCollector RentCollector() {
-        var collector = _cachedCollector;
-        if(collector is not null) {
-            _cachedCollector = null;
-            return collector;
-        }
-
-        return [];
-    }
-
     /// <summary>
     /// Runs the registered sanitization steps in order. A <see langword="null"/> instance is
     /// skipped: there is nothing to sanitize, and rules report presence failures themselves.
@@ -133,13 +127,15 @@ public sealed class CompositeValidator<T>(
         }
     }
 
-    private static void ReturnCollector(ValidationErrorCollector collector) {
-        collector.Clear();
-        _cachedCollector = collector;
-    }
-
     /// <inheritdoc cref="ISyncValidator{T}.Validate(T)" />
     public ValidationResult Validate(T instance) => Validate(instance, ruleSets: null);
+
+    /// <inheritdoc />
+    public ValidationResult Validate(T instance, ValidationCallOptions options) {
+        ArgumentNullException.ThrowIfNull(options);
+
+        return ValidateWithOptions(instance, options, options.RootData);
+    }
 
     /// <inheritdoc cref="ISyncValidator{T}.Validate(T, IEnumerable{string})"/>
     /// <exception cref="AsyncValidatorInvokedSynchronouslyException">
@@ -147,27 +143,6 @@ public sealed class CompositeValidator<T>(
     /// </exception>
     public ValidationResult Validate(T instance, IEnumerable<string>? ruleSets) =>
         Validate(instance, ruleSets, ExplicitClassLevelCascadeMode, failFast: false, filter: default);
-
-    /// <inheritdoc />
-    public ValidationResult Validate(T instance, ValidationCallOptions options) {
-        ArgumentNullException.ThrowIfNull(options);
-        AsyncValidationDeadline.ThrowIfSynchronous(options);
-
-        var result = Validate(
-            instance,
-            options.RuleSets,
-            options.CascadeMode ?? ExplicitClassLevelCascadeMode,
-            options.FailFast,
-            new ValidationFilter(
-                options.IncludeProperties,
-                options.ExcludeProperties,
-                options.ExcludeRuleSets,
-                options.ServiceProvider,
-                options.IncludeAllRuleSets,
-                options.Selector));
-
-        return ThrowIfRequested(result, options);
-    }
 
     /// <inheritdoc />
     public ValidationResult Validate(T instance, ValidationContext<T> context) =>
@@ -192,32 +167,24 @@ public sealed class CompositeValidator<T>(
 
             RunSanitizers(instance);
 
-            var errors = RentCollector();
+            var errors = ValidationErrorCollectorPool.Rent();
 
             try {
                 var effectiveOptions = ResolveOptions(context.ServiceProvider, context.Options);
-                var effectiveContext = new ValidationContext<T>(
-                    instance,
-                    context.MemberPath,
-                    context.RuleSets,
-                    context.FailFast,
-                    context.Root ?? instance,
-                    context.RootData,
-                    context.ServiceProvider,
-                    effectiveOptions);
+                var effectiveContext = BuildEffectiveContext(context, effectiveOptions);
                 var effectiveClassLevelCascadeMode = classLevelCascadeMode ?? effectiveOptions.DefaultClassLevelCascadeMode;
 
                 var filter = context.RootData?.Filter ?? default;
-                var selected = SelectRules(SyncRules, context.RuleSets, filter, context.MemberPath, in effectiveContext);
+                var selected = RuleFilter<T>.Select(SyncRules, context.RuleSets, filter, context.MemberPath, in effectiveContext);
 
-                ValidateRules(in effectiveContext, selected, errors, effectiveClassLevelCascadeMode, context.FailFast);
+                ValidationRuleRunner<T>.RunSync(in effectiveContext, selected, errors, effectiveClassLevelCascadeMode, context.FailFast);
 
                 var result = ValidationResult.FromErrors(errors);
                 diagnostics?.Complete(result);
                 return result;
             }
             finally {
-                ReturnCollector(errors);
+                ValidationErrorCollectorPool.Return(errors);
             }
         }
         catch(Exception exception) {
@@ -230,7 +197,13 @@ public sealed class CompositeValidator<T>(
         }
     }
 
-    internal ValidationResult Validate(T instance, IEnumerable<string>? ruleSets, CascadeMode? classLevelCascadeMode, bool failFast, ValidationFilter filter) {
+    internal ValidationResult Validate(
+        T instance,
+        IEnumerable<string>? ruleSets,
+        CascadeMode? classLevelCascadeMode,
+        bool failFast,
+        ValidationFilter filter,
+        RootContextData? rootData = null) {
         var diagnostics = ValidationDiagnostics.Sink?.Begin(
             typeof(T), _validatorName, ruleSets, isAsync: false);
 
@@ -248,9 +221,10 @@ public sealed class CompositeValidator<T>(
 
             RunSanitizers(instance);
 
-            var errors = RentCollector();
-            var rootData = RootContextData.Rent();
-            var trace = RuleDecisionTrace.Begin(diagnostics, rootData);
+            var errors = ValidationErrorCollectorPool.Rent();
+            var effectiveRootData = rootData ?? RootContextData.Rent();
+            var ownsRootData = rootData is null;
+            var trace = RuleDecisionTrace.Begin(diagnostics, effectiveRootData);
 
             try {
                 var context = CreateFilteredContext(
@@ -258,12 +232,12 @@ public sealed class CompositeValidator<T>(
                     ruleSets,
                     failFast,
                     filter,
-                    rootData,
+                    effectiveRootData,
                     classLevelCascadeMode,
                     out var effectiveClassLevelCascadeMode);
-                var selected = SelectRules(SyncRules, ruleSets, filter, string.Empty, in context);
+                var selected = RuleFilter<T>.Select(SyncRules, ruleSets, filter, string.Empty, in context);
 
-                ValidateRules(in context, selected, errors, effectiveClassLevelCascadeMode, failFast);
+                ValidationRuleRunner<T>.RunSync(in context, selected, errors, effectiveClassLevelCascadeMode, failFast);
 
                 var result = ValidationResult.FromErrors(errors);
                 diagnostics?.Complete(result);
@@ -271,8 +245,11 @@ public sealed class CompositeValidator<T>(
             }
             finally {
                 trace?.Dispose();
-                ReturnCollector(errors);
-                RootContextData.Return(rootData);
+                ValidationErrorCollectorPool.Return(errors);
+
+                if(ownsRootData) {
+                    RootContextData.Return(effectiveRootData);
+                }
             }
         }
         catch(Exception exception) {
@@ -284,13 +261,36 @@ public sealed class CompositeValidator<T>(
         }
     }
 
+    private ValidationResult ValidateWithOptions(
+        T instance,
+        ValidationCallOptions options,
+        RootContextData? rootData) {
+        AsyncValidationDeadline.ThrowIfSynchronous(options);
+
+        var result = Validate(
+            instance,
+            options.RuleSets,
+            options.CascadeMode ?? ExplicitClassLevelCascadeMode,
+            options.FailFast,
+            new ValidationFilter(
+                options.IncludeProperties,
+                options.ExcludeProperties,
+                options.ExcludeRuleSets,
+                options.ServiceProvider,
+                options.IncludeAllRuleSets,
+                options.Selector),
+            rootData);
+
+        return ThrowIfRequested(result, options);
+    }
+
     /// <inheritdoc cref="IAsyncValidator{T}.ValidateAsync(T, CancellationToken)"/>
     public ValueTask<ValidationResult> ValidateAsync(T instance, CancellationToken cancellationToken = default) =>
         ValidateAsync(instance, ruleSets: null, cancellationToken);
 
     /// <inheritdoc cref="IAsyncValidator{T}.ValidateAsync(T, IEnumerable{string}, CancellationToken)"/>
     public ValueTask<ValidationResult> ValidateAsync(T instance, IEnumerable<string>? ruleSets, CancellationToken cancellationToken = default) =>
-        ValidateAsync(instance, ruleSets, ExplicitClassLevelCascadeMode, failFast: false, filter: default, cancellationToken);
+        ValidateAsync(instance, ruleSets, ExplicitClassLevelCascadeMode, failFast: false, filter: default, rootData: null, cancellationToken);
 
     /// <inheritdoc />
     public ValueTask<ValidationResult> ValidateAsync(
@@ -298,9 +298,8 @@ public sealed class CompositeValidator<T>(
         ValidationCallOptions options,
         CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(options);
-        AsyncValidationDeadline.Validate(options.Timeout);
 
-        return ValidateWithOptionsAsync(instance, options, cancellationToken);
+        return ValidateWithOptionsAsync(instance, options, options.RootData, cancellationToken);
     }
 
     /// <inheritdoc />
@@ -331,47 +330,30 @@ public sealed class CompositeValidator<T>(
 
             RunSanitizers(instance);
 
-            var errors = RentCollector();
+            var errors = ValidationErrorCollectorPool.Rent();
 
             try {
                 var effectiveOptions = ResolveOptions(context.ServiceProvider, context.Options);
-                var effectiveContext = new ValidationContext<T>(
-                    instance,
-                    context.MemberPath,
-                    context.RuleSets,
-                    context.FailFast,
-                    context.Root ?? instance,
-                    context.RootData,
-                    context.ServiceProvider,
-                    effectiveOptions);
+                var effectiveContext = BuildEffectiveContext(context, effectiveOptions);
                 var effectiveClassLevelCascadeMode = classLevelCascadeMode ?? effectiveOptions.DefaultClassLevelCascadeMode;
-
                 var filter = context.RootData?.Filter ?? default;
-                var stopOnError = context.FailFast || effectiveClassLevelCascadeMode is CascadeMode.Stop;
 
-                var selectedSync = SelectRules(SyncRules, context.RuleSets, filter, context.MemberPath, in effectiveContext);
-                ValidateRules(in effectiveContext, selectedSync, errors, effectiveClassLevelCascadeMode, context.FailFast);
-
-                if(!stopOnError || errors.Count == 0) {
-                    var selectedAsync = SelectRules(AsyncRules, context.RuleSets, filter, context.MemberPath, in effectiveContext);
-                    await ValidateRulesAsync(
-                        effectiveContext,
-                        selectedAsync,
-                        errors,
-                        effectiveClassLevelCascadeMode,
-                        context.FailFast,
-                        cancellationToken).ConfigureAwait(false);
-                } else if(RuleDecisionTrace.Current(in effectiveContext) is { } activeTrace) {
-                    var skippedAsync = SelectRules(AsyncRules, context.RuleSets, filter, context.MemberPath, in effectiveContext);
-                    activeTrace.SkipRemaining(skippedAsync, 0, in effectiveContext, RuleTracePhase.Async);
-                }
+                await ExecuteAsyncPhasesAsync(
+                    effectiveContext,
+                    context.RuleSets,
+                    filter,
+                    context.MemberPath,
+                    errors,
+                    effectiveClassLevelCascadeMode,
+                    context.FailFast,
+                    cancellationToken).ConfigureAwait(false);
 
                 var result = ValidationResult.FromErrors(errors);
                 diagnostics?.Complete(result);
                 return result;
             }
             finally {
-                ReturnCollector(errors);
+                ValidationErrorCollectorPool.Return(errors);
             }
         }
         catch(Exception exception) {
@@ -390,6 +372,7 @@ public sealed class CompositeValidator<T>(
         CascadeMode? classLevelCascadeMode,
         bool failFast,
         ValidationFilter filter,
+        RootContextData? rootData = null,
         CancellationToken cancellationToken = default) {
         var diagnostics = ValidationDiagnostics.Sink?.Begin(
             typeof(T), _validatorName, ruleSets, isAsync: true);
@@ -406,9 +389,10 @@ public sealed class CompositeValidator<T>(
 
             RunSanitizers(instance);
 
-            var errors = RentCollector();
-            var rootData = RootContextData.Rent();
-            var trace = RuleDecisionTrace.Begin(diagnostics, rootData);
+            var errors = ValidationErrorCollectorPool.Rent();
+            var effectiveRootData = rootData ?? RootContextData.Rent();
+            var ownsRootData = rootData is null;
+            var trace = RuleDecisionTrace.Begin(diagnostics, effectiveRootData);
 
             try {
                 var context = CreateFilteredContext(
@@ -416,23 +400,19 @@ public sealed class CompositeValidator<T>(
                     ruleSets,
                     failFast,
                     filter,
-                    rootData,
+                    effectiveRootData,
                     classLevelCascadeMode,
                     out var effectiveClassLevelCascadeMode);
-                var stopOnError = failFast || effectiveClassLevelCascadeMode is CascadeMode.Stop;
 
-                // 1. Sync Rules
-                var selectedSync = SelectRules(SyncRules, ruleSets, filter, string.Empty, in context);
-                ValidateRules(in context, selectedSync, errors, effectiveClassLevelCascadeMode, failFast);
-
-                // 2. Async Rules — skipped when the sync phase already failed under stop/fail-fast.
-                if(!stopOnError || errors.Count == 0) {
-                    var selectedAsync = SelectRules(AsyncRules, ruleSets, filter, string.Empty, in context);
-                    await ValidateRulesAsync(context, selectedAsync, errors, effectiveClassLevelCascadeMode, failFast, cancellationToken).ConfigureAwait(false);
-                } else if(RuleDecisionTrace.Current(in context) is { } activeTrace) {
-                    var skippedAsync = SelectRules(AsyncRules, ruleSets, filter, string.Empty, in context);
-                    activeTrace.SkipRemaining(skippedAsync, 0, in context, RuleTracePhase.Async);
-                }
+                await ExecuteAsyncPhasesAsync(
+                    context,
+                    ruleSets,
+                    filter,
+                    string.Empty,
+                    errors,
+                    effectiveClassLevelCascadeMode,
+                    failFast,
+                    cancellationToken).ConfigureAwait(false);
 
                 var result = ValidationResult.FromErrors(errors);
                 diagnostics?.Complete(result);
@@ -440,8 +420,11 @@ public sealed class CompositeValidator<T>(
             }
             finally {
                 trace?.Dispose();
-                ReturnCollector(errors);
-                RootContextData.Return(rootData);
+                ValidationErrorCollectorPool.Return(errors);
+
+                if(ownsRootData) {
+                    RootContextData.Return(effectiveRootData);
+                }
             }
         }
         catch(Exception exception) {
@@ -456,7 +439,10 @@ public sealed class CompositeValidator<T>(
     private async ValueTask<ValidationResult> ValidateWithOptionsAsync(
         T instance,
         ValidationCallOptions options,
+        RootContextData? rootData,
         CancellationToken cancellationToken) {
+        AsyncValidationDeadline.Validate(options.Timeout);
+
         var result = await AsyncValidationDeadline.ExecuteAsync(
             options,
             token => ValidateAsync(
@@ -471,11 +457,57 @@ public sealed class CompositeValidator<T>(
                     options.ServiceProvider,
                     options.IncludeAllRuleSets,
                     options.Selector),
+                rootData,
                 token),
             cancellationToken).ConfigureAwait(false);
 
         return options.ThrowOnFailures ? ThrowIfRequested(result, options) : result;
     }
+
+    private async ValueTask ExecuteAsyncPhasesAsync(
+        ValidationContext<T> context,
+        IEnumerable<string>? ruleSets,
+        ValidationFilter filter,
+        string memberPath,
+        ValidationErrorCollector errors,
+        CascadeMode effectiveClassLevelCascadeMode,
+        bool failFast,
+        CancellationToken cancellationToken) {
+        var stopOnError = failFast || effectiveClassLevelCascadeMode is CascadeMode.Stop;
+
+        var selectedSync = RuleFilter<T>.Select(SyncRules, ruleSets, filter, memberPath, in context);
+        ValidationRuleRunner<T>.RunSync(in context, selectedSync, errors, effectiveClassLevelCascadeMode, failFast);
+
+        if(!stopOnError || errors.Count == 0) {
+            var selectedAsync = RuleFilter<T>.Select(AsyncRules, ruleSets, filter, memberPath, in context);
+            await ValidationRuleRunner<T>.RunAsync(
+                context,
+                selectedAsync,
+                errors,
+                effectiveClassLevelCascadeMode,
+                failFast,
+                cancellationToken).ConfigureAwait(false);
+            return;
+        }
+
+        if(RuleDecisionTrace.Current(in context) is { } activeTrace) {
+            var skippedAsync = RuleFilter<T>.Select(AsyncRules, ruleSets, filter, memberPath, in context);
+            activeTrace.SkipRemaining(skippedAsync, 0, in context, RuleTracePhase.Async);
+        }
+    }
+
+    private static ValidationContext<T> BuildEffectiveContext(
+        ValidationContext<T> context,
+        ValidationOptions effectiveOptions) =>
+        new(
+            context.Instance,
+            context.MemberPath,
+            context.RuleSets,
+            context.FailFast,
+            context.Root ?? context.Instance,
+            context.RootData,
+            context.ServiceProvider,
+            effectiveOptions);
 
     private ValidationContext<T> CreateFilteredContext(
         T instance,
@@ -498,250 +530,5 @@ public sealed class CompositeValidator<T>(
             RootData: rootData,
             ServiceProvider: filter.ServiceProvider,
             Options: effectiveOptions);
-    }
-
-    private static void ValidateRules(
-        in ValidationContext<T> context,
-        ISyncValidationRule<T>[] rules,
-        ValidationErrorCollector errors,
-        CascadeMode classLevelCascadeMode,
-        bool failFast) {
-        var stopOnError = failFast || classLevelCascadeMode is CascadeMode.Stop;
-        var trace = RuleDecisionTrace.Current(in context);
-
-        for(var i = 0; i < rules.Length; i++) {
-            var countBefore = errors.Count;
-            var startedAt = RuleDecisionTraceSession.Start(trace);
-            rules[i].Validate(in context, errors);
-
-            var failed = errors.Count > countBefore;
-            trace?.Complete(rules[i], in context, startedAt, failed);
-
-            if(stopOnError && failed) {
-                trace?.SkipRemaining(rules, i + 1, in context, RuleTracePhase.Sync);
-                break;
-            }
-        }
-    }
-
-    private static async ValueTask ValidateRulesAsync(
-        ValidationContext<T> context,
-        IAsyncValidationRule<T>[] rules,
-        ValidationErrorCollector errors,
-        CascadeMode classLevelCascadeMode,
-        bool failFast,
-        CancellationToken cancellationToken) {
-        var stopOnError = failFast || classLevelCascadeMode is CascadeMode.Stop;
-        var trace = RuleDecisionTrace.Current(in context);
-
-        for(var i = 0; i < rules.Length; i++) {
-            var countBefore = errors.Count;
-            var startedAt = RuleDecisionTraceSession.Start(trace);
-            await rules[i].ValidateAsync(context, errors, cancellationToken)
-                          .ConfigureAwait(false);
-
-            var failed = errors.Count > countBefore;
-            trace?.Complete(rules[i], in context, startedAt, failed);
-
-            if(stopOnError && failed) {
-                trace?.SkipRemaining(rules, i + 1, in context, RuleTracePhase.Async);
-                break;
-            }
-        }
-    }
-
-    private static TRule[] SelectRules<TRule>(
-        TRule[] rules,
-        IEnumerable<string>? ruleSets,
-        ValidationFilter filter,
-        string memberPath,
-        in ValidationContext<T> context) where TRule : class {
-        const string defaultRuleSetName = "default";
-
-        var hasRuleSets = ruleSets?.Any() == true;
-        var hasExcludedRuleSets = filter.ExcludeRuleSets is { Count: > 0 };
-        var hasIncludedProperties = filter.IncludeProperties is not null;
-        var hasExcludedProperties = filter.ExcludeProperties is { Count: > 0 };
-
-        if(!hasRuleSets && !hasExcludedRuleSets && !hasIncludedProperties && !hasExcludedProperties && filter.Selector is null) {
-            return rules;
-        }
-
-        var includedRuleSets = hasRuleSets
-            ? new HashSet<string>(ruleSets!, StringComparer.OrdinalIgnoreCase)
-            : null;
-        var excludedRuleSets = hasExcludedRuleSets
-            ? new HashSet<string>(filter.ExcludeRuleSets!, StringComparer.OrdinalIgnoreCase)
-            : null;
-        var selected = new List<TRule>(rules.Length);
-
-        foreach(var rule in rules) {
-            if(!IsIncludedByRuleSet(rule, includedRuleSets, filter.IncludeAllRuleSets, defaultRuleSetName)) {
-                continue;
-            }
-
-            if(IsExcludedByRuleSet(rule, excludedRuleSets, defaultRuleSetName)) {
-                continue;
-            }
-
-            if(!IsIncludedByMember(rule, memberPath, filter.IncludeProperties)) {
-                continue;
-            }
-
-            if(IsExcludedByMember(rule, memberPath, filter.ExcludeProperties)) {
-                continue;
-            }
-
-            if(!IsSelectedBySelector(rule, memberPath, filter.Selector, in context)) {
-                continue;
-            }
-
-            selected.Add(rule);
-        }
-
-        return [.. selected];
-    }
-
-    private static bool IsIncludedByRuleSet<TRule>(
-        TRule rule,
-        HashSet<string>? includedRuleSets,
-        bool includeAllRuleSets,
-        string defaultRuleSetName) where TRule : class {
-        if(includeAllRuleSets || includedRuleSets is null) {
-            return true;
-        }
-
-        return (rule is RuleSetRule<T> includedSet && includedSet.Names.Any(includedRuleSets.Contains)) ||
-               (includedRuleSets.Contains(defaultRuleSetName) && rule is not RuleSetRule<T>);
-    }
-
-    private static bool IsExcludedByRuleSet<TRule>(
-        TRule rule,
-        HashSet<string>? excludedRuleSets,
-        string defaultRuleSetName) where TRule : class {
-        if(excludedRuleSets is null) {
-            return false;
-        }
-
-        return (rule is RuleSetRule<T> excludedSet && excludedSet.Names.Any(excludedRuleSets.Contains)) ||
-               (excludedRuleSets.Contains(defaultRuleSetName) && rule is not RuleSetRule<T>);
-    }
-
-    private static bool IsIncludedByMember<TRule>(
-        TRule rule,
-        string memberPath,
-        IReadOnlyCollection<string>? includeProperties) where TRule : class {
-        if(includeProperties is null) {
-            return true;
-        }
-
-        return rule is IValidationMemberRule includedMember &&
-               includedMember.MemberName is { } includedName &&
-               MatchesInclude(memberPath, includedName, includeProperties);
-    }
-
-    private static bool IsExcludedByMember<TRule>(
-        TRule rule,
-        string memberPath,
-        IReadOnlyCollection<string>? excludeProperties) where TRule : class {
-        if(excludeProperties is null) {
-            return false;
-        }
-
-        return rule is IValidationMemberRule excludedMember &&
-               excludedMember.MemberName is { } excludedName &&
-               MatchesExclude(memberPath, excludedName, excludeProperties);
-    }
-
-    private static bool IsSelectedBySelector<TRule>(
-        TRule rule,
-        string memberPath,
-        IValidatorSelector? selector,
-        in ValidationContext<T> context) where TRule : class {
-        if(selector is null) {
-            return true;
-        }
-
-        var ruleMemberName = rule is IValidationMemberRule selectedMember &&
-                             selectedMember.MemberName is { Length: > 0 } selectedName
-            ? CombineMemberPath(memberPath, selectedName)
-            : memberPath;
-
-        return selector.CanExecute(ValidatorRuleSelection.GetDescriptor(rule), ruleMemberName, context);
-    }
-
-    private static bool MatchesInclude(
-        string memberPath,
-        string memberName,
-        IReadOnlyCollection<string> patterns) {
-        var path = NormalizePath(CombineMemberPath(memberPath, memberName));
-
-        foreach(var pattern in patterns) {
-            var normalized = NormalizePath(pattern);
-
-            if(normalized.Length is 0) {
-                continue;
-            }
-
-            if(path.Equals(normalized, StringComparison.Ordinal) ||
-               path.StartsWith(normalized + ".", StringComparison.Ordinal) ||
-               normalized.StartsWith(path + ".", StringComparison.Ordinal)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static bool MatchesExclude(
-        string memberPath,
-        string memberName,
-        IReadOnlyCollection<string> patterns) {
-        var path = NormalizePath(CombineMemberPath(memberPath, memberName));
-
-        foreach(var pattern in patterns) {
-            var normalized = NormalizePath(pattern);
-
-            if(normalized.Length is 0) {
-                continue;
-            }
-
-            if(path.Equals(normalized, StringComparison.Ordinal) ||
-               path.StartsWith(normalized + ".", StringComparison.Ordinal)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static string CombineMemberPath(string memberPath, string memberName) =>
-        string.IsNullOrEmpty(memberPath) ? memberName : $"{memberPath}.{memberName}";
-
-    private static string NormalizePath(string path) {
-        if(path.IndexOf('[') < 0) {
-            return path;
-        }
-
-        var builder = new StringBuilder(path.Length);
-        var inIndexer = false;
-
-        foreach(var character in path) {
-            if(character is '[') {
-                inIndexer = true;
-                continue;
-            }
-
-            if(character is ']') {
-                inIndexer = false;
-                continue;
-            }
-
-            if(!inIndexer) {
-                builder.Append(character);
-            }
-        }
-
-        return builder.ToString();
     }
 }

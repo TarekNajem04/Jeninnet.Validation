@@ -48,3 +48,4 @@ global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
 global using static Jeninnet.Assertions.FluentActions;
 global using IStringLocalizerFactory = Microsoft.Extensions.Localization.IStringLocalizerFactory;
+global using ValidationAttributeBase = Jeninnet.Validation.Attributes.ValidationAttribute;

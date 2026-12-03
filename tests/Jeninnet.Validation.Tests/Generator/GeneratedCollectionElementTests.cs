@@ -74,6 +74,9 @@ public sealed class GeneratedCollectionElementTests {
 
         MSTestAssertions.That(() => (generatedResult.IsValid == fluentResult.IsValid).Should().BeTrue());
         MSTestAssertions.That(() => generatedResult.Errors.Count.Should().Be(fluentResult.Errors.Count));
+        ValidationAssert.HasError(generatedResult, "Lines[0].Name");
+        ValidationAssert.HasError(generatedResult, "Lines[0].Quantity");
+        ValidationAssert.HasError(generatedResult, "Lines[1].Quantity");
 
         for(var i = 0; i < generatedResult.Errors.Count; i++) {
             MSTestAssertions.That(() => generatedResult.Errors[i].MemberName.Should().Be(fluentResult.Errors[i].MemberName));

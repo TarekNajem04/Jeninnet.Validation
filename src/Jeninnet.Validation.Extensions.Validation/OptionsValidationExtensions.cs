@@ -43,29 +43,152 @@ public static class OptionsValidationExtensions {
             ServiceDescriptor.Singleton<IValidateOptions<T>, JeninnetOptionsValidator<T>>());
 
 #if NET11_0_OR_GREATER
-        // The options infrastructure detects IAsyncValidateOptions<T> on a registered
-        // IValidateOptions<T> implementation; registering the async interface directly
-        // bypasses the async startup path.
+        // The net11 options infrastructure detects IAsyncValidateOptions<T> on a registered
+        // IValidateOptions<T> implementation; registering the async interface directly bypasses
+        // the async startup path.
         builder.Services.TryAddEnumerable(
             ServiceDescriptor.Singleton<IValidateOptions<T>, JeninnetAsyncOptionsValidator<T>>());
+#else
+        // net10.0 has only the synchronous IStartupValidator contract. Register a startup adapter
+        // that performs the same async validation after the normal options validation pass.
+        builder.Services.TryAddSingleton<JeninnetOptionsCapture<T>>();
+        var targets = JeninnetAsyncOptionsStartupTargets.GetOrAdd(builder.Services);
+        targets.Add(new JeninnetAsyncOptionsStartupTarget<T>(builder.Name));
 #endif
 
         builder.ValidateOnStart();
+
+#if !NET11_0_OR_GREATER
+        // Register after ValidateOnStart so the host resolves this adapter last on net10.0.
+        builder.Services.AddSingleton<IStartupValidator, JeninnetAsyncOptionsStartupValidator>();
+#endif
 
         return builder;
     }
 }
 
-/// <summary>
-/// Runs the registered Jeninnet validator for an options instance.
-/// </summary>
-/// <typeparam name="T">The options type.</typeparam>
-/// <param name="services">The service provider used to resolve validators.</param>
-internal sealed class JeninnetOptionsValidator<T>(IServiceProvider services) : IValidateOptions<T>
+internal sealed class JeninnetOptionsValidator<T>(
+    IServiceProvider services
+#if !NET11_0_OR_GREATER
+    , JeninnetOptionsCapture<T> capture
+#endif
+    ) : IValidateOptions<T>
     where T : class {
-    public ValidateOptionsResult Validate(string? name, T options) =>
-        JeninnetOptionsValidation.Validate(services, name, options);
+    public ValidateOptionsResult Validate(string? name, T options) {
+#if !NET11_0_OR_GREATER
+        capture.Set(name, options);
+#endif
+
+        return JeninnetOptionsValidation.Validate(services, name, options);
+    }
 }
+
+#if !NET11_0_OR_GREATER
+internal sealed class JeninnetOptionsCapture<T>
+    where T : class {
+    private readonly Lock _gate = new();
+    private readonly Dictionary<string, T> _values = [];
+
+    public void Set(string? name, T options) {
+        lock(_gate) {
+            _values[name ?? string.Empty] = options;
+        }
+    }
+
+    public bool TryGet(string? name, out T options) {
+        lock(_gate) {
+            return _values.TryGetValue(name ?? string.Empty, out options!);
+        }
+    }
+
+    public void Remove(string? name) {
+        lock(_gate) {
+            _values.Remove(name ?? string.Empty);
+        }
+    }
+}
+
+internal interface IJeninnetAsyncOptionsStartupTarget {
+    Type OptionsType { get; }
+
+    string Name { get; }
+
+    Task ValidateAsync(IServiceProvider services, CancellationToken cancellationToken);
+}
+
+internal sealed class JeninnetAsyncOptionsStartupTarget<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(string name) : IJeninnetAsyncOptionsStartupTarget
+    where T : class {
+    public Type OptionsType => typeof(T);
+
+    public string Name { get; } = name ?? string.Empty;
+
+    public async Task ValidateAsync(IServiceProvider services, CancellationToken cancellationToken) {
+        var capture = services.GetRequiredService<JeninnetOptionsCapture<T>>();
+        var options = capture.TryGet(Name, out var captured)
+            ? captured
+            : services.GetRequiredService<IOptionsMonitor<T>>().Get(Name);
+        var result = await JeninnetOptionsValidation
+            .ValidateAsync(services, Name, options, cancellationToken)
+            .ConfigureAwait(false);
+
+        capture.Remove(Name);
+
+        if(result.Failed) {
+            throw new OptionsValidationException(Name, typeof(T), result.Failures);
+        }
+    }
+}
+
+internal sealed class JeninnetAsyncOptionsStartupTargets {
+    private readonly List<IJeninnetAsyncOptionsStartupTarget> _targets = [];
+
+    public IReadOnlyList<IJeninnetAsyncOptionsStartupTarget> Targets => _targets;
+
+    public void Add(IJeninnetAsyncOptionsStartupTarget target) {
+        ArgumentNullException.ThrowIfNull(target);
+
+        if(_targets.Any(existing =>
+            existing.OptionsType == target.OptionsType &&
+            string.Equals(existing.Name, target.Name, StringComparison.Ordinal))) {
+            return;
+        }
+
+        _targets.Add(target);
+    }
+
+    public static JeninnetAsyncOptionsStartupTargets GetOrAdd(IServiceCollection services) {
+        var existing = services
+            .FirstOrDefault(static descriptor => descriptor.ServiceType == typeof(JeninnetAsyncOptionsStartupTargets))
+            ?.ImplementationInstance as JeninnetAsyncOptionsStartupTargets;
+
+        if(existing is not null) {
+            return existing;
+        }
+
+        var created = new JeninnetAsyncOptionsStartupTargets();
+        services.AddSingleton(created);
+        return created;
+    }
+}
+
+#pragma warning disable SYSLIB0066 // net10.0 has no IAsyncStartupValidator; IStartupValidator is the only 10.x startup contract.
+internal sealed class JeninnetAsyncOptionsStartupValidator(
+    IServiceProvider services,
+    JeninnetAsyncOptionsStartupTargets targets) : IStartupValidator {
+    public void Validate() {
+        foreach(var validator in services
+            .GetServices<IStartupValidator>()
+            .Where(static validator => validator is not JeninnetAsyncOptionsStartupValidator)) {
+            validator.Validate();
+        }
+
+        foreach(var target in targets.Targets) {
+            target.ValidateAsync(services, CancellationToken.None).GetAwaiter().GetResult();
+        }
+    }
+}
+#pragma warning restore SYSLIB0066
+#endif
 
 internal static class JeninnetOptionsValidation {
     internal static ValidateOptionsResult Validate<T>(
@@ -89,26 +212,16 @@ internal static class JeninnetOptionsValidation {
         try {
             result = validator.Validate(options);
         }
-#if NET11_0_OR_GREATER
         catch(AsyncValidatorInvokedSynchronouslyException) {
-            // The .NET 11 startup validator runs the synchronous validators first,
-            // then the asynchronous ones. Skip the synchronous pass so an async-only
-            // validator is not turned into a false startup failure.
+            // The startup validator runs the synchronous pass first, then the asynchronous
+            // validators. Skip the synchronous pass so an async-only validator is not turned
+            // into a false startup failure on either target framework.
             return ValidateOptionsResult.Skip;
         }
-#else
-        catch(AsyncValidatorInvokedSynchronouslyException exception) {
-            return ValidateOptionsResult.Fail(
-                $"The validator for options '{typeof(T).Name}' requires the asynchronous path; " +
-                "synchronous options validation cannot run it. " +
-                $"Use a synchronous validator or .NET 11 async options validation. {exception.Message}");
-        }
-#endif
 
         return FromResult(result, name);
     }
 
-#if NET11_0_OR_GREATER
     internal static async Task<ValidateOptionsResult> ValidateAsync<T>(
         IServiceProvider services,
         string? name,
@@ -130,7 +243,6 @@ internal static class JeninnetOptionsValidation {
 
         return FromResult(result, name);
     }
-#endif
 
     private static ValidateOptionsResult FromResult(ValidationResult result, string? name) {
         var failures = result.Errors
@@ -156,7 +268,7 @@ internal static class JeninnetOptionsValidationFormatter {
 
 #if NET11_0_OR_GREATER
 /// <summary>
-/// Runs the registered Jeninnet validator through the .NET 11 asynchronous options validation path.
+/// Runs the registered Jeninnet validator through the net11 asynchronous options validation path.
 /// </summary>
 /// <typeparam name="T">The options type.</typeparam>
 /// <param name="services">The service provider used to resolve validators.</param>

@@ -4,8 +4,6 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-using Microsoft.Extensions.Options;
-
 namespace Jeninnet.Validation.AspNetCore.Tests;
 
 /// <summary>Smoke coverage for the ASP.NET Core and OpenAPI registration helpers.</summary>

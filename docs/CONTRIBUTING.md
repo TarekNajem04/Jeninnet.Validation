@@ -61,7 +61,7 @@ Each chapter should contain:
 ## Message keys
 
 - `ValidationMessageKeys` is the single source of truth. Adding a key means adding the constant
-  **and** the entry in every `Resources/*.json` pack (all 40 cultures); removing a key means
+  **and** the entry in every `Resources/*.json` pack (all 63 cultures); removing a key means
   removing both.
 - Custom keys (rule-template names, caller-supplied codes, resx keys) stay outside the catalog.
   Only a pack entry that is deliberate without a constant belongs in

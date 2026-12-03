@@ -17,6 +17,7 @@ internal static class AttributeNames {
     // Base
 
     public const string VALIDATION_ATTRIBUTE = $"{BASE}.ValidationAttribute";
+    public const string USER_DEFINED_RULE_FACTORY = $"{NamespaceNames.Abstractions}.ValidationAttributeRuleFactoryAttribute";
 
     // Class-level
 
@@ -38,9 +39,9 @@ internal static class AttributeNames {
 
     public const string NOT_EMPTY = $"{BASE}.NotEmptyAttribute";
     public const string NOT_NULL = $"{BASE}.NotNullAttribute";
-    public const string ENUM = $"{BASE}.Common.EnumAttribute";
-    public const string IN = $"{BASE}.Common.InAttribute";
-    public const string NOT_IN = $"{BASE}.Common.NotInAttribute";
+    public const string ENUM = $"{BASE}.EnumAttribute";
+    public const string IN = $"{BASE}.InAttribute";
+    public const string NOT_IN = $"{BASE}.NotInAttribute";
 
     // Comparison rules
 
@@ -52,7 +53,7 @@ internal static class AttributeNames {
     public const string LESS_THAN_OR_EQUAL = $"{BASE}.LessThanOrEqualAttribute";
     public const string LESS_THAN = $"{BASE}.LessThanAttribute";
     public const string NOT_EQUAL = $"{BASE}.NotEqualAttribute";
-    public const string SCALE_PRECISION = $"{BASE}.Common.ScalePrecisionAttribute";
+    public const string SCALE_PRECISION = $"{BASE}.ScalePrecisionAttribute";
 
     // Conditional
 
@@ -100,9 +101,9 @@ internal static class AttributeNames {
     public const string MAXIMUM_LENGTH = $"{BASE}.MaximumLengthAttribute";
     public const string MINIMUM_LENGTH = $"{BASE}.MinimumLengthAttribute";
     public const string REGEX = $"{BASE}.RegexAttribute";
-    public const string IP_ADDRESS = $"{BASE}.String.IPAddressAttribute";
-    public const string PHONE = $"{BASE}.String.PhoneAttribute";
-    public const string URL = $"{BASE}.String.UrlAttribute";
+    public const string IP_ADDRESS = $"{BASE}.IPAddressAttribute";
+    public const string PHONE = $"{BASE}.PhoneAttribute";
+    public const string URL = $"{BASE}.UrlAttribute";
 
     // Domain rules
 

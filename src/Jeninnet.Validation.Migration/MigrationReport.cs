@@ -82,7 +82,7 @@ internal sealed class MigrationReport {
         builder.AppendLine()
             .AppendLine("## Scope and assumptions")
             .AppendLine()
-            .AppendLine("- Source patterns: supported validator base classes, `RuleFor`, `WithErrorCode`, `Custom`, `Transform`, and `[Required]`.")
+            .AppendLine("- Source patterns: supported validator base classes, constructor-based rules, `RuleFor`, `RuleSet`, `WithErrorCode`, `Custom`, `Transform`, and the listed DataAnnotations attributes.")
             .AppendLine("- Matching is syntactic and name-based; project references are not resolved. A same-named API from a different source would match too — review the Converted items before deleting the old dependency.")
             .AppendLine("- Conversions preserve behavior only for the listed safe patterns; everything else is left untouched with TODO markers.")
             .AppendLine()

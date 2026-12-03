@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Jeninnet",
+  "classifications": [ "Validation", "Library" ],
+  "identity": "Jeninnet.Validation.RulePackTemplate",
+  "name": "Jeninnet Validation Rule Pack",
+  "description": "A reusable rule pack with generated validators, namespaced message keys, parity tests, and a consumer sample.",
+  "shortName": "jeninnet-rulepack",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "JeninnetValidationRulePack",
+  "preferNameDirectory": true,
+  "symbols": {
+    "productVersion": {
+      "type": "parameter",
+      "description": "The Jeninnet.Validation package version referenced by the generated pack.",
+      "defaultValue": "1.0.0-preview.3",
+      "replaces": "1.0.0-preview.3"
+    },
+    "repositoryUrl": {
+      "type": "parameter",
+      "description": "The repository URL written into package metadata.",
+      "defaultValue": "https://github.com/your-org/your-repository",
+      "replaces": "https://github.com/your-org/your-repository"
+    }
+  }
+}

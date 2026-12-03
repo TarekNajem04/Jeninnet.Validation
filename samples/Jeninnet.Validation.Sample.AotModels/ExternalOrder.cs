@@ -1,0 +1,18 @@
+﻿//
+// Copyright (c) Jeninnet.
+// Part of the Jeninnet Platform.
+// Repository: https://github.com/TarekNajem04/Jeninnet.Validation
+// Licensed under the MIT License.
+//
+namespace Jeninnet.Validation.Sample.AotModels;
+
+/// <summary>
+/// Model declared in a referenced assembly to prove that its generated validator reaches the
+/// host's central catalog without explicit registration.
+/// </summary>
+[Validate]
+public sealed class ExternalOrder {
+    /// <summary>Gets or sets the external reference.</summary>
+    [NotEmpty]
+    public string? ExternalReference { get; set; }
+}

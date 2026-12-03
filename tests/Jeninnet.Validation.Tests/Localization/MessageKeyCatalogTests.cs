@@ -132,7 +132,7 @@ public sealed partial class MessageKeyCatalogTests {
 
         MSTestAssertions.That(() => result.Constants.Should().HaveCount(53,
             "the catalog pins the constant count; update the guard when keys change"));
-        MSTestAssertions.That(() => result.Cultures.Should().HaveCount(40,
+        MSTestAssertions.That(() => result.Cultures.Should().HaveCount(63,
             "the catalog pins the culture count; update the guard when packs change"));
         MSTestAssertions.That(() => result.Missing.Should().BeEmpty(
             $"Missing keys: {Format(result.Missing)}"));
@@ -272,9 +272,8 @@ public sealed partial class MessageKeyCatalogTests {
     private static List<string> ReadAllowList() {
         using var document = JsonDocument.Parse(File.ReadAllText(AllowListPath));
 
-        if(document.RootElement.ValueKind is not JsonValueKind.Array) {
-            throw new AssertFailedException("The message-key allow-list must be a JSON array.");
-        }
+        MSTestAssertions.That(() => (document.RootElement.ValueKind is JsonValueKind.Array)
+            .Should().BeTrue("The message-key allow-list must be a JSON array."));
 
         return [.. document.RootElement.EnumerateArray().Select(static element => element.GetString() ?? string.Empty)];
     }

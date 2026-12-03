@@ -16,13 +16,13 @@ metadata for execution, JSON Schema, OpenAPI, client rules, and host integration
   hot path does not use runtime reflection.
 - **Allocation-free happy path.** The error collector and root context are pooled, and the
   rule-selection fast path returns the rule array without materialization.
-- **40 cultures with ICU templates.** JSON, XML, ResX, memory, and database providers support
+- **63 cultures with ICU templates.** JSON, XML, ResX, memory, and database providers support
   parent-culture fallback, plural/select templates, and runtime catalog overrides.
 - **First-class integrations.** ASP.NET Core (minimal API and MVC), MediatR with result adapters,
   DataAnnotations, Blazor, GraphQL, gRPC, OpenAPI adapters, and desktop `INotifyDataErrorInfo`.
 
-This preview targets **.NET 10 (LTS)** as the baseline, adds **.NET 11** assets for the
-`DataAnnotations`, `Extensions.Validation`, and OpenAPI packages, and uses C# 15. The two .NET 11
+This preview targets **.NET 10 (LTS)** as the baseline and adds **.NET 11** assets for every
+shipping library, and uses C# 15. The two .NET 11
 asynchronous APIs — async DataAnnotations and async Options validation — are implemented on the
 `net11.0` assets.
 
@@ -34,7 +34,7 @@ asynchronous APIs — async DataAnnotations and async Options validation — are
 | **Compile-time safety** | The source generator emits validators from attributes, and 33 `VAL` diagnostics reject invalid rule configurations with code fixes where possible. |
 | **AOT and trimming by design** | Generated validators are instantiated directly; the repository runs Native AOT checks. No runtime reflection in the hot path. |
 | **0 B/op hot path** | The error collector is pooled and the happy path is allocation-free; see [Benchmarks](../04-operations/06-benchmarks.md). |
-| **40 cultures, dynamic messages, ICU** | JSON/XML/ResX/memory/database providers, parent-culture fallback, plural/select templates, and a runtime `IValidationMessageCatalog` for overrides and new languages. |
+| **63 cultures, dynamic messages, ICU** | JSON/XML/ResX/memory/database providers, parent-culture fallback, plural/select templates, and a runtime `IValidationMessageCatalog` for overrides and new languages. |
 | **Integrations as first-class packages** | ASP.NET Core (minimal + MVC), MediatR (plus ErrorOr/FluentResults/CFE adapters), DataAnnotations, Blazor, GraphQL, gRPC, desktop `INotifyDataErrorInfo`, and ProblemDetails. |
 | **Two authoring styles, one engine** | Attributes and fluent rules produce the same `IValidator<T>`, the same errors, and the same execution options. |
 
@@ -68,8 +68,8 @@ Methodology and caveats: [Benchmarks](../04-operations/06-benchmarks.md).
 
 ## Try it in five minutes
 
-`1.0.0-preview.3` is implemented on the release branch and is not yet published. These commands use
-the latest published preview (`1.0.0-preview.2`); switch to `1.0.0-preview.3` after publication.
+`1.0.0-preview.4` is implemented on the release branch and is not yet published. These commands use
+the latest published preview (`1.0.0-preview.2`); switch to `1.0.0-preview.4` after publication.
 
 ```bash
 dotnet add package Jeninnet.Validation --version 1.0.0-preview.2
@@ -104,10 +104,11 @@ Next: [Installation](02-installation.md), [Quick start](03-quick-start.md), or
 
 ## Honest limits
 
-- 40 cultures are included; new translations are machine-assisted drafts pending native-speaker
+- 63 cultures are included; new translations are machine-assisted drafts pending native-speaker
   review.
-- The .NET 11 async DataAnnotations and async Options APIs are implemented on the `net11.0` assets.
-  The `net10.0` baseline remains synchronous for those adapters.
+- The .NET 11 async DataAnnotations API is implemented on the `net11.0` asset. Async Options
+  validation is available on both `net10.0` and `net11.0`; the net10 asset uses the 10.0.x options
+  surface.
 - Generated validators require the model to declare a namespace. Models in the global namespace are
   not supported.
 - Built-in rules are sealed to keep the hot path devirtualizable and the metadata truthful. Extend

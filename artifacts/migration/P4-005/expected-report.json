@@ -1,0 +1,140 @@
+{
+  "files": [
+    {
+      "changed": true,
+      "converted": [],
+      "needsReview": [
+        {
+          "detail": "The source RuleFor uses a selector Jeninnet cannot name automatically; add an explicit member name and convert the rule manually.",
+          "kind": "needs-review",
+          "line": 9
+        }
+      ],
+      "path": "artifacts/migration/P4-005/before/ComplexSelector.cs"
+    },
+    {
+      "changed": true,
+      "converted": [
+        {
+          "detail": "Class \u0027CustomerValidator\u0027 converts from the source validator base class to Jeninnet Validator\u003CCustomer\u003E with Configure: Jeninnet builds rules in the overridden Configure method instead of the constructor.",
+          "kind": "validator-converted",
+          "line": 11
+        },
+        {
+          "detail": "Rules from the parameterized constructor of \u0027CustomerValidator\u0027 moved to Configure; constructor assignments stay in their original order.",
+          "kind": "constructor-rules-extracted",
+          "line": 14
+        },
+        {
+          "detail": "Source RuleFor member \u0027Name\u0027 gained the explicit member name Jeninnet requires for member paths and localized messages.",
+          "kind": "rulefor-member-name",
+          "line": 16
+        },
+        {
+          "detail": "The source WithErrorCode was renamed to Jeninnet WithCode: error codes travel on WithCode in Jeninnet.",
+          "kind": "withcode-renamed",
+          "line": 16
+        }
+      ],
+      "needsReview": [],
+      "path": "artifacts/migration/P4-005/before/ConstructorValidator.cs"
+    },
+    {
+      "changed": true,
+      "converted": [],
+      "needsReview": [
+        {
+          "detail": "\u0027Custom\u0027 is a source escape hatch with no safe automatic conversion: rewrite it against Jeninnet\u0027s error collector (value, context, errors) and remove this marker.",
+          "kind": "needs-review",
+          "line": 10
+        },
+        {
+          "detail": "\u0027Transform\u0027 has no Jeninnet equivalent: rewrite the projection explicitly as a Jeninnet rule and remove this marker.",
+          "kind": "needs-review",
+          "line": 11
+        }
+      ],
+      "path": "artifacts/migration/P4-005/before/Escapes.cs"
+    },
+    {
+      "changed": true,
+      "converted": [],
+      "needsReview": [
+        {
+          "detail": "The source RuleSet needs a name and a lambda with a statement block; Jeninnet RuleSet passes a rule builder to that lambda, so convert it manually.",
+          "kind": "needs-review",
+          "line": 9
+        }
+      ],
+      "path": "artifacts/migration/P4-005/before/MalformedRuleSet.cs"
+    },
+    {
+      "changed": true,
+      "converted": [
+        {
+          "detail": "Class \u0027CustomerValidator\u0027 converts from the source validator base class to Jeninnet Validator\u003CCustomer\u003E with Configure: Jeninnet builds rules in the overridden Configure method instead of the constructor.",
+          "kind": "validator-converted",
+          "line": 7
+        },
+        {
+          "detail": "RuleSet \u0027\u0022Admin\u0022\u0027 became a Jeninnet builder RuleSet; its rules now use the lambda rule builder \u0027rules\u0027.",
+          "kind": "ruleset-converted",
+          "line": 9
+        },
+        {
+          "detail": "Source RuleFor member \u0027Name\u0027 gained the explicit member name Jeninnet requires for member paths and localized messages.",
+          "kind": "rulefor-member-name",
+          "line": 10
+        }
+      ],
+      "needsReview": [],
+      "path": "artifacts/migration/P4-005/before/RuleSets.cs"
+    },
+    {
+      "changed": true,
+      "converted": [
+        {
+          "detail": "DataAnnotations [Required] became Jeninnet [NotNull] with a review note: [Required] also rejects empty strings, so switch to [NotEmpty] when empty strings must fail.",
+          "kind": "required-converted",
+          "line": 4
+        },
+        {
+          "detail": "DataAnnotations [StringLength] became Jeninnet [MaximumLength]; review the mapping before removing the old dependency.",
+          "kind": "attribute-converted",
+          "line": 4
+        },
+        {
+          "detail": "DataAnnotations [EmailAddress] became Jeninnet [Email]; review the mapping before removing the old dependency.",
+          "kind": "attribute-converted",
+          "line": 4
+        }
+      ],
+      "needsReview": [
+        {
+          "detail": "Review the DataAnnotations [Required] to Jeninnet [NotNull] mapping: use [NotEmpty] when empty strings must fail (for example when AllowEmptyStrings is false).",
+          "kind": "needs-review",
+          "line": 4
+        },
+        {
+          "detail": "Review the DataAnnotations [StringLength] to Jeninnet [MaximumLength] mapping; the codemod only rewrites the simple positional-argument form.",
+          "kind": "needs-review",
+          "line": 4
+        },
+        {
+          "detail": "Review the DataAnnotations [EmailAddress] to Jeninnet [Email] mapping; the codemod only rewrites the simple positional-argument form.",
+          "kind": "needs-review",
+          "line": 4
+        }
+      ],
+      "path": "artifacts/migration/P4-005/before/StackedAttributes.cs"
+    }
+  ],
+  "filesChanged": 6,
+  "filesScanned": 6,
+  "readiness": {
+    "converted": 10,
+    "filesFullyConvertible": 2,
+    "needsReview": 7,
+    "scorePercent": 58.8
+  }
+}

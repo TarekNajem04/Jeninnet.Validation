@@ -25,6 +25,7 @@
     <ItemGroup>
         <ProjectReference Include="..\..\src\Jeninnet.Validation\Jeninnet.Validation.csproj" />
         <ProjectReference Include="..\..\src\Jeninnet.Validation.Abstractions\Jeninnet.Validation.Abstractions.csproj" />
+        <ProjectReference Include="..\Jeninnet.Validation.Sample.AotModels\Jeninnet.Validation.Sample.AotModels.csproj" />
         <ProjectReference Include="..\..\src\Jeninnet.Validation.ClientRules\Jeninnet.Validation.ClientRules.csproj" />
         <ProjectReference Include="..\..\src\Jeninnet.Validation.JsonSchema\Jeninnet.Validation.JsonSchema.csproj" />
         <ProjectReference Include="..\..\src\Jeninnet.Validation.OpenApi\Jeninnet.Validation.OpenApi.csproj" />

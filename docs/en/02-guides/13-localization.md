@@ -1,7 +1,7 @@
 # Localization
 
 Message localization is provided by the sibling `Jeninnet.Localization` pipeline.
-`Jeninnet.Validation.Localization` supplies built-in packs for 40 cultures and every
+`Jeninnet.Validation.Localization` supplies built-in packs for 63 cultures and every
 `ValidationMessageKeys` constant. The optional `Jeninnet.Validation.Localization.AspNetCore`
 package adds an ASP.NET Core `IStringLocalizer`/resx bridge with explicit culture control.
 
@@ -43,17 +43,19 @@ neutral Portuguese, and use `zh-Hans` for the Simplified Chinese pack.
 
 ## Built-in cultures
 
-The package ships `en`, `ar`, `fr`, `es`, `de`, `tr`, `ur`, `fa`, `hi`, `zh-Hans`, `ja`, `pt-BR`,
-`ru`, `nl`, `it`, `pl`, `uk`, `ko`, `vi`, `th`, `id`, `cs`, `sv`, `da`, `fi`, `no`, `el`, `he`,
-`hu`, `ro`, `sk`, `sl`, `hr`, `sr`, `bg`, `lt`, `lv`, `et`, `ca`, and `af`. Each pack
-covers every `ValidationMessageKeys` constant and preserves the placeholders of the English
-catalog. `ar`, `he`, `ur`, and `fa` are RTL; the package supplies text only, and the host owns UI
-direction. Initial translations are machine-assisted drafts; native-speaker review is tracked
-before the stable release. `no` is Norwegian Bokmål; Nynorsk is not included.
+The package ships `af`, `ar`, `az`, `be`, `bg`, `bn`, `bs`, `ca`, `cs`, `cy`, `da`, `de`, `el`,
+`en`, `es`, `et`, `fa`, `fi`, `fr`, `he`, `hi`, `hr`, `hu`, `id`, `is`, `it`, `ja`, `ka`, `kk`,
+`km`, `ko`, `lt`, `lv`, `mk`, `nb`, `nl`, `nn`, `no`, `pl`, `pt`, `pt-BR`, `rm`, `ro`, `ru`,
+`sk`, `sl`, `sq`, `sr`, `sr-Cyrl`, `sr-Latn`, `sv`, `ta`, `te`, `tg`, `th`, `tr`, `uk`, `ur`,
+`uz-Cyrl`, `uz-Latn`, `vi`, `zh-Hans`, and `zh-Hant`. Each pack covers every
+`ValidationMessageKeys` constant and preserves the placeholders of the English catalog. `ar`,
+`he`, `ur`, and `fa` are RTL; the package supplies text only, and the host owns UI direction.
+Initial translations are machine-assisted drafts; native-speaker review is tracked before the
+stable release. `no` and `nb` provide Norwegian Bokmål; `nn` provides Norwegian Nynorsk.
 
 ## Native review status
 
-All 40 built-in packs are currently **machine-assisted**; no native-speaker review is recorded.
+All 63 built-in packs are currently **machine-assisted**; no native-speaker review is recorded.
 That declaration is machine-readable in
 `scripts/quality/localization-review-status.json` and is checked by
 `scripts/quality/check-localization-review-status.ps1`. A culture cannot ship without
@@ -89,6 +91,27 @@ back through the normal pipeline and finally to `ValidationError.Message`.
 
 The catalog is the supported way to extend the built-in provider; do not register a second
 `IInnerMessageProvider` (the platform enforces exactly one).
+
+## Client message catalog
+
+The browser runtime can consume an export of the same canonical packs used by the server. Generate
+it at build time with an explicit culture allow-list:
+
+```bash
+pwsh scripts/client/export-client-message-catalog.ps1 -Cultures en,ar,fr -OutputPath client-catalog.json
+```
+
+```js
+import catalog from "./client-catalog.json" with { type: "json" };
+
+const validator = createValidator(rules, { culture: "fr-CA", messages: catalog });
+```
+
+The exporter reads `ValidationMessageKeys.cs` and `Resources/*.json`, then writes a deterministic
+UTF-8/no-BOM document with `schemaVersion`, `defaultCulture`, and ordinal-sorted culture packs. It
+does not read mutable runtime catalog state or model values. Browser lookup falls back from an
+unknown culture to its language prefix and then to `en`; a missing key falls back to the English
+template and finally to the key itself. No `Jeninnet.Localization.*` package is added to the browser.
 
 ## Localize an error
 

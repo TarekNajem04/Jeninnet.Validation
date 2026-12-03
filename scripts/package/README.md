@@ -61,6 +61,6 @@ the `consumer-matrix` gate after `package-pack`.
 
 ## Baseline scope
 
-The current baseline covers all 25 packable packages, including the five dual-target packages and
+The current baseline covers all 27 packable packages, including the dual-target libraries and
 the analyzer package. The Migration tool package uses `tools/net10.0/any` assets and is classified
 separately from runtime libraries.

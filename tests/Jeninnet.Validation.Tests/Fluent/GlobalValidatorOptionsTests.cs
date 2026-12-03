@@ -180,6 +180,35 @@ public sealed class GlobalValidatorOptionsTests {
                     ValidationConfiguration.CreateValidator(typeof(GlobalOptionsModel), serviceProvider: null).Should().BeNull());
             });
 
+    [TestMethod]
+    public void DefaultRuleLevelCascadeMode_ChangedAfterValidatorBuild_IsResolvedAtRuntime() =>
+        WithOptions(
+            static options => options with { DefaultRuleLevelCascadeMode = CascadeMode.Continue },
+            () => {
+                var validator = new GlobalOptionsValidator();
+                ValidationConfiguration.Configure(static options =>
+                    options with { DefaultRuleLevelCascadeMode = CascadeMode.Stop });
+
+                var result = validator.Validate(new GlobalOptionsModel { Name = "" });
+
+                // MemberRuleGroup resolves null cascade from effective options at validation time.
+                MSTestAssertions.That(() => result.Errors.Count.Should().Be(1));
+            });
+
+    [TestMethod]
+    public void DefaultClassLevelCascadeMode_ChangedAfterValidatorBuild_IsResolvedAtRuntime() =>
+        WithOptions(
+            static options => options with { DefaultClassLevelCascadeMode = CascadeMode.Continue },
+            () => {
+                var validator = new TwoMemberValidator();
+                ValidationConfiguration.Configure(static options =>
+                    options with { DefaultClassLevelCascadeMode = CascadeMode.Stop });
+
+                var result = validator.Validate(new GlobalOptionsModel { Name = "" });
+
+                MSTestAssertions.That(() => result.Errors.Count.Should().Be(1));
+            });
+
     private static void WithOptions(Func<ValidationOptions, ValidationOptions> configure, Action assertion) {
         var previous = ValidationConfiguration.Options;
 
@@ -190,5 +219,14 @@ public sealed class GlobalValidatorOptionsTests {
         finally {
             ValidationConfiguration.Configure(_ => previous);
         }
+    }
+}
+
+file sealed class TwoMemberValidator : Validator<GlobalOptionsModel> {
+    protected override void Configure(ValidatorRuleBuilder<GlobalOptionsModel> builder) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.RuleFor(static model => model.Name, nameof(GlobalOptionsModel.Name)).NotEmpty();
+        builder.RuleFor(static model => model.Name, "Other").NotEmpty();
     }
 }

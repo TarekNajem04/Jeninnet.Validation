@@ -15,6 +15,7 @@ var provider = services.BuildServiceProvider();
 
 await OrderValidatorTask.RunAsync(provider);
 await UserValidatorTask.RunAsync(provider);
+UserDefinedRuleTask.Run(provider);
 
 Console.WriteLine();
 Console.WriteLine("Done.");

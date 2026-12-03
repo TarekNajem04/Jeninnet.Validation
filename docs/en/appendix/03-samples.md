@@ -1,4 +1,4 @@
-﻿# Samples
+# Samples
 
 The repository contains 26 sample projects across 23 directories; 21 are in the solution. Use them
 as executable documentation after reading the quick start.
@@ -29,6 +29,7 @@ clone.
 | **Analyzers.Sample.Console** | Attribute-driven validation and the source generator. |
 | **Localization.\*** | Provider scenarios using the sibling `Jeninnet.Localization` packages. |
 | **AotSmoke** | NativeAOT publish/run harness (not a test project). |
+| **AotModels** | Referenced class library declaring a `[Validate]` model used by the AOT smoke harness. |
 
 ## Run a host sample
 
@@ -91,7 +92,7 @@ dotnet test tests/Jeninnet.Validation.Analyzers.Tests/Jeninnet.Validation.Analyz
 dotnet test tests/Jeninnet.Validation.ArchitectureTests/Jeninnet.Validation.ArchitectureTests.csproj
 ```
 
-The full suite is 1,142 tests across 18 test assemblies on `net10.0` and `net11.0`;
+The full suite is 1,250 tests across 20 test assemblies on `net10.0` and `net11.0`;
 the baseline runs on `net10.0`, and the bridge/OpenAPI adapter tests also run on `net11.0`.
 Use `dotnet test Jeninnet.Validation.slnx` to run everything the solution includes.
 

@@ -29,12 +29,13 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 - Sync `Validate` never silently skips async rules.
 - `PreValidateAsync` is stricter: synchronous `Validate` throws `InvalidOperationException` because
   the guard cannot run.
-- Async Options validation runs only through `IAsyncStartupValidator.ValidateAsync(token)`. This is
-  the only path that awaits async validators and the only one that observes cancellation.
+- Async Options validation runs on `net10.0` and `net11.0` through
+  `IAsyncStartupValidator.ValidateAsync(token)`. This is the only path that awaits async validators
+  and the only one that observes cancellation.
 - `IOptions<T>.Value`, `IOptionsSnapshot<T>.Value`, and `IOptionsMonitor<T>.CurrentValue` / `Get(name)`
-  use synchronous validation. On `net11.0` an async-only validator returns `Skip`, so an invalid
-  async-only value is accepted on these paths and the async rules do not run. Synchronous validators
-  still run on reload and throw `OptionsValidationException` when the value is invalid.
+  use synchronous validation. An async-only validator returns `Skip` on both target frameworks, so an
+  invalid async-only value is accepted on these paths and the async rules do not run. Synchronous
+  validators still run on reload and throw `OptionsValidationException` when the value is invalid.
 - Named options use the same per-name synchronous path. A successful `IOptionsMonitor<T>` reload is
   not evidence that async rules passed; call the startup validator or the domain validator's
   `ValidateAsync` when async rules must gate a reload.
@@ -48,7 +49,9 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 - Nested validation holds one collector while the outer call holds another; the inner call allocates
   one collector for the nesting duration. Bounded by nesting depth; a stack-based pool is future
   work.
-- Hooks receive `RuleSets` and `FailFast`, but not `RootData` or `ServiceProvider`.
+- Lifecycle hooks receive `RuleSets` and `FailFast` through `ValidationContext<T>`. Use the
+  hook-context overloads for an explicit `RootData`/`ServiceProvider` contract; service resolution
+  returns `null` when the caller supplies no provider.
 - Per-rule decision traces (`ValidationDiagnosticsOptions.EnableRuleTrace`) are opt-in and only
   enabled when an activity is recorded. They report one event per configured rule with kind,
   member path, decision, and a coarse duration bucket. They never carry property values, messages,
@@ -149,6 +152,9 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
   throw.
 - `CollectionIndex` is added to errors produced by collection element and child-element rules. It is
   not added to ordinary member errors.
+- Element paths are zero-based and compose through nested collections (`Lines[0].Tags[1]`). Empty
+  or relative custom element errors are normalized to the indexed element path; `OverrideIndexer`
+  remains display text.
 
 ## Input sanitization
 
@@ -205,6 +211,9 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 - `[RequiredIf]`, `[RequiredUnless]`, and `[ConditionalRange]` compare one simple sibling member to a
   compile-time constant. Nested paths, multiple values in one attribute, and arbitrary expressions are
   not supported; use `[WhenCondition]` or fluent `When` for those.
+- The generated constant-comparison subset is exported to client rules for early feedback. A
+  property-level `[WhenCondition]`/`[UnlessCondition]`, a combined value shortcut, or any other
+  opaque condition remains server-only.
 - A value shortcut combined with `[WhenCondition]`/`[UnlessCondition]` requires both conditions to
   pass. The effective method condition still follows property-over-class precedence.
 - Declarative `PreValidate`/`OnFailure` hooks are static and have no async variants. Use fluent
@@ -244,20 +253,39 @@ OpenAPI schema and never changes `ValidationError.MemberName`.
 - `Enum` maps to `x-enum-type` (the CLR enum name); the actual value list comes from the generated
   model schema. It is not expanded into a literal `enum` array.
 - Conditional rules (`[RequiredIf]`, `[RequiredUnless]`, `[ConditionalRange]`, and any rule gated by a
-  condition) are not emitted as unconditional schema constraints. JSON Schema keeps them as advisory,
-  and the client-rules export marks them `serverOnly: true`; enforce them on the server.
+  condition) are not emitted as unconditional schema constraints. JSON Schema keeps them as advisory.
+  Declarative constant comparisons are exported to client rules for early feedback; opaque conditions
+  remain `serverOnly: true`. Enforce all conditional rules on the server.
 - `FileExtensions` uses the vendor extension `x-file-extensions`, not a JSON Schema keyword.
 - `Nested` rules compose through `$defs`/`$ref`; `ForEach` composes through `items`. The child
   validator must expose a descriptor.
-- `Must`, `Custom`, and conditional rules remain advisory (`x-validation-rules`). Conditions are
-  opaque delegates, so they are not translated into `if/then`.
+- `Must`, `Custom`, and conditional rules remain advisory (`x-validation-rules`). Declarative client
+  conditions are translated by the browser evaluator only; they are never turned into schema
+  constraints, and opaque C# conditions are not translated into `if/then`.
 
 ## Client rules runtime
 
 `ClientRulesWriter` exports rule data. The companion `@jeninnet/validation-client` package evaluates
-the supported synchronous subset and returns `needsServer` for conditional, nested, custom,
-asynchronous, or otherwise unsupported rules. Those rules are marked `serverOnly: true` in the
-payload. The server remains authoritative, and client messages are early feedback only.
+the supported synchronous subset and returns `needsServer` for anything outside it. The newly
+client-capable forms are deliberately narrow:
+
+- Declarative constant comparisons from the generator: `Equal`, `NotEqual`, `GreaterThan`,
+  `GreaterThanOrEqual`, `LessThan`, and `LessThanOrEqual`, including the negated form. The operand must
+  be a direct readable member of the validated model and the constant a compile-time scalar
+  (`null`, boolean, string, `char`, enum, or integral number). Floating-point, decimal, date/time,
+  `Guid`, and collection constants remain server-only.
+- Direct primitive or string member-to-member comparisons using `PropertyEqual`,
+  `PropertyNotEqual`, `PropertyGreaterThan`, `PropertyGreaterThanOrEqual`, `PropertyLessThan`, and
+  `PropertyLessThanOrEqual`. Relational comparisons accept numbers and strings; equality also accepts
+  booleans and `null`. Nested paths and non-primitive members remain server-only.
+- Statically declared synchronous dependencies: a parent rule followed by its synchronous
+  dependents. The payload records the parent rule index; a dependent is skipped when its parent fails
+  and returns `needsServer` when the parent is unsupported.
+
+Custom delegates, async rules, service-dependent rules, relative dates, nested/collection
+composition, rule sets/templates, opaque conditions, and malformed metadata are marked
+`serverOnly: true` and return `needsServer`. The server remains authoritative, and client messages
+are early feedback only.
 
 ## Message precedence
 
@@ -298,7 +326,7 @@ override to change localized default text; the pack remains the fallback for non
 
 ## Localization packs
 
-- The package ships 40 cultures; additional languages follow the contribution path and require a
+- The package ships 63 cultures; additional languages follow the contribution path and require a
   native-speaker review before merge.
 - Culture packs preserve script and region subtags (`zh-Hans`, `pt-BR`), while the pipeline still
   resolves regional requests such as `fr-FR` through the neutral `fr` pack.
@@ -385,9 +413,10 @@ override to change localized default text; the pack remains the fallback for non
 - `AddGeneratedValidators` (assembly and `Type[]` overloads) uses reflection and is annotated
   `[RequiresUnreferencedCode]`. Use the generated registry
   (`AddGeneratedValidatorsFromThisAssembly`) or explicit registration for trimming and Native AOT.
-- The generated registry is per assembly. A host that references validators from several assemblies
-  must call each assembly's generated extension (or register those validators explicitly); there is
-  no cross-assembly discovery.
+- Generated module initializers in every assembly feed the same central catalog, so `AddValidation()`
+  registers validators from several assemblies without per-assembly calls or assembly scanning. A
+  type from a validator assembly must be referenced before the call so its module initializer has
+  run.
 - The generated registry is emitted only when the compilation references
   `Microsoft.Extensions.DependencyInjection`.
 - Integration packages follow their host’s AOT posture; DataAnnotations, Blazor, and Observable UI

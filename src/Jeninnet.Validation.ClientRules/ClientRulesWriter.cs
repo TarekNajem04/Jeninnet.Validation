@@ -116,13 +116,27 @@ public static class ClientRulesWriter {
 
             export type ClientRuleSeverity = "Error" | "Warning" | "Info";
 
+            export interface ClientRuleCondition {
+                readonly member: string;
+                readonly operator: "Equal" | "NotEqual" | "GreaterThan" | "GreaterThanOrEqual" | "LessThan" | "LessThanOrEqual";
+                readonly value: string | number | boolean | null;
+                readonly valueType: "string" | "number" | "boolean" | "null";
+                readonly negated: boolean;
+            }
+
             export interface ClientRule {
                 readonly rule: string;
                 readonly messageKey: string | null;
                 readonly message?: string;
                 readonly severity: ClientRuleSeverity;
                 readonly hasCondition: boolean;
+                readonly condition?: ClientRuleCondition;
+                readonly dependsOn?: number;
                 readonly serverOnly?: boolean;
+                readonly errorCode?: string;
+                readonly displayName?: string;
+                readonly messageIsAuthored?: boolean;
+                readonly customState?: string | number | boolean | null;
                 readonly params: Readonly<Record<string, string | number | boolean | null>>;
             }
 
@@ -185,11 +199,15 @@ public static class ClientRulesWriter {
             };
 
             var rules = new JsonArray();
+            var writtenRules = new List<JsonObject>();
 
             foreach(var rule in member.Rules) {
-                rules.Add((JsonNode)WriteRule(rule, options));
+                var written = WriteRule(rule, options);
+                writtenRules.Add(written);
+                rules.Add((JsonNode)written);
             }
 
+            ApplyDependencyFallback(writtenRules);
             memberNode["rules"] = rules;
             members.Add((JsonNode)memberNode);
         }
@@ -199,6 +217,7 @@ public static class ClientRulesWriter {
     }
 
     private static JsonObject WriteRule(IValidationRuleDescriptor rule, ClientRulesOptions options) {
+        var condition = TryCreateCondition(rule);
         var node = new JsonObject {
             ["rule"] = rule.Kind,
             ["messageKey"] = rule.MessageKey,
@@ -206,7 +225,15 @@ public static class ClientRulesWriter {
             ["hasCondition"] = rule.HasCondition
         };
 
-        if(ClientRuleSupport.IsServerOnly(rule)) {
+        if(condition is not null) {
+            node["condition"] = condition;
+        }
+
+        if(TryGetDependsOn(rule, out var dependsOn)) {
+            node["dependsOn"] = dependsOn;
+        }
+
+        if(ClientRuleSupport.IsServerOnly(rule, condition is not null)) {
             node["serverOnly"] = true;
         }
 
@@ -234,10 +261,110 @@ public static class ClientRulesWriter {
         var parameters = new JsonObject();
 
         foreach(var parameter in rule.Parameters.OrderBy(static parameter => parameter.Key, StringComparer.Ordinal)) {
+            if(ClientRuleMetadataKeys.IsInternal(parameter.Key)) {
+                continue;
+            }
+
             parameters[parameter.Key] = JsonValueFactory.ToNode(parameter.Value);
         }
 
         node["params"] = parameters;
         return node;
+    }
+
+    private static JsonObject? TryCreateCondition(IValidationRuleDescriptor rule) {
+        if(!rule.HasCondition ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_MEMBER, out var member) ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_OPERATOR, out var @operator) ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_VALUE_JSON, out var valueJson) ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_VALUE_TYPE, out var valueType) ||
+           member.Contains('.') ||
+           member.Contains('[')) {
+            return null;
+        }
+
+        if(@operator is not ("Equal" or "NotEqual" or "GreaterThan" or "GreaterThanOrEqual" or
+                             "LessThan" or "LessThanOrEqual") ||
+           valueType is not ("string" or "number" or "boolean" or "null")) {
+            return null;
+        }
+
+        JsonNode? value = null;
+
+        if(valueType is "null") {
+            if(valueJson != "null") {
+                return null;
+            }
+        } else {
+            try {
+                value = JsonNode.Parse(valueJson);
+            }
+            catch(JsonException) {
+                return null;
+            }
+
+            if(value is not JsonValue jsonValue || !MatchesValueType(jsonValue, valueType)) {
+                return null;
+            }
+        }
+
+        var negated = rule.Parameters.TryGetValue(ClientRuleMetadataKeys.CONDITION_NEGATED, out var negateValue) &&
+                      negateValue is bool isNegated && isNegated;
+
+        return new JsonObject {
+            ["member"] = member,
+            ["operator"] = @operator,
+            ["value"] = value,
+            ["valueType"] = valueType,
+            ["negated"] = negated
+        };
+    }
+
+    private static bool MatchesValueType(JsonValue value, string valueType) =>
+        valueType switch {
+            "string" => value.TryGetValue<string>(out _),
+            "number" => value.TryGetValue<decimal>(out _),
+            "boolean" => value.TryGetValue<bool>(out _),
+            _ => false
+        };
+
+    private static bool TryGetDependsOn(IValidationRuleDescriptor rule, out int index) {
+        index = -1;
+
+        if(!rule.Parameters.TryGetValue(ClientRuleMetadataKeys.DEPENDS_ON_INDEX, out var value) ||
+           value is not int parentIndex ||
+           parentIndex < 0) {
+            return false;
+        }
+
+        index = parentIndex;
+        return true;
+    }
+
+    private static bool TryGetString(IValidationRuleDescriptor rule, string key, out string value) {
+        value = string.Empty;
+
+        if(!rule.Parameters.TryGetValue(key, out var candidate) || candidate is not string text) {
+            return false;
+        }
+
+        value = text;
+        return text.Length > 0;
+    }
+
+    private static void ApplyDependencyFallback(List<JsonObject> rules) {
+        foreach(var rule in rules) {
+            if(rule["dependsOn"] is not JsonNode dependsNode) {
+                continue;
+            }
+
+            var parentIndex = dependsNode.GetValue<int>();
+            if(parentIndex >= rules.Count || rules[parentIndex]["serverOnly"] is null) {
+                continue;
+            }
+
+            rule["serverOnly"] = true;
+            rule.Remove("dependsOn");
+        }
     }
 }

@@ -10,8 +10,8 @@ Most attributes live in `Jeninnet.Validation.Attributes`. A few are grouped by c
 | Namespace | Attributes |
 |---|---|
 | `Jeninnet.Validation.Attributes` | `[Validate]`, `[NotEmpty]`, `[Length]`, `[Email]`, `[Regex]`, `[InclusiveBetween]`, `[PropertyEqual]`, `[ForEach]`, `[Nested]`, `[RuleSet]`, and most others |
-| `Jeninnet.Validation.Attributes.Common` | `[NotNull]`, `[Enum]`, `[In]`, `[NotIn]`, `[ScalePrecision]` |
-| `Jeninnet.Validation.Attributes.String` | `[Phone]`, `[Url]`, `[IPAddress]` |
+| `Jeninnet.Validation.Attributes` | `[NotNull]`, `[Enum]`, `[In]`, `[NotIn]`, `[ScalePrecision]` |
+| `Jeninnet.Validation.Attributes` | `[Phone]`, `[Url]`, `[IPAddress]` |
 
 Add the matching `using` directive when you use a grouped attribute.
 

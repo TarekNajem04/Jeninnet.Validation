@@ -4,7 +4,6 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-#pragma warning disable IDE0130 // Namespace does not match folder structure
 namespace Jeninnet.Validation.Rules;
 
 /// <summary>
@@ -303,14 +302,7 @@ public sealed class ForEachRule<T, TElement>(
         ValidationContext<TElement> childContext,
         int currentIndex,
         in ValidationContext<T> context) =>
-        ValidationErrorPath.AddRange(
-            errors,
-            result,
-            childContext.MemberPath,
-            _options.HasAny ? _options : null,
-            currentIndex,
-            context.Instance,
-            context);
+        ForEachRuleHelper.AddContextErrors(errors, result, childContext, currentIndex, in context, _options);
 
     private ValidationContext<TElement> CreateElementContext(
         in ValidationContext<T> context,
@@ -336,50 +328,6 @@ public sealed class ForEachRule<T, TElement>(
         ValidationResult result,
         ValidationErrorCollector errors,
         int collectionIndex,
-        in ValidationContext<T> parentContext
-    ) {
-        if(result.IsValid) {
-            return;
-        }
-
-        for(var i = 0; i < result.Errors.Count; i++) {
-
-            var error = result.Errors[i];
-            var memberName = GetMemberName(childContext, error);
-            var parameters = error.MessageParameters is null
-                ? []
-                : new Dictionary<string, object>(error.MessageParameters);
-
-            if(!parameters.ContainsKey(MessageParameterNames.CollectionIndex)) {
-                parameters[MessageParameterNames.CollectionIndex] = collectionIndex;
-            }
-
-            var mapped = ValidationErrorPath.WithMemberPath(
-                new ValidationError(
-                    memberName,
-                    error.MessageId,
-                    messageKey: error.MessageKey,
-                    messageParameters: parameters,
-                    message: error.Message,
-                    errorCode: error.ErrorCode,
-                    severity: error.Severity,
-                    customState: error.CustomState) {
-                    MessageIsAuthored = error.MessageIsAuthored
-                },
-                memberName);
-
-            errors.Add(_options.HasAny ? _options.Apply(mapped, parentContext.Instance, parentContext) : mapped);
-        }
-    }
-
-    /// <summary>
-    /// Gets the full member name for a validation error, combining the child context's member path with the error's member name if it exists.
-    /// </summary>
-    /// <param name="childContext">The validation context for the child element.</param>
-    /// <param name="error">The validation error.</param>
-    /// <returns>The full member name.</returns>
-    private static string GetMemberName(ValidationContext<TElement> childContext, ValidationError error) =>
-        string.IsNullOrEmpty(error.MemberName)
-            ? childContext.MemberPath
-            : $"{childContext.MemberPath}.{error.MemberName}";
+        in ValidationContext<T> parentContext) =>
+        ForEachRuleHelper.AddErrors(childContext, result, errors, collectionIndex, in parentContext, _options);
 }

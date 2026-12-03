@@ -4,7 +4,7 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-namespace Jeninnet.Validation.Attributes.Common;
+namespace Jeninnet.Validation.Attributes;
 
 /// <summary>
 /// Specifies that the member value must not be null.

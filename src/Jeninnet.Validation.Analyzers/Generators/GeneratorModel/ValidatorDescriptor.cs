@@ -15,7 +15,9 @@ namespace Jeninnet.Validation.Generators.GeneratorModel;
 /// <param name="ModelRules">Rules that target the whole model rather than a member.</param>
 /// <param name="PreValidateExpression">Optional fully qualified pre-validation hook method group.</param>
 /// <param name="PreValidateHasErrors">Whether the pre-validation hook accepts a collector.</param>
+/// <param name="PreValidateUsesHookContext">Whether the pre-validation hook accepts a hook context.</param>
 /// <param name="OnFailureExpression">Optional fully qualified failure hook method group.</param>
+/// <param name="OnFailureUsesHookContext">Whether the failure hook accepts a hook context.</param>
 /// <param name="Diagnostics">Metadata diagnostics to report during generation.</param>
 /// <param name="Sanitizers">Preprocessing steps from <c>[Sanitize]</c> attributes. Stored separately
 /// from rules so sanitization never appears in descriptors or client payloads.</param>
@@ -27,7 +29,9 @@ internal sealed record ValidatorDescriptor(
     IReadOnlyList<ValidationRuleDescriptor>? ModelRules = null,
     string? PreValidateExpression = null,
     bool PreValidateHasErrors = false,
+    bool PreValidateUsesHookContext = false,
     string? OnFailureExpression = null,
+    bool OnFailureUsesHookContext = false,
     IReadOnlyList<GeneratorDiagnostic>? Diagnostics = null,
     IReadOnlyList<SanitizeStepModel>? Sanitizers = null,
     bool GenerateModelExtensions = true

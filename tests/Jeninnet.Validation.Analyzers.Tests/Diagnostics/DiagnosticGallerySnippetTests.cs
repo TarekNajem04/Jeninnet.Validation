@@ -4,8 +4,6 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-using System.Text.Json;
-
 namespace Jeninnet.Validation.Analyzers.Tests.Diagnostics;
 
 /// <summary>
@@ -74,8 +72,6 @@ public sealed class DiagnosticGallerySnippetTests {
         using Jeninnet.Validation;
         using Jeninnet.Validation.Abstractions;
         using Jeninnet.Validation.Attributes;
-        using Jeninnet.Validation.Attributes.Common;
-        using Jeninnet.Validation.Attributes.String;
         using Jeninnet.Validation.Core;
         using Jeninnet.Validation.Fluent;
         using Jeninnet.Validation.Metadata;

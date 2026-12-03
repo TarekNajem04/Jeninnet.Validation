@@ -1,21 +1,50 @@
 # Jeninnet.Validation.Localization
 
 Built-in validation message packs for `Jeninnet.Validation`, registered through the sibling
-`Jeninnet.Localization` provider pipeline. The package ships **40 cultures**: English (`en`), Arabic
-(`ar`), French (`fr`), Spanish (`es`), German (`de`), Turkish (`tr`), Urdu (`ur`), Persian (`fa`),
-Hindi (`hi`), Simplified Chinese (`zh-Hans`), Japanese (`ja`), Brazilian Portuguese (`pt-BR`),
-Russian (`ru`), Dutch (`nl`), Italian (`it`), Polish (`pl`), Ukrainian (`uk`), Korean (`ko`),
-Vietnamese (`vi`), Thai (`th`), Indonesian (`id`), Czech (`cs`), Swedish (`sv`), Danish (`da`),
-Finnish (`fi`), Norwegian Bokmål (`no`), Greek (`el`), Hebrew (`he`), Hungarian (`hu`), Romanian
-(`ro`), Slovak (`sk`), Slovenian (`sl`), Croatian (`hr`), Serbian (`sr`), Bulgarian (`bg`),
-Lithuanian (`lt`), Latvian (`lv`), Estonian (`et`), Catalan (`ca`), and Afrikaans (`af`). Initial
-translations are machine-assisted drafts; native-speaker review is tracked before the stable
-release, and corrections are welcome through the contribution path. Norwegian Nynorsk is out of
-scope; `no` is Bokmål.
+`Jeninnet.Localization` provider pipeline. The package ships **63 cultures**.
+
+| Culture | Code | Culture | Code |
+|---|---|---|---|
+| Afrikaans | `af` | Korean | `ko` |
+| Albanian | `sq` | Latvian | `lv` |
+| Arabic | `ar` | Lithuanian | `lt` |
+| Azerbaijani | `az` | Macedonian | `mk` |
+| Belarusian | `be` | Norwegian Bokmål | `nb`, `no` |
+| Bengali | `bn` | Norwegian Nynorsk | `nn` |
+| Bosnian | `bs` | Persian | `fa` |
+| Brazilian Portuguese | `pt-BR` | Polish | `pl` |
+| Bulgarian | `bg` | Portuguese | `pt` |
+| Catalan | `ca` | Romanian | `ro` |
+| Croatian | `hr` | Romansh | `rm` |
+| Czech | `cs` | Russian | `ru` |
+| Danish | `da` | Serbian | `sr` |
+| Dutch | `nl` | Serbian Cyrillic | `sr-Cyrl` |
+| English | `en` | Serbian Latin | `sr-Latn` |
+| Estonian | `et` | Simplified Chinese | `zh-Hans` |
+| Finnish | `fi` | Slovak | `sk` |
+| French | `fr` | Slovenian | `sl` |
+| Georgian | `ka` | Spanish | `es` |
+| German | `de` | Swedish | `sv` |
+| Greek | `el` | Tajik | `tg` |
+| Hebrew | `he` | Tamil | `ta` |
+| Hindi | `hi` | Telugu | `te` |
+| Hungarian | `hu` | Thai | `th` |
+| Icelandic | `is` | Traditional Chinese | `zh-Hant` |
+| Indonesian | `id` | Turkish | `tr` |
+| Italian | `it` | Ukrainian | `uk` |
+| Japanese | `ja` | Urdu | `ur` |
+| Kazakh | `kk` | Uzbek Cyrillic | `uz-Cyrl` |
+| Khmer | `km` | Uzbek Latin | `uz-Latn` |
+|  |  | Vietnamese | `vi` |
+|  |  | Welsh | `cy` |
+
+> Initial translations are machine-assisted drafts; native-speaker review is tracked before the
+> stable release, and corrections are welcome through the contribution path. `no` and `nb` both
+> provide Norwegian Bokmål; `nn` provides Norwegian Nynorsk.
 
 ## Review status
 
-All 40 built-in packs are **machine-assisted** today; no native-speaker review is recorded. The
+All 63 built-in packs are **machine-assisted** today; no native-speaker review is recorded. The
 per-culture status matrix is
 [`localization-review-status.json`](../../scripts/quality/localization-review-status.json), and
 `scripts/quality/check-localization-review-status.ps1` fails when a culture has no status or a
@@ -96,7 +125,7 @@ foreach (var error in result.Errors)
    `ar`.
 3. The localization pipeline's parent-culture and `DefaultCulture` fallback.
 
-The packs cover every `ValidationMessageKeys` constant in all 40 cultures. Arabic, Hebrew, Urdu,
+The packs cover every `ValidationMessageKeys` constant in all 63 cultures. Arabic, Hebrew, Urdu,
 and Persian are RTL; the Arabic resource is reviewed by `scripts/docs/check-arabic-text.ps1`.
 
 ## Dynamic messages

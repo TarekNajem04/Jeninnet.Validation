@@ -161,14 +161,27 @@ internal static class ValidatorEmitter {
 
         if(descriptor.PreValidateExpression is not null) {
             var errorCollector = descriptor.PreValidateHasErrors ? ", ValidationErrorCollector" : string.Empty;
+            var preValidateExpression = descriptor.PreValidateExpression;
+
+            if(!descriptor.PreValidateUsesHookContext) {
+                preValidateExpression = descriptor.PreValidateHasErrors
+                    ? $"(instance, context, _, errors) => {descriptor.PreValidateExpression}(instance, context, errors)"
+                    : $"(instance, context, _) => {descriptor.PreValidateExpression}(instance, context)";
+            }
+
             sb.AppendLine(
-                $"    private static readonly Func<{simpleTypeName}, ValidationContext<{simpleTypeName}>{errorCollector}, bool>? " +
-                $"_preValidate = {descriptor.PreValidateExpression};");
+                $"    private static readonly Func<{simpleTypeName}, ValidationContext<{simpleTypeName}>, ValidationHookContext{errorCollector}, bool>? " +
+                $"_preValidate = {preValidateExpression};");
         }
 
         var onFailure = descriptor.OnFailureExpression ?? "null";
+
+        if(descriptor.OnFailureExpression is not null && !descriptor.OnFailureUsesHookContext) {
+            onFailure = $"(result, _) => {descriptor.OnFailureExpression}(result)";
+        }
+
         sb.AppendLine(
-            $"    private static readonly Action<ValidationResult>? _onFailure = {onFailure};");
+            $"    private static readonly Action<ValidationResult, ValidationHookContext>? _onFailure = {onFailure};");
 
         return sb.ToString().TrimEnd();
     }
@@ -315,7 +328,7 @@ internal static class ValidatorEmitter {
 
     internal static string? GetDescriptorMessageKey(RuleKind kind) =>
         kind switch {
-            RuleKind.Nested or RuleKind.ForEach or RuleKind.Custom => null,
+            RuleKind.Nested or RuleKind.ForEach or RuleKind.Custom or RuleKind.UserDefined => null,
             RuleKind.StringNotEmpty => "NotEmpty",
             RuleKind.Length or RuleKind.MaximumLength or RuleKind.MinimumLength => "Length",
             RuleKind.ScalePrecision => "PrecisionScale",
@@ -529,28 +542,71 @@ internal static class ValidatorEmitter {
         StringBuilder sb,
         string simpleTypeName,
         ValidatorDescriptor descriptor) {
-        var preValidateCall = descriptor.PreValidateHasErrors
-            ? "_preValidate(instance, context, preErrors)"
-            : "_preValidate(instance, context)";
         const string indentation = "        ";
-        var contextDeclaration = descriptor.PreValidateExpression is null
-            ? string.Empty
-            : $"{indentation}var context = new ValidationContext<{simpleTypeName}>(\n" +
-              $"{indentation}    instance, string.Empty, ruleSets, FailFast: false, Root: instance);";
-        var optionsContextDeclaration = descriptor.PreValidateExpression is null
-            ? string.Empty
-            : $"{indentation}var context = new ValidationContext<{simpleTypeName}>(\n" +
-              $"{indentation}    instance,\n" +
-              $"{indentation}    string.Empty,\n" +
-              $"{indentation}    options.RuleSets,\n" +
-              $"{indentation}    options.FailFast,\n" +
-              $"{indentation}    Root: instance,\n" +
-              $"{indentation}    ServiceProvider: options.ServiceProvider);";
-        var preValidateGuard = descriptor.PreValidateExpression is null
-            ? string.Empty
-            : $"{indentation}if(_preValidate is not null && !{preValidateCall}) {{\n" +
-              $"{indentation}    return Finish(preErrors, ValidationResult.Success);\n" +
-              $"{indentation}}}";
+        var hasHooks = descriptor.PreValidateExpression is not null || descriptor.OnFailureExpression is not null;
+        var hasPreValidate = descriptor.PreValidateExpression is not null;
+
+        string PreValidateCall(string contextName) => descriptor.PreValidateHasErrors
+            ? $"_preValidate(instance, {contextName}, hookContext, preErrors)"
+            : $"_preValidate(instance, {contextName}, hookContext)";
+
+        string PreValidateGuard(string contextName) => hasPreValidate
+            ? $"{indentation}if(_preValidate is not null && !{PreValidateCall(contextName)}) {{\n" +
+              $"{indentation}    return Finish(preErrors, ValidationResult.Success, hookContext);\n" +
+              $"{indentation}}}"
+            : string.Empty;
+
+        var contextDeclaration = hasHooks
+            ? $"{indentation}var rootData = new RootContextData();\n" +
+              $"{indentation}var context = new ValidationContext<{simpleTypeName}>(\n" +
+              $"{indentation}    instance, string.Empty, ruleSets, FailFast: false, Root: instance, RootData: rootData);\n" +
+              $"{indentation}var hookContext = new ValidationHookContext(instance, rootData, null);"
+            : $"{indentation}var hookContext = default(ValidationHookContext);";
+        string OptionsContextDeclaration() {
+            if(!hasHooks) {
+                return $"{indentation}var hookContext = default(ValidationHookContext);";
+            }
+
+            if(hasPreValidate) {
+                return $"{indentation}var rootData = new RootContextData();\n" +
+                    $"{indentation}var effectiveOptions = options with {{ RootData = rootData }};\n" +
+                    $"{indentation}var context = new ValidationContext<{simpleTypeName}>(\n" +
+                    $"{indentation}    instance,\n" +
+                    $"{indentation}    string.Empty,\n" +
+                    $"{indentation}    effectiveOptions.RuleSets,\n" +
+                    $"{indentation}    effectiveOptions.FailFast,\n" +
+                    $"{indentation}    Root: instance,\n" +
+                    $"{indentation}    RootData: rootData,\n" +
+                    $"{indentation}    ServiceProvider: effectiveOptions.ServiceProvider);\n" +
+                    $"{indentation}var hookContext = new ValidationHookContext(instance, rootData, effectiveOptions.ServiceProvider);";
+            }
+
+            return $"{indentation}var rootData = new RootContextData();\n" +
+                $"{indentation}var effectiveOptions = options with {{ RootData = rootData }};\n" +
+                $"{indentation}var hookContext = new ValidationHookContext(instance, rootData, effectiveOptions.ServiceProvider);";
+        }
+
+        var optionsContextDeclaration = OptionsContextDeclaration();
+        var injectedContextDeclaration = hasHooks
+            ? $"{indentation}var rootData = context.RootData ?? new RootContextData();\n" +
+              $"{indentation}var effectiveContext = context with {{ Root = context.Root ?? instance, RootData = rootData }};\n" +
+              $"{indentation}var hookContext = new ValidationHookContext(effectiveContext.Root, rootData, effectiveContext.ServiceProvider);"
+            : $"{indentation}var effectiveContext = context;\n" +
+              $"{indentation}var hookContext = default(ValidationHookContext);";
+        var preValidateGuard = PreValidateGuard("context");
+        var injectedPreValidateGuard = PreValidateGuard("effectiveContext");
+        var simpleCompositeCall = hasHooks
+            ? "_composite.Validate(instance, context)"
+            : "_composite.Validate(instance, ruleSets)";
+        var optionsCompositeCall = hasHooks
+            ? "_composite.Validate(instance, effectiveOptions)"
+            : "_composite.Validate(instance, options)";
+        var simpleCompositeCallAsync = hasHooks
+            ? "_composite.ValidateAsync(instance, context, cancellationToken)"
+            : "_composite.ValidateAsync(instance, ruleSets, cancellationToken)";
+        var optionsCompositeCallAsync = hasHooks
+            ? "_composite.ValidateAsync(instance, effectiveOptions, cancellationToken)"
+            : "_composite.ValidateAsync(instance, options, cancellationToken)";
 
         sb.AppendLine(
             $$"""
@@ -674,7 +730,7 @@ internal static class ValidatorEmitter {
 
             {{preValidateGuard}}
 
-                    return Finish(preErrors, _composite.Validate(instance, ruleSets));
+                    return Finish(preErrors, {{simpleCompositeCall}}, hookContext);
                 }
 
                 private ValidationResult Run({{simpleTypeName}} instance, ValidationCallOptions options) {
@@ -683,7 +739,7 @@ internal static class ValidatorEmitter {
 
             {{preValidateGuard}}
 
-                    var result = Finish(preErrors, _composite.Validate(instance, options));
+                    var result = Finish(preErrors, {{optionsCompositeCall}}, hookContext);
 
                     if(options.ThrowOnFailures && !result.IsValid) {
                         throw new ValidationException(result.Errors);
@@ -693,11 +749,12 @@ internal static class ValidatorEmitter {
                 }
 
                 private ValidationResult Run({{simpleTypeName}} instance, ValidationContext<{{simpleTypeName}}> context) {
+            {{injectedContextDeclaration}}
                     var preErrors = new ValidationErrorCollector();
 
-            {{preValidateGuard}}
+            {{injectedPreValidateGuard}}
 
-                    return Finish(preErrors, _composite.Validate(instance, context));
+                    return Finish(preErrors, _composite.Validate(instance, effectiveContext), hookContext);
                 }
 
                 private async ValueTask<ValidationResult> RunAsync(
@@ -709,8 +766,8 @@ internal static class ValidatorEmitter {
 
             {{preValidateGuard}}
 
-                    var result = await _composite.ValidateAsync(instance, ruleSets, cancellationToken).ConfigureAwait(false);
-                    return Finish(preErrors, result);
+                    var result = await {{simpleCompositeCallAsync}}.ConfigureAwait(false);
+                    return Finish(preErrors, result, hookContext);
                 }
 
                 private async ValueTask<ValidationResult> RunAsync(
@@ -724,7 +781,8 @@ internal static class ValidatorEmitter {
 
                     var result = Finish(
                         preErrors,
-                        await _composite.ValidateAsync(instance, options, cancellationToken).ConfigureAwait(false));
+                        await {{optionsCompositeCallAsync}}.ConfigureAwait(false),
+                        hookContext);
 
                     if(options.ThrowOnFailures && !result.IsValid) {
                         throw new ValidationException(result.Errors);
@@ -737,15 +795,16 @@ internal static class ValidatorEmitter {
                     {{simpleTypeName}} instance,
                     ValidationContext<{{simpleTypeName}}> context,
                     CancellationToken cancellationToken) {
+            {{injectedContextDeclaration}}
                     var preErrors = new ValidationErrorCollector();
 
-            {{preValidateGuard}}
+            {{injectedPreValidateGuard}}
 
-                    var result = await _composite.ValidateAsync(instance, context, cancellationToken).ConfigureAwait(false);
-                    return Finish(preErrors, result);
+                    var result = await _composite.ValidateAsync(instance, effectiveContext, cancellationToken).ConfigureAwait(false);
+                    return Finish(preErrors, result, hookContext);
                 }
 
-                private ValidationResult Finish(ValidationErrorCollector preErrors, ValidationResult result) {
+                private ValidationResult Finish(ValidationErrorCollector preErrors, ValidationResult result, ValidationHookContext hookContext) {
                     if(preErrors.Count > 0) {
                         var merged = new ValidationErrorCollector();
                         merged.AddRange(preErrors);
@@ -754,7 +813,7 @@ internal static class ValidatorEmitter {
                     }
 
                     if(!result.IsValid) {
-                        _onFailure?.Invoke(result);
+                        _onFailure?.Invoke(result, hookContext);
                     }
 
                     return result;

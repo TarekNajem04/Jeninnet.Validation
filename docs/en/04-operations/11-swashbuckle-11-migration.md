@@ -45,8 +45,8 @@ with `NU1107`. ASP.NET Core OpenAPI 11 is also `net11.0`-only, so the OpenAPI su
 
 - `Directory.Build.props` targeted `net11.0` during the migration; preview.2 restores the `net10.0`
   baseline and keeps the net11 path as additive assets.
-- All shipping libraries produce `net10.0` assets; the bridge and OpenAPI packages also produce
-  `net11.0` assets.
+- All shipping libraries produce `net10.0` and `net11.0` assets; the bridge and OpenAPI packages
+  additionally expose .NET 11-only APIs on their `net11.0` assets.
 - `Microsoft.AspNetCore.OpenApi`, `Microsoft.AspNetCore.TestHost`, `Microsoft.OpenApi`, and
   `Swashbuckle.AspNetCore.SwaggerGen` moved to the 11.0 / 3.11.0 line.
 - Roslyn 5.9, `System.Collections.Immutable` 11.0.0, and `PublicApiAnalyzers` 5.6.0 are enabled;

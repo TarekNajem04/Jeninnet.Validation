@@ -1,1 +1,4 @@
 #nullable enable
+Jeninnet.Validation.Assertions.TestValidationResult<T>.ShouldHaveValidationErrorFor<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! memberSelector) -> Jeninnet.Validation.Assertions.MemberAssertions!
+Jeninnet.Validation.Assertions.TestValidationResult<T>.ShouldNotHaveValidationErrorFor<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! memberSelector) -> Jeninnet.Validation.Assertions.TestValidationResult<T>!
+Jeninnet.Validation.Assertions.ValidationResultAssertions.ForMemberIndex(string! collectionMember, int index) -> Jeninnet.Validation.Assertions.MemberAssertions!

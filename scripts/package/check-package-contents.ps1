@@ -1,4 +1,4 @@
-#
+﻿#
 # Copyright (c) Jeninnet.
 # Part of the Jeninnet Platform.
 # Repository: https://github.com/TarekNajem04/Jeninnet.Validation
@@ -7,7 +7,7 @@
 
 param(
     [string]$PackagesPath = "artifacts/packages",
-    [int]$ExpectedCount = 25
+    [int]$ExpectedCount = 28
 )
 
 $ErrorActionPreference = "Stop"
@@ -84,7 +84,28 @@ foreach ($package in $packages) {
             }
         }
 
-        $dualTargetPackages = @(
+        $dualTargetLibraries = @(
+            "Jeninnet.Validation",
+            "Jeninnet.Validation.Abstractions",
+            "Jeninnet.Validation.AspNetCore",
+            "Jeninnet.Validation.Assertions",
+            "Jeninnet.Validation.Blazor",
+            "Jeninnet.Validation.ClientRules",
+            "Jeninnet.Validation.Diagnostics",
+            "Jeninnet.Validation.GraphQL",
+            "Jeninnet.Validation.Grpc",
+            "Jeninnet.Validation.Guards",
+            "Jeninnet.Validation.JsonSchema",
+            "Jeninnet.Validation.Localization",
+            "Jeninnet.Validation.Localization.AspNetCore",
+            "Jeninnet.Validation.MediatR",
+            "Jeninnet.Validation.MediatR.CSharpFunctionalExtensions",
+            "Jeninnet.Validation.MediatR.ErrorOr",
+            "Jeninnet.Validation.MediatR.FluentResults",
+            "Jeninnet.Validation.Observable",
+            "Jeninnet.Validation.Rules.Domain",
+            "Jeninnet.Validation.Rules.Dynamic",
+            "Jeninnet.Validation.Quickstart",
             "Jeninnet.Validation.DataAnnotations",
             "Jeninnet.Validation.Extensions.Validation",
             "Jeninnet.Validation.OpenApi",
@@ -92,7 +113,7 @@ foreach ($package in $packages) {
             "Jeninnet.Validation.OpenApi.NSwag"
         )
 
-        foreach ($dualTarget in $dualTargetPackages) {
+        foreach ($dualTarget in $dualTargetLibraries) {
             if ($package.Name -match "^$([regex]::Escape($dualTarget))\.\d") {
                 foreach ($tfm in @("net10.0", "net11.0")) {
                     if (-not ($entries | Where-Object { $_ -like "lib/$tfm/$dualTarget.dll" })) {

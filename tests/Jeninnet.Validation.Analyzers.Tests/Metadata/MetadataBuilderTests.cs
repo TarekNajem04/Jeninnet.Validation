@@ -123,7 +123,6 @@ public class MetadataBuilderTests {
         const string source =
             """
             using Jeninnet.Validation.Attributes;
-            using Jeninnet.Validation.Attributes.Common;
 
             namespace TestNamespace;
 

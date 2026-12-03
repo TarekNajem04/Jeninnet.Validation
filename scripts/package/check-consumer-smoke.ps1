@@ -7,7 +7,7 @@
 
 param(
     [string]$PackagesPath = "artifacts/packages",
-    [string]$Version = "1.0.0-preview.3",
+    [string]$Version = "1.0.0-preview.4",
     [string[]]$TargetFrameworks = @("net10.0", "net11.0"),
     [switch]$Keep
 )
@@ -20,6 +20,8 @@ $root = Join-Path ([System.IO.Path]::GetTempPath()) ("jeninnet-consumer-" + [Gui
 
 New-Item -ItemType Directory -Path $root | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $root "feed") | Out-Null
+$env:NUGET_PACKAGES = Join-Path $root 'nuget-packages'
+New-Item -ItemType Directory -Force -Path $env:NUGET_PACKAGES | Out-Null
 
 try {
     Get-ChildItem -LiteralPath $resolvedPath -Filter *.nupkg | Copy-Item -Destination (Join-Path $root "feed")

@@ -9,6 +9,7 @@ on:
     paths:
       - 'src/**'
       - 'samples/Jeninnet.Validation.AotSmoke/**'
+      - 'samples/Jeninnet.Validation.Sample.AotModels/**'
       - 'scripts/quality/**'
       - 'docs/en/04-operations/02-aot-and-trimming.md'
       - 'Directory.Build.props'
@@ -23,6 +24,7 @@ on:
     paths:
       - 'src/**'
       - 'samples/Jeninnet.Validation.AotSmoke/**'
+      - 'samples/Jeninnet.Validation.Sample.AotModels/**'
       - 'scripts/quality/**'
       - 'docs/en/04-operations/02-aot-and-trimming.md'
       - 'Directory.Build.props'

@@ -1,0 +1,3 @@
+#nullable enable
+Jeninnet.Validation.Quickstart.QuickstartPackage
+const Jeninnet.Validation.Quickstart.QuickstartPackage.PackageId = "Jeninnet.Validation.Quickstart" -> string!

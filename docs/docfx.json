@@ -1,4 +1,4 @@
-{
+﻿{
     "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
 
     "metadata": [
@@ -20,7 +20,9 @@
                         "Jeninnet.Validation.OpenApi.NSwag/Jeninnet.Validation.OpenApi.NSwag.csproj",
                         "Jeninnet.Validation.OpenApi.Swashbuckle/Jeninnet.Validation.OpenApi.Swashbuckle.csproj",
                         "Jeninnet.Validation.ClientRules/Jeninnet.Validation.ClientRules.csproj",
+                        "Jeninnet.Validation.Quickstart/Jeninnet.Validation.Quickstart.csproj",
                         "Jeninnet.Validation.Rules.Domain/Jeninnet.Validation.Rules.Domain.csproj",
+                        "Jeninnet.Validation.Rules.Dynamic/Jeninnet.Validation.Rules.Dynamic.csproj",
                         "Jeninnet.Validation.Diagnostics/Jeninnet.Validation.Diagnostics.csproj",
                         "Jeninnet.Validation.MediatR/Jeninnet.Validation.MediatR.csproj",
                         "Jeninnet.Validation.MediatR.ErrorOr/Jeninnet.Validation.MediatR.ErrorOr.csproj",
@@ -31,7 +33,8 @@
                         "Jeninnet.Validation.Blazor/Jeninnet.Validation.Blazor.csproj",
                         "Jeninnet.Validation.Observable/Jeninnet.Validation.Observable.csproj",
                         "Jeninnet.Validation.GraphQL/Jeninnet.Validation.GraphQL.csproj",
-                        "Jeninnet.Validation.Grpc/Jeninnet.Validation.Grpc.csproj"
+                        "Jeninnet.Validation.Grpc/Jeninnet.Validation.Grpc.csproj",
+                        "Jeninnet.Validation.Guards/Jeninnet.Validation.Guards.csproj"
                     ]
                 }
             ],
