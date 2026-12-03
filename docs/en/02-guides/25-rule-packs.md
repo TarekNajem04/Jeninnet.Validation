@@ -108,7 +108,7 @@ manually.
 
 ## Related
 
-- [Template list](../../../templates/README.md)
+- [Template list](https://github.com/TarekNajem04/Jeninnet.Validation/blob/main/templates/README.md)
 - [Custom rules](07-custom-rules.md)
 - [Dependency injection and lifetimes](17-dependency-injection.md)
 - [AOT and trimming](../04-operations/02-aot-and-trimming.md)
