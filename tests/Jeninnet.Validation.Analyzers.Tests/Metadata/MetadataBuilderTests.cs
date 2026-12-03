@@ -43,6 +43,7 @@ public class MetadataBuilderTests {
         const string source =
             """
             using System.Collections.Generic;
+            using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
 
@@ -82,6 +83,7 @@ public class MetadataBuilderTests {
     public void DedicatedFormatMetadataExtractionTest() {
         const string source =
             """
+            using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
 
@@ -120,6 +122,7 @@ public class MetadataBuilderTests {
     public void ScalePrecisionIgnoreTrailingZerosMetadataExtractionTest() {
         const string source =
             """
+            using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
 

@@ -100,4 +100,80 @@ public sealed class DynamicRuleRegistryTests {
 
         MSTestAssertions.That(() => act.Should().Throw<System.Text.Json.JsonException>());
     }
+
+    [TestMethod]
+    public void BuildValidator_StringRuleKinds_Validates() {
+        var registry = new DynamicRuleRegistry<Customer>()
+            .Property(static x => x.Name, nameof(Customer.Name))
+            .Property(static x => x.Email, nameof(Customer.Email));
+
+        const string json = """
+            {
+              "rules": [
+                { "property": "Name", "kind": "NotNull" },
+                { "property": "Name", "kind": "MinimumLength", "min": 2 },
+                { "property": "Name", "kind": "Length", "min": 2, "max": 20 },
+                { "property": "Name", "kind": "ExactLength", "length": 5 },
+                { "property": "Email", "kind": "Regex", "pattern": "^.+@.+$" },
+                { "property": "Email", "kind": "Url" },
+                { "property": "Email", "kind": "CreditCard" }
+              ]
+            }
+            """;
+
+        var validator = registry.BuildValidator(json);
+        var invalid = validator.Validate(new Customer { Name = "A", Email = "bad" });
+
+        MSTestAssertions.That(() => invalid.IsValid.Should().BeFalse());
+    }
+
+    [TestMethod]
+    public void BuildValidator_ComparableRuleKinds_Validates() {
+        var registry = new DynamicRuleRegistry<Customer>()
+            .Property(static x => x.Age, nameof(Customer.Age))
+            .Property(static x => x.Score, nameof(Customer.Score));
+
+        const string json = """
+            {
+              "rules": [
+                { "property": "Age", "kind": "Equal", "value": 30 },
+                { "property": "Age", "kind": "NotEqual", "value": 0 },
+                { "property": "Age", "kind": "GreaterThanOrEqual", "value": 18 },
+                { "property": "Age", "kind": "LessThan", "value": 130 },
+                { "property": "Age", "kind": "LessThanOrEqual", "value": 120 },
+                { "property": "Age", "kind": "ExclusiveBetween", "from": 17, "to": 121 },
+                { "property": "Score", "kind": "NotNull" }
+              ]
+            }
+            """;
+
+        var validator = registry.BuildValidator(json);
+        var valid = validator.Validate(new Customer { Age = 30, Score = 1m });
+        var invalid = validator.Validate(new Customer { Age = 10, Score = null });
+
+        MSTestAssertions.That(() => valid.IsValid.Should().BeTrue());
+        MSTestAssertions.That(() => invalid.IsValid.Should().BeFalse());
+    }
+
+    [TestMethod]
+    public void BuildValidator_InvalidDocumentShapes_Throw() {
+        var registry = new DynamicRuleRegistry<Customer>().Property(static x => x.Name, nameof(Customer.Name));
+
+        MSTestAssertions.That(() => ((Action)(() => registry.BuildValidator("[]"))).Should().Throw<InvalidOperationException>());
+        MSTestAssertions.That(() => ((Action)(() => registry.BuildValidator("{}"))).Should().Throw<InvalidOperationException>());
+        MSTestAssertions.That(() => ((Action)(() => registry.BuildValidator("""{ "rules": [1] }"""))).Should().Throw<InvalidOperationException>());
+        MSTestAssertions.That(() => ((Action)(() => registry.BuildValidator("""{ "rules": [ { "kind": "NotEmpty" } ] }"""))).Should().Throw<InvalidOperationException>());
+        MSTestAssertions.That(() => ((Action)(() => registry.BuildValidator("""{ "rules": [ { "property": "Name" } ] }"""))).Should().Throw<InvalidOperationException>());
+    }
+
+    [TestMethod]
+    public void BuildValidator_InvalidRuleDefinitions_Throw() {
+        var registry = new DynamicRuleRegistry<Customer>()
+            .Property(static x => x.Name, nameof(Customer.Name))
+            .Property(static x => x.Age, nameof(Customer.Age));
+
+        MSTestAssertions.That(() => ((Action)(() => registry.BuildValidator("""{ "rules": [ { "property": "Name", "kind": "MaximumLength" } ] }"""))).Should().Throw<InvalidOperationException>());
+        MSTestAssertions.That(() => ((Action)(() => registry.BuildValidator("""{ "rules": [ { "property": "Age", "kind": "GreaterThan" } ] }"""))).Should().Throw<InvalidOperationException>());
+        MSTestAssertions.That(() => ((Action)(() => registry.BuildValidator("""{ "rules": [ { "property": "Age", "kind": "Nope", "value": 1 } ] }"""))).Should().Throw<InvalidOperationException>());
+    }
 }

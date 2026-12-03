@@ -7,22 +7,6 @@ Jeninnet.Validation.Attributes.Base64StringAttribute.Base64StringAttribute(strin
 Jeninnet.Validation.Attributes.BeforeAttribute
 Jeninnet.Validation.Attributes.BeforeAttribute.BeforeAttribute(string! value, string? message = null) -> void
 Jeninnet.Validation.Attributes.BeforeAttribute.Value.get -> string!
-Jeninnet.Validation.Attributes.EnumAttribute
-Jeninnet.Validation.Attributes.EnumAttribute.EnumAttribute(string? message = null) -> void
-Jeninnet.Validation.Attributes.InAttribute
-Jeninnet.Validation.Attributes.InAttribute.AllowedValues.get -> object![]!
-Jeninnet.Validation.Attributes.InAttribute.InAttribute(object![]! allowedValues, string? message = null) -> void
-Jeninnet.Validation.Attributes.NotInAttribute
-Jeninnet.Validation.Attributes.NotInAttribute.DisallowedValues.get -> object![]!
-Jeninnet.Validation.Attributes.NotInAttribute.NotInAttribute(object![]! disallowedValues, string? message = null) -> void
-Jeninnet.Validation.Attributes.NotNullAttribute
-Jeninnet.Validation.Attributes.NotNullAttribute.NotNullAttribute(string? message = null) -> void
-Jeninnet.Validation.Attributes.ScalePrecisionAttribute
-Jeninnet.Validation.Attributes.ScalePrecisionAttribute.IgnoreTrailingZeros.get -> bool
-Jeninnet.Validation.Attributes.ScalePrecisionAttribute.IgnoreTrailingZeros.set -> void
-Jeninnet.Validation.Attributes.ScalePrecisionAttribute.Precision.get -> int
-Jeninnet.Validation.Attributes.ScalePrecisionAttribute.Scale.get -> int
-Jeninnet.Validation.Attributes.ScalePrecisionAttribute.ScalePrecisionAttribute(int precision, int scale, string? message = null) -> void
 Jeninnet.Validation.Attributes.ContainsAttribute
 Jeninnet.Validation.Attributes.ContainsAttribute.ContainsAttribute(string! substring, string? message = null) -> void
 Jeninnet.Validation.Attributes.ContainsAttribute.Substring.get -> string!
@@ -43,6 +27,8 @@ Jeninnet.Validation.Attributes.EmailAttribute.EmailAttribute(string? message = n
 Jeninnet.Validation.Attributes.EndsWithAttribute
 Jeninnet.Validation.Attributes.EndsWithAttribute.EndsWithAttribute(string! suffix, string? message = null) -> void
 Jeninnet.Validation.Attributes.EndsWithAttribute.Suffix.get -> string!
+Jeninnet.Validation.Attributes.EnumAttribute
+Jeninnet.Validation.Attributes.EnumAttribute.EnumAttribute(string? message = null) -> void
 Jeninnet.Validation.Attributes.EqualAttribute
 Jeninnet.Validation.Attributes.EqualAttribute.EqualAttribute(object! value, string? message = null) -> void
 Jeninnet.Validation.Attributes.EqualAttribute.Value.get -> object!
@@ -70,6 +56,11 @@ Jeninnet.Validation.Attributes.GreaterThanAttribute.Threshold.get -> object!
 Jeninnet.Validation.Attributes.GreaterThanOrEqualAttribute
 Jeninnet.Validation.Attributes.GreaterThanOrEqualAttribute.GreaterThanOrEqualAttribute(object! threshold, string? message = null) -> void
 Jeninnet.Validation.Attributes.GreaterThanOrEqualAttribute.Threshold.get -> object!
+Jeninnet.Validation.Attributes.IPAddressAttribute
+Jeninnet.Validation.Attributes.IPAddressAttribute.IPAddressAttribute(string? message = null) -> void
+Jeninnet.Validation.Attributes.InAttribute
+Jeninnet.Validation.Attributes.InAttribute.AllowedValues.get -> object![]!
+Jeninnet.Validation.Attributes.InAttribute.InAttribute(object![]! allowedValues, string? message = null) -> void
 Jeninnet.Validation.Attributes.InclusiveBetweenAttribute
 Jeninnet.Validation.Attributes.InclusiveBetweenAttribute.InclusiveBetweenAttribute(object! min, object! max, string? message = null) -> void
 Jeninnet.Validation.Attributes.InclusiveBetweenAttribute.Max.get -> object!
@@ -105,9 +96,16 @@ Jeninnet.Validation.Attributes.NotEmptyAttribute.NotEmptyAttribute(string? messa
 Jeninnet.Validation.Attributes.NotEqualAttribute
 Jeninnet.Validation.Attributes.NotEqualAttribute.NotEqualAttribute(object! value, string? message = null) -> void
 Jeninnet.Validation.Attributes.NotEqualAttribute.Value.get -> object!
+Jeninnet.Validation.Attributes.NotInAttribute
+Jeninnet.Validation.Attributes.NotInAttribute.DisallowedValues.get -> object![]!
+Jeninnet.Validation.Attributes.NotInAttribute.NotInAttribute(object![]! disallowedValues, string? message = null) -> void
+Jeninnet.Validation.Attributes.NotNullAttribute
+Jeninnet.Validation.Attributes.NotNullAttribute.NotNullAttribute(string? message = null) -> void
 Jeninnet.Validation.Attributes.OnFailureAttribute
 Jeninnet.Validation.Attributes.OnFailureAttribute.MethodName.get -> string!
 Jeninnet.Validation.Attributes.OnFailureAttribute.OnFailureAttribute(string! methodName) -> void
+Jeninnet.Validation.Attributes.PhoneAttribute
+Jeninnet.Validation.Attributes.PhoneAttribute.PhoneAttribute(string? message = null) -> void
 Jeninnet.Validation.Attributes.PreValidateAttribute
 Jeninnet.Validation.Attributes.PreValidateAttribute.MethodName.get -> string!
 Jeninnet.Validation.Attributes.PreValidateAttribute.PreValidateAttribute(string! methodName) -> void
@@ -132,21 +130,23 @@ Jeninnet.Validation.Attributes.RegexAttribute.RegexAttribute(string! pattern, st
 Jeninnet.Validation.Attributes.RuleSetAttribute
 Jeninnet.Validation.Attributes.RuleSetAttribute.Name.get -> string!
 Jeninnet.Validation.Attributes.RuleSetAttribute.RuleSetAttribute(string! name) -> void
+Jeninnet.Validation.Attributes.ScalePrecisionAttribute
+Jeninnet.Validation.Attributes.ScalePrecisionAttribute.IgnoreTrailingZeros.get -> bool
+Jeninnet.Validation.Attributes.ScalePrecisionAttribute.IgnoreTrailingZeros.set -> void
+Jeninnet.Validation.Attributes.ScalePrecisionAttribute.Precision.get -> int
+Jeninnet.Validation.Attributes.ScalePrecisionAttribute.Scale.get -> int
+Jeninnet.Validation.Attributes.ScalePrecisionAttribute.ScalePrecisionAttribute(int precision, int scale, string? message = null) -> void
 Jeninnet.Validation.Attributes.StartsWithAttribute
 Jeninnet.Validation.Attributes.StartsWithAttribute.Prefix.get -> string!
 Jeninnet.Validation.Attributes.StartsWithAttribute.StartsWithAttribute(string! prefix, string? message = null) -> void
-Jeninnet.Validation.Attributes.IPAddressAttribute
-Jeninnet.Validation.Attributes.IPAddressAttribute.IPAddressAttribute(string? message = null) -> void
-Jeninnet.Validation.Attributes.PhoneAttribute
-Jeninnet.Validation.Attributes.PhoneAttribute.PhoneAttribute(string? message = null) -> void
-Jeninnet.Validation.Attributes.UrlAttribute
-Jeninnet.Validation.Attributes.UrlAttribute.UrlAttribute(string? message = null) -> void
 Jeninnet.Validation.Attributes.UnlessAsyncConditionAttribute
 Jeninnet.Validation.Attributes.UnlessAsyncConditionAttribute.MethodName.get -> string!
 Jeninnet.Validation.Attributes.UnlessAsyncConditionAttribute.UnlessAsyncConditionAttribute(string! methodName, string? message = null) -> void
 Jeninnet.Validation.Attributes.UnlessConditionAttribute
 Jeninnet.Validation.Attributes.UnlessConditionAttribute.MethodName.get -> string!
 Jeninnet.Validation.Attributes.UnlessConditionAttribute.UnlessConditionAttribute(string! methodName) -> void
+Jeninnet.Validation.Attributes.UrlAttribute
+Jeninnet.Validation.Attributes.UrlAttribute.UrlAttribute(string? message = null) -> void
 Jeninnet.Validation.Attributes.ValidateAttribute
 Jeninnet.Validation.Attributes.ValidateAttribute.TargetNamespace.get -> string?
 Jeninnet.Validation.Attributes.ValidateAttribute.ValidateAttribute(string? targetNamespace = null) -> void
