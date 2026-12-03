@@ -27,16 +27,14 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     private CascadeMode _classLevelCascadeMode = ValidationConfiguration.Options.DefaultClassLevelCascadeMode;
     private bool _classLevelCascadeModeSet;
 
-    internal Func<ValidationContext<T>, ValidationHookContext, bool>? PreValidateHook { get; private set; }
-    internal Func<ValidationContext<T>, ValidationHookContext, CancellationToken, ValueTask<bool>>? PreValidateAsyncHook { get; private set; }
-    internal Action<ValidationResult, ValidationHookContext>? OnFailureHook { get; private set; }
-    internal Func<ValidationResult, ValidationHookContext, CancellationToken, ValueTask>? OnFailureAsyncHook { get; private set; }
+    internal ValidatorHooks<T> Hooks { get; } = new();
 
-    internal bool HasLifecycleHooks =>
-        PreValidateHook is not null ||
-        PreValidateAsyncHook is not null ||
-        OnFailureHook is not null ||
-        OnFailureAsyncHook is not null;
+    internal Func<ValidationContext<T>, ValidationHookContext, bool>? PreValidateHook => Hooks.PreValidate;
+    internal Func<ValidationContext<T>, ValidationHookContext, CancellationToken, ValueTask<bool>>? PreValidateAsyncHook => Hooks.PreValidateAsync;
+    internal Action<ValidationResult, ValidationHookContext>? OnFailureHook => Hooks.OnFailure;
+    internal Func<ValidationResult, ValidationHookContext, CancellationToken, ValueTask>? OnFailureAsyncHook => Hooks.OnFailureAsync;
+
+    internal bool HasLifecycleHooks => Hooks.HasAny;
 
     /// <summary>
     /// Gets or sets the class-level cascade mode for this validator. <see cref="CascadeMode.Stop"/>
@@ -76,7 +74,7 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void PreValidate(Func<ValidationContext<T>, bool> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        PreValidateHook = (context, _) => hook(context);
+        Hooks.SetPreValidate((context, _) => hook(context));
     }
 
     /// <summary>
@@ -90,7 +88,7 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void PreValidate(Func<ValidationContext<T>, ValidationHookContext, bool> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        PreValidateHook = hook;
+        Hooks.SetPreValidate(hook);
     }
 
     /// <summary>
@@ -104,7 +102,7 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void PreValidateAsync(Func<ValidationContext<T>, CancellationToken, ValueTask<bool>> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        PreValidateAsyncHook = (context, _, cancellationToken) => hook(context, cancellationToken);
+        Hooks.SetPreValidateAsync((context, _, cancellationToken) => hook(context, cancellationToken));
     }
 
     /// <summary>
@@ -118,7 +116,7 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void PreValidateAsync(Func<ValidationContext<T>, ValidationHookContext, CancellationToken, ValueTask<bool>> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        PreValidateAsyncHook = hook;
+        Hooks.SetPreValidateAsync(hook);
     }
 
     /// <summary>
@@ -130,7 +128,7 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void OnFailure(Action<ValidationResult> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        OnFailureHook = (result, _) => hook(result);
+        Hooks.SetOnFailure((result, _) => hook(result));
     }
 
     /// <summary>
@@ -143,7 +141,7 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void OnFailure(Action<ValidationResult, ValidationHookContext> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        OnFailureHook = hook;
+        Hooks.SetOnFailure(hook);
     }
 
     /// <summary>
@@ -156,7 +154,7 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void OnFailureAsync(Func<ValidationResult, CancellationToken, ValueTask> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        OnFailureAsyncHook = (result, _, cancellationToken) => hook(result, cancellationToken);
+        Hooks.SetOnFailureAsync((result, _, cancellationToken) => hook(result, cancellationToken));
     }
 
     /// <summary>
@@ -170,7 +168,7 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     protected void OnFailureAsync(Func<ValidationResult, ValidationHookContext, CancellationToken, ValueTask> hook) {
         ArgumentNullException.ThrowIfNull(hook);
 
-        OnFailureAsyncHook = hook;
+        Hooks.SetOnFailureAsync(hook);
     }
 
     /// <summary>

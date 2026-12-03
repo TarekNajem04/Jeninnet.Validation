@@ -86,32 +86,19 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
                 "An asynchronous PreValidate hook is configured on this validator; call ValidateAsync instead.");
         }
 
-        var rootData = context.RootData;
-
-        if(HasLifecycleHooks && rootData is null) {
-            rootData = RootContextData.Rent();
-        }
-
-        var effectiveContext = CreateEffectiveContext(context, instance, rootData);
-        var hookContext = CreateHookContext(effectiveContext);
+        var (effectiveContext, hookContext, ownedRootData) = PrepareContextExecution(instance, context);
 
         try {
-            if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, effectiveContext, hookContext)) {
+            if(!TryRunPreValidate(effectiveContext, hookContext)) {
                 return ValidationResult.Success;
             }
 
             var result = InnerValidator.Validate(instance, effectiveContext, ExplicitClassLevelCascadeMode);
-
-            if(!result.IsValid && OnFailureHook is not null) {
-                InvokeOnFailure(OnFailureHook, result, hookContext);
-            }
-
+            RunFailureHooks(result, hookContext);
             return result;
         }
         finally {
-            if(HasLifecycleHooks && !ReferenceEquals(rootData, context.RootData) && rootData is not null) {
-                RootContextData.Return(rootData);
-            }
+            ReturnOwnedRootData(ownedRootData, context.RootData);
         }
     }
 
@@ -163,17 +150,10 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
         T instance,
         ValidationContext<T> context,
         CancellationToken cancellationToken = default) {
-        var rootData = context.RootData;
-
-        if(HasLifecycleHooks && rootData is null) {
-            rootData = RootContextData.Rent();
-        }
-
-        var effectiveContext = CreateEffectiveContext(context, instance, rootData);
-        var hookContext = CreateHookContext(effectiveContext);
+        var (effectiveContext, hookContext, ownedRootData) = PrepareContextExecution(instance, context);
 
         try {
-            if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, effectiveContext, hookContext)) {
+            if(!TryRunPreValidate(effectiveContext, hookContext)) {
                 return ValidationResult.Success;
             }
 
@@ -183,23 +163,16 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
             }
 
             var result = await InnerValidator.ValidateAsync(instance, effectiveContext, ExplicitClassLevelCascadeMode, cancellationToken).ConfigureAwait(false);
+            RunFailureHooks(result, hookContext);
 
-            if(!result.IsValid) {
-                if(OnFailureHook is not null) {
-                    InvokeOnFailure(OnFailureHook, result, hookContext);
-                }
-
-                if(OnFailureAsyncHook is not null) {
-                    await InvokeOnFailureAsync(OnFailureAsyncHook, result, hookContext, cancellationToken).ConfigureAwait(false);
-                }
+            if(!result.IsValid && OnFailureAsyncHook is not null) {
+                await InvokeOnFailureAsync(OnFailureAsyncHook, result, hookContext, cancellationToken).ConfigureAwait(false);
             }
 
             return result;
         }
         finally {
-            if(HasLifecycleHooks && !ReferenceEquals(rootData, context.RootData) && rootData is not null) {
-                RootContextData.Return(rootData);
-            }
+            ReturnOwnedRootData(ownedRootData, context.RootData);
         }
     }
 
@@ -233,35 +206,19 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
                 "An asynchronous PreValidate hook is configured on this validator; call ValidateAsync instead.");
         }
 
-        var rootData = HasLifecycleHooks ? RootContextData.Rent() : null;
-        var context = new ValidationContext<T>(
-            instance,
-            MemberPath: string.Empty,
-            ruleSets,
-            failFast,
-            Root: instance,
-            RootData: rootData,
-            ServiceProvider: filter.ServiceProvider,
-            Options: ValidationConfiguration.ResolveOptions(filter.ServiceProvider));
-        var hookContext = CreateHookContext(context);
+        var (context, hookContext, rootData) = CreateCoreExecutionContext(instance, ruleSets, failFast, filter);
 
         try {
-            if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, context, hookContext)) {
+            if(!TryRunPreValidate(context, hookContext)) {
                 return ValidationResult.Success;
             }
 
             var result = InnerValidator.Validate(instance, ruleSets, classLevelCascadeMode, failFast, filter, rootData);
-
-            if(!result.IsValid && OnFailureHook is not null) {
-                InvokeOnFailure(OnFailureHook, result, hookContext);
-            }
-
+            RunFailureHooks(result, hookContext);
             return result;
         }
         finally {
-            if(rootData is not null) {
-                RootContextData.Return(rootData);
-            }
+            ReturnRootData(rootData);
         }
     }
 
@@ -272,6 +229,37 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
         bool failFast,
         ValidationFilter filter,
         CancellationToken cancellationToken) {
+        var (context, hookContext, rootData) = CreateCoreExecutionContext(instance, ruleSets, failFast, filter);
+
+        try {
+            if(!TryRunPreValidate(context, hookContext)) {
+                return ValidationResult.Success;
+            }
+
+            if(PreValidateAsyncHook is not null &&
+               !await InvokePreValidateAsync(PreValidateAsyncHook, context, hookContext, cancellationToken).ConfigureAwait(false)) {
+                return ValidationResult.Success;
+            }
+
+            var result = await InnerValidator.ValidateAsync(instance, ruleSets, classLevelCascadeMode, failFast, filter, rootData, cancellationToken).ConfigureAwait(false);
+            RunFailureHooks(result, hookContext);
+
+            if(!result.IsValid && OnFailureAsyncHook is not null) {
+                await InvokeOnFailureAsync(OnFailureAsyncHook, result, hookContext, cancellationToken).ConfigureAwait(false);
+            }
+
+            return result;
+        }
+        finally {
+            ReturnRootData(rootData);
+        }
+    }
+
+    private (ValidationContext<T> Context, ValidationHookContext HookContext, RootContextData? RootData) CreateCoreExecutionContext(
+        T instance,
+        IEnumerable<string>? ruleSets,
+        bool failFast,
+        ValidationFilter filter) {
         var rootData = HasLifecycleHooks ? RootContextData.Rent() : null;
         var context = new ValidationContext<T>(
             instance,
@@ -282,36 +270,21 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
             RootData: rootData,
             ServiceProvider: filter.ServiceProvider,
             Options: ValidationConfiguration.ResolveOptions(filter.ServiceProvider));
-        var hookContext = CreateHookContext(context);
+        return (context, CreateHookContext(context), rootData);
+    }
 
-        try {
-            if(PreValidateHook is not null && !InvokePreValidate(PreValidateHook, context, hookContext)) {
-                return ValidationResult.Success;
-            }
+    private bool TryRunPreValidate(ValidationContext<T> context, ValidationHookContext hookContext) =>
+        PreValidateHook is null || InvokePreValidate(PreValidateHook, context, hookContext);
 
-            if(PreValidateAsyncHook is not null &&
-               !await InvokePreValidateAsync(PreValidateAsyncHook, context, hookContext, cancellationToken).ConfigureAwait(false)) {
-                return ValidationResult.Success;
-            }
-
-            var result = await InnerValidator.ValidateAsync(instance, ruleSets, classLevelCascadeMode, failFast, filter, rootData, cancellationToken).ConfigureAwait(false);
-
-            if(!result.IsValid) {
-                if(OnFailureHook is not null) {
-                    InvokeOnFailure(OnFailureHook, result, hookContext);
-                }
-
-                if(OnFailureAsyncHook is not null) {
-                    await InvokeOnFailureAsync(OnFailureAsyncHook, result, hookContext, cancellationToken).ConfigureAwait(false);
-                }
-            }
-
-            return result;
+    private void RunFailureHooks(ValidationResult result, ValidationHookContext hookContext) {
+        if(!result.IsValid && OnFailureHook is not null) {
+            InvokeOnFailure(OnFailureHook, result, hookContext);
         }
-        finally {
-            if(rootData is not null) {
-                RootContextData.Return(rootData);
-            }
+    }
+
+    private static void ReturnRootData(RootContextData? rootData) {
+        if(rootData is not null) {
+            RootContextData.Return(rootData);
         }
     }
 
@@ -323,6 +296,26 @@ public abstract class Validator<T> : ValidatorDefinition<T>, IValidator<T>, IVal
         return result;
     }
 
+    private (ValidationContext<T> EffectiveContext, ValidationHookContext HookContext, RootContextData? OwnedRootData) PrepareContextExecution(
+        T instance,
+        ValidationContext<T> context) {
+        var rootData = context.RootData;
+        RootContextData? ownedRootData = null;
+
+        if(HasLifecycleHooks && rootData is null) {
+            rootData = RootContextData.Rent();
+            ownedRootData = rootData;
+        }
+
+        var effectiveContext = CreateEffectiveContext(context, instance, rootData);
+        return (effectiveContext, CreateHookContext(effectiveContext), ownedRootData);
+    }
+
+    private static void ReturnOwnedRootData(RootContextData? ownedRootData, RootContextData? originalRootData) {
+        if(ownedRootData is not null && !ReferenceEquals(ownedRootData, originalRootData)) {
+            RootContextData.Return(ownedRootData);
+        }
+    }
     private static ValidationContext<T> CreateEffectiveContext(
         ValidationContext<T> context,
         T instance,
