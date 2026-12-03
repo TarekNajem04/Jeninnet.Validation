@@ -5,12 +5,6 @@
 // Licensed under the MIT License.
 //
 
-#if NET11_0_OR_GREATER
-using ValidatableTypeInfo = Microsoft.Extensions.Validation.IValidatableTypeInfo;
-#else
-using ValidatableTypeInfo = Microsoft.Extensions.Validation.IValidatableInfo;
-#endif
-
 namespace Jeninnet.Validation.Extensions.Validation.Tests;
 
 internal sealed class BridgeModel {

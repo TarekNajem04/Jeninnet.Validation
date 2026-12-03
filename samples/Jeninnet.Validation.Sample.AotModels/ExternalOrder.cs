@@ -4,9 +4,6 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-
-using Jeninnet.Validation.Attributes;
-
 namespace Jeninnet.Validation.Sample.AotModels;
 
 /// <summary>

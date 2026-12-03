@@ -17,3 +17,4 @@ global using Jeninnet.Validation.Abstractions;
 global using Jeninnet.Validation.Fluent;
 global using Jeninnet.Validation.Observable;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
+global using System.Collections.Concurrent;

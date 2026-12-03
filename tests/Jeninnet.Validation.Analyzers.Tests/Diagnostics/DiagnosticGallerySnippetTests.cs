@@ -4,8 +4,6 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
-using System.Text.Json;
-
 namespace Jeninnet.Validation.Analyzers.Tests.Diagnostics;
 
 /// <summary>

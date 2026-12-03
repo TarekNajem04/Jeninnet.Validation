@@ -29,3 +29,11 @@ global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.Extensions.Options;
 global using Microsoft.Extensions.Validation;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
+global using System.Reflection;
+global using JeninnetError = Jeninnet.Validation.ValidationError;
+
+#if NET11_0_OR_GREATER
+global using ValidatableTypeInfo = Microsoft.Extensions.Validation.IValidatableTypeInfo;
+#else
+global using ValidatableTypeInfo = Microsoft.Extensions.Validation.IValidatableInfo;
+#endif
