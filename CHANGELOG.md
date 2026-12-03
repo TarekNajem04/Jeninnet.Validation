@@ -4,7 +4,7 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 ---
 
-## Unreleased — 1.0.0-preview.4 (branch `v1.0.0-preview.4`)
+## 1.0.0-preview.4 — 2026-12-03
 
 ### Added
 - Opt-in meta-package `Jeninnet.Validation.Quickstart` (26th package) bundling core, ASP.NET Core,
@@ -43,14 +43,14 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 | Version | Status |
 |---|---|
-| `1.0.0-preview.4` | Current, prepared for publication; not yet published |
+| `1.0.0-preview.4` | Released 2026-12-03 |
 | `1.0.0-preview.2` | Released 2026-11-17 |
 | `1.0.0-preview.1` | Released 2026-11-13 |
 | `Pre-1.0.0` | Historical development (2026-06 – 2026-11) |
 
 ---
 
-## 1.0.0-preview.4 — prepared for publication; not yet published
+## 1.0.0-preview.4 — release record
 
 **Status:** Prepared on `release/1.0.0-preview.4`; NuGet publication and the release tag are
 pending. The latest published preview remains `1.0.0-preview.2`.

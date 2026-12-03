@@ -27,8 +27,8 @@ and `Not planned`.
 |---|---|---|
 | `1.0.0-preview.1` | **Released 2026-11-13** | .NET 11 (STS) first preview; .NET 11 + C# 15 platform and authoring features |
 | `1.0.0-preview.2` | **Released 2026-11-17** | .NET 10 (LTS) baseline restored; .NET 11 bridge packages and OpenAPI keep net11 assets |
-| `1.0.0-preview.4` | **Current — prepared for publication; not yet published** | Async DataAnnotations and async Options promoted from 1.1.0; release gates, coverage, and examples |
-| `1.0.0-preview.4` … `preview.N` | **In progress on branch `v1.0.0-preview.4`** | Post-preview fixes: opt-in Quickstart meta-package (P4-010); dual-target every shipping library for .NET 10 and .NET 11 (P4-011); CodeQL workflow; analyzer hygiene (S4136); documentation refresh. No other new features |
+| `1.0.0-preview.4` | **Released 2026-12-03** | Async bridges promoted; post-preview fixes (P4-010/P4-011), refactors, release-gate remediations, and full release gates green. |
+| `1.0.0-preview.4` … `preview.N` | **Superseded by 1.0.0-preview.4 release** | Post-preview work completed and released in `1.0.0-preview.4`. |
 | `1.0.0-rc.1` … `rc.N` | **Conditional** | Release-candidate hardening; release-blocking fixes only |
 | `1.0.0` | **Planned** | First stable release |
 | `1.1.0-preview.1` … `1.1.0` | **Planned** | Follow-up .NET 11 feedback and additive API review (async bridges promoted to preview.3) |
@@ -39,12 +39,11 @@ and `Not planned`.
 
 ---
 
-# 1.0.0-preview.4 — In progress (branch `v1.0.0-preview.4`)
+# 1.0.0-preview.4 — Released 2026-12-03
 
 **Goal:** keep the `1.0.0-preview.4` release scope intact while closing the remaining preview
 gates and adding the opt-in Quickstart meta-package and universal .NET 10/.NET 11 dual-targeting.
-Version remains `1.0.0-preview.4` on this branch; no version bump, tag, push, merge, or publish
-has been performed.
+Release gates passed on a clean commit; tag `v1.0.0-preview.4` published via GitHub Actions.
 
 ## Completed on this branch
 
@@ -79,7 +78,7 @@ has been performed.
 
 ---
 
-# 1.0.0-preview.4 — Current, prepared for publication; not yet published
+# 1.0.0-preview.4 — Released 2026-12-03
 
 **Goal:** ship the two .NET 11 async bridges promoted from `1.1.0`, keep the `net10.0` baseline
 unchanged, and close the preview release gates.
