@@ -5,9 +5,15 @@
 // Licensed under the MIT License.
 //
 global using System;
+global using System.Collections;
 global using System.Collections.Generic;
+global using System.Globalization;
 global using System.Linq;
+global using System.Reflection;
+global using System.Security.Cryptography;
+global using System.Text;
 global using System.Text.Json;
+global using System.Text.Json.Nodes;
 global using System.Text.Json.Serialization;
 global using System.Text.Json.Serialization.Metadata;
 global using Jeninnet.Assertions;
@@ -26,9 +32,3 @@ global using NJsonSchema.Generation;
 global using NSwag.Generation;
 global using Swashbuckle.AspNetCore.SwaggerGen;
 global using NJsonSchemaType = NJsonSchema.JsonSchema;
-global using System.Collections;
-global using System.Globalization;
-global using System.Reflection;
-global using System.Security.Cryptography;
-global using System.Text;
-global using System.Text.Json.Nodes;

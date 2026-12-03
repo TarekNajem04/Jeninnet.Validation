@@ -42,6 +42,6 @@ global using Microsoft.AspNetCore.OpenApi;
 global using Microsoft.AspNetCore.Routing;
 global using Microsoft.AspNetCore.TestHost;
 global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Options;
 global using Microsoft.OpenApi;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
-global using Microsoft.Extensions.Options;
