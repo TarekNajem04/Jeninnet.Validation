@@ -171,15 +171,7 @@ public sealed class CompositeValidator<T>(
 
             try {
                 var effectiveOptions = ResolveOptions(context.ServiceProvider, context.Options);
-                var effectiveContext = new ValidationContext<T>(
-                    instance,
-                    context.MemberPath,
-                    context.RuleSets,
-                    context.FailFast,
-                    context.Root ?? instance,
-                    context.RootData,
-                    context.ServiceProvider,
-                    effectiveOptions);
+                var effectiveContext = BuildEffectiveContext(context, effectiveOptions);
                 var effectiveClassLevelCascadeMode = classLevelCascadeMode ?? effectiveOptions.DefaultClassLevelCascadeMode;
 
                 var filter = context.RootData?.Filter ?? default;
@@ -342,36 +334,19 @@ public sealed class CompositeValidator<T>(
 
             try {
                 var effectiveOptions = ResolveOptions(context.ServiceProvider, context.Options);
-                var effectiveContext = new ValidationContext<T>(
-                    instance,
-                    context.MemberPath,
-                    context.RuleSets,
-                    context.FailFast,
-                    context.Root ?? instance,
-                    context.RootData,
-                    context.ServiceProvider,
-                    effectiveOptions);
+                var effectiveContext = BuildEffectiveContext(context, effectiveOptions);
                 var effectiveClassLevelCascadeMode = classLevelCascadeMode ?? effectiveOptions.DefaultClassLevelCascadeMode;
-
                 var filter = context.RootData?.Filter ?? default;
-                var stopOnError = context.FailFast || effectiveClassLevelCascadeMode is CascadeMode.Stop;
 
-                var selectedSync = RuleFilter<T>.Select(SyncRules, context.RuleSets, filter, context.MemberPath, in effectiveContext);
-                ValidationRuleRunner<T>.RunSync(in effectiveContext, selectedSync, errors, effectiveClassLevelCascadeMode, context.FailFast);
-
-                if(!stopOnError || errors.Count == 0) {
-                    var selectedAsync = RuleFilter<T>.Select(AsyncRules, context.RuleSets, filter, context.MemberPath, in effectiveContext);
-                    await ValidationRuleRunner<T>.RunAsync(
-                        effectiveContext,
-                        selectedAsync,
-                        errors,
-                        effectiveClassLevelCascadeMode,
-                        context.FailFast,
-                        cancellationToken).ConfigureAwait(false);
-                } else if(RuleDecisionTrace.Current(in effectiveContext) is { } activeTrace) {
-                    var skippedAsync = RuleFilter<T>.Select(AsyncRules, context.RuleSets, filter, context.MemberPath, in effectiveContext);
-                    activeTrace.SkipRemaining(skippedAsync, 0, in effectiveContext, RuleTracePhase.Async);
-                }
+                await ExecuteAsyncPhasesAsync(
+                    effectiveContext,
+                    context.RuleSets,
+                    filter,
+                    context.MemberPath,
+                    errors,
+                    effectiveClassLevelCascadeMode,
+                    context.FailFast,
+                    cancellationToken).ConfigureAwait(false);
 
                 var result = ValidationResult.FromErrors(errors);
                 diagnostics?.Complete(result);
@@ -428,20 +403,16 @@ public sealed class CompositeValidator<T>(
                     effectiveRootData,
                     classLevelCascadeMode,
                     out var effectiveClassLevelCascadeMode);
-                var stopOnError = failFast || effectiveClassLevelCascadeMode is CascadeMode.Stop;
 
-                // 1. Sync Rules
-                var selectedSync = RuleFilter<T>.Select(SyncRules, ruleSets, filter, string.Empty, in context);
-                ValidationRuleRunner<T>.RunSync(in context, selectedSync, errors, effectiveClassLevelCascadeMode, failFast);
-
-                // 2. Async Rules — skipped when the sync phase already failed under stop/fail-fast.
-                if(!stopOnError || errors.Count == 0) {
-                    var selectedAsync = RuleFilter<T>.Select(AsyncRules, ruleSets, filter, string.Empty, in context);
-                    await ValidationRuleRunner<T>.RunAsync(context, selectedAsync, errors, effectiveClassLevelCascadeMode, failFast, cancellationToken).ConfigureAwait(false);
-                } else if(RuleDecisionTrace.Current(in context) is { } activeTrace) {
-                    var skippedAsync = RuleFilter<T>.Select(AsyncRules, ruleSets, filter, string.Empty, in context);
-                    activeTrace.SkipRemaining(skippedAsync, 0, in context, RuleTracePhase.Async);
-                }
+                await ExecuteAsyncPhasesAsync(
+                    context,
+                    ruleSets,
+                    filter,
+                    string.Empty,
+                    errors,
+                    effectiveClassLevelCascadeMode,
+                    failFast,
+                    cancellationToken).ConfigureAwait(false);
 
                 var result = ValidationResult.FromErrors(errors);
                 diagnostics?.Complete(result);
@@ -492,6 +463,51 @@ public sealed class CompositeValidator<T>(
 
         return options.ThrowOnFailures ? ThrowIfRequested(result, options) : result;
     }
+
+    private async ValueTask ExecuteAsyncPhasesAsync(
+        ValidationContext<T> context,
+        IEnumerable<string>? ruleSets,
+        ValidationFilter filter,
+        string memberPath,
+        ValidationErrorCollector errors,
+        CascadeMode effectiveClassLevelCascadeMode,
+        bool failFast,
+        CancellationToken cancellationToken) {
+        var stopOnError = failFast || effectiveClassLevelCascadeMode is CascadeMode.Stop;
+
+        var selectedSync = RuleFilter<T>.Select(SyncRules, ruleSets, filter, memberPath, in context);
+        ValidationRuleRunner<T>.RunSync(in context, selectedSync, errors, effectiveClassLevelCascadeMode, failFast);
+
+        if(!stopOnError || errors.Count == 0) {
+            var selectedAsync = RuleFilter<T>.Select(AsyncRules, ruleSets, filter, memberPath, in context);
+            await ValidationRuleRunner<T>.RunAsync(
+                context,
+                selectedAsync,
+                errors,
+                effectiveClassLevelCascadeMode,
+                failFast,
+                cancellationToken).ConfigureAwait(false);
+            return;
+        }
+
+        if(RuleDecisionTrace.Current(in context) is { } activeTrace) {
+            var skippedAsync = RuleFilter<T>.Select(AsyncRules, ruleSets, filter, memberPath, in context);
+            activeTrace.SkipRemaining(skippedAsync, 0, in context, RuleTracePhase.Async);
+        }
+    }
+
+    private static ValidationContext<T> BuildEffectiveContext(
+        ValidationContext<T> context,
+        ValidationOptions effectiveOptions) =>
+        new(
+            context.Instance,
+            context.MemberPath,
+            context.RuleSets,
+            context.FailFast,
+            context.Root ?? context.Instance,
+            context.RootData,
+            context.ServiceProvider,
+            effectiveOptions);
 
     private ValidationContext<T> CreateFilteredContext(
         T instance,

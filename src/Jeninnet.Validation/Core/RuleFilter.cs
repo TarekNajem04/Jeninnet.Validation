@@ -12,7 +12,7 @@ namespace Jeninnet.Validation.Core;
 /// </summary>
 /// <typeparam name="T">The type being validated.</typeparam>
 internal static class RuleFilter<T> {
-    private const string DefaultRuleSetName = "default";
+    private const string DEFAULT_RULE_SET_NAME = "default";
 
     /// <summary>
     /// Selects rules that match the active rule sets, member filters, and custom selector.
@@ -83,7 +83,7 @@ internal static class RuleFilter<T> {
         }
 
         return (rule is RuleSetRule<T> includedSet && includedSet.Names.Any(includedRuleSets.Contains)) ||
-               (includedRuleSets.Contains(DefaultRuleSetName) && rule is not RuleSetRule<T>);
+               (includedRuleSets.Contains(DEFAULT_RULE_SET_NAME) && rule is not RuleSetRule<T>);
     }
 
     private static bool IsExcludedByRuleSet<TRule>(
@@ -94,7 +94,7 @@ internal static class RuleFilter<T> {
         }
 
         return (rule is RuleSetRule<T> excludedSet && excludedSet.Names.Any(excludedRuleSets.Contains)) ||
-               (excludedRuleSets.Contains(DefaultRuleSetName) && rule is not RuleSetRule<T>);
+               (excludedRuleSets.Contains(DEFAULT_RULE_SET_NAME) && rule is not RuleSetRule<T>);
     }
 
     private static bool IsIncludedByMember<TRule>(
