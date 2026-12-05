@@ -205,6 +205,14 @@ details.
 
 Release notes: [.github/release-notes/v1.0.0-preview.4.md](.github/release-notes/v1.0.0-preview.4.md).
 
+## Using Validation with Jeninnet.CQRS
+
+`Jeninnet.CQRS` is a sibling Jeninnet package that depends on Validation; the dependency direction is
+CQRS → Validation. The full runnable example lives in the CQRS repository:
+
+- [Validation × CQRS showcase](https://github.com/TarekNajem04/Jeninnet.CQRS/tree/main/samples/Jeninnet.CQRS.Sample.ValidationShowcase)
+- [CQRS validation guide](https://github.com/TarekNajem04/Jeninnet.CQRS/blob/main/docs/guides/validation.md)
+
 ## Contributing
 
 The project is in an API stabilization phase; source contributions are limited to maintainers.

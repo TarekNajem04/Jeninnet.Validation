@@ -94,6 +94,18 @@ Known differences are intentional and normalized before comparison:
 | Exclusive bounds | Normalized to the numeric exclusive value | Microsoft.OpenApi/Swashbuckle use exclusive strings; NJsonSchema uses a value plus `IsExclusiveMinimum`/`IsExclusiveMaximum` flags |
 | `Enum` type | Compared through `x-enum-type` | The CLR enum name is metadata; the value list comes from the generated model schema |
 
+## Using Validation with Jeninnet.CQRS
+
+`Jeninnet.CQRS` is a sibling Jeninnet package that depends on Validation; the dependency direction
+is CQRS → Validation, never the reverse. Register `AddCqrsValidationBehavior()` in the CQRS host and
+use `AddRequestValidation<T>()` on minimal-API endpoints when the endpoint adapter is needed.
+
+The full runnable example lives in the CQRS repository so Validation does not take a CQRS package
+dependency:
+
+- [Validation × CQRS showcase](https://github.com/TarekNajem04/Jeninnet.CQRS/tree/main/samples/Jeninnet.CQRS.Sample.ValidationShowcase)
+- [CQRS validation guide](https://github.com/TarekNajem04/Jeninnet.CQRS/blob/main/docs/guides/validation.md)
+
 ## Related
 
 - [ASP.NET Core](../02-guides/08-aspnet-core.md)
