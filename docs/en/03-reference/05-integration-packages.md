@@ -105,6 +105,7 @@ dependency:
 
 - [Validation × CQRS showcase](https://github.com/TarekNajem04/Jeninnet.CQRS/tree/main/samples/Jeninnet.CQRS.Sample.ValidationShowcase)
 - [CQRS validation guide](https://github.com/TarekNajem04/Jeninnet.CQRS/blob/main/docs/guides/validation.md)
+- [Cross-product samples decision](https://github.com/TarekNajem04/Jeninnet.CQRS/blob/main/docs/adr/ADR-0012-shared-jeninnet-samples.md)
 
 ## Related
 
