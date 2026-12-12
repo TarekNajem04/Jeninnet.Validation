@@ -198,5 +198,5 @@ public sealed class CompositeAsyncOnlyGuardTests {
             .Which.ValidatorTypeName.Should().Contain(nameof(Shipment), "the fallback names the validated type"));
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

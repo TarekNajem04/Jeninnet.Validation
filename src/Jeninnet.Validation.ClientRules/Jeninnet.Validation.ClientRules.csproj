@@ -8,7 +8,7 @@
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <AssemblyName>Jeninnet.Validation.ClientRules</AssemblyName>
         <RootNamespace>Jeninnet.Validation.ClientRules</RootNamespace>
-        <Description>Deterministic client-side validation rule export (JSON, TypeScript, JavaScript) from Jeninnet.Validation descriptors.</Description>
+        <Description>Deterministic client-side validation rule export (JSON, TypeScript, JavaScript) and descriptor-driven form-schema projection from Jeninnet.Validation descriptors.</Description>
         <IsAotCompatible>true</IsAotCompatible>
     </PropertyGroup>
 

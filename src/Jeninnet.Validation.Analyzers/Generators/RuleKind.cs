@@ -86,6 +86,23 @@ internal enum RuleKind {
     Ulid = 51,
     FutureDate = 52,
     PastDate = 53,
+    MinimumAge = 57,
+    MaximumAge = 58,
+    FileSize = 59,
+    ContentType = 60,
+    FileSignature = 61,
+    ImageDimensions = 62,
+    Slug = 63,
+    Hostname = 64,
+    Json = 65,
+    Xml = 66,
+    SemVer = 67,
+    CountryCode = 68,
+    LanguageCode = 69,
+    CurrencyCode = 70,
+    Ean13 = 71,
+    UpcA = 72,
+    HexColor = 73,
     #endregion Domain
 
     #region Collection value rules

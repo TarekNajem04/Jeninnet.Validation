@@ -115,6 +115,9 @@ advisory entries use the same names, plus `severity` when it is not `Error`.
   configured descriptor entries.
 - Nested/child validators compose in JSON Schema when the child exposes a descriptor. `ClientRules`
   remains data-only and exports nested rules as advisory entries.
+- `FormSchemaWriter` consumes the same descriptors for a UI projection. It reuses the client-rules
+  safety flags and adds only labels, input hints, required state, and nesting; see
+  [Form schema](../02-guides/12-schema-openapi-client.md#form-schema).
 
 ## Related
 

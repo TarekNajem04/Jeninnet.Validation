@@ -267,5 +267,5 @@ public sealed class CollectionRuleTests {
         MSTestAssertions.That(() => act.Should().ThrowExactly<InvalidOperationException>());
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

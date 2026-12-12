@@ -22,3 +22,8 @@ VAL0033 | ValidationGenerator | Error    | Exclusive range has equal bounds and 
 VAL0034 | ValidationGenerator | Error    | Multiple-of divisor must be a positive finite number
 VAL0035 | ValidationGenerator | Error    | User-defined validation attribute factory is invalid
 VAL0036 | ValidationGenerator | Error    | User-defined validation attribute or its compile-time arguments are invalid
+VAL0037 | ValidationGenerator | Error    | Age rule year count is negative or not an integer
+VAL0038 | ValidationGenerator | Error    | File rule applied to a non-file member type
+VAL0039 | ValidationGenerator | Error    | File rule bounds are negative or reversed
+VAL0040 | ValidationGenerator | Error    | Business format applied to a non-string member
+VAL0041 | ValidationGenerator | Error    | Business format options are invalid

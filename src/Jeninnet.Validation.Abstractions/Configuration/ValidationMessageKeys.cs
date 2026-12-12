@@ -136,6 +136,60 @@ public static class ValidationMessageKeys {
     /// <summary>Past-date validation failure message key.</summary>
     public const string PAST_DATE = "PastDate";
 
+    /// <summary>Minimum-age validation failure message key.</summary>
+    public const string MINIMUM_AGE = "MinimumAge";
+
+    /// <summary>Maximum-age validation failure message key.</summary>
+    public const string MAXIMUM_AGE = "MaximumAge";
+
+    /// <summary>File-size validation failure message key.</summary>
+    public const string FILE_SIZE = "FileSize";
+
+    /// <summary>Declared-content-type validation failure message key.</summary>
+    public const string CONTENT_TYPE = "ContentType";
+
+    /// <summary>File-signature validation failure message key.</summary>
+    public const string FILE_SIGNATURE = "FileSignature";
+
+    /// <summary>Image-dimensions validation failure message key.</summary>
+    public const string IMAGE_DIMENSIONS = "ImageDimensions";
+
+    /// <summary>Slug validation failure message key.</summary>
+    public const string SLUG = "Slug";
+
+    /// <summary>Hostname validation failure message key.</summary>
+    public const string HOSTNAME = "Hostname";
+
+    /// <summary>JSON validation failure message key.</summary>
+    public const string JSON = "Json";
+
+    /// <summary>XML validation failure message key.</summary>
+    public const string XML = "Xml";
+
+    /// <summary>Semantic-version validation failure message key.</summary>
+    public const string SEM_VER = "SemVer";
+
+    /// <summary>Country-code validation failure message key.</summary>
+    public const string COUNTRY_CODE = "CountryCode";
+
+    /// <summary>Language-code validation failure message key.</summary>
+    public const string LANGUAGE_CODE = "LanguageCode";
+
+    /// <summary>Currency-code validation failure message key.</summary>
+    public const string CURRENCY_CODE = "CurrencyCode";
+
+    /// <summary>EAN-13 validation failure message key.</summary>
+    public const string EAN13 = "Ean13";
+
+    /// <summary>UPC-A validation failure message key.</summary>
+    public const string UPC_A = "UpcA";
+
+    /// <summary>Hex-color validation failure message key.</summary>
+    public const string HEX_COLOR = "HexColor";
+
+    /// <summary>External uniqueness validation failure message key.</summary>
+    public const string UNIQUE_ASYNC = "UniqueAsync";
+
     /// <summary>Invalid validation failure message key.</summary>
     public const string INVALID = "Invalid";
 

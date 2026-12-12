@@ -113,7 +113,9 @@ internal static partial class ValidatorMetadataBuilder {
             OnFailureUsesHookContext: onFailureUsesHookContext,
             Diagnostics: diagnostics,
             Sanitizers: sanitizers,
-            GenerateModelExtensions: generateModelExtensions);
+            GenerateModelExtensions: generateModelExtensions,
+            IsRecord: typeSymbol.IsRecord,
+            IsValueType: typeSymbol.IsValueType);
     }
 
     private static AttributeData? GetValidateAttribute(INamedTypeSymbol typeSymbol) =>

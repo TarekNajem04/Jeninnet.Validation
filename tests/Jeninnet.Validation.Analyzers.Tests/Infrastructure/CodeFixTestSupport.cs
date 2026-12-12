@@ -15,7 +15,7 @@ internal static class CodeFixTestSupport {
     internal static Document CreateDocument(AdhocWorkspace workspace, string source) {
         var project = workspace.AddProject("TestAssembly", LanguageNames.CSharp)
                                .WithCompilationOptions(
-                                   new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+                                   new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                                        .WithNullableContextOptions(NullableContextOptions.Enable))
                                .WithParseOptions(new CSharpParseOptions(LanguageVersion.Latest))
                                .AddMetadataReferences(AnalyzerTestSupport.CreateReferences());

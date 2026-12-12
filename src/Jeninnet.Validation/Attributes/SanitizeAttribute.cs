@@ -22,6 +22,13 @@ namespace Jeninnet.Validation.Attributes;
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Class, AllowMultiple = false)]
 public sealed class SanitizeAttribute : Attribute {
     /// <summary>
+    /// Gets or sets how the sanitizer applies its transforms. The default is
+    /// <see cref="SanitizeMode.InPlace"/>. <see cref="SanitizeMode.Copy"/> requires a record or
+    /// record struct and produces a new instance from <c>SanitizeCopy</c>.
+    /// </summary>
+    public SanitizeMode Mode { get; set; } = SanitizeMode.InPlace;
+
+    /// <summary>
     /// Gets or sets a value indicating whether leading and trailing white space is removed.
     /// Applied first.
     /// </summary>
@@ -55,7 +62,8 @@ public sealed class SanitizeAttribute : Attribute {
     /// Gets or sets the culture name used for casing (for example <c>"tr-TR"</c>). When
     /// <see langword="null"/> (the default), the invariant culture is used so results are
     /// deterministic across machines. An unknown culture name fails the build with
-    /// <c>VAL0027</c>.
+    /// <c>VAL0027</c>. Culture without <see cref="ToUpper"/> or <see cref="ToLower"/> has no
+    /// effect and produces no sanitization step.
     /// </summary>
     public string? Culture { get; set; }
 }

@@ -14,6 +14,19 @@ namespace Jeninnet.Validation.Tests.Generator;
 [TestClass]
 public sealed class GeneratedConditionalValueTests {
     private const string SOURCE = """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System.Collections.Generic;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         using System;
         using Jeninnet.Validation.Attributes;
 
@@ -166,6 +179,7 @@ public sealed class GeneratedConditionalValueTests {
         MSTestAssertions.That(() => name["condition"]!["value"]!.GetValue<string>().Should().Be("Express"));
         MSTestAssertions.That(() => name["condition"]!["valueType"]!.GetValue<string>().Should().Be("string"));
         MSTestAssertions.That(() => name["condition"]!["negated"]!.GetValue<bool>().Should().BeFalse());
+        MSTestAssertions.That(() => name["effect"]!.GetValue<string>().Should().Be("required"));
 
         var note = RuleFor("Note");
         MSTestAssertions.That(() => note["condition"]!["negated"]!.GetValue<bool>().Should().BeTrue());
@@ -181,6 +195,7 @@ public sealed class GeneratedConditionalValueTests {
         var quantity = RuleFor("Quantity");
         MSTestAssertions.That(() => quantity["params"]!["Min"]!.GetValue<int>().Should().Be(1));
         MSTestAssertions.That(() => quantity["params"]!["Max"]!.GetValue<int>().Should().Be(10));
+        MSTestAssertions.That(() => quantity["effect"]!.GetValue<string>().Should().Be("range"));
 
         var stateful = RuleFor("Stateful");
         MSTestAssertions.That(() => stateful["customState"]!.GetValue<string>().Should().Be("state-123"));
@@ -204,6 +219,20 @@ public sealed class GeneratedConditionalValueTests {
     [TestMethod]
     public void InvalidConditionalAttributes_ProduceActionableDiagnostics() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
 
             namespace ConditionalValueModels;
@@ -292,7 +321,7 @@ public sealed class GeneratedConditionalValueTests {
             assemblyName,
             [syntaxTree],
             references,
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                 .WithNullableContextOptions(NullableContextOptions.Enable));
     }
 

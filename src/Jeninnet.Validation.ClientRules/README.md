@@ -55,6 +55,56 @@ The payload:
 }
 ```
 
+## Form schema
+
+`FormSchemaWriter` projects the same descriptors into a versioned, framework-neutral form document.
+It carries labels, input-kind hints, required state, nested fields, and the exact per-member client
+rules. Client safety is reused from `ClientRulesWriter`; the projection never claims that a
+server-only rule can run in the browser.
+
+```csharp
+using Jeninnet.Validation.ClientRules.Forms;
+
+var forms = FormSchemaWriter.WriteProviders([new UserValidator()]);
+var json = FormSchemaWriter.WriteProvidersToString([new UserValidator()]);
+```
+
+```json
+{
+  "schemaVersion": "1.0",
+  "forms": [
+    {
+      "validator": "MyApp.Validators.UserValidator",
+      "model": "MyApp.User",
+      "fields": [
+        {
+          "name": "Email",
+          "path": "Email",
+          "label": null,
+          "input": "email",
+          "required": true,
+          "readOnly": null,
+          "visible": null,
+          "serverOnly": false,
+          "clientRules": [ { "rule": "NotEmpty", "serverOnly": false, "params": {} } ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+- `required` is true only for an unconditional `NotEmpty`/`NotNull`/`StringNotEmpty` rule.
+- `readOnly` and `visible` are only what `FormSchemaOptions.Hints` supplies; rules never invent them.
+  Hints are keyed by path (`Address.City`, `Contacts[].Email`).
+- Nested descriptors become `group` fields; collection descriptors become `list` fields under
+  `items`. `MaxDepth` (default 8) stops expansion and marks the field server-only with
+  `reason: "nestedDepth"`.
+- `serverOnly` on a field is true only when every rule is server-only; `serverOnlyReasons` lists the
+  distinct reasons. Rule-level flags remain authoritative.
+- No Blazor adapter is included. The JSON is consumer-agnostic; bind `input` to a control in the UI
+  layer.
+
 ## Message strategy
 
 By default the payload carries `messageKey` and rule parameters, **not** a

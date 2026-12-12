@@ -387,6 +387,12 @@ function passes(rule, value, model) {
         case "Before":
             return isNil(value) || compareDate(value, rule);
 
+        case "MinimumAge":
+            return isNil(value) || passesAge(value, rule, true);
+
+        case "MaximumAge":
+            return isNil(value) || passesAge(value, rule, false);
+
         case "PropertyEqual":
         case "PropertyNotEqual":
         case "PropertyGreaterThan":
@@ -719,6 +725,73 @@ function compareDate(value, rule) {
     }
 
     return rule.rule === "After" ? date > threshold : date < threshold;
+}
+
+// Age rules are client-capable only when the server emitted a fixed AsOf date. Invalid values or
+// payloads fail closed: the browser never silently accepts an age it cannot compute.
+function passesAge(value, rule, minimum) {
+    const years = Number(rule.params?.Years);
+    const asOf = parseDateOnly(rule.params?.AsOf);
+    const birthDate = parseDateOnly(value);
+
+    if(!Number.isInteger(years) || years < 0 || asOf === null || birthDate === null) {
+        return false;
+    }
+
+    const today = rule.params?.IncludeToday === true ? asOf : shiftDate(asOf, -1);
+
+    if(compareDateParts(birthDate, today) > 0) {
+        return false;
+    }
+
+    let age = today.year - birthDate.year;
+
+    if(today.month < birthDate.month ||
+       (today.month === birthDate.month && today.day < birthDate.day)) {
+        age--;
+    }
+
+    return minimum ? age >= years : age <= years;
+}
+
+function parseDateOnly(value) {
+    if(typeof value !== "string" || value.length === 0) {
+        return null;
+    }
+
+    const date = new Date(value);
+
+    if(Number.isNaN(date.getTime())) {
+        return null;
+    }
+
+    return {
+        year: date.getUTCFullYear(),
+        month: date.getUTCMonth() + 1,
+        day: date.getUTCDate()
+    };
+}
+
+function shiftDate(date, days) {
+    const shifted = new Date(Date.UTC(date.year, date.month - 1, date.day + days));
+
+    return {
+        year: shifted.getUTCFullYear(),
+        month: shifted.getUTCMonth() + 1,
+        day: shifted.getUTCDate()
+    };
+}
+
+function compareDateParts(left, right) {
+    if(left.year !== right.year) {
+        return left.year < right.year ? -1 : 1;
+    }
+
+    if(left.month !== right.month) {
+        return left.month < right.month ? -1 : 1;
+    }
+
+    return left.day === right.day ? 0 : (left.day < right.day ? -1 : 1);
 }
 
 function hasDuplicateItems(value) {

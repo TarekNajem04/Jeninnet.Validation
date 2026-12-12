@@ -31,7 +31,7 @@ asynchronous APIs — async DataAnnotations and async Options validation — are
 | Gain | Why it matters |
 |---|---|
 | **One model → validator + JSON Schema + OpenAPI + client rules** | No duplicated metadata and no hand-written client rules. `Describe()` is the single source. |
-| **Compile-time safety** | The source generator emits validators from attributes, and 33 `VAL` diagnostics reject invalid rule configurations with code fixes where possible. |
+| **Compile-time safety** | The source generator emits validators from attributes, and 40 `VAL` diagnostics with 11 code fixes reject invalid rule configurations. |
 | **AOT and trimming by design** | Generated validators are instantiated directly; the repository runs Native AOT checks. No runtime reflection in the hot path. |
 | **0 B/op hot path** | The error collector is pooled and the happy path is allocation-free; see [Benchmarks](../04-operations/06-benchmarks.md). |
 | **63 cultures, dynamic messages, ICU** | JSON/XML/ResX/memory/database providers, parent-culture fallback, plural/select templates, and a runtime `IValidationMessageCatalog` for overrides and new languages. |
@@ -68,8 +68,8 @@ Methodology and caveats: [Benchmarks](../04-operations/06-benchmarks.md).
 
 ## Try it in five minutes
 
-`1.0.0-preview.4` is implemented on the release branch and is not yet published. These commands use
-the latest published preview (`1.0.0-preview.2`); switch to `1.0.0-preview.4` after publication.
+`1.0.0-preview.5` is implemented on the release branch and is not yet published. These commands use
+the latest published preview (`1.0.0-preview.2`); switch to `1.0.0-preview.5` after publication.
 
 ```bash
 dotnet add package Jeninnet.Validation --version 1.0.0-preview.2

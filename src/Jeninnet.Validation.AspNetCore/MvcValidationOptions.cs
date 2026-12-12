@@ -31,4 +31,10 @@ public sealed class MvcValidationOptions {
     /// with all enrichment disabled.
     /// </summary>
     public ValidationProblemOptions ProblemOptions { get; set; } = new();
+
+    /// <summary>
+    /// Gets or sets file-parameter validation options. Defaults to enabled; file validation only
+    /// runs when a matching <see cref="IValidator{T}"/> is registered.
+    /// </summary>
+    public FileValidationOptions FileOptions { get; set; } = new();
 }

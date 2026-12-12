@@ -325,5 +325,5 @@ public sealed class DependentRuleTests {
         ValidationAssert.HasError(result, nameof(DependentModel.Discount));
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

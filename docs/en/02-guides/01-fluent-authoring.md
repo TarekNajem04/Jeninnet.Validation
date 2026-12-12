@@ -67,7 +67,9 @@ builder.RuleFor(x => x.Primary, nameof(Container.Primary))
        });
 ```
 
-The dispatch map is explicit and exact-type only; unknown runtime types are skipped. See
+The dispatch map is explicit and exact-type by default; unknown runtime types are skipped. Call
+`map.UseNearestBaseType()` to select the closest registered base class, and
+`map.ThrowOnUnregisteredType()` to fail fast when no entry resolves. See
 [Inheritance and polymorphism](20-inheritance-and-polymorphism.md).
 
 ## Collections

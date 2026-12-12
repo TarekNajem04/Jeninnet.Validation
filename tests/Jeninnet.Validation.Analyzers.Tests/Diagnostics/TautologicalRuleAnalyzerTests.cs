@@ -11,6 +11,20 @@ namespace Jeninnet.Validation.Analyzers.Tests.Diagnostics;
 public sealed class TautologicalRuleAnalyzerTests {
     private const string TAUTOLOGICAL_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Collections.Generic;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         using Jeninnet.Validation.Attributes;
 
         namespace TestNamespace;
@@ -29,6 +43,20 @@ public sealed class TautologicalRuleAnalyzerTests {
 
     private const string BOUNDED_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Collections.Generic;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         using Jeninnet.Validation.Attributes;
 
         namespace TestNamespace;
@@ -47,6 +75,21 @@ public sealed class TautologicalRuleAnalyzerTests {
 
     private const string FOREIGN_ATTRIBUTE_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Collections.Generic;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         namespace Custom
         {
             public sealed class MinimumLengthAttribute : System.Attribute
@@ -138,5 +181,5 @@ public sealed class TautologicalRuleAnalyzerTests {
         return builder.ToString();
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

@@ -174,6 +174,14 @@ internal static class ClientRulesCatalogEmitter {
 
         if((hasCondition && !hasDeclarativeCondition) || !IsClientSupportedRule(rule)) {
             sb.Append(",\"serverOnly\":true");
+
+            if(GetServerOnlyReason(rule, hasCondition, hasDeclarativeCondition) is { } reason) {
+                sb.Append(",\"reason\":\"").Append(reason).Append('"');
+            }
+        }
+
+        if(hasDeclarativeCondition && GetConditionEffect(rule) is { } effect) {
+            sb.Append(",\"effect\":\"").Append(effect).Append('"');
         }
 
         if(rule.Options.ErrorCode is not null) {
@@ -187,6 +195,47 @@ internal static class ClientRulesCatalogEmitter {
         if(rule.Options.CustomState is not null) {
             sb.Append(",\"customState\":\"").Append(EscapeJson(rule.Options.CustomState)).Append('"');
         }
+    }
+
+    private static string? GetConditionEffect(ValidationRuleDescriptor rule) =>
+        rule.Kind switch {
+            RuleKind.NotEmpty or RuleKind.StringNotEmpty or RuleKind.NotNull => "required",
+            RuleKind.InclusiveBetween or RuleKind.Range => "range",
+            _ => null
+        };
+
+    private static string? GetServerOnlyReason(
+        ValidationRuleDescriptor rule,
+        bool hasCondition,
+        bool hasDeclarativeCondition) {
+        if(hasCondition && !hasDeclarativeCondition) {
+            return "conditionOpaque";
+        }
+
+        if(rule.Kind is RuleKind.FileSize or RuleKind.ContentType or RuleKind.FileSignature or RuleKind.ImageDimensions) {
+            return "fileContent";
+        }
+
+        if(rule.Kind is RuleKind.Slug or RuleKind.Hostname or RuleKind.Json or RuleKind.Xml or
+            RuleKind.SemVer or RuleKind.CountryCode or RuleKind.LanguageCode or RuleKind.CurrencyCode or
+            RuleKind.Ean13 or RuleKind.UpcA or RuleKind.HexColor) {
+            return "formatRule";
+        }
+
+        if(rule.Options.IsAsyncRule) {
+            return "asyncRule";
+        }
+
+        if(rule.Kind is RuleKind.MinimumAge or RuleKind.MaximumAge or RuleKind.FutureDate or RuleKind.PastDate) {
+            return "timeDependent";
+        }
+
+        if(rule is CustomRuleDescriptor { HasServiceProvider: true } ||
+           rule.Kind is RuleKind.Custom) {
+            return "serviceDependency";
+        }
+
+        return null;
     }
 
     private static void AppendRuleParameters(StringBuilder sb, ValidationRuleDescriptor rule) {
@@ -220,7 +269,9 @@ internal static class ClientRulesCatalogEmitter {
             entries.Add(("EnumType", null, enumType));
         }
 
-        if(rule is ParametricRuleDescriptor parametric) {
+        if(IsBusinessFormatKind(rule.Kind) && rule is ParametricRuleDescriptor formatParametric) {
+            AddBusinessFormatParameterEntries(entries, formatParametric.Parameters);
+        } else if(rule is ParametricRuleDescriptor parametric) {
             AddParameterEntries(entries, rule.Kind, parametric.Parameters);
         }
 
@@ -228,6 +279,52 @@ internal static class ClientRulesCatalogEmitter {
 
         return entries;
     }
+
+    private static void AddBusinessFormatParameterEntries(
+        List<(string Name, RuleParameter? Parameter, string? Value)> entries,
+        IReadOnlyList<RuleParameter> parameters) {
+        if(parameters.Count is 0) {
+            return;
+        }
+
+        var kind = parameters[0].Value ?? "Slug";
+        entries.Add(("Kind", parameters[0], kind));
+
+        var flags = parameters.Count > 2 && int.TryParse(
+            parameters[2].Value,
+            NumberStyles.Integer,
+            CultureInfo.InvariantCulture,
+            out var parsed)
+            ? parsed
+            : 0;
+
+        var boolParameter = new RuleParameter(null, typeof(bool).FullName);
+
+        if(kind is "Json" or "Xml") {
+            if(parameters.Count > 1) {
+                entries.Add(("MaxBytes", parameters[1], parameters[1].Value));
+            }
+
+            return;
+        }
+
+        if(kind is "CountryCode") {
+            entries.Add(("AllowAlpha3", boolParameter, (flags & 1) == 1 ? "true" : "false"));
+            entries.Add(("RegionInfoCheck", boolParameter, (flags & 2) == 2 ? "true" : "false"));
+        } else if(kind is "LanguageCode") {
+            entries.Add(("AllowThreeLetter", boolParameter, (flags & 4) == 4 ? "true" : "false"));
+        } else if(kind is "SemVer") {
+            entries.Add(("AllowVPrefix", boolParameter, (flags & 8) == 8 ? "true" : "false"));
+        } else if(kind is "HexColor") {
+            entries.Add(("AllowAlpha", boolParameter, (flags & 16) == 16 ? "true" : "false"));
+            entries.Add(("AllowShort", boolParameter, (flags & 32) == 32 ? "true" : "false"));
+        }
+    }
+
+    private static bool IsBusinessFormatKind(RuleKind kind) =>
+        kind is RuleKind.Slug or RuleKind.Hostname or RuleKind.Json or RuleKind.Xml or
+            RuleKind.SemVer or RuleKind.CountryCode or RuleKind.LanguageCode or
+            RuleKind.CurrencyCode or RuleKind.Ean13 or RuleKind.UpcA or RuleKind.HexColor;
 
     private static void AddParameterEntries(
         List<(string Name, RuleParameter? Parameter, string? Value)> entries,
@@ -313,13 +410,30 @@ internal static class ClientRulesCatalogEmitter {
         return string.Join(", ", extensions);
     }
 
-    private static bool IsClientSupportedRule(ValidationRuleDescriptor rule) =>
-        IsClientSupported(rule.Kind) &&
-        (!rule.Kind.IsPropertyComparisonRule() ||
-         (rule is ParametricRuleDescriptor { Parameters.Count: > 0 } propertyRule &&
-          !string.IsNullOrEmpty(propertyRule.Parameters[0].Value) &&
-          !propertyRule.Parameters[0].Value.Contains('.') &&
-          !propertyRule.Parameters[0].Value.Contains('[')));
+    private static bool IsClientSupportedRule(ValidationRuleDescriptor rule) {
+        if(rule.Kind is RuleKind.Email or RuleKind.Phone or RuleKind.Url &&
+           rule is ParametricRuleDescriptor { Parameters.Count: > 0 } policyRule &&
+           !IsDefaultPolicy(rule.Kind, policyRule.Parameters[0].Value)) {
+            // The browser evaluator implements the historical default grammar only. A non-default
+            // policy stays server-only so the client never claims a check it cannot reproduce.
+            return false;
+        }
+
+        return IsClientSupported(rule.Kind) &&
+               (!rule.Kind.IsPropertyComparisonRule() ||
+                (rule is ParametricRuleDescriptor { Parameters.Count: > 0 } propertyRule &&
+                 !string.IsNullOrEmpty(propertyRule.Parameters[0].Value) &&
+                 !propertyRule.Parameters[0].Value.Contains('.') &&
+                 !propertyRule.Parameters[0].Value.Contains('[')));
+    }
+
+    private static bool IsDefaultPolicy(RuleKind kind, string? value) =>
+        (kind, value) switch {
+            (RuleKind.Email, "Simple") => true,
+            (RuleKind.Phone, "Loose") => true,
+            (RuleKind.Url, "Absolute") => true,
+            _ => false
+        };
 
     private static bool IsClientSupported(RuleKind kind) =>
         kind is RuleKind.NotNull or RuleKind.NotEmpty or RuleKind.StringNotEmpty or

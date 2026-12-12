@@ -23,6 +23,7 @@ JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ClassLevelCascad
 JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ClassLevelCascadeMode.set -> void
 JeninnetValidationRulePack.Validators.ReferenceRequestValidator.Describe() -> Jeninnet.Validation.Metadata.IValidationDescriptor!
 JeninnetValidationRulePack.Validators.ReferenceRequestValidator.ReferenceRequestValidator() -> void
+JeninnetValidationRulePack.Validators.ReferenceRequestValidator.SanitizeCopy(JeninnetValidationRulePack.Models.ReferenceRequest! instance) -> JeninnetValidationRulePack.Models.ReferenceRequest!
 JeninnetValidationRulePack.Validators.ReferenceRequestValidator.Validate(JeninnetValidationRulePack.Models.ReferenceRequest! instance, Jeninnet.Validation.Core.ValidationContext<JeninnetValidationRulePack.Models.ReferenceRequest!> context) -> Jeninnet.Validation.ValidationResult
 JeninnetValidationRulePack.Validators.ReferenceRequestValidator.Validate(JeninnetValidationRulePack.Models.ReferenceRequest! instance, Jeninnet.Validation.ValidationCallOptions! options) -> Jeninnet.Validation.ValidationResult
 JeninnetValidationRulePack.Validators.ReferenceRequestValidator.Validate(JeninnetValidationRulePack.Models.ReferenceRequest! instance, System.Action<Jeninnet.Validation.ValidationStrategy!>! configureStrategy) -> Jeninnet.Validation.ValidationResult

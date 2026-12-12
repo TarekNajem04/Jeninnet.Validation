@@ -8,7 +8,7 @@
   DataAnnotations, Extensions.Validation, and OpenAPI packages additionally expose .NET 11-only
   APIs on those assets.
 - C# 15, built with the .NET 11 SDK.
-- The current preview is `1.0.0-preview.4`, implemented on the release branch; it is not yet
+- The current preview is `1.0.0-preview.5`, implemented on the release branch; it is not yet
   published. The latest published preview is `1.0.0-preview.2`.
 
 ## Compatibility matrix
@@ -16,6 +16,7 @@
 | Surface | Supported |
 |---|---|
 | .NET | 10.0 (LTS) baseline; 11.0 (STS) additive for every shipping library; analyzer `netstandard2.0` |
+| .NET 8.0 / 9.0 | **Not supported.** Both are out of support (.NET 8 in November 2026, .NET 9 in May 2026); the packages ship no assets for them. |
 | C# | 15 |
 | ASP.NET Core | 10.0 and 11.0 (the package selects the matching target) |
 | Microsoft.Extensions.* | 10.0.x on net10; 11.0.x on net11 |
@@ -35,6 +36,9 @@ the `net10.0` asset uses the 10.0.x options surface and does not reference an 11
 - A `net10.0` application resolves the `lib/net10.0` asset.
 - A `net11.0` application resolves the `lib/net11.0` asset where one exists, otherwise the
   `lib/net10.0` asset (which is binary-compatible with .NET 11).
+- A `net8.0` or `net9.0` application cannot resolve these packages. No assets are shipped for those
+  out-of-support frameworks; upgrade to .NET 10 first. The supported-target policy is documented in
+  the compatibility reference.
 - The OpenAPI adapters use `Microsoft.AspNetCore.OpenApi` 10.0.14 + `Microsoft.OpenApi` 2.x on
   net10, and 11.0.0 + 3.x on net11. Swashbuckle uses 10.3.1 / 11.0.1.
 
@@ -43,7 +47,7 @@ the `net10.0` asset uses the 10.0.x options surface and does not reference an 11
 The product version is centralized in `Directory.Build.props`:
 
 ```xml
-<Version>1.0.0-preview.4</Version>
+<Version>1.0.0-preview.5</Version>
 <FileVersion>1.0.0.0</FileVersion>
 <AssemblyVersion>1.0.0.0</AssemblyVersion>
 <PackageVersion>$(Version)</PackageVersion>
@@ -62,8 +66,10 @@ NuGet package version is the prerelease value.
   annotated alone does not generate validators for its derived types.
 - `[Validate]` also targets interfaces. Annotated interfaces contribute matching public property
   rules to annotated implementing classes.
-- `SetInheritanceValidator` dispatches by exact runtime type and skips unregistered types. This is
-  an explicit map, not automatic discovery.
+- `SetInheritanceValidator` dispatches by exact runtime type by default and skips unregistered
+  types. Opt in per map with `UseNearestBaseType()` for the closest registered base class, or with
+  `ThrowOnUnregisteredType()` for a configuration error. This is an explicit map, not automatic
+  discovery.
 
 ## Upgrading previews
 
@@ -75,9 +81,9 @@ NuGet package version is the prerelease value.
 6. Re-generate JSON Schema, OpenAPI, and client rules; the descriptor shape can change.
 
 ```xml
-<PackageReference Include="Jeninnet.Validation" Version="1.0.0-preview.4" />
-<PackageReference Include="Jeninnet.Validation.AspNetCore" Version="1.0.0-preview.4" />
-<PackageReference Include="Jeninnet.Validation.Localization" Version="1.0.0-preview.4" />
+<PackageReference Include="Jeninnet.Validation" Version="1.0.0-preview.5" />
+<PackageReference Include="Jeninnet.Validation.AspNetCore" Version="1.0.0-preview.5" />
+<PackageReference Include="Jeninnet.Validation.Localization" Version="1.0.0-preview.5" />
 ```
 
 ## Public API baselines

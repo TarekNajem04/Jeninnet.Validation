@@ -56,6 +56,13 @@ Jeninnet.Validation.MessageId.Equals(Jeninnet.Validation.MessageId other) -> boo
 Jeninnet.Validation.Metadata.IValidationRuleDescriptor.MessageIsAuthored.get -> bool
 Jeninnet.Validation.Metadata.ValidationRuleDescriptor.MessageIsAuthored.get -> bool
 Jeninnet.Validation.Metadata.ValidationRuleDescriptor.MessageIsAuthored.init -> void
+Jeninnet.Validation.UnregisteredRuntimeTypeException
+Jeninnet.Validation.UnregisteredRuntimeTypeException.DeclaredType.get -> System.Type?
+Jeninnet.Validation.UnregisteredRuntimeTypeException.RuntimeType.get -> System.Type?
+Jeninnet.Validation.UnregisteredRuntimeTypeException.UnregisteredRuntimeTypeException() -> void
+Jeninnet.Validation.UnregisteredRuntimeTypeException.UnregisteredRuntimeTypeException(System.Type! runtimeType, System.Type! declaredType) -> void
+Jeninnet.Validation.UnregisteredRuntimeTypeException.UnregisteredRuntimeTypeException(string? message) -> void
+Jeninnet.Validation.UnregisteredRuntimeTypeException.UnregisteredRuntimeTypeException(string? message, System.Exception? innerException) -> void
 Jeninnet.Validation.ValidationError.Equals(Jeninnet.Validation.ValidationError other) -> bool
 Jeninnet.Validation.ValidationError.MessageIsAuthored.get -> bool
 Jeninnet.Validation.ValidationError.MessageIsAuthored.init -> void
@@ -100,10 +107,28 @@ Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(string
 Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(string? message, System.Exception? innerException, System.Threading.CancellationToken token) -> void
 Jeninnet.Validation.ValidationTimeoutException.ValidationTimeoutException(string? message, System.Threading.CancellationToken token) -> void
 const Jeninnet.Validation.Configuration.MessageParameterNames.Divisor = "Divisor" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.CONTENT_TYPE = "ContentType" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.COUNTRY_CODE = "CountryCode" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.CURRENCY_CODE = "CurrencyCode" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.EAN13 = "Ean13" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.FILE_SIGNATURE = "FileSignature" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.FILE_SIZE = "FileSize" -> string!
 const Jeninnet.Validation.Configuration.ValidationMessageKeys.FUTURE_DATE = "FutureDate" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.HEX_COLOR = "HexColor" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.HOSTNAME = "Hostname" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.IMAGE_DIMENSIONS = "ImageDimensions" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.JSON = "Json" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.LANGUAGE_CODE = "LanguageCode" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.MAXIMUM_AGE = "MaximumAge" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.MINIMUM_AGE = "MinimumAge" -> string!
 const Jeninnet.Validation.Configuration.ValidationMessageKeys.MULTIPLE_OF = "MultipleOf" -> string!
 const Jeninnet.Validation.Configuration.ValidationMessageKeys.PAST_DATE = "PastDate" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.SEM_VER = "SemVer" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.SLUG = "Slug" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.UNIQUE_ASYNC = "UniqueAsync" -> string!
 const Jeninnet.Validation.Configuration.ValidationMessageKeys.UNIQUE_ITEMS = "UniqueItems" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.UPC_A = "UpcA" -> string!
+const Jeninnet.Validation.Configuration.ValidationMessageKeys.XML = "Xml" -> string!
 const Jeninnet.Validation.ValidationErrorProjection.ModelLevelField = "$" -> string!
 override Jeninnet.Validation.MessageId.GetHashCode() -> int
 override Jeninnet.Validation.ValidationError.GetHashCode() -> int

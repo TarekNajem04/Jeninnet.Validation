@@ -90,9 +90,34 @@ builder.RuleFor(x => x.Primary, nameof(Container.Primary))
 The map is explicit and fixed at configuration time. Dispatch is a dictionary lookup on
 `value.GetType()`; there is no reflection or `Activator` call in the validation path.
 
-Only the exact runtime type is resolved. A runtime type that is not registered is skipped, matching
-the behavior of an unconfigured optional rule. Register every concrete type that needs validation;
-do not rely on a base-type fallback. `InheritanceValidatorMap<T>.Add` rejects duplicate registrations.
+### Fallback and fail-fast
+
+Exact-type dispatch is the default. A runtime type that is not registered is skipped, matching the
+behavior of an unconfigured optional rule. Two per-map options change that policy:
+
+```csharp
+builder.RuleFor(x => x.Primary, nameof(Container.Primary))
+       .SetInheritanceValidator(map =>
+       {
+           map.Add<Contact>(new ContactValidator());
+           map.Add<Person>(new PersonValidator());
+           map.UseNearestBaseType();       // closest registered base class
+           map.ThrowOnUnregisteredType();  // only when no entry resolves
+       });
+```
+
+`UseNearestBaseType` walks `BaseType` upward and selects the first registered type. The selection is
+deterministic; `object` is never matched. The fallback validator may not know the derived type's
+extra members, so it provides partial validation only. Interfaces are not consulted: when the
+declared property type is an interface, register each concrete type explicitly.
+
+`ThrowOnUnregisteredType` throws `UnregisteredRuntimeTypeException` when neither the exact type nor
+a permitted base type resolves. The exception carries `RuntimeType` and `DeclaredType`; it reports a
+configuration error, not a validation failure. With both options enabled, a base-type match wins and
+only an unresolvable type throws.
+
+`InheritanceValidatorMap<T>.Add` rejects duplicate registrations. Configure the map before the first
+validation and treat it as immutable afterwards.
 
 ## Polymorphic collections
 
@@ -148,6 +173,8 @@ dispatcher chooses the right validator.
 - Sync-only entries work on both paths; the asynchronous path executes their synchronous rules.
 - Async-only entries throw `InvalidOperationException` on the synchronous path instead of silently
   skipping rules. Use `ValidateAsync` for those validators.
+- `ThrowOnUnregisteredType` behaves the same on both paths; a configuration error is never converted
+  into a validation error.
 - Context-aware validators preserve the parent member path; plain validators are prefixed exactly
   once by the nested or collection rule.
 

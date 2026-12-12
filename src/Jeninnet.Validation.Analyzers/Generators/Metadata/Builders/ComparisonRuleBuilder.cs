@@ -39,8 +39,16 @@ internal static class ComparisonRuleBuilder {
         List<GeneratorDiagnostic> diagnostics) {
         var divisor = MetadataHelper.GetParam(attribute, 0);
 
+        // The metadata helper formats with the invariant general format, which switches to exponent
+        // notation for small/large doubles (for example 0.00001 -> "1E-05"). Float accepts that
+        // form; AllowThousands keeps the previous support for grouped string divisors. NaN,
+        // Infinity, and values outside decimal range still fail the parse.
         if(divisor.Value is null ||
-           !decimal.TryParse(divisor.Value, NumberStyles.Number, CultureInfo.InvariantCulture, out var numericDivisor) ||
+           !decimal.TryParse(
+               divisor.Value,
+               NumberStyles.Float | NumberStyles.AllowThousands,
+               CultureInfo.InvariantCulture,
+               out var numericDivisor) ||
            numericDivisor <= 0m) {
             diagnostics.Add(new GeneratorDiagnostic(
                 DiagnosticDescriptors.InvalidMultipleOfDivisor,

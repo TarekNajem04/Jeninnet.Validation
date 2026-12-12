@@ -20,6 +20,7 @@ namespace Jeninnet.Validation.Generators.GeneratorModel;
 /// <param name="ToUpper">Whether the value is upper-cased (wins over <paramref name="ToLower"/>).</param>
 /// <param name="ToLower">Whether the value is lower-cased (ignored when <paramref name="ToUpper"/> is set).</param>
 /// <param name="Culture">The optional culture name used for casing; <see langword="null"/> means invariant.</param>
+/// <param name="IsCopy">Whether the step belongs to the copy pipeline instead of the in-place pipeline.</param>
 internal sealed record SanitizeStepModel(
     string PropertyName,
     string PropertyTypeName,
@@ -29,5 +30,6 @@ internal sealed record SanitizeStepModel(
     bool RemoveControlChars,
     bool ToUpper,
     bool ToLower,
-    string? Culture
+    string? Culture,
+    bool IsCopy = false
 );

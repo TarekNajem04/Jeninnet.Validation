@@ -17,14 +17,23 @@ public sealed class SyncValidateAnalyzerTests {
 
     private const string SYNC_ONLY_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
+
         using System.Collections.Generic;
         using System.Threading;
         using System.Threading.Tasks;
-
-        using Jeninnet.Validation;
-        using Jeninnet.Validation.Abstractions;
-
         namespace TestNamespace;
 
         public sealed class Payment {
@@ -58,14 +67,23 @@ public sealed class SyncValidateAnalyzerTests {
 
     private const string UNMARKED_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
+
         using System.Collections.Generic;
         using System.Threading;
         using System.Threading.Tasks;
-
-        using Jeninnet.Validation;
-        using Jeninnet.Validation.Abstractions;
-
         namespace TestNamespace;
 
         public sealed class Payment {
@@ -92,11 +110,23 @@ public sealed class SyncValidateAnalyzerTests {
 
     private const string MARKED_BUT_NON_SYNC_VALIDATOR_SOURCE =
         """
-        #nullable enable
-        using System.Threading;
-
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Collections.Generic;
+        using System.Threading.Tasks;
         using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
+        #nullable enable
 
+        using System.Threading;
         namespace TestNamespace;
 
         [AsyncOnlyValidator]
@@ -162,7 +192,7 @@ public sealed class SyncValidateAnalyzerTests {
             "TestAssembly",
             [syntaxTree],
             references,
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                 .WithNullableContextOptions(NullableContextOptions.Enable));
 
         var withAnalyzers = compilation.WithAnalyzers(

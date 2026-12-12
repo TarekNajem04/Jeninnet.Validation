@@ -11,6 +11,16 @@ namespace Jeninnet.Validation.Analyzers.Tests.CodeFixes;
 public sealed class UseValidateAsyncCodeFixTests {
     private const string ASYNC_CALL_SITE_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using System.Collections.Generic;
         using System.Threading;
@@ -41,6 +51,16 @@ public sealed class UseValidateAsyncCodeFixTests {
 
     private const string SYNC_CALL_SITE_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using System.Collections.Generic;
         using System.Threading;
@@ -103,7 +123,7 @@ public sealed class UseValidateAsyncCodeFixTests {
     private static Document CreateDocument(AdhocWorkspace workspace, string source) {
         var project = workspace.AddProject("TestAssembly", LanguageNames.CSharp)
                                .WithCompilationOptions(
-                                   new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+                                   new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                                        .WithNullableContextOptions(NullableContextOptions.Enable))
                                .WithParseOptions(new CSharpParseOptions(LanguageVersion.Latest))
                                .AddMetadataReferences(AnalyzerTestSupport.CreateReferences());
@@ -138,5 +158,5 @@ public sealed class UseValidateAsyncCodeFixTests {
         return actions;
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

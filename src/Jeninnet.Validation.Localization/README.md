@@ -198,6 +198,21 @@ mutate the caller's global culture.
 The provider discovers every embedded `Resources/*.json` file, so no registration list needs to be
 updated.
 
+## Authoring CLI
+
+The optional `jeninnet` tool validates packs without a runtime dependency:
+
+```bash
+jeninnet messages extract --source src/Jeninnet.Validation.Abstractions/Configuration/ValidationMessageKeys.cs --output keys.json
+jeninnet messages validate --resources src/Jeninnet.Validation.Localization/Resources --keys keys.json
+jeninnet messages diff --left Resources/en.json --right Resources/fr.json
+```
+
+`validate` reports duplicate keys, malformed JSON, empty/non-string values, missing/extra keys, and
+placeholder drift. `--strict` fails on untranslated values that still equal English; `--warnings`
+prints them. No pack is rewritten, and the existing catalog tests plus
+`scripts/localization/check-message-keys.ps1` remain the release gates.
+
 ## AOT position
 
 **AOT-compatible.** See the [25-package AOT matrix](https://github.com/TarekNajem04/Jeninnet.Validation/blob/main/docs/en/04-operations/02-aot-and-trimming.md#package-matrix).

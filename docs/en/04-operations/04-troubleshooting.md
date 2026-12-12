@@ -14,6 +14,37 @@
 | Localization returns the fallback | Missing pack/key or a second provider. |
 | `ArgumentException` from `In`/`NotIn` | Empty allowed/disallowed set. |
 | `RegexMatchTimeoutException` | Pattern exceeded the one-second timeout. |
+| Package/analyzer/DI setup looks wrong | Run `jeninnet doctor ./src` for a read-only project diagnostic. |
+| Unsure which rules lack tests | Run `jeninnet coverage --rules <client-rules.json> --trx <TestResults>`. |
+
+## Project setup looks wrong
+
+Run the read-only diagnostic:
+
+```bash
+jeninnet doctor ./src
+jeninnet doctor ./src --json
+jeninnet doctor ./src --strict
+```
+
+It checks target frameworks, package references and version drift, the analyzer/source-generator
+package, `AddValidation`-style DI registration, localization registration, and AOT/trimming setup.
+It never builds or modifies the project. `--json` emits a machine-readable report; `--strict` also
+fails on warnings.
+
+## Rules have no covering test
+
+Export the descriptors and run the coverage report against the TRX results:
+
+```bash
+jeninnet coverage --rules client-rules.json --trx TestResults
+jeninnet coverage --rules client-rules.json --trx TestResults --fail-under 90
+```
+
+The report distinguishes `covered`, `memberOnly` (a test names the member but not the rule kind), and
+`uncovered` rules. The mapping is convention-based, so a test that does not name the member cannot be
+detected; record intentional gaps with `--ignore` (`validator|member|rule`, `*` wildcard). See
+[Coverage and quality](03-coverage-and-quality.md#rule-coverage-report).
 
 ## `AsyncValidatorInvokedSynchronouslyException`
 
@@ -51,9 +82,10 @@ Register `IValidator<T>` explicitly.
 ## Property filters have no effect
 
 `IncludeProperties` / `ExcludeProperties` work on fluent and generated validators. Check that the
-member name matches exactly (ordinal), that nested members are targeted as a unit, and that the
-validator implements `IValidationOptionsValidator<T>`; a validator without that contract throws
-`NotSupportedException` instead of silently ignoring the options.
+member path matches exactly (ordinal); nested leaves, collection indexes, and dictionary keys are
+supported, and `[]`/`[*]` are wildcards. The validator must implement
+`IValidationOptionsValidator<T>`; a validator without that contract throws `NotSupportedException`
+instead of silently ignoring the options.
 
 ## OpenAPI schema has no constraints
 

@@ -102,7 +102,7 @@ signature; an optional `previousSignature` narrows it further):
       "tfm": "net11.0",
       "kind": "added",
       "signature": "override ... -> System.Threading.Tasks.Task<...>!",
-      "reason": "N1 async DataAnnotations bridge approved in the preview.3 re-cut.",
+      "reason": "preview feature async DataAnnotations bridge approved in the preview.3 re-cut.",
       "approvedBy": "Maintainer",
       "approvedOn": "2026-11-24"
     }

@@ -39,7 +39,7 @@ public sealed class GeneratorSnapshotTests {
             assemblyName: "TestAssembly",
             syntaxTrees: [syntaxTree],
             references: references,
-            options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+            options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                          .WithNullableContextOptions(NullableContextOptions.Enable));
 
         var driver = CSharpGeneratorDriver.Create(new ValidatorGenerator());
@@ -63,7 +63,7 @@ public sealed class GeneratorSnapshotTests {
 
     private CancellationToken TestCancellation => TestContext?.CancellationToken ?? CancellationToken.None;
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 
     // -------------------------------------------------------------------------
     // Tests
@@ -72,6 +72,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void SimpleClass_WithValidateAttribute_ProducesValidatorClass() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -93,6 +107,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void ClassWithNotEmptyString_EmitsNotEmptyRule() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -114,6 +142,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void ClassWithGreaterThan_EmitsGreaterThanRule() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -135,6 +177,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void ClassWithNestedAttribute_EmitsNestedValidatorRule() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -161,6 +217,19 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void ClassWithForEach_EmitsForEachRule() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using System.Collections.Generic;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
@@ -188,6 +257,19 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void ClassWithCountAttributes_EmitsCountRules() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using System.Collections.Generic;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
@@ -214,6 +296,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void ClassWithDedicatedFormatAttributes_EmitsFormatRules() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -239,6 +335,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void GeneratedValidator_DescribesRulesAtRuntime() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -265,7 +375,7 @@ public sealed class GeneratorSnapshotTests {
             "GeneratedMetadataAssembly",
             syntaxTrees,
             references,
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                 .WithNullableContextOptions(NullableContextOptions.Enable));
 
         using var stream = new MemoryStream();
@@ -293,6 +403,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void GeneratedCode_HasNullableEnable() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -313,6 +437,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void GeneratedCode_HasAutoGeneratedComment() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -333,6 +471,21 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void ClassWithNoValidateAttribute_ProducesNoOutput() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Attributes;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             namespace MyApp;
             public sealed class Plain {
                 public string Name { get; init; } = string.Empty;
@@ -347,6 +500,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void DerivedClass_IncludesBaseClassAndOwnRules() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -374,6 +541,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void DerivedClass_DoesNotDuplicateOverriddenBaseRule() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -399,6 +580,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void InterfaceWithValidateAttribute_ProducesValidator() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -419,6 +614,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void ClassImplementingAnnotatedInterface_InheritsInterfaceRules() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -444,6 +653,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void BaseValidateAttribute_DoesNotGenerateDerivedValidator() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -467,6 +690,20 @@ public sealed class GeneratorSnapshotTests {
     [TestMethod]
     public void NoGeneratorDiagnosticErrors_ForValidInput() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 

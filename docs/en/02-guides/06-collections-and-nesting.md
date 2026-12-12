@@ -66,23 +66,33 @@ as a message parameter, so a custom message pack can use `{CollectionIndex}`.
 
 ## Path filtering
 
-`IncludeProperties` and `ExcludeProperties` accept collection and nested sub-paths. Both `[]` and
-`[*]` are accepted; numeric indexes are normalized because filtering applies to all elements:
+`IncludeProperties` and `ExcludeProperties` accept nested leaves, collection indexes, and dictionary
+keys. `[]` and `[*]` are wildcards, and an indexless path (`Lines.Quantity`) matches every element.
+A numeric index or a dictionary key targets exactly that entry:
 
 ```csharp
 validator.Validate(model, new ValidationCallOptions {
-    IncludeProperties = ["Lines[].Quantity"]
+    IncludeProperties = ["Lines[].Quantity"]        // every line
 });
 
 validator.Validate(model, new ValidationCallOptions {
-    ExcludeProperties = ["Lines[*].Name"]
+    IncludeProperties = ["Lines[2].Quantity"]       // only the third line
+});
+
+validator.Validate(model, new ValidationCallOptions {
+    IncludeProperties = ["Orders[\"A-100\"].Total"] // only that dictionary key
+});
+
+validator.Validate(model, new ValidationCallOptions {
+    ExcludeProperties = ["Lines[*].Name"]           // no line names
 });
 ```
 
 Sub-paths flow through nested (`SetValidator`), collection (`ForEach`), and inline (`ChildRules`)
-validators. Filtering does not support index-specific selection (`Lines[2].Quantity` selects all
-lines). Custom indexers produced by `OverrideIndexer` are treated as the collection segment by the
-path filter.
+validators. Custom indexers produced by `OverrideIndexer` are the visible path, so filter with the
+displayed value (`Lines[id-2].Quantity`). Excluding a leaf leaves the containing collection or object
+rule active, so the other entries still validate. A direct `ForEachElement` rule is a single
+collection-level rule; use a child validator when per-element selection is required.
 
 ## Polymorphic elements
 
@@ -98,8 +108,9 @@ builder.RuleFor(x => x.Contacts, nameof(Container.Contacts))
        });
 ```
 
-Unknown element types are skipped. Array, `IEnumerable<T>`, `ICollection<T>`, `IList<T>`, and
-`List<T>` members are supported. See
+Unknown element types are skipped by default. Call `map.UseNearestBaseType()` to select the closest
+registered base class, or `map.ThrowOnUnregisteredType()` to fail fast. Array, `IEnumerable<T>`,
+`ICollection<T>`, `IList<T>`, and `List<T>` members are supported. See
 [Inheritance and polymorphism](20-inheritance-and-polymorphism.md).
 
 ## Element filters

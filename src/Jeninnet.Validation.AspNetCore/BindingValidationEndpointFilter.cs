@@ -62,8 +62,43 @@ public sealed class ValidationEndpointFilter(MethodInfo? method) : IEndpointFilt
             return;
         }
 
-        var modelType = Nullable.GetUnderlyingType(parameter.ParameterType) ?? parameter.ParameterType;
         var requestServices = context.HttpContext.RequestServices;
+        var fileOptions = requestServices.GetService<FileValidationOptions>() ?? FileValidationOptions.Default;
+
+        if(IsFormFileType(parameter.ParameterType)) {
+            if(fileOptions.ValidateFormFiles) {
+                await ValidateFileArgumentAsync(
+                    context,
+                    argument,
+                    typeof(IFormFile),
+                    keyPrefix: parameter.Name ?? "file",
+                    ruleSets,
+                    interceptors,
+                    errors).ConfigureAwait(false);
+            }
+
+            return;
+        }
+
+        if(IsFormFileCollectionType(parameter.ParameterType)) {
+            if(fileOptions.ValidateFileCollections) {
+                await ValidateFileCollectionArgumentAsync(
+                    context,
+                    parameter,
+                    argument,
+                    ruleSets,
+                    interceptors,
+                    errors).ConfigureAwait(false);
+            }
+
+            return;
+        }
+
+        if(IsFrameworkParameter(parameter)) {
+            return;
+        }
+
+        var modelType = Nullable.GetUnderlyingType(parameter.ParameterType) ?? parameter.ParameterType;
         var validator = ResolveValidator(modelType, requestServices);
 
         if(validator is null) {
@@ -91,6 +126,146 @@ public sealed class ValidationEndpointFilter(MethodInfo? method) : IEndpointFilt
             .ConfigureAwait(false);
 
         MergeErrors(errors, localizedErrors, parameter);
+    }
+
+    private static async ValueTask ValidateFileArgumentAsync(
+        EndpointFilterInvocationContext context,
+        object argument,
+        Type validatorType,
+        string keyPrefix,
+        IEnumerable<string>? ruleSets,
+        IReadOnlyList<IValidationInterceptor>? interceptors,
+        Dictionary<string, List<string>> errors) {
+        var requestServices = context.HttpContext.RequestServices;
+        var validator = ResolveFileValidator(validatorType, requestServices);
+
+        if(validator is null) {
+            return;
+        }
+
+        var result = await InvokeValidatorAsync(
+            validator,
+            argument,
+            validatorType,
+            ruleSets,
+            interceptors,
+            context).ConfigureAwait(false);
+
+        if(result.IsValid) {
+            return;
+        }
+
+        var localizedErrors = await result.Errors
+            .ToProblemErrorsAsync(
+                requestServices.GetService<ValidationProblemOptions>(),
+                requestServices.GetService<IMessageLocalizer>(),
+                CultureInfo.CurrentUICulture,
+                context.HttpContext.RequestAborted)
+            .ConfigureAwait(false);
+
+        MergeFileErrors(errors, localizedErrors, keyPrefix);
+    }
+
+    private static async ValueTask ValidateFileCollectionArgumentAsync(
+        EndpointFilterInvocationContext context,
+        ParameterInfo parameter,
+        object argument,
+        IEnumerable<string>? ruleSets,
+        IReadOnlyList<IValidationInterceptor>? interceptors,
+        Dictionary<string, List<string>> errors) {
+        var requestServices = context.HttpContext.RequestServices;
+        var collectionValidator = ResolveFileValidator(typeof(IFormFileCollection), requestServices);
+
+        if(collectionValidator is not null) {
+            var result = await InvokeValidatorAsync(
+                collectionValidator,
+                argument,
+                typeof(IFormFileCollection),
+                ruleSets,
+                interceptors,
+                context).ConfigureAwait(false);
+
+            if(!result.IsValid) {
+                var localizedErrors = await result.Errors
+                    .ToProblemErrorsAsync(
+                        requestServices.GetService<ValidationProblemOptions>(),
+                        requestServices.GetService<IMessageLocalizer>(),
+                        CultureInfo.CurrentUICulture,
+                        context.HttpContext.RequestAborted)
+                    .ConfigureAwait(false);
+
+                MergeFileErrors(errors, localizedErrors, parameter.Name ?? "files");
+            }
+
+            return;
+        }
+
+        if(argument is not IFormFileCollection collection ||
+           ResolveFileValidator(typeof(IFormFile), requestServices) is null) {
+            return;
+        }
+
+        var baseKey = parameter.Name ?? "files";
+
+        for(var index = 0; index < collection.Count; index++) {
+            await ValidateFileArgumentAsync(
+                context,
+                collection[index],
+                typeof(IFormFile),
+                $"{baseKey}[{index}]",
+                ruleSets,
+                interceptors,
+                errors).ConfigureAwait(false);
+        }
+    }
+
+    private static object? ResolveFileValidator(Type fileType, IServiceProvider requestServices) {
+        var validatorInterface = _validatorInterfaces.GetOrAdd(
+            fileType, static type => typeof(IValidator<>).MakeGenericType(type));
+
+        return requestServices.GetService(validatorInterface);
+    }
+
+    private static bool IsFormFileType(Type type) =>
+        type == typeof(IFormFile) || typeof(IFormFile).IsAssignableFrom(type);
+
+    private static bool IsFormFileCollectionType(Type type) =>
+        type == typeof(IFormFileCollection) || typeof(IFormFileCollection).IsAssignableFrom(type);
+
+    private static bool IsFrameworkParameter(ParameterInfo parameter) {
+        if(parameter.GetCustomAttribute<FromServicesAttribute>(inherit: true) is not null) {
+            return true;
+        }
+
+        var type = Nullable.GetUnderlyingType(parameter.ParameterType) ?? parameter.ParameterType;
+
+        return type == typeof(HttpContext) ||
+               type == typeof(HttpRequest) ||
+               type == typeof(HttpResponse) ||
+               type == typeof(ClaimsPrincipal) ||
+               type == typeof(CancellationToken) ||
+               type == typeof(IFormCollection) ||
+               type == typeof(Stream) ||
+               type == typeof(PipeReader) ||
+               type == typeof(IServiceProvider);
+    }
+
+    private static void MergeFileErrors(
+        Dictionary<string, List<string>> errors,
+        IDictionary<string, string[]> localizedErrors,
+        string keyPrefix) {
+        foreach(var pair in localizedErrors) {
+            var key = pair.Key is "Value" or ""
+                ? keyPrefix
+                : $"{keyPrefix}.{pair.Key}";
+
+            if(!errors.TryGetValue(key, out var messages)) {
+                messages = [];
+                errors[key] = messages;
+            }
+
+            messages.AddRange(pair.Value);
+        }
     }
 
     private static object? ResolveValidator(Type modelType, IServiceProvider requestServices) {

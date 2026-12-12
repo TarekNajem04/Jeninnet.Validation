@@ -314,5 +314,5 @@ public sealed class ValidationStrategyTests {
         MSTestAssertions.That(() => emailRule.Parameters["RuleSets"].Should().Be("EmailSet"));
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

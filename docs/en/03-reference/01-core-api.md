@@ -11,6 +11,7 @@
 | `IValidatorSelector` | Per-call top-level rule selection; `DefaultValidatorSelector`, `RulesetValidatorSelector`, and `CompositeValidatorSelector` are built in. |
 | `IValidationContextValidator<T>` | Executes a validator with an inherited `ValidationContext<T>`; used by nested, collection, and included validators. |
 | `InheritanceValidator<T>` | Dispatches validation to the validator registered for the actual runtime type. |
+| `InheritanceFallbackMode` | `None` (default, exact type) or `NearestBaseType` for the closest registered base class. |
 | `IValidationDescriptorProvider` | `Describe()` metadata. |
 | `IValidationDescriptor` | `ValidatorName`, `ValidatedType`, `Members`, `RulesForMember`. |
 | `IValidationMemberDescriptor` | `Name`, `Rules`. |
@@ -130,6 +131,7 @@ Both paths also implement `IValidationContextValidator<T>`. Nested (`SetValidato
 | `ValidationException` | `ValidateAndThrow` / `ValidateAndThrowAsync`; carries `Errors`. |
 | `AsyncValidatorInvokedSynchronouslyException` | Sync `Validate` on an async-only validator. |
 | `ValidationTimeoutException` | An asynchronous run exceeded `ValidationCallOptions.Timeout`; carries `Timeout`. |
+| `UnregisteredRuntimeTypeException` | `ThrowOnUnregisteredType()` found no entry for the runtime type; carries `RuntimeType` and `DeclaredType`. |
 | `ValidationAssertionException` | Assertion helpers. |
 
 ## Configuration

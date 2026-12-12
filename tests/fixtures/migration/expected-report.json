@@ -10,7 +10,7 @@
           "line": 9
         }
       ],
-      "path": "artifacts/migration/P4-005/before/ComplexSelector.cs"
+      "path": "tests/fixtures/migration/before/ComplexSelector.cs"
     },
     {
       "changed": true,
@@ -37,7 +37,7 @@
         }
       ],
       "needsReview": [],
-      "path": "artifacts/migration/P4-005/before/ConstructorValidator.cs"
+      "path": "tests/fixtures/migration/before/ConstructorValidator.cs"
     },
     {
       "changed": true,
@@ -54,7 +54,7 @@
           "line": 11
         }
       ],
-      "path": "artifacts/migration/P4-005/before/Escapes.cs"
+      "path": "tests/fixtures/migration/before/Escapes.cs"
     },
     {
       "changed": true,
@@ -66,7 +66,7 @@
           "line": 9
         }
       ],
-      "path": "artifacts/migration/P4-005/before/MalformedRuleSet.cs"
+      "path": "tests/fixtures/migration/before/MalformedRuleSet.cs"
     },
     {
       "changed": true,
@@ -88,7 +88,7 @@
         }
       ],
       "needsReview": [],
-      "path": "artifacts/migration/P4-005/before/RuleSets.cs"
+      "path": "tests/fixtures/migration/before/RuleSets.cs"
     },
     {
       "changed": true,
@@ -126,7 +126,7 @@
           "line": 4
         }
       ],
-      "path": "artifacts/migration/P4-005/before/StackedAttributes.cs"
+      "path": "tests/fixtures/migration/before/StackedAttributes.cs"
     }
   ],
   "filesChanged": 6,

@@ -1,8 +1,8 @@
-# Coverage and Quality
+﻿# Coverage and Quality
 
 ## Test suite
 
-- **1,250 tests** across 20 test assemblies on `net10.0` and `net11.0`, covering core/validation, analyzers, architecture, ASP.NET Core, MediatR,
+- **1,487 tests** across 20 test assemblies on `net10.0` and `net11.0`, covering core/validation, analyzers, architecture, ASP.NET Core, MediatR,
   DataAnnotations (`net10.0` and `net11.0`), Blazor, Observable UI, GraphQL, gRPC, the ASP.NET Core
   localization bridge, and the 40-culture message catalog, including the 23-case generated/fluent
   conformance matrix.
@@ -27,6 +27,44 @@ Sonar excludes analyzer/code-fix tooling, metadata-only attributes, benchmarks, 
 `IRuleDefinition.cs` from coverage; duplication excludes the same tooling. The local preview also
 imports JavaScript client coverage through LCOV. The gate requires coverage above 80% and zero
 duplicated lines.
+
+## Rule coverage report
+
+Line and branch coverage do not show whether every validation rule has a test. `jeninnet coverage`
+maps the descriptor export to standard TRX results and reports rules with no covering test.
+
+```bash
+dotnet test --logger "trx;LogFileName=results.trx"
+jeninnet coverage --rules client-rules.json --trx TestResults
+jeninnet coverage --rules client-rules.json --trx TestResults --json
+jeninnet coverage --rules client-rules.json --trx TestResults --fail-under 90
+```
+
+The rules input is the client-rules payload produced by `ClientRulesWriter.WriteToString(...)`;
+`--trx` accepts one file or a directory searched recursively. The command is read-only and offline.
+
+An executed test (passed or failed) covers a rule when its class or method name contains the
+validator/model name and the member name. Rule-level coverage also requires the rule kind in the test
+name; otherwise the rule is `memberOnly`. Skipped and inconclusive tests do not count. The report is
+deterministic and lists `covered`, `memberOnly`, `uncovered`, and `ignored` rules.
+
+Intentional gaps belong in an ignore file; `--fail-under` turns the exercised percentage into a CI
+gate:
+
+```text
+# validator|member|rule
+*|Age|*
+```
+
+```bash
+jeninnet coverage --rules client-rules.json --trx TestResults \
+  --ignore coverage.ignore --fail-under 90
+```
+
+The mapping is convention-based: a test that does not name the member or rule cannot be detected,
+and a matching name is not proof that the assertion is meaningful. The report is a gap finder. A
+runnable fixture set is in
+[`samples/Jeninnet.Validation.Sample.RuleCoverage`](https://github.com/TarekNajem04/Jeninnet.Validation/tree/main/samples/Jeninnet.Validation.Sample.RuleCoverage).
 
 ## Duplication
 

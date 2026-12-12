@@ -36,13 +36,18 @@ fix or the reason no automatic fix is safe. The pages are generated from
 | [VAL0029](VAL0029.md) | `Error` | Conditional attribute has an invalid target | Intentional |
 | [VAL0030](VAL0030.md) | `Error` | Conditional attribute value is not supported | Intentional |
 | [VAL0031](VAL0031.md) | `Error` | Conditional attribute is duplicated | Intentional |
-| [VAL0032](VAL0032.md) | `Error` | Relative date rule requires a date/time member | Intentional |
+| [VAL0032](VAL0032.md) | `Error` | Date rule requires a date/time member | Intentional |
 | [VAL0033](VAL0033.md) | `Error` | Exclusive range has equal bounds | Intentional |
 | [VAL0034](VAL0034.md) | `Error` | Invalid multiple-of divisor | Intentional |
 | [VAL0035](VAL0035.md) | `Error` | Invalid user-defined rule factory | Intentional |
 | [VAL0036](VAL0036.md) | `Error` | Invalid user-defined validation attribute | Intentional |
+| [VAL0037](VAL0037.md) | `Error` | Invalid age year count | Intentional |
+| [VAL0038](VAL0038.md) | `Error` | File rule requires a file-like member | Intentional |
+| [VAL0039](VAL0039.md) | `Error` | Invalid file rule bounds | Intentional |
+| [VAL0040](VAL0040.md) | `Error` | Business format requires a string member | Intentional |
+| [VAL0041](VAL0041.md) | `Error` | Invalid business format options | Intentional |
 
-**35 diagnostics:** 11 with a tested code fix and 24 intentional omissions.
+**40 diagnostics:** 11 with a tested code fix and 29 intentional omissions.
 
 The matrix view lives in the [diagnostics reference](../03-diagnostics.md). The analyzer
 package README links here for the before/after learning path.

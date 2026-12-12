@@ -14,10 +14,11 @@ namespace Jeninnet.Validation.Fluent;
 /// An explicit rule-level cascade mode for this validator, or <see langword="null"/> to use
 /// the effective <see cref="ValidationOptions.DefaultRuleLevelCascadeMode"/> at validation time.
 /// </param>
-public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode = null) : IValidationDescriptorProvider {
+public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode = null) : IValidationDescriptorProvider, ICopySanitizer<T> {
     private List<ISyncValidationRule<T>> SyncRuleList { get; } = [];
     private List<IAsyncValidationRule<T>> AsyncRuleList { get; } = [];
     private List<ISanitizationStep<T>> SanitizerList { get; } = [];
+    private List<ICopySanitizationStep<T>> CopySanitizerList { get; } = [];
     private CompositeValidator<T>? BuiltValidator { get; set; }
     private ValidationDescriptor? Descriptor { get; set; }
     [SuppressMessage(
@@ -200,6 +201,12 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     internal IReadOnlyList<ISanitizationStep<T>> Sanitizers => SanitizerList;
 
     /// <summary>
+    /// Gets the copy sanitization steps registered for this validator. They run only when the
+    /// caller invokes <see cref="ICopySanitizer{T}.SanitizeCopy"/>; they never mutate the input.
+    /// </summary>
+    internal IReadOnlyList<ICopySanitizationStep<T>> CopySanitizers => CopySanitizerList;
+
+    /// <summary>
     /// Registers a sanitization step that runs before validation rules. Sanitization is
     /// preprocessing, not validation: steps are excluded from descriptors and client payloads.
     /// </summary>
@@ -212,6 +219,33 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
     }
 
     /// <summary>
+    /// Registers a copy sanitization step. The step returns a new model and never mutates the
+    /// input; it is invoked only through <see cref="ICopySanitizer{T}.SanitizeCopy"/>.
+    /// </summary>
+    /// <param name="sanitizer">The copy pipeline step.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="sanitizer"/> is null.</exception>
+    internal void AddCopySanitizer(ICopySanitizationStep<T> sanitizer) {
+        ArgumentNullException.ThrowIfNull(sanitizer);
+
+        CopySanitizerList.Add(sanitizer);
+    }
+
+    /// <inheritdoc />
+    T ICopySanitizer<T>.SanitizeCopy(T instance) {
+        if(instance is null) {
+            throw new ArgumentNullException(nameof(instance));
+        }
+
+        var current = instance;
+
+        foreach(var step in CopySanitizerList) {
+            current = step.Sanitize(current);
+        }
+
+        return current;
+    }
+
+    /// <summary>
     /// Builds a <see cref="CompositeValidator{T}"/> instance from the configured rules.
     /// </summary>
     /// <returns>A <see cref="CompositeValidator{T}"/> that can be used to validate instances of <typeparamref name="T"/>.</returns>
@@ -221,7 +255,8 @@ public abstract class ValidatorDefinition<T>(CascadeMode? ruleLevelCascadeMode =
         }
 
         var builder = new ValidatorRuleBuilder<T>(SyncRuleList, AsyncRuleList, AddSanitizer) {
-            RuleLevelCascadeModeOverride = RuleLevelCascadeModeOverride
+            RuleLevelCascadeModeOverride = RuleLevelCascadeModeOverride,
+            CopySanitizerCallback = AddCopySanitizer
         };
         Configure(builder);
         NotifyRulesAdded();

@@ -44,7 +44,9 @@ const messageKeys = [
     "NotIn",
     "ScalePrecision",
     "After",
-    "Before"
+    "Before",
+    "MinimumAge",
+    "MaximumAge"
 ];
 
 const englishMessages = [
@@ -80,7 +82,9 @@ const englishMessages = [
     "{PropertyName} must not be one of: {Values}.",
     "{PropertyName} must have at most {Precision} digits with scale {Scale}.",
     "{PropertyName} must be after {Threshold}.",
-    "{PropertyName} must be before {Threshold}."
+    "{PropertyName} must be before {Threshold}.",
+    "{PropertyName} must be at least {Years} years old.",
+    "{PropertyName} must be at most {Years} years old."
 ];
 
 const arabicMessages = [
@@ -116,7 +120,9 @@ const arabicMessages = [
     "يجب ألا يكون {PropertyName} واحدًا من: {Values}.",
     "يجب أن يحتوي {PropertyName} على {Precision} رقمًا بحد أقصى مع {Scale} منازل عشرية.",
     "يجب أن يكون {PropertyName} بعد {Threshold}.",
-    "يجب أن يكون {PropertyName} قبل {Threshold}."
+    "يجب أن يكون {PropertyName} قبل {Threshold}.",
+    "يجب أن يكون عمر {PropertyName} {Years} سنة على الأقل.",
+    "يجب ألا يزيد عمر {PropertyName} عن {Years} سنة."
 ];
 
 function createPack(messages) {

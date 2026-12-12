@@ -180,5 +180,5 @@ public sealed class SharedContextTests {
         MSTestAssertions.That(() => data.Count.Should().Be(0));
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

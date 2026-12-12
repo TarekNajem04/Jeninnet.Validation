@@ -67,7 +67,7 @@ file sealed class AsyncAllocationModelValidator : Validator<AsyncAllocationModel
 [TestClass]
 public sealed class AllocationAndConcurrencyTests {
     /// <summary>
-    /// P4-007 keeps the no-hook hot path allocation-neutral; hook-context work is exercised by
+    /// The no-hook hot path stays allocation-neutral; hook-context work is exercised by
     /// <see cref="Jeninnet.Validation.Tests.Fluent.LifecycleHookTests"/>.
     /// </summary>
     [TestMethod]
@@ -173,5 +173,5 @@ public sealed class AllocationAndConcurrencyTests {
 
     private CancellationToken TestCancellation => TestContext?.CancellationToken ?? CancellationToken.None;
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

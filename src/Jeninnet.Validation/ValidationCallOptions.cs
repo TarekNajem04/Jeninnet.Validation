@@ -43,14 +43,18 @@ public sealed record ValidationCallOptions {
     public bool FailFast { get; init; }
 
     /// <summary>
-    /// Gets the member names to include. When non-null, only fluent member groups whose
-    /// <c>MemberName</c> is listed are evaluated (flat generated rules are excluded); an empty
-    /// collection evaluates nothing. Matching is ordinal.
+    /// Gets the member paths to include. When non-null, only rules whose member path matches a
+    /// listed path are evaluated; an empty collection evaluates nothing. A path may target a leaf
+    /// (<c>Address.City</c>), a collection index (<c>Lines[2].Quantity</c>), a dictionary key
+    /// (<c>Orders["A-100"].Total</c>), or use <c>[]</c>/<c>[*]</c> as an index wildcard. Matching
+    /// is ordinal.
     /// </summary>
     public IReadOnlyCollection<string>? IncludeProperties { get; init; }
 
     /// <summary>
-    /// Gets the member names to exclude. Exclusion wins over inclusion. Matching is ordinal.
+    /// Gets the member paths to exclude. Exclusion wins over inclusion. Paths use the same syntax
+    /// as <see cref="IncludeProperties"/>; excluding a leaf does not exclude its containing
+    /// collection or object rule. Matching is ordinal.
     /// </summary>
     public IReadOnlyCollection<string>? ExcludeProperties { get; init; }
 

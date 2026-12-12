@@ -11,6 +11,20 @@ namespace Jeninnet.Validation.Analyzers.Tests.CodeFixes;
 public sealed class CodeFixProviderTests {
     private const string ATTRIBUTE_MODEL_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Collections.Generic;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using Jeninnet.Validation.Attributes;
 
@@ -27,6 +41,19 @@ public sealed class CodeFixProviderTests {
 
     private const string CONVERSION_MODEL_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System.Collections.Generic;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using System;
         using Jeninnet.Validation.Attributes;
@@ -191,6 +218,20 @@ public sealed class CodeFixProviderTests {
     public async Task FixLengthAndNotEmptyConflict_OffersBothFixesAsync() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
@@ -236,6 +277,20 @@ public sealed class CodeFixProviderTests {
     public async Task FixLengthAndNotEmptyConflict_RaisesTheMinimumTo1Async() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
@@ -271,6 +326,20 @@ public sealed class CodeFixProviderTests {
     public async Task RemoveConflictingRule_RemovesTheSelectedRuleAsync() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
@@ -306,6 +375,20 @@ public sealed class CodeFixProviderTests {
     public async Task SwapInclusiveBetweenParameters_SwapsTheArgumentsAsync() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
@@ -337,6 +420,20 @@ public sealed class CodeFixProviderTests {
     public async Task UseNameofForRuleForMember_ReplacesTheStringAsync() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Attributes;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Fluent;
 
             namespace TestNamespace;
@@ -375,6 +472,20 @@ public sealed class CodeFixProviderTests {
     public async Task RemoveRedundantNotNull_RemovesOnlyTheNotNullAttributeAsync() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
@@ -409,6 +520,20 @@ public sealed class CodeFixProviderTests {
     public async Task RemoveTautologicalRule_RemovesOnlyTheTautologicalAttributeAsync() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
@@ -511,5 +636,5 @@ public sealed class CodeFixProviderTests {
     private CancellationToken TestCancellation =>
         TestContext?.CancellationToken ?? CancellationToken.None;
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

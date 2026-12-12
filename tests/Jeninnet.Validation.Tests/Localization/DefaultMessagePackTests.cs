@@ -26,7 +26,13 @@ public sealed partial class DefaultMessagePackTests {
         "CollectionIndex",
         "Country",
         "Policy",
-        "MissingRequirements"
+        "MissingRequirements",
+        "ContentTypes",
+        "Formats",
+        "MinWidth",
+        "MaxWidth",
+        "MinHeight",
+        "MaxHeight"
     ];
 
     [TestMethod]
@@ -439,5 +445,5 @@ public sealed partial class DefaultMessagePackTests {
         return services.BuildServiceProvider();
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

@@ -64,6 +64,11 @@ public sealed class DiagnosticGallerySnippetTests {
 
     private static string BuildSource(string body) =>
         $$"""
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using System;
         using System.Collections.Generic;
@@ -100,5 +105,5 @@ public sealed class DiagnosticGallerySnippetTests {
 
     private CancellationToken TestCancellation => TestContext?.CancellationToken ?? CancellationToken.None;
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

@@ -13,6 +13,9 @@ internal static partial class StringRegexes {
     /// <summary>Simplified email pattern; not fully RFC-compliant but practical.</summary>
     internal static readonly Regex Email = EmailRegex();
 
+    /// <summary>WHATWG HTML5 email-input pattern; allows a single-label domain.</summary>
+    internal static readonly Regex Html5Email = Html5EmailRegex();
+
     /// <summary>Very basic credit card pattern: digits only, length between 12 and 19.</summary>
     internal static readonly Regex CreditCard = CreditCardRegex();
 
@@ -40,6 +43,14 @@ internal static partial class StringRegexes {
     /// </remarks>
     [GeneratedRegex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.CultureInvariant)]
     private static partial Regex EmailRegex();
+
+    /// <remarks>
+    /// Pattern (WHATWG HTML5 email input):
+    /// <code>^[a-zA-Z0-9.!#$%&amp;'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$</code>
+    /// It intentionally allows a single-label domain such as <c>user@localhost</c>.
+    /// </remarks>
+    [GeneratedRegex(@"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$", RegexOptions.Compiled | RegexOptions.CultureInvariant)]
+    private static partial Regex Html5EmailRegex();
 
     /// <remarks>
     /// Pattern:<br/>

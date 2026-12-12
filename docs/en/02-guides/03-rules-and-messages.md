@@ -104,7 +104,11 @@ silently doing nothing.
 
 ## Input sanitization
 
-Sanitization is opt-in preprocessing that runs before validation rules, not a rule itself.
+Sanitization is opt-in preprocessing that runs before validation rules, not a rule itself. It has
+two explicit modes; the default is the historical in-place mode.
+
+### In-place (default)
+
 Declare it with `[Sanitize]` on a property (or on the class for every writable string member
 without its own `[Sanitize]`), or register it in fluent code with a setter:
 
@@ -117,18 +121,47 @@ builder.RuleFor(static x => x.Name, nameof(User.Name), static (m, v) => m.Name =
        .NotEmpty();
 ```
 
+In-place sanitizers mutate the model before rules run. Members without an accessible non-init
+setter are rejected at build time with `VAL0027`. Sanitizers run even when rule-set filtering
+selects no rules, and never appear in descriptors or client payloads.
+
+### Copy mode for records
+
+Records and record structs can use `Mode = SanitizeMode.Copy`. The validator then exposes
+`SanitizeCopy` (and the `Sanitize` extension) and returns a new instance; the original is never
+mutated:
+
+```csharp
+[Validate]
+[Sanitize(Mode = SanitizeMode.Copy, Trim = true)]
+public sealed record Contact(string? Name, IList<string?>? Tags);
+
+var sanitized = new ContactValidator().Sanitize(original); // new Contact
+var result = new ContactValidator().Validate(sanitized);
+```
+
+Fluent copy authoring uses a whole-model delegate:
+
+```csharp
+builder.SanitizeCopy(static model => model with {
+    Name = Sanitize.Trim(model.Name),
+    Tags = Sanitize.EachElement(Sanitize.Trim)(model.Tags)
+});
+```
+
+Copy mode requires a record or record struct because it emits `with`; ordinary classes with
+`init` setters still fail with `VAL0027`. All `[Sanitize]` attributes on a model must use the same
+mode. Copy sanitization is not deep: nested objects are not copied recursively, and validation
+does not automatically sanitize before running rules — sanitize first, then validate the copy.
+
 Available operations: `Trim`, `NormalizeWhitespace`, `RemoveControlChars`, `ToUpper`/`ToLower`
 (invariant by default, explicit `CultureInfo` opt-in), and `Sanitize.EachElement(...)` for
 `IList<string?>` members. `SanitizeOptions` bundles the flags; `[Sanitize]` mirrors them with an
-optional culture name. Whole-model cleanup uses `builder.Sanitize(...)` with an `Action<T>` or
-`ISanitizer<T>`.
+optional culture name. Whole-model in-place cleanup uses `builder.Sanitize(...)` with an `Action<T>`
+or `ISanitizer<T>`.
 
-Sanitization mutates the model in place before rules run; `Validate` on a model with
-`[Sanitize]` is an explicit preprocessing contract, never silent. Members without an accessible
-non-init setter are rejected at build time with `VAL0027`; the same happens for non-string
-members and unknown cultures. Sanitizers run even when rule-set filtering selects no rules, and
-never appear in descriptors or client payloads. This is whitespace/casing/control-character
-normalization only, not HTML or markup sanitization.
+Sanitization is whitespace/casing/control-character normalization only, not HTML or markup
+sanitization.
 
 ## Message parameters
 

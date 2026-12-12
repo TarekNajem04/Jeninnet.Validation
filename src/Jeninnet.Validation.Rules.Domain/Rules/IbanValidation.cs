@@ -103,7 +103,7 @@ internal static class IbanValidation {
     /// <summary>
     /// Gets the supported IBAN country codes in ordinal order.
     /// </summary>
-    public static IReadOnlyCollection<string> SupportedCountries =>
+    public static IReadOnlyCollection<string> SupportedCountries { get; } =
         [.. _lengths.Keys.OrderBy(static country => country, StringComparer.Ordinal)];
 
     /// <summary>

@@ -245,6 +245,38 @@ native-speaker review is required before merging; see the package README for the
 checklist. For a runtime-only language, use `IValidationMessageCatalog.AddPack` instead of adding a
 resource file.
 
+## Authoring with `jeninnet messages`
+
+The `jeninnet` tool (from `Jeninnet.Validation.Migration`) validates packs without loading the
+runtime localization package:
+
+```bash
+# Canonical key list from the public constants
+jeninnet messages extract \
+  --source src/Jeninnet.Validation.Abstractions/Configuration/ValidationMessageKeys.cs \
+  --output artifacts/messages/keys.json
+
+# Validate every Resources/*.json pack against the constants
+jeninnet messages validate \
+  --resources src/Jeninnet.Validation.Localization/Resources \
+  --keys artifacts/messages/keys.json
+
+# Compare two cultures (missing/extra keys and placeholder drift)
+jeninnet messages diff \
+  --left src/Jeninnet.Validation.Localization/Resources/en.json \
+  --right src/Jeninnet.Validation.Localization/Resources/fr.json
+```
+
+`validate` fails on duplicate keys, malformed JSON, empty/non-string values, missing/extra keys, and
+placeholder mismatches. Untranslated values that equal the canonical template are warnings; use
+`--warnings` to print them and `--strict` to fail CI on them. `--json` emits a deterministic report.
+The command never rewrites a pack.
+
+No compile-time analyzer diagnostic is emitted for these packs: message keys may be custom and the
+packs are data files, so the CLI plus `scripts/localization/check-message-keys.ps1` are the
+authoritative gates. Add the key to `ValidationMessageKeys`, add the English template first, then
+translate and run `validate` and the native-review status check.
+
 ## Related
 
 - [Rules and messages](03-rules-and-messages.md)

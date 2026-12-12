@@ -8,10 +8,10 @@
 #requires -Version 7
 <#
 .SYNOPSIS
-Verifies the P4-005 migration fixtures: report shape, applied output, and idempotency.
+Verifies the migration-fixtures migration fixtures: report shape, applied output, and idempotency.
 
 .DESCRIPTION
-Copies artifacts/migration/P4-005/before into a temporary workspace, runs analyze and apply,
+Copies tests/fixtures/migration/before into a temporary workspace, runs analyze and apply,
 compares the normalized JSON report with expected-report.json, rewrites the checked-in after
 fixtures, and confirms a second apply writes nothing.
 
@@ -29,7 +29,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $repositoryRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$fixtureRoot = Join-Path $repositoryRoot 'artifacts/migration/P4-005'
+$fixtureRoot = Join-Path $repositoryRoot 'tests/fixtures/migration'
 $beforeDirectory = Join-Path $fixtureRoot 'before'
 $afterDirectory = Join-Path $fixtureRoot 'after'
 $expectedReport = Join-Path $fixtureRoot 'expected-report.json'
@@ -40,7 +40,7 @@ if($LASTEXITCODE -ne 0) {
     throw "Building the migration tool failed with exit code $LASTEXITCODE."
 }
 
-$workspace = Join-Path ([System.IO.Path]::GetTempPath()) ('Jeninnet.P4-005.' + [guid]::NewGuid().ToString('N'))
+$workspace = Join-Path ([System.IO.Path]::GetTempPath()) ('Jeninnet.MigrationFixtures.' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $workspace | Out-Null
 
 try {
@@ -49,14 +49,14 @@ try {
     }
 
     $actualReport = Join-Path $workspace 'actual-report.json'
-    & dotnet run --project $project --no-build -- migrate analyze $workspace --format json --output $actualReport | Out-Null
+    & dotnet run --project $project --framework net10.0 --no-build -- migrate analyze $workspace --format json --output $actualReport | Out-Null
     if($LASTEXITCODE -ne 0) {
         throw "analyze failed with exit code $LASTEXITCODE."
     }
 
     $report = [System.IO.File]::ReadAllText($actualReport)
     $escapedWorkspace = $workspace.Replace('\', '\\')
-    $report = $report.Replace(($escapedWorkspace + '\\'), 'artifacts/migration/P4-005/before/')
+    $report = $report.Replace(($escapedWorkspace + '\\'), 'tests/fixtures/migration/before/')
     $normalizedReport = $report -replace "`r`n", "`n"
 
     if($UpdateExpected) {
@@ -68,11 +68,11 @@ try {
     else {
         $expected = ([System.IO.File]::ReadAllText($expectedReport) -replace "`r`n", "`n")
         if(-not [string]::Equals($expected, $normalizedReport, [System.StringComparison]::Ordinal)) {
-            throw 'The generated report does not match artifacts/migration/P4-005/expected-report.json.'
+            throw 'The generated report does not match tests/fixtures/migration/expected-report.json.'
         }
     }
 
-    & dotnet run --project $project --no-build -- migrate apply $workspace | Tee-Object -Variable applyOutput | Out-Null
+    & dotnet run --project $project --framework net10.0 --no-build -- migrate apply $workspace | Tee-Object -Variable applyOutput | Out-Null
     if($LASTEXITCODE -ne 0) {
         throw "The first apply failed with exit code $LASTEXITCODE."
     }
@@ -89,13 +89,13 @@ try {
             (Join-Path $afterDirectory $_.Name), $text, [System.Text.UTF8Encoding]::new($true))
     }
 
-    & dotnet run --project $project --no-build -- migrate apply $workspace --check | Out-Null
+    & dotnet run --project $project --framework net10.0 --no-build -- migrate apply $workspace --check | Out-Null
     $checkExit = $LASTEXITCODE
     if($checkExit -ne 0) {
         throw "apply --check failed on the migrated fixture with exit code $checkExit."
     }
 
-    $secondOutput = (& dotnet run --project $project --no-build -- migrate apply $workspace) -join [Environment]::NewLine
+    $secondOutput = (& dotnet run --project $project --framework net10.0 --no-build -- migrate apply $workspace) -join [Environment]::NewLine
     if($LASTEXITCODE -ne 0) {
         throw "The second apply failed with exit code $LASTEXITCODE."
     }
@@ -106,7 +106,7 @@ try {
     if($EvidenceDir) {
         New-Item -ItemType Directory -Path $EvidenceDir -Force | Out-Null
         $log = @(
-            'P4-005 fixture verification',
+            'migration-fixtures fixture verification',
             "Generated: $([DateTime]::UtcNow.ToString('u'))",
             "Files: $((Get-ChildItem -LiteralPath $beforeDirectory -Filter '*.cs' -File).Count)",
             ($applyOutput -join [Environment]::NewLine),
@@ -118,7 +118,7 @@ try {
         Set-Content -LiteralPath (Join-Path $EvidenceDir 'fixture-report.json') -Value $normalizedReport -Encoding utf8 -NoNewline
     }
 
-    Write-Host 'P4-005 fixture verification passed: report matches, after sources updated, second apply is a no-op.'
+    Write-Host 'migration-fixtures fixture verification passed: report matches, after sources updated, second apply is a no-op.'
 }
 finally {
     Remove-Item -LiteralPath $workspace -Recurse -Force -ErrorAction SilentlyContinue

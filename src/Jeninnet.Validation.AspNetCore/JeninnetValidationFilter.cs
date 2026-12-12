@@ -51,6 +51,33 @@ public sealed class JeninnetValidationFilter(
                 continue;
             }
 
+            if(argument.Value is IFormFile formFile) {
+                if(options.FileOptions.ValidateFormFiles) {
+                    hasErrors |= await ValidateFileAsync(
+                        formFile,
+                        typeof(IFormFile),
+                        argument.Key,
+                        context,
+                        ruleSets,
+                        requestServices).ConfigureAwait(false);
+                }
+
+                continue;
+            }
+
+            if(argument.Value is IFormFileCollection files) {
+                if(options.FileOptions.ValidateFileCollections) {
+                    hasErrors |= await ValidateFileCollectionAsync(
+                        files,
+                        argument.Key,
+                        context,
+                        ruleSets,
+                        requestServices).ConfigureAwait(false);
+                }
+
+                continue;
+            }
+
             var model = argument.Value;
             var modelType = model.GetType();
             var validatorInterface = _validatorInterfaces.GetOrAdd(
@@ -111,6 +138,97 @@ public sealed class JeninnetValidationFilter(
         }
 
         await next().ConfigureAwait(false);
+    }
+
+    private async ValueTask<bool> ValidateFileAsync(
+        object file,
+        Type validatorType,
+        string keyPrefix,
+        ActionExecutingContext context,
+        IEnumerable<string>? ruleSets,
+        IServiceProvider requestServices) {
+        var validator = ResolveFileValidator(validatorType, requestServices);
+
+        if(validator is null) {
+            return false;
+        }
+
+        var invoker = ValidationInvoker.Invokers.GetOrAdd(
+            validatorType, static type => ValidationInvoker.Create(type));
+        var cancellationToken = context.HttpContext.RequestAborted;
+        var result = _interceptors is null || _interceptors.Count is 0
+            ? await invoker(validator, file, ruleSets, requestServices, cancellationToken).ConfigureAwait(false)
+            : await ValidationInterceptorInvoker.InvokeAsync(
+                _interceptors,
+                new ValidationInterceptorContext(
+                    file,
+                    validatorType,
+                    validator.GetType().FullName,
+                    requestServices,
+                    context.HttpContext,
+                    context.HttpContext.GetEndpoint(),
+                    context.ActionDescriptor),
+                token => invoker(validator, file, ruleSets, requestServices, token),
+                cancellationToken).ConfigureAwait(false);
+
+        if(result.IsValid) {
+            return false;
+        }
+
+        var localizer = requestServices.GetService<IMessageLocalizer>();
+
+        foreach(var error in result.Errors) {
+            var key = options.ModelStateKeySelector?.Invoke(error) ??
+                      (string.IsNullOrEmpty(error.MemberName) || error.MemberName is "Value"
+                          ? keyPrefix
+                          : $"{keyPrefix}.{error.MemberName}");
+
+            context.ModelState.AddModelError(
+                key,
+                await FormatAsync(error, localizer, cancellationToken).ConfigureAwait(false));
+        }
+
+        return true;
+    }
+
+    private async ValueTask<bool> ValidateFileCollectionAsync(
+        IFormFileCollection files,
+        string keyPrefix,
+        ActionExecutingContext context,
+        IEnumerable<string>? ruleSets,
+        IServiceProvider requestServices) {
+        var collectionValidator = ResolveFileValidator(typeof(IFormFileCollection), requestServices);
+
+        if(collectionValidator is not null) {
+            return await ValidateFileAsync(
+                files,
+                typeof(IFormFileCollection),
+                keyPrefix,
+                context,
+                ruleSets,
+                requestServices).ConfigureAwait(false);
+        }
+
+        var hasErrors = false;
+
+        for(var index = 0; index < files.Count; index++) {
+            hasErrors |= await ValidateFileAsync(
+                files[index],
+                typeof(IFormFile),
+                $"{keyPrefix}[{index}]",
+                context,
+                ruleSets,
+                requestServices).ConfigureAwait(false);
+        }
+
+        return hasErrors;
+    }
+
+    private static object? ResolveFileValidator(Type fileType, IServiceProvider requestServices) {
+        var validatorInterface = _validatorInterfaces.GetOrAdd(
+            fileType, static type => typeof(IValidator<>).MakeGenericType(type));
+
+        return requestServices.GetService(validatorInterface);
     }
 
     private static HashSet<string>? GetSkippedArgumentNames(ActionDescriptor descriptor) {

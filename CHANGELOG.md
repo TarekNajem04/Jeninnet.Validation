@@ -4,27 +4,85 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 ---
 
+## 1.0.0-preview.5 — 2026-12-12
+
+### Added
+- File-upload validation pack: `FileSize`, `ContentType`, `FileSignature`, and `ImageDimensions`
+  rules for `byte[]`, `Stream`, `FileInfo`, and `IFormFile`, with `VAL0038`/`VAL0039` misuse
+  diagnostics.
+- Age and date-of-birth rules (`MinimumAge`, `MaximumAge`) with attributes, fluent authoring,
+  UTC `TimeProvider`, fixed `DateOnly` reference dates, and the leap-day policy.
+- Business-format rules: `Slug`, `Hostname`, `Json`, `Xml`, `SemVer`, `CountryCode`,
+  `LanguageCode`, `CurrencyCode`, `Ean13`, `UpcA`, and `HexColor`, backed by generated ISO tables
+  and `VAL0040`/`VAL0041`.
+- `UniqueAsync` external-check helper with `ExternalCheckOptions`, a per-walk cache, update-skip
+  support, and fluent overloads in `Jeninnet.Validation.Rules.Domain`.
+- File-aware ASP.NET Core request filters, `FileValidationOptions`, and `AddFileValidation` for
+  direct `IFormFile`/`IFormFileCollection` parameters.
+- Localization authoring commands `jeninnet messages extract|diff|validate` and the `jeninnet doctor`
+  diagnostics command.
+- Rule and test coverage reporting through the existing `jeninnet` tool.
+- Opt-in polymorphic dispatch with `UseNearestBaseType()`/`ThrowOnUnregisteredType()` and
+  `UnregisteredRuntimeTypeException`; exact-type dispatch remains the default.
+- Descriptor-driven form schema in `Jeninnet.Validation.ClientRules.Forms` with
+  `FormSchemaWriter`, `FormSchemaOptions`, and `FormFieldHint`.
+
+### Changed
+- Declarative `Equal` conditions now map to JSON Schema `allOf`/`if/then` and client
+  `effect`/`reason`; opaque, async, custom, and dependent rules remain `serverOnly`.
+- Leaf-level property targeting, email/phone/URL policy options, and opt-in non-mutating copy
+  sanitization for records and init-only members.
+- File rules remain server-authoritative and are marked `serverOnly` with `reason: "fileContent"`;
+  file-aware filters skip framework parameters and never read the raw body.
+- The public diagnostic catalog is corrected to 40 diagnostics; `MultipleOf` accepts scientific
+  notation; sanitize generator edge cases are covered.
+- `net8.0`/`net9.0` reach was evaluated and rejected: both frameworks are out of support and the
+  current dependency graph cannot produce honest assets. `net10.0`/`net11.0` remain the only targets.
+
+### Fixed
+- The ASP.NET Core OpenAPI transformer now reads constraints from the real transformer context.
+- Missing-key, placeholder-drift, and untranslated-value reporting in the new localization CLI.
+
+### Verified
+- Build: 0 warnings / 0 errors; format clean.
+- Tests: 1,487/1,487 across 20 test assemblies on `net10.0` and `net11.0`.
+- Release gates: 31 gates — 29 passed, 2 reported-only (coverage/sonar), 0 failed; report under
+  `artifacts/release/1.0.0-preview.5/`.
+
+
+## Versions
+
+| Version | Status |
+|---|---|
+| `1.0.0-preview.5` | Prepared 2026-12-12; publication pending |
+| `1.0.0-preview.4` | Released 2026-12-03 |
+| `1.0.0-preview.2` | Released 2026-11-17 |
+| `1.0.0-preview.1` | Released 2026-11-13 |
+| `Pre-1.0.0` | Historical development (2026-06 – 2026-11) |
+
+---
+
 ## 1.0.0-preview.4 — 2026-12-03
 
 ### Added
 - Opt-in meta-package `Jeninnet.Validation.Quickstart` (26th package) bundling core, ASP.NET Core,
   localization, JSON Schema, OpenAPI, and client rules for the documented ASP.NET Core scenario;
-  analyzers stay explicit (P4-010, ADR-P4-010).
+  analyzers stay explicit.
 - CodeQL security scanning workflow (`.github/workflows/codeql.yml`).
 - Public API approval mirrors for `net11.0` (97 entries) so the diff gate passes for universal
   dual-targeting.
 - Dictionary validation: `ForEach` accepts `Dictionary<TKey, TValue>`,
   `IDictionary<TKey, TValue>`, and `IReadOnlyDictionary<TKey, TValue>` members and preserves keys
   in error paths such as `Orders["A-100"].Total`; `Where`/`WhereAsync` filter values without
-  shifting keys (P4-013).
+  shifting keys.
 - Advanced test assertions: lambda selectors for
   `ShouldHaveValidationErrorFor`/`ShouldNotHaveValidationErrorFor`, including dotted member chains,
-  and `ForMemberIndex` for collection elements (P4-014).
+  and `ForMemberIndex` for collection elements.
 
 ### Changed
 - Every shipping library now dual-targets `net10.0;net11.0` (was 5); `Analyzers` stays
   `netstandard2.0`, `Migration` stays `net10.0`. Quickstart gained a `net11.0` dependency group
-  (OpenAPI 11.0.0 / OpenApi 3.11.1), resolving the original NU1605 downgrade (P4-011, ADR-P4-011).
+  (OpenAPI 11.0.0 / OpenApi 3.11.1), resolving the original NU1605 downgrade.
 - `CompositeValidator`: grouped all `Validate` overloads (S4136 fix).
 - Consumer-matrix and consumer-smoke scripts isolate the NuGet global-packages cache per run.
 - Documentation: README, book introduction, compatibility, package map, AOT matrix, operations docs,
@@ -39,15 +97,6 @@ All notable changes to the Jeninnet.Validation solution are documented here.
   2 reported-only); consumer matrix: 28 x 2 frameworks, 10 scenarios.
 
 
-## Versions
-
-| Version | Status |
-|---|---|
-| `1.0.0-preview.4` | Released 2026-12-03 |
-| `1.0.0-preview.2` | Released 2026-11-17 |
-| `1.0.0-preview.1` | Released 2026-11-13 |
-| `Pre-1.0.0` | Historical development (2026-06 – 2026-11) |
-
 ---
 
 ## 1.0.0-preview.4 — release record
@@ -57,13 +106,13 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 
 ### Summary
 
-- Promoted the two .NET 11-only async bridges into this preview after a maintainer value review:
+- Promoted the two.NET 11-only async bridges into this preview after a maintainer value review:
   asynchronous DataAnnotations validation and asynchronous Options validation. The `net10.0` assets
   remain synchronous; the async paths are additive on `net11.0`.
 - Added Roslynator 5.0.1 to central package management and applied the three analyzer packages to
   every C# project through `Directory.Build.props`, with `PrivateAssets=all`.
 - Fixed nine `RCS9004`, `RCS9006`, and `RCS9007` diagnostics instead of suppressing them.
-- The two .NET 11 async capabilities are implemented; the .NET 10 baseline remains unchanged.
+- The two.NET 11 async capabilities are implemented; the.NET 10 baseline remains unchanged.
 - Release preparation is complete locally: **1,142/1,142 tests**, 31 release gates
   (29 passed, 2 reported-only), and local SonarQube **81.6% coverage / 0.0% duplication /
   0 open issues**. CI SonarCloud/ReportGenerator remains a pre-publication check.
@@ -129,12 +178,12 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 
 ### Summary
 
-- .NET 11 (`net11.0`) and C# 15 support, including the .NET 11 validation bridge.
+-.NET 11 (`net11.0`) and C# 15 support, including the.NET 11 validation bridge.
 - A complete engine, rule surface, execution semantics, and host integrations.
 - 40 cultures, JSON Schema/OpenAPI/client-rule emission, migration tooling, and 26 samples.
 - 997 tests on `net11.0`; 25 packable projects.
 
-### .NET 11 and C# 15
+###.NET 11 and C# 15
 
 #### Platform support
 
@@ -144,11 +193,10 @@ pending. The latest published preview remains `1.0.0-preview.2`.
   `Jeninnet.Validation.Extensions.Validation` ship `lib/net11.0` assets. The analyzer targets
   `netstandard2.0`.
 - The `Microsoft.Extensions.Validation` adapter implements
-  `IValidatableTypeInfo`/`IValidatableParameterInfo`, so minimal-API parameter validation works on
-  .NET 11.
+  `IValidatableTypeInfo`/`IValidatableParameterInfo`, so minimal-API parameter validation works on.NET 11.
 - The full test suite is **997/997 passing** on `net11.0`.
 - Product version is now `1.0.0-preview.1`.
-- Benchmarks run on .NET 11 with `BenchmarkDotNet 0.16.0-preview.2`. Version 0.15.8 does not
+- Benchmarks run on.NET 11 with `BenchmarkDotNet 0.16.0-preview.2`. Version 0.15.8 does not
   recognize the `net11.0` runtime moniker and failed with
   `GetRuntimeVersion not implemented for NotRecognized` before executing any benchmark; the
   dependency returns to the stable 0.16 line when it ships.
@@ -169,7 +217,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
   per-project `<Version>` element that no longer exists.
 - The core package README and the Abstractions `About.md` were replaced with consumer-facing
   documentation; package README size and transcript content are now sane.
-- The Migration tool no longer ships a .NET Framework binding-redirect `.dll.config`.
+- The Migration tool no longer ships a.NET Framework binding-redirect `.dll.config`.
 - `Microsoft.AspNetCore.OpenApi` was updated from 10.0.1 to 10.0.14; the `NU1903` suppression
   was removed.
 - Synchronous `Validate` now detects async-only `RuleSet` and `ChildRules` content through
@@ -310,7 +358,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 
 - Added `AddValidatedOptions<T>()` to `Jeninnet.Validation.Extensions.Validation` (service-collection and `OptionsBuilder<T>` overloads). It registers `JeninnetOptionsValidator<T>` as `IValidateOptions<T>` and calls `ValidateOnStart()`, so invalid configuration fails during startup with `OptionsValidationException`.
 - Failures use `name: Member [code] message` (named options include the name), and only `ValidationErrorSeverity.Error` fails validation; warnings are ignored. Validators are resolved from a new scope per validation, and duplicate registrations are prevented with `TryAddEnumerable`.
-- Missing `IValidator<T>` registrations produce an explicit failure that names the missing validator. Async-only validators surface `AsyncValidatorInvokedSynchronouslyException`; the .NET 11 async path is deferred to `1.1.0-preview.1` .
+- Missing `IValidator<T>` registrations produce an explicit failure that names the missing validator. Async-only validators surface `AsyncValidatorInvokedSynchronouslyException`; the.NET 11 async path is deferred to `1.1.0-preview.1`.
 - Tests: 7 new Extensions.Validation tests (valid, invalid/code, BindConfiguration, missing validator, warning-only, named options, idempotent registration); full suite 844 green. Docs: package README, DI guide, integration-packages reference.
 - No new package; additions are staged in `PublicAPI.Unshipped.txt` with AOT annotations.
 
@@ -376,7 +424,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 - Added the dependency-free `jeninnet-unobtrusive.js` ES module (client package, `./unobtrusive` export). It validates on submit, blocks invalid submissions, renders messages next to fields, clears them on input, and uses the existing client-rules evaluator; rules marked `serverOnly` never block the browser.
 - The Blazor package now references ClientRules so attributes and the payload share one source of truth. Rules that cannot run in the browser remain server-only, and without JavaScript the form posts unchanged for server validation.
 - Extended `samples/Jeninnet.Validation.Sample.Mvc` with a generated-validator static SSR page at `/static-ssr`, server-side re-validation, and the browser module under `wwwroot/js`.
-- Tests: 4 Blazor mapping tests (required/length/range/regex/email, server-only, markers, message resolver) and 8 Node tests (payload parsing, field/form evaluation, messages, server-only, submit blocking); full .NET suite 799 green. Docs: Blazor guide, Blazor/client/sample READMEs, integration packages reference.
+- Tests: 4 Blazor mapping tests (required/length/range/regex/email, server-only, markers, message resolver) and 8 Node tests (payload parsing, field/form evaluation, messages, server-only, submit blocking); full.NET suite 799 green. Docs: Blazor guide, Blazor/client/sample READMEs, integration packages reference.
 - No new package; the helper is staged in `PublicAPI.Unshipped.txt`, and the client module is included in the existing package.
 
 #### Relative date attributes
@@ -518,7 +566,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 - Resolution order is `IStringLocalizer` → `IMessageLocalizer` packs → `ValidationError.Message`; missing resources are detected through `LocalizedString.ResourceNotFound`.
 - Added `ForceCulture`, `DefaultCulture`, `DisableLocalization`, and `ResourceType` options. Culture control is scoped to the lookup; `CurrentUICulture` is restored immediately and `CurrentCulture` is never changed.
 - The bridge is a reader and never registers a second `IInnerMessageProvider`; it also supports async resolution of error collections and cancellation.
-- Resx templates use named placeholders (`{PropertyName}`, `{Min}`, ...); the resolver uses a registered culture-aware formatter when present and a small named-placeholder fallback otherwise.
+- Resx templates use named placeholders (`{PropertyName}`, `{Min}`,...); the resolver uses a registered culture-aware formatter when present and a small named-placeholder fallback otherwise.
 - Tests: 15 new tests covering resx en/ar, formatting, pack fallback, message fallback, missing keys, force/default/disable culture, cancellation, and single-provider registration; full suite 653 green.
 - Docs: localization guide and cookbook, package READMEs, integration reference, package map, compatibility, known limitations, README, ROADMAP, coverage, samples, and CHANGELOG.
 
@@ -596,7 +644,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 - Added a C# golden-payload snapshot test and a JavaScript test suite using Node's built-in test runner, including a no-`eval`/`Function` guard.
 - The analyzer NuGet package now ships a `build` props file that enables `JeninnetEmitClientRules` and `CompilerVisibleProperty` automatically; consumers can opt out with `false`.
 - CI gains a Node client-runtime job; `client/**` changes trigger the workflow.
-- Tests: 3 new C# tests and 6 client-runtime tests; .NET suite 586 green.
+- Tests: 3 new C# tests and 6 client-runtime tests;.NET suite 586 green.
 - Docs: ClientRules README, schema/OpenAPI guide, cookbook, known limitations, coverage, samples, and CHANGELOG.
 
 #### OpenAPI naming-policy awareness
@@ -678,7 +726,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 
 #### Custom and async attribute rules
 
-- Added `[CustomValidator(typeof(Rules), nameof(Rules.Method), IsAsync = ...)]` for property and class-level custom rules. Methods must be static and return `bool`/`ValidationResult` (sync) or `ValueTask<bool>`/`ValueTask<ValidationResult>` (async).
+- Added `[CustomValidator(typeof(Rules), nameof(Rules.Method), IsAsync =...)]` for property and class-level custom rules. Methods must be static and return `bool`/`ValidationResult` (sync) or `ValueTask<bool>`/`ValueTask<ValidationResult>` (async).
 - Generated rules call the method directly without reflection, pass the caller-supplied `IServiceProvider` when requested, and preserve explicit error paths from `ValidationResult`.
 - Async custom rules run only through `ValidateAsync`; all-async validators emit `[AsyncOnlyValidator]` and throw on synchronous `Validate`.
 - Added `VAL0020` for missing or invalid custom validator methods.
@@ -699,7 +747,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 
 - Added named properties to `ValidationAttribute`: `Severity`, `ErrorCode`, `DisplayName`, `OverridePropertyName`, and static string `CustomState`.
 - Generated rules now receive the metadata through `ValidationRuleMetadata.Apply`; no reflection is involved.
-- Added the `[Display(Name = ...)]`/`[DisplayName]` bridge to `{PropertyName}`; a rule-level name override or `DisplayNameResolver` takes precedence.
+- Added the `[Display(Name =...)]`/`[DisplayName]` bridge to `{PropertyName}`; a rule-level name override or `DisplayNameResolver` takes precedence.
 - Extended `IValidationRuleDescriptor` and `ValidationRuleDescriptor` with `ErrorCode`, `DisplayName`, and `CustomState`.
 - Client rules now emit `errorCode`, `displayName`, and `customState`; JSON Schema advisory rules emit the same fields plus non-default `severity`.
 - Tests: 4 new tests; full suite 525 green.
@@ -864,7 +912,7 @@ pending. The latest published preview remains `1.0.0-preview.2`.
 
 #### Validation strategy
 
-- Validation strategy: `ValidationCallOptions` gained `IncludeProperties`, `ExcludeProperties`, and `ExcludeRuleSets`; new `ValidationStrategy` chained builder plus `Validate(instance, strategy => ...)` and `ValidateAsync(instance, strategy => ..., ct)` overloads.
+- Validation strategy: `ValidationCallOptions` gained `IncludeProperties`, `ExcludeProperties`, and `ExcludeRuleSets`; new `ValidationStrategy` chained builder plus `Validate(instance, strategy =>...)` and `ValidateAsync(instance, strategy =>..., ct)` overloads.
 - Semantics: include is restrictive (only fluent member groups; flat generated rules are excluded when an include set is present), exclude wins over include, rule-set names are case-insensitive with `"default"` covering ungrouped rules, unknown names are a no-op, and member matching is ordinal; default validation (no filters) is unchanged.
 - 13 new strategy tests; docs section in the [rule sets and cascade guide](docs/en/02-guides/04-rule-sets-and-cascade.md); coverage refreshed (57.4% line / 49.5% branch).
 

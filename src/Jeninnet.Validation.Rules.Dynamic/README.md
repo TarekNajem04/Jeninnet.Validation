@@ -5,7 +5,7 @@ rule definitions using explicit property accessors. No runtime reflection and no
 
 ## Status
 
-Preview MVP (P4-018). JSON input only; YAML can be added later.
+Preview MVP. JSON input only; YAML can be added later.
 
 ## Usage
 

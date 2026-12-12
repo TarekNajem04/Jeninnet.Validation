@@ -24,9 +24,10 @@ public sealed class ValidationStrategy {
     private IServiceProvider? _serviceProvider;
 
     /// <summary>
-    /// Includes only the listed member names for this call (ordinal matching).
+    /// Includes only the listed member paths for this call (ordinal matching). Paths may target a
+    /// leaf, a collection index, a dictionary key, or use <c>[]</c>/<c>[*]</c> as an index wildcard.
     /// </summary>
-    /// <param name="properties">The member names to include.</param>
+    /// <param name="properties">The member paths to include.</param>
     /// <returns>The same strategy for chaining.</returns>
     public ValidationStrategy IncludeProperties(params string[] properties) {
         AddRange(_includeProperties, properties);
@@ -34,9 +35,10 @@ public sealed class ValidationStrategy {
     }
 
     /// <summary>
-    /// Excludes the listed member names for this call (ordinal matching).
+    /// Excludes the listed member paths for this call (ordinal matching). Paths use the same
+    /// syntax as <see cref="IncludeProperties"/>.
     /// </summary>
-    /// <param name="properties">The member names to exclude.</param>
+    /// <param name="properties">The member paths to exclude.</param>
     /// <returns>The same strategy for chaining.</returns>
     public ValidationStrategy ExcludeProperties(params string[] properties) {
         AddRange(_excludeProperties, properties);

@@ -71,6 +71,32 @@ errors into `ModelState`, and returns a 400 validation problem. Use:
 - `[SkipJeninnetValidation]` on a controller or action to opt out.
 - `[JeninnetValidationRuleSets("Admin")]` to select rule sets for an action.
 
+## File parameters
+
+`AddRequestValidation()` validates direct `IFormFile` and `IFormFileCollection` parameters when a
+matching validator is registered:
+
+```csharp
+public sealed class UploadFileValidator : Validator<IFormFile> {
+    protected override void Configure(ValidatorRuleBuilder<IFormFile> builder) {
+        builder.RuleFor(static file => file.Length, nameof(IFormFile.Length))
+               .GreaterThan(0);
+    }
+}
+
+builder.Services.AddSingleton<IValidator<IFormFile>, UploadFileValidator>();
+
+app.MapPost("/upload", ([FromForm] UploadRequest request) => Results.Ok())
+   .AddRequestValidation()
+   .DisableAntiforgery(); // when the host does not add antiforgery middleware
+```
+
+The filter skips framework parameters (`HttpContext`, `ClaimsPrincipal`, `CancellationToken`,
+`Stream`, `PipeReader`, `[FromServices]`) and never reads the raw request body. Use
+`services.AddFileValidation(options => options.ValidateFormFiles = false)` for an explicit opt-out;
+MVC uses `MvcValidationOptions.FileOptions`. A model with an `IFormFile` property is validated by its
+normal model validator, including the file attributes from the file-rule pack.
+
 ## Validation interceptors
 
 Register `IValidationInterceptor` implementations to observe or replace request validation in both

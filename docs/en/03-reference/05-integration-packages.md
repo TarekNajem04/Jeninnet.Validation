@@ -1,8 +1,8 @@
-# Integration Packages
+﻿# Integration Packages
 
 | Package | Main API | Behavior | Lifetime |
 |---|---|---|---|
-| `Jeninnet.Validation.AspNetCore` | `AddValidationEndpoints`, `AddRequestValidation<T>`, `AddMvcValidation`, `AddValidationInterceptor<T>`, `ToProblemErrors` | Minimal API filter, MVC filter, validation interceptors (before/after), ProblemDetails, exception handler | Validators scoped/singleton; filter transient; interceptors scoped by default |
+| `Jeninnet.Validation.AspNetCore` | `AddValidationEndpoints`, `AddRequestValidation<T>`, `AddMvcValidation`, `AddValidationInterceptor<T>`, `ToProblemErrors`, `FileHeaderReaders`, `FormFileRuleBuilderExtensions`, `AddFileValidation` | Minimal API filter, MVC filter, validation interceptors (before/after), ProblemDetails, exception handler, `IFormFile` file rules and file-aware filter | Validators scoped/singleton; filter transient; interceptors scoped by default |
 | `Jeninnet.Validation.Extensions.Validation` | `AddJeninnetValidation()` / `AddJeninnetValidation<TModel>()`, `AddValidatedOptions<T>()` | `Microsoft.Extensions.Validation` adapter (net10.0 + net11.0); `IValidatableTypeInfo`/`IValidatableParameterInfo` on .NET 11 and `IValidatableInfo` on .NET 10, plus `IValidateOptions<T>`/`IAsyncValidateOptions<T>` and `ValidateOnStart` integration on both targets | Resolver per model; options validator singleton; validators resolved from DI |
 | `Jeninnet.Validation.MediatR` | `AddValidationPipeline`, `UseResultAdapter<TResponse>` | Aggregated request validation before handlers; throw/continue/result | Behavior transient; accessor scoped |
 | `Jeninnet.Validation.MediatR.ErrorOr` | `UseErrorOrResultAdapter<T>` | Maps failed results to `ErrorOr<T>` with validation metadata | Stateless mapper |
@@ -20,7 +20,7 @@
 | `Jeninnet.Validation.OpenApi.NSwag` | `AddSchemaConstraintsFromValidators` | Descriptor → NJsonSchema `ISchemaProcessor` (NSwag) | Registry per processor |
 | `Jeninnet.Validation.ClientRules` | `ClientRulesWriter` | Descriptor → JSON/TS/JS payload | Stateless |
 | `Jeninnet.Validation.Diagnostics` | `AddValidationDiagnostics` | `ActivitySource`/`Meter` signals for validation duration and errors; ProblemDetails enrichment options live in AspNetCore | Singleton sink |
-| `Jeninnet.Validation.Rules.Domain` | `Iban`, `VatNumber`, `PostalCode`, `NationalId`, `PasswordStrength`, `Uuid`, `Ulid` | Optional structural domain rules with server-side checksums | Stateless |
+| `Jeninnet.Validation.Rules.Domain` | `Iban`, `VatNumber`, `PostalCode`, `NationalId`, `PasswordStrength`, `Uuid`, `Ulid`, `UniqueAsync` | Optional structural domain rules with server-side checksums and an opt-in async uniqueness helper | Stateless |
 | `Jeninnet.Validation.Localization` | `AddDefaultMessagePacks`, `IValidationMessageCatalog` | Message packs for 63 cultures plus runtime overrides/additions | Singleton provider; mutable catalog |
 | `Jeninnet.Validation.Localization.AspNetCore` | `AddJeninnetStringLocalizer`, `IValidationMessageResolver` | `IStringLocalizer` → packs → `ValidationError.Message`, with force/default/disable culture control | Resolver singleton; scoped UI-culture lookup |
 | `Jeninnet.Validation.Assertions` | `ShouldHaveValidationErrors`, `TestValidate` | Test assertions | Test-time |

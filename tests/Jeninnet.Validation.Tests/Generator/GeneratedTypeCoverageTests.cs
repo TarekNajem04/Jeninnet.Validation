@@ -15,6 +15,20 @@ public sealed class GeneratedTypeCoverageTests {
     [TestMethod]
     public void StructModel_GeneratesAndExecutes() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace StructCoverage;
 
@@ -37,6 +51,20 @@ public sealed class GeneratedTypeCoverageTests {
     [TestMethod]
     public void RecordStructModel_GeneratesAndExecutes() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace StructCoverage;
 
@@ -59,6 +87,19 @@ public sealed class GeneratedTypeCoverageTests {
     [TestMethod]
     public void DateOnlyTimeOnlyAndDateTimeOffset_GenerateAndExecute() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using System;
             using Jeninnet.Validation.Attributes;
             namespace DateCoverage;
@@ -92,6 +133,19 @@ public sealed class GeneratedTypeCoverageTests {
     [TestMethod]
     public void InvalidDateValue_ProducesDiagnosticWithoutFallback() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using System;
             using Jeninnet.Validation.Attributes;
             namespace DateCoverage;
@@ -116,6 +170,20 @@ public sealed class GeneratedTypeCoverageTests {
     [TestMethod]
     public void GenericModel_ProducesDiagnosticAndIsNotEmitted() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace GenericCoverage;
 
@@ -159,6 +227,20 @@ public sealed class GeneratedTypeCoverageTests {
     [TestMethod]
     public void StaticProperty_ProducesVal0022AndIsNotEmitted() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace StaticCoverage;
 
@@ -182,6 +264,19 @@ public sealed class GeneratedTypeCoverageTests {
     [TestMethod]
     public void GeneratorOutput_IsCultureInvariant() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using System;
             using Jeninnet.Validation.Attributes;
             namespace DeterminismCoverage;
@@ -259,7 +354,7 @@ public sealed class GeneratedTypeCoverageTests {
             assemblyName ?? $"GeneratedTypeCoverageAssembly_{Guid.NewGuid():N}",
             [syntaxTree],
             references,
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                 .WithNullableContextOptions(NullableContextOptions.Enable));
 
         var driver = CSharpGeneratorDriver.Create(new ValidatorGenerator());

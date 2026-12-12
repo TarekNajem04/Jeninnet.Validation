@@ -209,7 +209,61 @@ public sealed class DictionaryCollectionTests {
             .ShouldHaveValidationErrorFor("Concrete[\"a\\\"b\\\\c\"].Name");
     }
 
+    [TestMethod]
+    public void IncludeProperties_SelectsASpecificDictionaryKey() {
+        var model = new DictionaryShapesModel {
+            Concrete = new Dictionary<string, DictionaryLine> {
+                ["a"] = new DictionaryLine { Name = "" },
+                ["b"] = new DictionaryLine { Name = "" }
+            }
+        };
+
+        var result = new DictionaryShapesValidator().Validate(
+            model,
+            new ValidationCallOptions { IncludeProperties = ["Concrete[\"a\"].Name"] });
+
+        ValidationAssert.ErrorCount(result, 1);
+        ValidationAssert.HasError(result, "Concrete[\"a\"].Name");
+        ValidationAssert.NoErrorFor(result, "Concrete[\"b\"].Name");
+    }
+
+    [TestMethod]
+    public void ExcludeProperties_LeavesTheOtherDictionaryKeysIntact() {
+        var model = new DictionaryShapesModel {
+            Concrete = new Dictionary<string, DictionaryLine> {
+                ["a"] = new DictionaryLine { Name = "" },
+                ["b"] = new DictionaryLine { Name = "" }
+            }
+        };
+
+        var result = new DictionaryShapesValidator().Validate(
+            model,
+            new ValidationCallOptions { ExcludeProperties = ["Concrete[\"a\"].Name"] });
+
+        ValidationAssert.ErrorCount(result, 1);
+        ValidationAssert.NoErrorFor(result, "Concrete[\"a\"].Name");
+        ValidationAssert.HasError(result, "Concrete[\"b\"].Name");
+    }
+
+    [TestMethod]
+    public void IncludeProperties_StillTreatsAKeyWildcardAsEveryKey() {
+        var model = new DictionaryShapesModel {
+            Concrete = new Dictionary<string, DictionaryLine> {
+                ["a"] = new DictionaryLine { Name = "" },
+                ["b"] = new DictionaryLine { Name = "" }
+            }
+        };
+
+        var result = new DictionaryShapesValidator().Validate(
+            model,
+            new ValidationCallOptions { IncludeProperties = ["Concrete[*].Name"] });
+
+        ValidationAssert.ErrorCount(result, 2);
+        ValidationAssert.HasError(result, "Concrete[\"a\"].Name");
+        ValidationAssert.HasError(result, "Concrete[\"b\"].Name");
+    }
+
     private CancellationToken TestCancellation => TestContext?.CancellationToken ?? CancellationToken.None;
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

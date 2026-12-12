@@ -47,7 +47,7 @@ public sealed class AsyncSeverityValidator : Validator<AsyncSeverityModel> {
 
 [TestClass]
 public sealed class AsyncDataAnnotationsBridgeTests {
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 
     [TestMethod]
     public async Task ClassAttribute_UsesAsyncValidatorPathAsync() {
@@ -59,7 +59,7 @@ public sealed class AsyncDataAnnotationsBridgeTests {
             new DataAnnotationsValidationContext(model),
             results,
             validateAllProperties: true,
-            TestContext!.CancellationToken);
+            TestContext.CancellationToken);
 
         MSTestAssertions.That(() => valid.Should().BeFalse());
         MSTestAssertions.That(() => results.Should().ContainSingle());
@@ -76,7 +76,7 @@ public sealed class AsyncDataAnnotationsBridgeTests {
             new DataAnnotationsValidationContext(model),
             results,
             validateAllProperties: true,
-            TestContext!.CancellationToken);
+            TestContext.CancellationToken);
 
         MSTestAssertions.That(() => valid.Should().BeTrue());
         MSTestAssertions.That(() => results.Should().BeEmpty());
@@ -92,7 +92,7 @@ public sealed class AsyncDataAnnotationsBridgeTests {
             new DataAnnotationsValidationContext(model),
             results,
             validateAllProperties: true,
-            TestContext!.CancellationToken);
+            TestContext.CancellationToken);
 
         MSTestAssertions.That(() => valid.Should().BeFalse());
         MSTestAssertions.That(() => results.Should().ContainSingle());
@@ -109,7 +109,7 @@ public sealed class AsyncDataAnnotationsBridgeTests {
             new DataAnnotationsValidationContext(model),
             results,
             validateAllProperties: true,
-            TestContext!.CancellationToken);
+            TestContext.CancellationToken);
 
         MSTestAssertions.That(() => valid.Should().BeFalse());
         MSTestAssertions.That(() => results.Should().ContainSingle());

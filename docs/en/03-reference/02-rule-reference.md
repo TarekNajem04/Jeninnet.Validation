@@ -67,10 +67,10 @@ builder.RuleFor(x => x.Rate, nameof(OrderLine.Rate))
 | `Contains(value)` | `[Contains(value)]` | `Contains` | Ordinal substring check. |
 | `StartsWith(value)` | `[StartsWith(value)]` | `StartsWith` | Ordinal prefix check. |
 | `EndsWith(value)` | `[EndsWith(value)]` | `EndsWith` | Ordinal suffix check. |
-| `EmailAddress()` | `[Email]` | `Email` | Null and empty strings are skipped; combine with `NotEmpty()`. Uses one built-in regex mode; there is no separate simple/regex switch. |
+| `EmailAddress([EmailMode])` | `[Email(Mode = ...)]` | `Email` | Null and empty strings are skipped; combine with `NotEmpty()`. `Simple` (default) keeps the historical dotted-domain regex; `Html5` allows a single-label domain; `Rfc5322` parses with `System.Net.Mail.MailAddress` and rejects display names. Shape only, not deliverability. |
 | `CreditCard()` | `[CreditCard]` | `CreditCard` | Luhn-style card shape. |
-| `Phone()` | `[Phone]` | `Phone` | Phone shape; import the `String` attribute namespace. |
-| `Url()` | `[Url]` | `Url` | Absolute URL shape. |
+| `Phone([PhonePolicy])` | `[Phone(Policy = ...)]` | `Phone` | `Loose` (default) is the historical 7–20 digit shape; `International` allows 7–15 digits with separators; `E164` requires `+` and 8–15 digits; `NorthAmerican` requires 10 digits or 11 with a leading `1`. |
+| `Url([UrlPolicy])` | `[Url(Policy = ...)]` | `Url` | `Absolute` (default) accepts any absolute URI; `HttpOrHttps` requires an absolute HTTP(S) URI with a host; `RelativeOrAbsolute` also accepts a whitespace-free relative reference. |
 | `IPAddress()` | `[IPAddress]` | `IPAddress` | IPv4 or IPv6. JSON Schema emits `anyOf` with `ipv4` and `ipv6`. |
 | `Base64String()` | `[Base64String]` | `Base64String` | Valid Base64 payload. |
 | `FileExtensions(extensions)` | `[FileExtensions(...)]` | `FileExtensions` | `params string[]`; the overload also accepts `ignoreCase` and `allowNonStandard`. |
@@ -160,6 +160,8 @@ per element.
 | `After(threshold)` | `[After("2026-01-01")]` | `After` | Strictly later than the threshold. |
 | — | `[FutureDate]` | `FutureDate` | Later than the current UTC time; `IncludeToday = true` allows equality. |
 | — | `[PastDate]` | `PastDate` | Earlier than the current UTC time; `IncludeToday = true` allows equality. |
+| `MinimumAge(years[, includeToday])` / `MinimumAge(years, asOf[, includeToday])` | `[MinimumAge(years)]` | `MinimumAge` | Completed calendar years; `asOf` fixes the reference date. |
+| `MaximumAge(years[, includeToday])` / `MaximumAge(years, asOf[, includeToday])` | `[MaximumAge(years)]` | `MaximumAge` | Completed calendar years; `asOf` fixes the reference date. |
 
 The attribute constructor takes a string and converts it to the member type (`DateTime`,
 `DateTimeOffset`, `DateOnly`, or `TimeOnly`). Parsing uses `CultureInfo.InvariantCulture`; a value
@@ -189,6 +191,142 @@ public sealed class Subscription
     [PastDate]                              public DateOnly? CancelledOn { get; init; }
 }
 ```
+
+### Age rules
+
+`MinimumAge` and `MaximumAge` measure completed calendar years against the current UTC date (or a
+fixed `asOf` date on the fluent API):
+
+```csharp
+public sealed class Person
+{
+    [MinimumAge(18)]                      public DateOnly BirthDate { get; init; }
+    [MaximumAge(65)]                      public DateTimeOffset? RetiredOn { get; init; }
+    [MinimumAge(21, IncludeToday = false)] public DateTime? DriverSince { get; init; }
+}
+
+builder.RuleFor(x => x.BirthDate, nameof(Person.BirthDate))
+       .MinimumAge(18, new DateOnly(2026, 6, 15)); // deterministic asOf overload
+```
+
+`IncludeToday` defaults to `true`, so an 18th birthday passes `MinimumAge(18)`. With
+`IncludeToday = false`, the age is evaluated against the previous day and the birthday passes the
+next day. A February 29 birthday is observed on March 1 in non-leap years (the stricter reading).
+A future birth date fails both rules; `null` passes. `DateOnly` is recommended: a `DateTime` uses
+its calendar date after converting `Local` values to UTC, an `Unspecified` value is used as-is, and
+`DateTimeOffset` uses its UTC date. Dynamic rules resolve `TimeProvider` from
+`ValidationCallOptions.ServiceProvider`; use the `asOf` overload in tests. Unsupported member types
+produce `VAL0032`; negative year counts produce `VAL0037`.
+
+## Files and uploads
+
+| Fluent | Attribute | Message key | Notes |
+|---|---|---|---|
+| `FileSize(min, max)` | `[FileSize(Min = …, Max = …)]` | `FileSize` | Inclusive byte length; null passes, unknown length fails. |
+| `ContentType(…)` | `[ContentType(…)]` | `ContentType` | Declared media type; `type/*` wildcards; `IFormFile` only. |
+| `FileSignature(…)` | `[FileSignature(FileFormat.Png, …)]` | `FileSignature` | Magic-byte detection; rejects renamed files. |
+| `ImageDimensions(minW, maxW, minH, maxH)` | `[ImageDimensions(MinWidth = …, …)]` | `ImageDimensions` | PNG, GIF, JPEG, and WebP headers. |
+
+```csharp
+public sealed class Upload
+{
+    [FileSize(Min = 1, Max = 5_000_000)]
+    [FileSignature(FileFormat.Png, FileFormat.Jpeg)]
+    [ImageDimensions(MinWidth = 64, MaxWidth = 4096, MinHeight = 64, MaxHeight = 4096)]
+    public IFormFile? Image { get; set; }
+
+    [FileSize(Max = 1_000_000)]
+    [FileSignature(FileFormat.Pdf)]
+    public Stream? Document { get; set; }
+}
+```
+
+BCL rules accept `byte[]`, `Stream`, and `FileInfo`; the ASP.NET Core package adds `IFormFile`
+fluent overloads and the form-file header reader. Header inspection reads at most 64 KiB and honors
+cancellation; a seekable stream is restored to its original position. A non-seekable stream may be
+left after the header read, so validate before forwarding it. `ContentType` checks the declared type
+only and never proves the payload; `FileSignature` and `ImageDimensions` inspect the payload. Null
+passes; combine with `[NotNull]`. Empty files fail signature/dimension rules.
+
+All four rules are server-only in client rules (`reason: "fileContent"`) and remain
+`x-validation-rules` advisories in JSON Schema. They never claim `contentMediaType`, `maxLength`, or
+a dimension keyword for a binary member. The existing `x-file-extensions` hint remains a filename
+policy only.
+
+## Business formats
+
+| Fluent | Attribute | Message key | Notes |
+|---|---|---|---|
+| `Slug()` | `[Slug]` | `Slug` | Lowercase words separated by single hyphens. |
+| `Hostname()` | `[Hostname]` | `Hostname` | RFC 1123 labels, 63 chars per label, 253 total. |
+| `Json(maxBytes)` | `[JsonFormat(MaxBytes = …)]` | `Json` | Parseability only; bounded; no schema. |
+| `Xml(maxBytes)` | `[XmlFormat(MaxBytes = …)]` | `Xml` | DTDs prohibited, external resolver disabled, bounded. |
+| `SemVer(allowVPrefix)` | `[SemVer(AllowVPrefix = …)]` | `SemVer` | SemVer 2.0.0; leading v/V optional. |
+| `CountryCode(allowAlpha3, regionInfoCheck)` | `[CountryCode(…)]` | `CountryCode` | ISO 3166-1 alpha-2/alpha-3 table. |
+| `LanguageCode(allowThreeLetter)` | `[LanguageCode(…)]` | `LanguageCode` | ISO 639-1/639-2 table. |
+| `CurrencyCode()` | `[CurrencyCode]` | `CurrencyCode` | ISO 4217 table. |
+| `Ean13()` | `[Ean13]` | `Ean13` | 13 digits with check digit. |
+| `UpcA()` | `[UpcA]` | `UpcA` | 12 digits with check digit. |
+| `HexColor(allowAlpha, allowShort)` | `[HexColor(…)]` | `HexColor` | `#RGB`, `#RRGGBB`, `#RRGGBBAA`. |
+
+```csharp
+public sealed class Product
+{
+    [Slug]                  public string? Slug { get; set; }
+    [Hostname]              public string? Host { get; set; }
+    [JsonFormat(MaxBytes = 32_768)] public string? Payload { get; set; }
+    [SemVer]                public string? Version { get; set; }
+    [CountryCode]           public string? Country { get; set; }
+    [LanguageCode]          public string? Language { get; set; }
+    [CurrencyCode]          public string? Currency { get; set; }
+    [Ean13]                 public string? Barcode { get; set; }
+    [UpcA]                  public string? Upc { get; set; }
+    [HexColor]              public string? Color { get; set; }
+}
+```
+
+All checks are invariant-culture and use embedded tables generated from .NET culture data by
+`scripts/formats/generate-format-data.ps1`; no network or reflection is used. `Json`/`Xml` parse a
+single document within the size limit and reject trailing content; XML prohibits DTDs. Barcode rules
+implement the GS1 check digit. Null passes; unsupported member types produce `VAL0040`; invalid
+options produce `VAL0041`.
+
+JSON Schema maps the unambiguous formats (`Slug`, `Hostname`, `SemVer`) to `pattern`/`format` and
+keeps table/parser/barcode/color checks as `x-validation-rules` advisories. Client rules mark every
+business format `serverOnly: true` with `reason: "formatRule"` because the tables and parsers must
+stay authoritative.
+
+## External checks
+
+| Fluent | Attribute | Message key | Notes |
+|---|---|---|---|
+| `UniqueAsync(existsAsync[, message])` | — | `UniqueAsync` | Async-only; `true` means the value already exists. |
+| `UniqueAsync(existsAsync, options)` | — | `UniqueAsync` | Null/empty/cache options. |
+| `UniqueAsync(existsAsync, originalValueSelector)` | — | `UniqueAsync` | Skips the lookup when unchanged. |
+
+```csharp
+builder.RuleFor(x => x.Email, nameof(User.Email))
+       .UniqueAsync(
+           async (email, cancellationToken) =>
+               await repository.EmailExistsAsync(email, cancellationToken),
+           new ExternalCheckOptions { CacheResults = true });
+
+builder.RuleFor(x => x.Email, nameof(User.Email))
+       .UniqueAsync(
+           async (email, cancellationToken) =>
+               await repository.EmailExistsAsync(email, cancellationToken),
+           x => x.OriginalEmail); // update: skip when unchanged
+```
+
+The delegate returns `true` when the value already exists. Null values and empty strings skip the
+delegate by default; both can be enabled. Results are cached for one validation walk, keyed by the
+delegate instance, so repeated rules using the same delegate share one lookup. Cancellation and
+infrastructure exceptions propagate; they are never converted into "valid".
+
+This rule is **not** a substitute for a unique index or database constraint. A concurrent write can
+still race. JSON Schema keeps it as an `x-validation-rules` advisory and client rules mark it
+`serverOnly: true` with `reason: "externalCheck"`. The rule is fluent-only because delegates cannot
+be attribute arguments.
 
 ## Enums and sets
 
@@ -282,8 +420,10 @@ not inherit a concrete built-in. The rationale and the full extension-point tabl
 [Why built-in rules are sealed](../02-guides/07-custom-rules.md#why-built-in-rules-are-sealed).
 
 Sanitization (`[Sanitize]`, `Sanitize.Trim`, `SanitizeOptions`) is preprocessing, not a rule: it
-has no row in this table, no message key, and no descriptor or client-rule entry. It runs before
-every rule and mutates string members in place. See the sanitization section in
+has no row in this table, no message key, and no descriptor or client-rule entry. The default
+`SanitizeMode.InPlace` mutates string members before every rule. `SanitizeMode.Copy` on a record or
+record struct returns a sanitized copy from `SanitizeCopy`/`Sanitize` and leaves the original
+untouched. See the sanitization section in
 [Rules and messages](../02-guides/03-rules-and-messages.md).
 
 Rule templates bundle a predicate with its failure contract so it can be shared across models.

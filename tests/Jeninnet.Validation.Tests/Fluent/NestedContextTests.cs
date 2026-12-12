@@ -151,5 +151,5 @@ public sealed class NestedContextTests {
         MSTestAssertions.That(() => capture.FailFast.Should().BeTrue());
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

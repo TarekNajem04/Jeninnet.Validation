@@ -194,5 +194,5 @@ public sealed class ClassCascadeAndFailFastTests {
     public void ClassLevelCascadeMode_DefaultsToContinue() =>
         MSTestAssertions.That(() => new CascadeValidator().ClassLevelCascadeMode.Should().Be(CascadeMode.Continue));
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

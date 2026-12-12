@@ -339,5 +339,5 @@ public sealed class LifecycleHookTests {
             .Which.Message.Should().Contain("OnFailure"));
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

@@ -284,5 +284,127 @@ public sealed class CollectionElementRuleTests {
         ValidationAssert.NoErrorFor(result, "Primary.Name");
     }
 
-    public TestContext? TestContext { get; set; }
+    [TestMethod]
+    public void IncludeProperties_SelectsASpecificCollectionIndex() {
+        var validator = new LineCollectionValidator();
+        var model = CreateThreeLineModel();
+
+        var result = validator.Validate(
+            model,
+            new ValidationCallOptions { IncludeProperties = ["Lines[1].Quantity"] });
+
+        MSTestAssertions.That(() => result.Errors
+            .Select(static error => error.MemberName)
+            .Should().BeEquivalentTo("Lines[1].Quantity"));
+    }
+
+    [TestMethod]
+    public void ExcludeProperties_LeavesTheOtherCollectionIndicesIntact() {
+        var validator = new LineCollectionValidator();
+        var model = CreateThreeLineModel();
+
+        var result = validator.Validate(
+            model,
+            new ValidationCallOptions { ExcludeProperties = ["Lines[1].Quantity"] });
+
+        var members = result.Errors.Select(static error => error.MemberName).ToList();
+
+        MSTestAssertions.That(() => members.Should().NotContain("Lines[1].Quantity"));
+        MSTestAssertions.That(() => members.Should().Contain("Lines[0].Name"));
+        MSTestAssertions.That(() => members.Should().Contain("Lines[0].Quantity"));
+        MSTestAssertions.That(() => members.Should().Contain("Lines[1].Name"));
+        MSTestAssertions.That(() => members.Should().NotContain("Lines[2].Name"));
+    }
+
+    [TestMethod]
+    public void IncludeProperties_SelectsAnExactOverriddenIndex() {
+        var validator = new IndexedLineCollectionValidator();
+        var model = CreateThreeLineModel();
+
+        var result = validator.Validate(
+            model,
+            new ValidationCallOptions { IncludeProperties = ["Lines[n1].Quantity"] });
+
+        MSTestAssertions.That(() => result.Errors
+            .Select(static error => error.MemberName)
+            .Should().BeEquivalentTo("Lines[n1].Quantity"));
+    }
+
+    [TestMethod]
+    public void IncludeProperties_StillTreatsAnIndexlessPathAsEveryIndex() {
+        var validator = new LineCollectionValidator();
+        var model = CreateThreeLineModel();
+
+        var result = validator.Validate(
+            model,
+            new ValidationCallOptions { IncludeProperties = ["Lines.Quantity"] });
+
+        var members = result.Errors.Select(static error => error.MemberName).ToList();
+
+        MSTestAssertions.That(() => members.Should().Contain("Lines[0].Quantity"));
+        MSTestAssertions.That(() => members.Should().Contain("Lines[1].Quantity"));
+        MSTestAssertions.That(() => members.Should().NotContain("Lines[0].Name"));
+    }
+
+    [TestMethod]
+    public void ExcludeProperties_SupportsNestedObjectSubPaths() {
+        var validator = new LineCollectionValidator();
+        var model = new ElementModel {
+            Primary = new ElementLine { Name = string.Empty, Quantity = 0 }
+        };
+
+        var result = validator.Validate(
+            model,
+            new ValidationCallOptions { ExcludeProperties = ["Primary.Name"] });
+
+        ValidationAssert.ErrorCount(result, 1);
+        ValidationAssert.HasError(result, "Primary.Quantity");
+        ValidationAssert.NoErrorFor(result, "Primary.Name");
+    }
+
+    [TestMethod]
+    public void IncludeProperties_CombinesNestedObjectAndIndexedLeaves() {
+        var validator = new LineCollectionValidator();
+        var model = new ElementModel {
+            Lines = [
+                new ElementLine { Name = string.Empty, Quantity = 0 },
+                new ElementLine { Name = string.Empty, Quantity = 0 }
+            ],
+            Primary = new ElementLine { Name = string.Empty, Quantity = 0 }
+        };
+
+        var result = validator.Validate(
+            model,
+            new ValidationCallOptions { IncludeProperties = ["Primary.Quantity", "Lines[0].Name"] });
+
+        MSTestAssertions.That(() => result.Errors
+            .Select(static error => error.MemberName)
+            .Should().BeEquivalentTo("Primary.Quantity", "Lines[0].Name"));
+    }
+
+    [TestMethod]
+    public void UnknownLeafFilters_AreNoOps() {
+        var validator = new LineCollectionValidator();
+        var model = CreateThreeLineModel();
+
+        var include = validator.Validate(
+            model,
+            new ValidationCallOptions { IncludeProperties = ["Missing.Leaf"] });
+        var exclude = validator.Validate(
+            model,
+            new ValidationCallOptions { ExcludeProperties = ["Missing.Leaf"] });
+
+        ValidationAssert.ErrorCount(include, 0);
+        ValidationAssert.ErrorCount(exclude, 4);
+    }
+
+    private static ElementModel CreateThreeLineModel() => new() {
+        Lines = [
+            new ElementLine { Name = string.Empty, Quantity = 0 },
+            new ElementLine { Name = string.Empty, Quantity = 0 },
+            new ElementLine { Name = "ok", Quantity = 1 }
+        ]
+    };
+
+    public TestContext TestContext { get; set; } = null!;
 }

@@ -18,17 +18,12 @@ public static class GeneratedValidatorCatalog {
     private static readonly Lock _sync = new();
     private static readonly List<GeneratedValidatorRegistration> _registrations = [];
     private static readonly Dictionary<Type, GeneratedValidatorRegistration> _byModel = [];
+    private static IReadOnlyList<GeneratedValidatorRegistration> _entries = [];
 
     /// <summary>
     /// Gets a snapshot of the registered validators in registration order.
     /// </summary>
-    public static IReadOnlyList<GeneratedValidatorRegistration> Entries {
-        get {
-            lock(_sync) {
-                return [.. _registrations];
-            }
-        }
-    }
+    public static IReadOnlyList<GeneratedValidatorRegistration> Entries => Volatile.Read(ref _entries);
 
     /// <summary>
     /// Registers one generated validator. Duplicate model registrations are ignored, so repeated
@@ -54,6 +49,7 @@ public static class GeneratedValidatorCatalog {
             var registration = new GeneratedValidatorRegistration(modelType, validatorType, register);
             _byModel.Add(modelType, registration);
             _registrations.Add(registration);
+            Volatile.Write(ref _entries, [.. _registrations]);
         }
     }
 
@@ -78,6 +74,7 @@ public static class GeneratedValidatorCatalog {
         lock(_sync) {
             _registrations.Clear();
             _byModel.Clear();
+            Volatile.Write(ref _entries, []);
         }
     }
 }

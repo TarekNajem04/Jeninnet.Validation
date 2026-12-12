@@ -10,6 +10,8 @@ internal sealed class OpenApiDocumentModel {
     public string? Name { get; set; }
     public string? Email { get; set; }
     public int Age { get; set; }
+    public decimal UnitPrice { get; set; }
+    public string? ConditionalNote { get; set; }
     public List<string>? Tags { get; set; }
     public List<OpenApiDocumentLine>? Lines { get; set; }
     public OpenApiDocumentAddress? Address { get; set; }
@@ -60,6 +62,14 @@ file sealed class OpenApiDocumentValidator : Validator<OpenApiDocumentModel> {
         builder.RuleFor(static x => x.Age, nameof(OpenApiDocumentModel.Age))
                .GreaterThan(0);
 
+        builder.RuleFor(static x => x.UnitPrice, nameof(OpenApiDocumentModel.UnitPrice))
+               .MultipleOf(0.05m);
+
+        // A conditional rule is an opaque delegate: the schema must not claim it unconditionally.
+        builder.RuleFor(static x => x.ConditionalNote, nameof(OpenApiDocumentModel.ConditionalNote))
+               .NotEmpty()
+               .When(static model => model.Age >= 18);
+
         builder.RuleFor(static x => x.Tags, nameof(OpenApiDocumentModel.Tags))
                .Count(1, 5);
 
@@ -103,6 +113,8 @@ public sealed class OpenApiDocumentTests {
         var name = properties["name"]!;
         var email = properties["email"]!;
         var age = properties["age"]!;
+        var unitPrice = properties["unitPrice"]!;
+        var conditionalNote = properties["conditionalNote"]!;
         var tags = properties["tags"]!;
         var lines = properties["lines"]!;
 
@@ -110,6 +122,9 @@ public sealed class OpenApiDocumentTests {
         MSTestAssertions.That(() => name["maxLength"]!.GetValue<int>().Should().Be(50));
         MSTestAssertions.That(() => email["format"]!.GetValue<string>().Should().Be("email"));
         MSTestAssertions.That(() => age["exclusiveMinimum"].Should().NotBeNull());
+        MSTestAssertions.That(() => unitPrice["multipleOf"]!.GetValue<decimal>().Should().Be(0.05m));
+        MSTestAssertions.That(() => conditionalNote["minLength"].Should().BeNull());
+        MSTestAssertions.That(() => conditionalNote["x-validation-rules"].Should().BeNull());
         MSTestAssertions.That(() => tags["minItems"]!.GetValue<int>().Should().Be(1));
         MSTestAssertions.That(() => tags["maxItems"]!.GetValue<int>().Should().Be(5));
         MSTestAssertions.That(() => lines["minItems"]!.GetValue<int>().Should().Be(1));
@@ -120,6 +135,9 @@ public sealed class OpenApiDocumentTests {
         MSTestAssertions.That(() => schema["required"]!.AsArray()
             .Select(static node => node!.GetValue<string>())
             .Should().Contain("custom-code"));
+        MSTestAssertions.That(() => schema["required"]!.AsArray()
+            .Select(static node => node!.GetValue<string>())
+            .Should().NotContain("conditionalNote"));
 
         var address = schemas["OpenApiDocumentAddress"]!;
         MSTestAssertions.That(() => address["properties"]!["street"]!["minLength"]!.GetValue<int>().Should().Be(3));

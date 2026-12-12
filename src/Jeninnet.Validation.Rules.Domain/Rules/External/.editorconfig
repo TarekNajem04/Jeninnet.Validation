@@ -1,0 +1,5 @@
+[*.cs]
+# IDE0130: Namespace does not match folder structure
+# Files are organized by folders for maintainability, while namespaces stay stable
+# to preserve the public API and consumer experience.
+dotnet_diagnostic.IDE0130.severity = none

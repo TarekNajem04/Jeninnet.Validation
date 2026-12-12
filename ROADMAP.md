@@ -25,9 +25,10 @@ and `Not planned`.
 
 | Release line | Status | Scope |
 |---|---|---|
-| `1.0.0-preview.1` | **Released 2026-11-13** | .NET 11 (STS) first preview; .NET 11 + C# 15 platform and authoring features |
+| `1.0.0-preview.5` | **Prepared 2026-12-12** | Daily-user rule pack, file/age/business formats, form schema, dispatch options, tooling; publication pending. |
+| `1.0.0-preview.4` | **Released 2026-12-03** | Async bridges promoted; post-preview fixes, refactors, release-gate remediations, and full release gates green. |
 | `1.0.0-preview.2` | **Released 2026-11-17** | .NET 10 (LTS) baseline restored; .NET 11 bridge packages and OpenAPI keep net11 assets |
-| `1.0.0-preview.4` | **Released 2026-12-03** | Async bridges promoted; post-preview fixes (P4-010/P4-011), refactors, release-gate remediations, and full release gates green. |
+| `1.0.0-preview.1` | **Released 2026-11-13** | .NET 11 (STS) first preview; .NET 11 + C# 15 platform and authoring features |
 | `1.0.0-preview.4` … `preview.N` | **Superseded by 1.0.0-preview.4 release** | Post-preview work completed and released in `1.0.0-preview.4`. |
 | `1.0.0-rc.1` … `rc.N` | **Conditional** | Release-candidate hardening; release-blocking fixes only |
 | `1.0.0` | **Planned** | First stable release |
@@ -39,6 +40,54 @@ and `Not planned`.
 
 ---
 
+# 1.0.0-preview.5 — Prepared 2026-12-12
+
+**Goal:** ship the daily-user validation pack, close the release-confidence work, and keep the
+`net10.0` baseline and additive `net11.0` assets unchanged.
+
+## Completed on this branch
+
+- [x] **File-upload validation pack.** `FileSize`, `ContentType`, `FileSignature`, and
+  `ImageDimensions` for `byte[]`, `Stream`, `FileInfo`, and `IFormFile`; file-aware ASP.NET Core
+  filters and `AddFileValidation`.
+- [x] **Age and date-of-birth rules.** `MinimumAge`/`MaximumAge` with UTC `TimeProvider`, fixed
+  `DateOnly` reference dates, and a documented leap-day policy.
+- [x] **Business formats.** `Slug`, `Hostname`, `Json`, `Xml`, `SemVer`, `CountryCode`,
+  `LanguageCode`, `CurrencyCode`, `Ean13`, `UpcA`, and `HexColor`.
+- [x] **External checks.** `UniqueAsync` with a per-walk cache, update-skip support, and
+  server-only client metadata.
+- [x] **Conditional schema parity.** Declarative `Equal` conditions map to JSON Schema
+  `allOf`/`if/then` and client `effect`/`reason`.
+- [x] **Authoring and diagnostics.** `jeninnet messages`, `jeninnet doctor`, rule/test coverage,
+  leaf-level property targeting, format policy options, and copy sanitization.
+- [x] **Polymorphic dispatch.** Opt-in nearest-base fallback and fail-fast unregistered types;
+  exact-type dispatch remains the default.
+- [x] **Form schema.** Descriptor-driven `FormSchemaWriter` in `ClientRules.Forms`.
+- [x] **Release confidence.** Test hardening, OpenAPI transformer correction, Schema/OpenAPI audit,
+  diagnostic-count truthfulness, sanitize generator edges, and the `MultipleOf` fix.
+
+## Scope decisions
+
+- The `net8.0`/`net9.0` reach evaluation was rejected: both frameworks are out of support,
+  and the current dependency graph cannot produce honest assets. `net10.0`/`net11.0` remain the only
+  targets.
+- Publication remains pending; the release gate stops at version alignment and the full local
+  release gate. No tag, push, or NuGet publication is part of this branch.
+
+## Version snapshot
+
+| Dimension | Status |
+|---|---|
+| Version | `1.0.0-preview.5` (central, `Directory.Build.props`) |
+| Target frameworks | `net10.0` baseline + `net11.0` additive for every shipping library; analyzer `netstandard2.0`; Migration `net10.0` |
+| Build | **Verified:** 0 warnings / 0 errors on a clean Release build |
+| Tests | **Verified:** 1,487/1,487 across 20 test assemblies on `net10.0` and `net11.0` |
+| Packages | **Verified:** 28 packable packages; contents, budget, consumer smoke, and consumer matrix |
+| Public API | **Verified:** 28 package baselines; reviewed additive changes |
+| Release gates | **Verified locally:** 31 gates — 29 passed, 2 reported-only (coverage/sonar), report under `artifacts/release/1.0.0-preview.5/` |
+
+---
+
 # 1.0.0-preview.4 — Released 2026-12-03
 
 **Goal:** keep the `1.0.0-preview.4` release scope intact while closing the remaining preview
@@ -47,15 +96,13 @@ Release gates passed on a clean commit; tag `v1.0.0-preview.4` published via Git
 
 ## Completed on this branch
 
-- [x] **P4-010 — Opt-in Quickstart meta-package.** `Jeninnet.Validation.Quickstart` (26th package)
+- [x] **Opt-in Quickstart meta-package.** `Jeninnet.Validation.Quickstart` (26th package)
   bundles the core engine, ASP.NET Core integration, localization, JSON Schema, OpenAPI, and
-  client rules for the documented ASP.NET Core scenario; analyzers stay explicit. ADR-P4-010.
-- [x] **P4-011 — Dual-target every shipping library.** All 24 libraries now ship `net10.0` and
+  client rules for the documented ASP.NET Core scenario; analyzers stay explicit.
+- [x] **Dual-target every shipping library.** All 24 libraries now ship `net10.0` and
   `net11.0` assets (was 5). Quickstart gained a proper `net11.0` dependency group, resolving the
-  original NU1605 downgrade. `Analyzers` stays `netstandard2.0`; `Migration` stays `net10.0`.
-  ADR-P4-011.
-- [x] **CodeQL workflow.** `.github/workflows/codeql.yml` (manual build mode, .NET 11 SDK +
-  .NET 10 runtime, triggers on `main`/PR/schedule).
+  original NU1605 downgrade. `Analyzers` stays `netstandard2.0`; `Migration` stays `net10.0`..
+- [x] **CodeQL workflow.** `.github/workflows/codeql.yml` (manual build mode, .NET 11 SDK +.NET 10 runtime, triggers on `main`/PR/schedule).
 - [x] **Analyzer hygiene.** S4136 overload grouping fixed in `CompositeValidator`; intentional
   `VAL0011`/`VAL0012` sample diagnostics restored for analyzer-package testing.
 - [x] **Documentation refresh.** README, book introduction, compatibility, package map, AOT matrix,
@@ -83,9 +130,9 @@ Release gates passed on a clean commit; tag `v1.0.0-preview.4` published via Git
 **Goal:** ship the two .NET 11 async bridges promoted from `1.1.0`, keep the `net10.0` baseline
 unchanged, and close the preview release gates.
 
-**Scope re-cut (2026-11-23):** a maintainer value review promoted N1 (async DataAnnotations) and N3
-(async Options) into this release. The post-1.0 candidates remain deferred. No other feature is
-added without another explicit re-cut.
+**Scope re-cut (2026-11-23):** a maintainer value review promoted async DataAnnotations and async
+Options into this release. The post-1.0 candidates remain deferred. No other feature is added
+without another explicit re-cut.
 
 ## Completed in this version
 
@@ -139,9 +186,9 @@ added without another explicit re-cut.
 
 # 1.0.0-preview.2 — Released 2026-11-17
 
-**Goal:** restore .NET 10 (LTS) as the baseline target while keeping .NET 11 (STS) as an additive
-target for the packages that expose .NET 11-only APIs. The first preview shipped `net11.0` only;
-this preview makes the same feature set consumable from .NET 10 without changing the public API.
+**Goal:** restore.NET 10 (LTS) as the baseline target while keeping.NET 11 (STS) as an additive
+target for the packages that expose.NET 11-only APIs. The first preview shipped `net11.0` only;
+this preview makes the same feature set consumable from.NET 10 without changing the public API.
 It was published to NuGet on 2026-11-17.
 
 ## Version snapshot
@@ -150,7 +197,7 @@ It was published to NuGet on 2026-11-17.
 |---|---|
 | Version | `1.0.0-preview.2` (central, `Directory.Build.props`) |
 | Target frameworks | `net10.0` baseline for every shipping library; `net11.0` added for `DataAnnotations`, `Extensions.Validation`, and the three OpenAPI adapters; analyzer `netstandard2.0` |
-| Language | C# 15 (`LangVersion=15.0`); SDK pinned to .NET `11.0.100` |
+| Language | C# 15 (`LangVersion=15.0`); SDK pinned to.NET `11.0.100` |
 | Build | **Verified:** 0 errors, 0 warnings |
 | Tests | **Verified:** 1,038/1,038 passing across `net10.0` and `net11.0` (997 on the net10 baseline) |
 | Analyzers | **Verified:** clean; diagnostics `VAL0001`–`VAL0034` (`VAL0026` unused) |
@@ -164,11 +211,11 @@ It was published to NuGet on 2026-11-17.
 
 ### Platform and build
 
-- [x] **MUST — .NET 10 baseline.** Every shipping library targets `net10.0`; the analyzer stays on
+- [x] **MUST —.NET 10 baseline.** Every shipping library targets `net10.0`; the analyzer stays on
   `netstandard2.0`.
-- [x] **MUST — .NET 11 assets.** Every shipping library now ships both `lib/net10.0` and
+- [x] **MUST —.NET 11 assets.** Every shipping library now ships both `lib/net10.0` and
   `lib/net11.0`; the DataAnnotations, Extensions.Validation, and OpenAPI packages additionally
-  expose .NET 11-only APIs on their `net11.0` assets.
+  expose.NET 11-only APIs on their `net11.0` assets.
 - [x] **MUST — Per-target package versions.** OpenAPI uses Microsoft.AspNetCore.OpenApi 10.0.14 +
   Microsoft.OpenApi 2.x on net10, and 11.0.0 + 3.x on net11; Swashbuckle uses 10.3.1 / 11.0.1.
 - [x] **MUST — Per-target output paths.** `AppendTargetFrameworkToOutputPath=true` prevents net10
@@ -260,18 +307,15 @@ It was published to NuGet on 2026-11-17.
 # Later release lines
 
 Detailed checklists for `preview.4`, `rc`, `1.0.0`, `1.1.0`, and post-1.0 candidates are
-maintained in version-specific internal planning folders and are not part of the preview.3
-commitment. The public commitments remain:
+maintained separately and are not part of this preview commitment. The public commitments remain:
 
 - **`1.0.0-preview.4 … preview.N`:** preview fixes plus the 2026-11-30 scope re-cuts for
-  `P4-001` (reflection-free generated-validator registration), `P4-002` (user-defined attribute
-  source generation), `P4-003` (client-side conditions and dependent rules), `P4-004`
-  (localized client message packs), `P4-005` (migration codemod coverage expansion), `P4-006`
-  (repo-local reusable rule-pack authoring template), `P4-007` (lifecycle hook context with root
-  data and service access), `P4-008` (index-aware collection member paths), `P4-009`
-  (opt-in Quickstart meta-package), and `P4-010`/`P4-011` (dual-target every shipping library for
-  .NET 10 and .NET 11); plus CodeQL security scanning and documentation refresh; no other new
-  features.
+  reflection-free generated-validator registration, user-defined attribute source generation,
+  client-side conditions and dependent rules, localized client message packs, migration codemod
+  coverage expansion, the repo-local reusable rule-pack authoring template, lifecycle hook context
+  with root data and service access, index-aware collection member paths, the opt-in Quickstart
+  meta-package, and dual-targeting every shipping library for .NET 10 and .NET 11; plus CodeQL
+  security scanning and documentation refresh; no other new features.
 - **`1.0.0-rc.1 … rc.N`:** API freeze and release-blocking fixes only.
 - **`1.0.0` stable:** full quality gate, long-run benchmark, SBOM/checksums/signing decision,
   mutation evaluation, and the curated example matrix.

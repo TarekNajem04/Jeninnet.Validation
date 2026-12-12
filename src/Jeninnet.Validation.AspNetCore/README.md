@@ -80,6 +80,39 @@ public IActionResult Health() => Ok();
 The package is an integration shell; `Jeninnet.Validation` and
 `Jeninnet.Validation.Abstractions` remain free of ASP.NET Core references.
 
+## File uploads
+
+`IFormFile` uses the same rule surface as BCL file inputs:
+
+```csharp
+public sealed class UploadRequest
+{
+    [FileSize(Min = 1, Max = 5_000_000)]
+    [ContentType("image/png", "image/jpeg")]
+    [FileSignature(FileFormat.Png, FileFormat.Jpeg)]
+    [ImageDimensions(MinWidth = 64, MaxWidth = 4096, MinHeight = 64, MaxHeight = 4096)]
+    public IFormFile? Image { get; set; }
+}
+```
+
+The package provides `FormFileRuleBuilderExtensions` for fluent `IFormFile` rules and
+`FileHeaderReaders.ReadFormFileAsync`, which opens the form stream, reads at most 64 KiB, and honors
+cancellation. The core package keeps the BCL rules and stays web-free. Declared content type is not
+proof of payload; combine it with signature/dimension checks. File rules are server-only in client
+rules; see the core rule reference for the full trust model.
+
+`AddRequestValidation()` also validates direct `IFormFile`/`IFormFileCollection` parameters when a
+matching `IValidator<IFormFile>`/`IValidator<IFormFileCollection>` is registered. Framework
+parameters (`HttpContext`, `ClaimsPrincipal`, `CancellationToken`, `Stream`, `[FromServices]`, etc.)
+are skipped. Opt out with:
+
+```csharp
+builder.Services.AddFileValidation(options => options.ValidateFormFiles = false);
+```
+
+MVC uses `MvcValidationOptions.FileOptions` for the same behavior. The filter never reads the raw
+request body; header rules use the form file stream from the binder.
+
 ## AOT position
 
 **Reflection-dependent.** See the [25-package AOT matrix](https://github.com/TarekNajem04/Jeninnet.Validation/blob/main/docs/en/04-operations/02-aot-and-trimming.md#package-matrix).

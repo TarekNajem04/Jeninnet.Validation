@@ -929,14 +929,14 @@ try {
         [void]$gates.Add($gate)
 
         $coverageReportedOnly = -not $IncludeCoverage.IsPresent
-        $gate = New-Gate -Name 'coverage' -Category 'External' -Command 'coverage.ps1 -Execute' -Evidence 'Coverage report and quality-gate evidence.' -DependsOn @('build') -Skip:$SkipCoverage -ReportedOnly:$coverageReportedOnly -ReportedOnlyReason 'Reported-only: coverage baseline/ReportGenerator is external; pass -IncludeCoverage when available (P3-004).' -Action {
+        $gate = New-Gate -Name 'coverage' -Category 'External' -Command 'coverage.ps1 -Execute' -Evidence 'Coverage report and quality-gate evidence.' -DependsOn @('build') -Skip:$SkipCoverage -ReportedOnly:$coverageReportedOnly -ReportedOnlyReason 'Reported-only: coverage baseline/ReportGenerator is external; pass -IncludeCoverage when available.' -Action {
             Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/coverage/coverage.ps1') -Arguments @('-Execute')
         }
         $gate.LogPath = Join-Path $logsDirectory '19-coverage.log'
         [void]$gates.Add($gate)
 
         $sonarReportedOnly = -not $IncludeSonar.IsPresent
-        $gate = New-Gate -Name 'sonar' -Category 'External' -Command 'sonar/preview.ps1 -FailOnQualityGate' -Evidence 'Sonar quality-gate evidence.' -DependsOn @('build') -Skip:$SkipSonar -ReportedOnly:$sonarReportedOnly -ReportedOnlyReason 'Reported-only: Sonar token/credentials are external; pass -IncludeSonar when configured (P3-004).' -Action {
+        $gate = New-Gate -Name 'sonar' -Category 'External' -Command 'sonar/preview.ps1 -FailOnQualityGate' -Evidence 'Sonar quality-gate evidence.' -DependsOn @('build') -Skip:$SkipSonar -ReportedOnly:$sonarReportedOnly -ReportedOnlyReason 'Reported-only: Sonar token/credentials are external; pass -IncludeSonar when configured.' -Action {
             Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/sonar/preview.ps1') -Arguments @('-FailOnQualityGate')
         }
         $gate.LogPath = Join-Path $logsDirectory '20-sonar.log'

@@ -20,10 +20,12 @@
         <PackageReference Include="Jeninnet.Assertions" />
         <PackageReference Include="Jeninnet.Assertions.MSTest" />
         <PackageReference Include="Microsoft.AspNetCore.TestHost" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     </ItemGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\..\src\Jeninnet.Validation.AspNetCore\Jeninnet.Validation.AspNetCore.csproj" />
+        <ProjectReference Include="..\..\src\Jeninnet.Validation.Analyzers\Jeninnet.Validation.Analyzers.csproj" />
         <ProjectReference Include="..\..\src\Jeninnet.Validation.OpenApi\Jeninnet.Validation.OpenApi.csproj" />
         <ProjectReference Include="..\..\src\Jeninnet.Validation\Jeninnet.Validation.csproj" />
         <ProjectReference Include="..\..\src\Jeninnet.Validation.Abstractions\Jeninnet.Validation.Abstractions.csproj" />

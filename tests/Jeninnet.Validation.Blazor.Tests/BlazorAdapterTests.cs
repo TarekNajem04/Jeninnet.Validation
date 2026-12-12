@@ -167,7 +167,7 @@ public sealed class BlazorAdapterTests {
         MSTestAssertions.That(() => elementLeaf.FieldName.Should().Be("Lines"));
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 
     private static BlazorOrder CreateInvalidModel() => new() {
         CustomerName = "",

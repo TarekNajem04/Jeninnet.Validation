@@ -33,6 +33,11 @@ public sealed class JsonSchemaMappingTests {
         AssertRule(Rule("EndsWith", ("Value", "z")), static c => c.Pattern.Should().Be("z$"));
         AssertRule(Rule("Email"), static c => c.Format.Should().Be("email"));
         AssertRule(Rule("Url"), static c => c.Format.Should().Be("uri"));
+        AssertRule(Rule("Url", ("Policy", "HttpOrHttps")), static c => {
+            c.Format.Should().Be("uri");
+            c.Pattern.Should().Be("^[Hh][Tt][Tt][Pp][Ss]?://");
+        });
+        AssertRule(Rule("Url", ("Policy", "RelativeOrAbsolute")), static c => c.Format.Should().Be("uri-reference"));
         AssertRule(Rule("IPAddress"), static c => c.AnyOfFormats.Should().Equal("ipv4", "ipv6"));
         AssertRule(Rule("Base64String"), static c => c.ContentEncoding.Should().Be("base64"));
         AssertRule(Rule("FileExtensions", ("Extensions", ".pdf,.txt")), static c =>
@@ -76,6 +81,8 @@ public sealed class JsonSchemaMappingTests {
             c.MultipleOf.Should().Be(0.01m));
         AssertRule(Rule("After"), static c => c.Format.Should().Be("date-time"));
         AssertRule(Rule("Before"), static c => c.Format.Should().Be("date-time"));
+        AssertRule(Rule("FutureDate"), static c => c.AdvisoryRules.Should().HaveCount(1));
+        AssertRule(Rule("PastDate"), static c => c.AdvisoryRules.Should().HaveCount(1));
         AssertRule(Rule("Must"), static c => c.AdvisoryRules.Should().HaveCount(1));
     }
 

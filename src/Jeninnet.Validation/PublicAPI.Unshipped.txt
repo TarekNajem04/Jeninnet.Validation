@@ -5,10 +5,94 @@ Jeninnet.Validation.Attributes.ConditionalRangeAttribute.Max.get -> object!
 Jeninnet.Validation.Attributes.ConditionalRangeAttribute.Min.get -> object!
 Jeninnet.Validation.Attributes.ConditionalRangeAttribute.OtherProperty.get -> string!
 Jeninnet.Validation.Attributes.ConditionalRangeAttribute.Value.get -> object?
+Jeninnet.Validation.Attributes.ContentTypeAttribute
+Jeninnet.Validation.Attributes.ContentTypeAttribute.AllowMissing.get -> bool
+Jeninnet.Validation.Attributes.ContentTypeAttribute.AllowMissing.set -> void
+Jeninnet.Validation.Attributes.ContentTypeAttribute.ContentTypeAttribute(params string![]! contentTypes) -> void
+Jeninnet.Validation.Attributes.ContentTypeAttribute.ContentTypes.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Jeninnet.Validation.Attributes.ContentTypeAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.ContentTypeAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.CountryCodeAttribute
+Jeninnet.Validation.Attributes.CountryCodeAttribute.AllowAlpha3.get -> bool
+Jeninnet.Validation.Attributes.CountryCodeAttribute.AllowAlpha3.set -> void
+Jeninnet.Validation.Attributes.CountryCodeAttribute.CountryCodeAttribute() -> void
+Jeninnet.Validation.Attributes.CountryCodeAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.CountryCodeAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.CountryCodeAttribute.RegionInfoCheck.get -> bool
+Jeninnet.Validation.Attributes.CountryCodeAttribute.RegionInfoCheck.set -> void
+Jeninnet.Validation.Attributes.CurrencyCodeAttribute
+Jeninnet.Validation.Attributes.CurrencyCodeAttribute.CurrencyCodeAttribute() -> void
+Jeninnet.Validation.Attributes.CurrencyCodeAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.CurrencyCodeAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.Ean13Attribute
+Jeninnet.Validation.Attributes.Ean13Attribute.Ean13Attribute() -> void
+Jeninnet.Validation.Attributes.Ean13Attribute.Message.get -> string?
+Jeninnet.Validation.Attributes.Ean13Attribute.Message.set -> void
+Jeninnet.Validation.Attributes.EmailAttribute.Mode.get -> Jeninnet.Validation.Rules.EmailMode
+Jeninnet.Validation.Attributes.EmailAttribute.Mode.set -> void
+Jeninnet.Validation.Attributes.FileSignatureAttribute
+Jeninnet.Validation.Attributes.FileSignatureAttribute.FileSignatureAttribute(params Jeninnet.Validation.Files.FileFormat[]! formats) -> void
+Jeninnet.Validation.Attributes.FileSignatureAttribute.Formats.get -> System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Files.FileFormat>!
+Jeninnet.Validation.Attributes.FileSignatureAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.FileSignatureAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.FileSizeAttribute
+Jeninnet.Validation.Attributes.FileSizeAttribute.FileSizeAttribute() -> void
+Jeninnet.Validation.Attributes.FileSizeAttribute.Max.get -> long
+Jeninnet.Validation.Attributes.FileSizeAttribute.Max.set -> void
+Jeninnet.Validation.Attributes.FileSizeAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.FileSizeAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.FileSizeAttribute.Min.get -> long
+Jeninnet.Validation.Attributes.FileSizeAttribute.Min.set -> void
 Jeninnet.Validation.Attributes.FutureDateAttribute
 Jeninnet.Validation.Attributes.FutureDateAttribute.FutureDateAttribute(string? message = null) -> void
 Jeninnet.Validation.Attributes.FutureDateAttribute.IncludeToday.get -> bool
 Jeninnet.Validation.Attributes.FutureDateAttribute.IncludeToday.set -> void
+Jeninnet.Validation.Attributes.HexColorAttribute
+Jeninnet.Validation.Attributes.HexColorAttribute.AllowAlpha.get -> bool
+Jeninnet.Validation.Attributes.HexColorAttribute.AllowAlpha.set -> void
+Jeninnet.Validation.Attributes.HexColorAttribute.AllowShort.get -> bool
+Jeninnet.Validation.Attributes.HexColorAttribute.AllowShort.set -> void
+Jeninnet.Validation.Attributes.HexColorAttribute.HexColorAttribute() -> void
+Jeninnet.Validation.Attributes.HexColorAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.HexColorAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.HostnameAttribute
+Jeninnet.Validation.Attributes.HostnameAttribute.HostnameAttribute() -> void
+Jeninnet.Validation.Attributes.HostnameAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.HostnameAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute.ImageDimensionsAttribute() -> void
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute.MaxHeight.get -> int
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute.MaxHeight.set -> void
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute.MaxWidth.get -> int
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute.MaxWidth.set -> void
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute.MinHeight.get -> int
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute.MinHeight.set -> void
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute.MinWidth.get -> int
+Jeninnet.Validation.Attributes.ImageDimensionsAttribute.MinWidth.set -> void
+Jeninnet.Validation.Attributes.JsonFormatAttribute
+Jeninnet.Validation.Attributes.JsonFormatAttribute.JsonFormatAttribute() -> void
+Jeninnet.Validation.Attributes.JsonFormatAttribute.MaxBytes.get -> int
+Jeninnet.Validation.Attributes.JsonFormatAttribute.MaxBytes.set -> void
+Jeninnet.Validation.Attributes.JsonFormatAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.JsonFormatAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.LanguageCodeAttribute
+Jeninnet.Validation.Attributes.LanguageCodeAttribute.AllowThreeLetter.get -> bool
+Jeninnet.Validation.Attributes.LanguageCodeAttribute.AllowThreeLetter.set -> void
+Jeninnet.Validation.Attributes.LanguageCodeAttribute.LanguageCodeAttribute() -> void
+Jeninnet.Validation.Attributes.LanguageCodeAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.LanguageCodeAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.MaximumAgeAttribute
+Jeninnet.Validation.Attributes.MaximumAgeAttribute.IncludeToday.get -> bool
+Jeninnet.Validation.Attributes.MaximumAgeAttribute.IncludeToday.set -> void
+Jeninnet.Validation.Attributes.MaximumAgeAttribute.MaximumAgeAttribute(int years, string? message = null) -> void
+Jeninnet.Validation.Attributes.MaximumAgeAttribute.Years.get -> int
+Jeninnet.Validation.Attributes.MinimumAgeAttribute
+Jeninnet.Validation.Attributes.MinimumAgeAttribute.IncludeToday.get -> bool
+Jeninnet.Validation.Attributes.MinimumAgeAttribute.IncludeToday.set -> void
+Jeninnet.Validation.Attributes.MinimumAgeAttribute.MinimumAgeAttribute(int years, string? message = null) -> void
+Jeninnet.Validation.Attributes.MinimumAgeAttribute.Years.get -> int
 Jeninnet.Validation.Attributes.MultipleOfAttribute
 Jeninnet.Validation.Attributes.MultipleOfAttribute.Divisor.get -> object!
 Jeninnet.Validation.Attributes.MultipleOfAttribute.MultipleOfAttribute(object! divisor, string? message = null) -> void
@@ -16,6 +100,8 @@ Jeninnet.Validation.Attributes.PastDateAttribute
 Jeninnet.Validation.Attributes.PastDateAttribute.IncludeToday.get -> bool
 Jeninnet.Validation.Attributes.PastDateAttribute.IncludeToday.set -> void
 Jeninnet.Validation.Attributes.PastDateAttribute.PastDateAttribute(string? message = null) -> void
+Jeninnet.Validation.Attributes.PhoneAttribute.Policy.get -> Jeninnet.Validation.Rules.PhonePolicy
+Jeninnet.Validation.Attributes.PhoneAttribute.Policy.set -> void
 Jeninnet.Validation.Attributes.RequiredIfAttribute
 Jeninnet.Validation.Attributes.RequiredIfAttribute.OtherProperty.get -> string!
 Jeninnet.Validation.Attributes.RequiredIfAttribute.RequiredIfAttribute(string! otherProperty, object? value, string? message = null) -> void
@@ -27,6 +113,8 @@ Jeninnet.Validation.Attributes.RequiredUnlessAttribute.Value.get -> object?
 Jeninnet.Validation.Attributes.SanitizeAttribute
 Jeninnet.Validation.Attributes.SanitizeAttribute.Culture.get -> string?
 Jeninnet.Validation.Attributes.SanitizeAttribute.Culture.set -> void
+Jeninnet.Validation.Attributes.SanitizeAttribute.Mode.get -> Jeninnet.Validation.Sanitization.SanitizeMode
+Jeninnet.Validation.Attributes.SanitizeAttribute.Mode.set -> void
 Jeninnet.Validation.Attributes.SanitizeAttribute.NormalizeWhitespace.get -> bool
 Jeninnet.Validation.Attributes.SanitizeAttribute.NormalizeWhitespace.set -> void
 Jeninnet.Validation.Attributes.SanitizeAttribute.RemoveControlChars.get -> bool
@@ -38,12 +126,34 @@ Jeninnet.Validation.Attributes.SanitizeAttribute.ToUpper.get -> bool
 Jeninnet.Validation.Attributes.SanitizeAttribute.ToUpper.set -> void
 Jeninnet.Validation.Attributes.SanitizeAttribute.Trim.get -> bool
 Jeninnet.Validation.Attributes.SanitizeAttribute.Trim.set -> void
+Jeninnet.Validation.Attributes.SemVerAttribute
+Jeninnet.Validation.Attributes.SemVerAttribute.AllowVPrefix.get -> bool
+Jeninnet.Validation.Attributes.SemVerAttribute.AllowVPrefix.set -> void
+Jeninnet.Validation.Attributes.SemVerAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.SemVerAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.SemVerAttribute.SemVerAttribute() -> void
 Jeninnet.Validation.Attributes.SkipValidationAttribute
 Jeninnet.Validation.Attributes.SkipValidationAttribute.SkipValidationAttribute() -> void
+Jeninnet.Validation.Attributes.SlugAttribute
+Jeninnet.Validation.Attributes.SlugAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.SlugAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.SlugAttribute.SlugAttribute() -> void
 Jeninnet.Validation.Attributes.UniqueItemsAttribute
 Jeninnet.Validation.Attributes.UniqueItemsAttribute.UniqueItemsAttribute(string? message = null) -> void
+Jeninnet.Validation.Attributes.UpcAAttribute
+Jeninnet.Validation.Attributes.UpcAAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.UpcAAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.UpcAAttribute.UpcAAttribute() -> void
+Jeninnet.Validation.Attributes.UrlAttribute.Policy.get -> Jeninnet.Validation.Rules.UrlPolicy
+Jeninnet.Validation.Attributes.UrlAttribute.Policy.set -> void
 Jeninnet.Validation.Attributes.ValidateAttribute.GenerateModelExtensions.get -> bool
 Jeninnet.Validation.Attributes.ValidateAttribute.GenerateModelExtensions.set -> void
+Jeninnet.Validation.Attributes.XmlFormatAttribute
+Jeninnet.Validation.Attributes.XmlFormatAttribute.MaxBytes.get -> int
+Jeninnet.Validation.Attributes.XmlFormatAttribute.MaxBytes.set -> void
+Jeninnet.Validation.Attributes.XmlFormatAttribute.Message.get -> string?
+Jeninnet.Validation.Attributes.XmlFormatAttribute.Message.set -> void
+Jeninnet.Validation.Attributes.XmlFormatAttribute.XmlFormatAttribute() -> void
 Jeninnet.Validation.Catalog.ValidationCatalogServiceCollectionExtensions
 Jeninnet.Validation.Configuration.ValidationOptions.<Clone>$() -> Jeninnet.Validation.Configuration.ValidationOptions!
 Jeninnet.Validation.Configuration.ValidationOptions.DefaultRuleLevelCascadeMode.get -> Jeninnet.Validation.CascadeMode
@@ -88,12 +198,27 @@ Jeninnet.Validation.Extensions.GeneratedValidatorRegistration.GeneratedValidator
 Jeninnet.Validation.Extensions.GeneratedValidatorRegistration.ModelType.get -> System.Type!
 Jeninnet.Validation.Extensions.GeneratedValidatorRegistration.Register(Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.DependencyInjection.ServiceLifetime lifetime) -> void
 Jeninnet.Validation.Extensions.GeneratedValidatorRegistration.ValidatorType.get -> System.Type!
+Jeninnet.Validation.Files.FileFormat
+Jeninnet.Validation.Files.FileFormat.Gif = 2 -> Jeninnet.Validation.Files.FileFormat
+Jeninnet.Validation.Files.FileFormat.Jpeg = 1 -> Jeninnet.Validation.Files.FileFormat
+Jeninnet.Validation.Files.FileFormat.Pdf = 4 -> Jeninnet.Validation.Files.FileFormat
+Jeninnet.Validation.Files.FileFormat.Png = 0 -> Jeninnet.Validation.Files.FileFormat
+Jeninnet.Validation.Files.FileFormat.WebP = 3 -> Jeninnet.Validation.Files.FileFormat
+Jeninnet.Validation.Files.FileFormat.Zip = 5 -> Jeninnet.Validation.Files.FileFormat
+Jeninnet.Validation.Files.FileHeaderReaders
 Jeninnet.Validation.Fluent.IRuleBuilder<T, TProperty>.Sanitize(Jeninnet.Validation.Sanitization.SanitizeOptions! options) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TProperty>!
 Jeninnet.Validation.Fluent.IRuleBuilder<T, TProperty>.Sanitize(params System.Func<TProperty?, TProperty?>![]! sanitizers) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TProperty>!
+Jeninnet.Validation.Fluent.InheritanceFallbackMode
+Jeninnet.Validation.Fluent.InheritanceFallbackMode.NearestBaseType = 1 -> Jeninnet.Validation.Fluent.InheritanceFallbackMode
+Jeninnet.Validation.Fluent.InheritanceFallbackMode.None = 0 -> Jeninnet.Validation.Fluent.InheritanceFallbackMode
+Jeninnet.Validation.Fluent.InheritanceValidatorMap<TBase>.ThrowOnUnregisteredType() -> Jeninnet.Validation.Fluent.InheritanceValidatorMap<TBase!>!
+Jeninnet.Validation.Fluent.InheritanceValidatorMap<TBase>.UseNearestBaseType() -> Jeninnet.Validation.Fluent.InheritanceValidatorMap<TBase!>!
 Jeninnet.Validation.Fluent.RuleBuilder<T, TProperty>.Sanitize(Jeninnet.Validation.Sanitization.SanitizeOptions! options) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TProperty>!
 Jeninnet.Validation.Fluent.RuleBuilder<T, TProperty>.Sanitize(params System.Func<TProperty?, TProperty?>![]! sanitizers) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TProperty>!
 Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions
 Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions
+Jeninnet.Validation.Fluent.RuleBuilderFileExtensions
+Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions
 Jeninnet.Validation.Fluent.RuleBuilderMultipleOfExtensions
 Jeninnet.Validation.Fluent.RuleBuilderUniqueExtensions
 Jeninnet.Validation.Fluent.RuleTemplateExtensions
@@ -105,13 +230,72 @@ Jeninnet.Validation.Fluent.ValidatorDefinition<T>.RuleLevelCascadeMode.get -> Je
 Jeninnet.Validation.Fluent.ValidatorRuleBuilder<T>.RuleFor<TProperty>(System.Func<T, TProperty?>! getter, string! memberName, System.Action<T, TProperty?>! setter) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TProperty?>!
 Jeninnet.Validation.Fluent.ValidatorRuleBuilder<T>.Sanitize(Jeninnet.Validation.Sanitization.ISanitizer<T>! sanitizer) -> void
 Jeninnet.Validation.Fluent.ValidatorRuleBuilder<T>.Sanitize(System.Action<T>! sanitize) -> void
+Jeninnet.Validation.Fluent.ValidatorRuleBuilder<T>.SanitizeCopy(System.Func<T, T>! sanitize) -> void
 Jeninnet.Validation.Fluent.ValidatorRuleBuilder<T>.ValidatorRuleBuilder(System.Collections.Generic.List<Jeninnet.Validation.Core.ISyncValidationRule<T>!>! syncRules, System.Collections.Generic.List<Jeninnet.Validation.Core.IAsyncValidationRule<T>!>! asyncRules, System.Action<Jeninnet.Validation.Sanitization.ISanitizationStep<T>!>? addSanitizer = null) -> void
+Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatKind.CountryCode = 5 -> Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatKind.CurrencyCode = 7 -> Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatKind.Ean13 = 8 -> Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatKind.HexColor = 10 -> Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatKind.Hostname = 1 -> Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatKind.Json = 2 -> Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatKind.LanguageCode = 6 -> Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatKind.SemVer = 4 -> Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatKind.Slug = 0 -> Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatKind.UpcA = 9 -> Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatKind.Xml = 3 -> Jeninnet.Validation.Formats.BusinessFormatKind
+Jeninnet.Validation.Formats.BusinessFormatOptions
+Jeninnet.Validation.Formats.BusinessFormatOptions.<Clone>$() -> Jeninnet.Validation.Formats.BusinessFormatOptions!
+Jeninnet.Validation.Formats.BusinessFormatOptions.AllowAlpha.get -> bool
+Jeninnet.Validation.Formats.BusinessFormatOptions.AllowAlpha.init -> void
+Jeninnet.Validation.Formats.BusinessFormatOptions.AllowAlpha3.get -> bool
+Jeninnet.Validation.Formats.BusinessFormatOptions.AllowAlpha3.init -> void
+Jeninnet.Validation.Formats.BusinessFormatOptions.AllowShort.get -> bool
+Jeninnet.Validation.Formats.BusinessFormatOptions.AllowShort.init -> void
+Jeninnet.Validation.Formats.BusinessFormatOptions.AllowThreeLetter.get -> bool
+Jeninnet.Validation.Formats.BusinessFormatOptions.AllowThreeLetter.init -> void
+Jeninnet.Validation.Formats.BusinessFormatOptions.AllowVPrefix.get -> bool
+Jeninnet.Validation.Formats.BusinessFormatOptions.AllowVPrefix.init -> void
+Jeninnet.Validation.Formats.BusinessFormatOptions.BusinessFormatOptions() -> void
+Jeninnet.Validation.Formats.BusinessFormatOptions.Equals(Jeninnet.Validation.Formats.BusinessFormatOptions? other) -> bool
+Jeninnet.Validation.Formats.BusinessFormatOptions.MaxBytes.get -> int
+Jeninnet.Validation.Formats.BusinessFormatOptions.MaxBytes.init -> void
+Jeninnet.Validation.Formats.BusinessFormatOptions.RegionInfoCheck.get -> bool
+Jeninnet.Validation.Formats.BusinessFormatOptions.RegionInfoCheck.init -> void
+Jeninnet.Validation.Rules.BusinessFormatRule<T>
+Jeninnet.Validation.Rules.BusinessFormatRule<T>.BusinessFormatRule(Jeninnet.Validation.Core.IPropertyAccessor<T, string?>! accessor, Jeninnet.Validation.Formats.BusinessFormatKind kind, Jeninnet.Validation.Formats.BusinessFormatOptions? options, string? message, string? messageKey = null) -> void
+Jeninnet.Validation.Rules.BusinessFormatRule<T>.Kind.get -> string!
+Jeninnet.Validation.Rules.ContentTypeRule<T, TValue>
+Jeninnet.Validation.Rules.ContentTypeRule<T, TValue>.ContentTypeRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, System.Func<TValue?, string?>! contentTypeProvider, System.Collections.Generic.IEnumerable<string!>! contentTypes, bool allowMissing, string? message, string? messageKey = "ContentType") -> void
+Jeninnet.Validation.Rules.EmailMode
+Jeninnet.Validation.Rules.EmailMode.Html5 = 1 -> Jeninnet.Validation.Rules.EmailMode
+Jeninnet.Validation.Rules.EmailMode.Rfc5322 = 2 -> Jeninnet.Validation.Rules.EmailMode
+Jeninnet.Validation.Rules.EmailMode.Simple = 0 -> Jeninnet.Validation.Rules.EmailMode
+Jeninnet.Validation.Rules.EmailRule<T, TProperty>.Mode.get -> Jeninnet.Validation.Rules.EmailMode
+Jeninnet.Validation.Rules.EmailRule<T, TProperty>.Mode.init -> void
+Jeninnet.Validation.Rules.FileSignatureRule<T, TValue>
+Jeninnet.Validation.Rules.FileSignatureRule<T, TValue>.FileSignatureRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, System.Func<TValue?, int, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<System.ReadOnlyMemory<byte>>>! headerReader, System.Collections.Generic.IEnumerable<Jeninnet.Validation.Files.FileFormat>! formats, string? message, string? messageKey = "FileSignature") -> void
+Jeninnet.Validation.Rules.FileSizeRule<T, TValue>
+Jeninnet.Validation.Rules.FileSizeRule<T, TValue>.FileSizeRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, System.Func<TValue?, long?>! lengthProvider, long min, long max, string? message, string? messageKey = "FileSize") -> void
 Jeninnet.Validation.Rules.FutureDateRule<T, TValue>
 Jeninnet.Validation.Rules.FutureDateRule<T, TValue>.FutureDateRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, System.Func<Jeninnet.Validation.Core.ValidationContext<T>, TValue>! nowProvider, bool includeToday, string? message, string? messageKey = "FutureDate") -> void
+Jeninnet.Validation.Rules.ImageDimensionsRule<T, TValue>
+Jeninnet.Validation.Rules.ImageDimensionsRule<T, TValue>.ImageDimensionsRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, System.Func<TValue?, int, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<System.ReadOnlyMemory<byte>>>! headerReader, int minWidth, int maxWidth, int minHeight, int maxHeight, string? message, string? messageKey = "ImageDimensions") -> void
+Jeninnet.Validation.Rules.MaximumAgeRule<T, TValue>
+Jeninnet.Validation.Rules.MaximumAgeRule<T, TValue>.MaximumAgeRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, int years, System.DateOnly? asOf, bool includeToday, string? message, string? messageKey = "MaximumAge") -> void
+Jeninnet.Validation.Rules.MinimumAgeRule<T, TValue>
+Jeninnet.Validation.Rules.MinimumAgeRule<T, TValue>.MinimumAgeRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, int years, System.DateOnly? asOf, bool includeToday, string? message, string? messageKey = "MinimumAge") -> void
 Jeninnet.Validation.Rules.MultipleOfRule<T, TValue>
 Jeninnet.Validation.Rules.MultipleOfRule<T, TValue>.MultipleOfRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, decimal divisor, string? message, string? messageKey = "MultipleOf") -> void
 Jeninnet.Validation.Rules.PastDateRule<T, TValue>
 Jeninnet.Validation.Rules.PastDateRule<T, TValue>.PastDateRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, System.Func<Jeninnet.Validation.Core.ValidationContext<T>, TValue>! nowProvider, bool includeToday, string? message, string? messageKey = "PastDate") -> void
+Jeninnet.Validation.Rules.PhonePolicy
+Jeninnet.Validation.Rules.PhonePolicy.E164 = 2 -> Jeninnet.Validation.Rules.PhonePolicy
+Jeninnet.Validation.Rules.PhonePolicy.International = 1 -> Jeninnet.Validation.Rules.PhonePolicy
+Jeninnet.Validation.Rules.PhonePolicy.Loose = 0 -> Jeninnet.Validation.Rules.PhonePolicy
+Jeninnet.Validation.Rules.PhonePolicy.NorthAmerican = 3 -> Jeninnet.Validation.Rules.PhonePolicy
+Jeninnet.Validation.Rules.PhoneRule<T, TProperty>.Policy.get -> Jeninnet.Validation.Rules.PhonePolicy
+Jeninnet.Validation.Rules.PhoneRule<T, TProperty>.Policy.init -> void
 Jeninnet.Validation.Rules.RuleTemplate
 Jeninnet.Validation.Rules.RuleTemplate.ErrorCode.get -> string?
 Jeninnet.Validation.Rules.RuleTemplate.Message.get -> string?
@@ -139,13 +323,27 @@ Jeninnet.Validation.Rules.RuleTemplate<TValue>.WithParameters(System.Collections
 Jeninnet.Validation.Rules.RuleTemplate<TValue>.WithSeverity(Jeninnet.Validation.ValidationErrorSeverity severity) -> Jeninnet.Validation.Rules.RuleTemplate<TValue>!
 Jeninnet.Validation.Rules.UniqueItemsRule<T, TElement>
 Jeninnet.Validation.Rules.UniqueItemsRule<T, TElement>.UniqueItemsRule(Jeninnet.Validation.Core.IPropertyAccessor<T, System.Collections.Generic.IEnumerable<TElement>?>! accessor, string? message = null, string? messageKey = "UniqueItems", System.Collections.Generic.IEqualityComparer<TElement>? comparer = null) -> void
+Jeninnet.Validation.Rules.UrlPolicy
+Jeninnet.Validation.Rules.UrlPolicy.Absolute = 0 -> Jeninnet.Validation.Rules.UrlPolicy
+Jeninnet.Validation.Rules.UrlPolicy.HttpOrHttps = 1 -> Jeninnet.Validation.Rules.UrlPolicy
+Jeninnet.Validation.Rules.UrlPolicy.RelativeOrAbsolute = 2 -> Jeninnet.Validation.Rules.UrlPolicy
+Jeninnet.Validation.Rules.UrlRule<T, TProperty>.Policy.get -> Jeninnet.Validation.Rules.UrlPolicy
+Jeninnet.Validation.Rules.UrlRule<T, TProperty>.Policy.init -> void
 Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>
 Jeninnet.Validation.Rules.UserDefinedAttributeRule<T, TProperty>.UserDefinedAttributeRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TProperty>! accessor, Jeninnet.Validation.Abstractions.UserDefinedRuleDefinition! definition, string? messageOverride = null) -> void
+Jeninnet.Validation.Sanitization.CopySanitizerExtensions
+Jeninnet.Validation.Sanitization.ICopySanitizationStep<T>
+Jeninnet.Validation.Sanitization.ICopySanitizationStep<T>.Sanitize(T instance) -> T
+Jeninnet.Validation.Sanitization.ICopySanitizer<T>
+Jeninnet.Validation.Sanitization.ICopySanitizer<T>.SanitizeCopy(T instance) -> T
 Jeninnet.Validation.Sanitization.ISanitizationStep<T>
 Jeninnet.Validation.Sanitization.ISanitizationStep<T>.Sanitize(T instance) -> void
 Jeninnet.Validation.Sanitization.ISanitizer<T>
 Jeninnet.Validation.Sanitization.ISanitizer<T>.Sanitize(T instance) -> void
 Jeninnet.Validation.Sanitization.Sanitize
+Jeninnet.Validation.Sanitization.SanitizeMode
+Jeninnet.Validation.Sanitization.SanitizeMode.Copy = 1 -> Jeninnet.Validation.Sanitization.SanitizeMode
+Jeninnet.Validation.Sanitization.SanitizeMode.InPlace = 0 -> Jeninnet.Validation.Sanitization.SanitizeMode
 Jeninnet.Validation.Sanitization.SanitizeOptions
 Jeninnet.Validation.Sanitization.SanitizeOptions.Build() -> System.Collections.Generic.IReadOnlyList<System.Func<string?, string?>!>!
 Jeninnet.Validation.Sanitization.SanitizeOptions.Culture.get -> System.Globalization.CultureInfo?
@@ -171,6 +369,7 @@ Jeninnet.Validation.ValidationCallOptions.Selector.init -> void
 Jeninnet.Validation.ValidationCallOptions.Timeout.get -> System.TimeSpan?
 Jeninnet.Validation.ValidationCallOptions.Timeout.init -> void
 Jeninnet.Validation.ValidationCallOptions.ValidationCallOptions() -> void
+const Jeninnet.Validation.Files.FileHeaderReaders.DefaultMaxBytes = 65536 -> int
 override Jeninnet.Validation.Configuration.ValidationOptions.Equals(object? obj) -> bool
 override Jeninnet.Validation.Configuration.ValidationOptions.GetHashCode() -> int
 override Jeninnet.Validation.Configuration.ValidationOptions.ToString() -> string!
@@ -178,6 +377,12 @@ override Jeninnet.Validation.Core.PropertyAccessor<T, TProperty>.GetHashCode() -
 override Jeninnet.Validation.Core.PropertyChain.GetHashCode() -> int
 override Jeninnet.Validation.Core.PropertyChain.ToString() -> string!
 override Jeninnet.Validation.Core.ValidationContext<T>.GetHashCode() -> int
+override Jeninnet.Validation.Formats.BusinessFormatOptions.Equals(object? obj) -> bool
+override Jeninnet.Validation.Formats.BusinessFormatOptions.GetHashCode() -> int
+override Jeninnet.Validation.Formats.BusinessFormatOptions.ToString() -> string!
+override Jeninnet.Validation.Rules.EmailRule<T, TProperty>.GetMetadataParameters() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+override Jeninnet.Validation.Rules.PhoneRule<T, TProperty>.GetMetadataParameters() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+override Jeninnet.Validation.Rules.UrlRule<T, TProperty>.GetMetadataParameters() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
 override Jeninnet.Validation.ValidationCallOptions.Equals(object? obj) -> bool
 override Jeninnet.Validation.ValidationCallOptions.GetHashCode() -> int
 override Jeninnet.Validation.ValidationCallOptions.ToString() -> string!
@@ -201,6 +406,25 @@ static Jeninnet.Validation.Core.ValidationPath.IsChildOf(string? parent, string?
 static Jeninnet.Validation.Extensions.GeneratedValidatorCatalog.Entries.get -> System.Collections.Generic.IReadOnlyList<Jeninnet.Validation.Extensions.GeneratedValidatorRegistration!>!
 static Jeninnet.Validation.Extensions.GeneratedValidatorCatalog.Register(System.Type! modelType, System.Type! validatorType, System.Action<Microsoft.Extensions.DependencyInjection.IServiceCollection!, Microsoft.Extensions.DependencyInjection.ServiceLifetime>! register) -> void
 static Jeninnet.Validation.Extensions.GeneratedValidatorCatalog.TryGet(System.Type! modelType, out Jeninnet.Validation.Extensions.GeneratedValidatorRegistration? registration) -> bool
+static Jeninnet.Validation.Files.FileHeaderReaders.ReadByteArrayAsync(byte[]? value, int maxBytes, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.ReadOnlyMemory<byte>>
+static Jeninnet.Validation.Files.FileHeaderReaders.ReadFileInfoAsync(System.IO.FileInfo? value, int maxBytes, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.ReadOnlyMemory<byte>>
+static Jeninnet.Validation.Files.FileHeaderReaders.ReadStreamAsync(System.IO.Stream? value, int maxBytes, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.ReadOnlyMemory<byte>>
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MaximumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MaximumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, System.DateOnly asOf) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MaximumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, System.DateOnly asOf, bool includeToday) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MaximumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, System.DateOnly asOf, bool includeToday, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MaximumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, System.DateOnly asOf, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MaximumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, bool includeToday) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MaximumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, bool includeToday, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MaximumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MinimumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MinimumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, System.DateOnly asOf) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MinimumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, System.DateOnly asOf, bool includeToday) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MinimumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, System.DateOnly asOf, bool includeToday, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MinimumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, System.DateOnly asOf, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MinimumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, bool includeToday) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MinimumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, bool includeToday, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderDateTimeExtensions.MinimumAge<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int years, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
 static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!
 static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>! validator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!
 static Jeninnet.Validation.Fluent.RuleBuilderDictionaryCollectionExtensions.ForEach<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, Jeninnet.Validation.Abstractions.ISyncValidator<TElement>? syncValidator, Jeninnet.Validation.Abstractions.IAsyncValidator<TElement>? asyncValidator) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!
@@ -219,9 +443,29 @@ static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.Where<T,
 static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.WhereAsync<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>! builder, System.Func<TElement, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.Dictionary<TKey, TElement>?>!
 static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.WhereAsync<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>! builder, System.Func<TElement, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IDictionary<TKey, TElement>?>!
 static Jeninnet.Validation.Fluent.RuleBuilderDictionaryFilterExtensions.WhereAsync<T, TKey, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>! builder, System.Func<TElement, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! predicate) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IReadOnlyDictionary<TKey, TElement>?>!
+static Jeninnet.Validation.Fluent.RuleBuilderFileExtensions.FileSignature<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, params Jeninnet.Validation.Files.FileFormat[]! formats) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderFileExtensions.FileSize<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, long min, long max, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderFileExtensions.ImageDimensions<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, int minWidth, int maxWidth, int minHeight, int maxHeight, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions.CountryCode<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>! builder, bool allowAlpha3 = true, bool regionInfoCheck = false, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>!
+static Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions.CurrencyCode<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>! builder, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>!
+static Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions.Ean13<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>! builder, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>!
+static Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions.HexColor<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>! builder, bool allowAlpha = true, bool allowShort = true, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>!
+static Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions.Hostname<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>! builder, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>!
+static Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions.Json<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>! builder, int maxBytes = 1048576, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>!
+static Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions.LanguageCode<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>! builder, bool allowThreeLetter = true, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>!
+static Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions.SemVer<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>! builder, bool allowVPrefix = true, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>!
+static Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions.Slug<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>! builder, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>!
+static Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions.UpcA<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>! builder, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>!
+static Jeninnet.Validation.Fluent.RuleBuilderFormatExtensions.Xml<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>! builder, int maxBytes = 1048576, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, string?>!
 static Jeninnet.Validation.Fluent.RuleBuilderMultipleOfExtensions.MultipleOf<T, TValue, TDivisor>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, TDivisor divisor, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
 static Jeninnet.Validation.Fluent.RuleBuilderOptionsExtensions.WithState<T, TProperty, TState>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TProperty>! builder, System.Func<T, TProperty, Jeninnet.Validation.Core.ValidationContext<T>, TState>! stateFactory) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TProperty>!
 static Jeninnet.Validation.Fluent.RuleBuilderOptionsExtensions.WithState<T, TProperty, TState>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TProperty>! builder, System.Func<T, TProperty, TState>! stateFactory) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TProperty>!
+static Jeninnet.Validation.Fluent.RuleBuilderStringExtensions.EmailAddress<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, Jeninnet.Validation.Rules.EmailMode mode) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderStringExtensions.EmailAddress<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, Jeninnet.Validation.Rules.EmailMode mode, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderStringExtensions.Phone<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, Jeninnet.Validation.Rules.PhonePolicy policy) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderStringExtensions.Phone<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, Jeninnet.Validation.Rules.PhonePolicy policy, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderStringExtensions.Url<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, Jeninnet.Validation.Rules.UrlPolicy policy) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderStringExtensions.Url<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, Jeninnet.Validation.Rules.UrlPolicy policy, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
 static Jeninnet.Validation.Fluent.RuleBuilderUniqueExtensions.Unique<T, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.ICollection<TElement>?>! builder) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.ICollection<TElement>?>!
 static Jeninnet.Validation.Fluent.RuleBuilderUniqueExtensions.Unique<T, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.ICollection<TElement>?>! builder, System.Collections.Generic.IEqualityComparer<TElement>? comparer) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.ICollection<TElement>?>!
 static Jeninnet.Validation.Fluent.RuleBuilderUniqueExtensions.Unique<T, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IEnumerable<TElement>?>! builder) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, System.Collections.Generic.IEnumerable<TElement>?>!
@@ -234,6 +478,9 @@ static Jeninnet.Validation.Fluent.RuleBuilderUniqueExtensions.Unique<T, TElement
 static Jeninnet.Validation.Fluent.RuleBuilderUniqueExtensions.Unique<T, TElement>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TElement[]?>! builder, System.Collections.Generic.IEqualityComparer<TElement>? comparer) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TElement[]?>!
 static Jeninnet.Validation.Fluent.RuleTemplateExtensions.Rule<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, Jeninnet.Validation.Rules.RuleTemplate<T, TValue>! template) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
 static Jeninnet.Validation.Fluent.RuleTemplateExtensions.Rule<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, Jeninnet.Validation.Rules.RuleTemplate<TValue>! template) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Formats.BusinessFormatOptions.operator !=(Jeninnet.Validation.Formats.BusinessFormatOptions? left, Jeninnet.Validation.Formats.BusinessFormatOptions? right) -> bool
+static Jeninnet.Validation.Formats.BusinessFormatOptions.operator ==(Jeninnet.Validation.Formats.BusinessFormatOptions? left, Jeninnet.Validation.Formats.BusinessFormatOptions? right) -> bool
+static Jeninnet.Validation.Sanitization.CopySanitizerExtensions.Sanitize<T>(this Jeninnet.Validation.Sanitization.ICopySanitizer<T>! sanitizer, T instance) -> T
 static Jeninnet.Validation.Sanitization.Sanitize.EachElement(System.Func<string?, string?>! elementSanitizer) -> System.Func<System.Collections.Generic.IList<string?>?, System.Collections.Generic.IList<string?>?>!
 static Jeninnet.Validation.Sanitization.Sanitize.NormalizeWhitespace(string? value) -> string?
 static Jeninnet.Validation.Sanitization.Sanitize.RemoveControlChars(string? value) -> string?
@@ -244,7 +491,9 @@ static Jeninnet.Validation.Sanitization.Sanitize.ToUpperInvariant(string? value)
 static Jeninnet.Validation.Sanitization.Sanitize.Trim(string? value) -> string?
 static Jeninnet.Validation.Sanitization.Sanitizers.ForModel<T>(Jeninnet.Validation.Sanitization.ISanitizer<T>! sanitizer) -> Jeninnet.Validation.Sanitization.ISanitizationStep<T>!
 static Jeninnet.Validation.Sanitization.Sanitizers.ForModel<T>(System.Action<T>! sanitize) -> Jeninnet.Validation.Sanitization.ISanitizationStep<T>!
+static Jeninnet.Validation.Sanitization.Sanitizers.ForModelCopy<T>(System.Func<T, T>! sanitize) -> Jeninnet.Validation.Sanitization.ICopySanitizationStep<T>!
 static Jeninnet.Validation.Sanitization.Sanitizers.Member<T, TValue>(System.Func<T, TValue?>! getter, string! memberName, System.Action<T, TValue?>! setter, params System.Func<TValue?, TValue?>![]! transforms) -> Jeninnet.Validation.Sanitization.ISanitizationStep<T>!
+static Jeninnet.Validation.Sanitization.Sanitizers.MemberCopy<T, TValue>(System.Func<T, TValue?>! getter, string! memberName, System.Func<T, TValue?, T>! setter, params System.Func<TValue?, TValue?>![]! transforms) -> Jeninnet.Validation.Sanitization.ICopySanitizationStep<T>!
 static Jeninnet.Validation.ValidationCallOptions.operator !=(Jeninnet.Validation.ValidationCallOptions? left, Jeninnet.Validation.ValidationCallOptions? right) -> bool
 static Jeninnet.Validation.ValidationCallOptions.operator ==(Jeninnet.Validation.ValidationCallOptions? left, Jeninnet.Validation.ValidationCallOptions? right) -> bool
 virtual Jeninnet.Validation.Fluent.ValidatorDefinition<T>.OnRuleAdded(Jeninnet.Validation.Abstractions.IRuleDefinition! rule) -> void

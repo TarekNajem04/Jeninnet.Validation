@@ -203,5 +203,5 @@ public sealed class CompositeValidatorTests {
         MSTestAssertions.That(() => result.Errors.Should().HaveCount(1, "CascadeMode.Stop must emit at most one error per member group."));
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

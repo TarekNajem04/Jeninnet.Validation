@@ -11,6 +11,19 @@ namespace Jeninnet.Validation.Analyzers.Tests.Diagnostics;
 public sealed class CollectionRuleAnalyzerTests {
     private const string FLUENT_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using System.Collections.Generic;
         using Jeninnet.Validation.Fluent;
@@ -38,6 +51,19 @@ public sealed class CollectionRuleAnalyzerTests {
 
     private const string ATTRIBUTE_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using System.Collections.Generic;
         using Jeninnet.Validation.Attributes;
@@ -128,5 +154,5 @@ public sealed class CollectionRuleAnalyzerTests {
         return builder.ToString();
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

@@ -243,7 +243,100 @@ public static class ValidationSchemaWriter {
                 root["required"] = required;
             }
 
+            if(mapped.Conditionals.Count > 0) {
+                var allOf = new JsonArray();
+
+                foreach(var group in mapped.Conditionals
+                    .GroupBy(static conditional => (
+                        conditional.Member,
+                        conditional.Operator,
+                        conditional.ValueJson,
+                        conditional.ValueType,
+                        conditional.Negated))
+                    .OrderBy(static group => group.Key.Member, StringComparer.Ordinal)
+                    .ThenBy(static group => group.Key.ValueJson, StringComparer.Ordinal)) {
+                    var then = WriteConditionalThen(group);
+
+                    if(then.Count is 0 || !TryWriteConditionalIf(group.Key, out var ifSchema)) {
+                        continue;
+                    }
+
+                    allOf.Add((JsonNode)new JsonObject {
+                        ["if"] = ifSchema,
+                        ["then"] = then
+                    });
+                }
+
+                if(allOf.Count > 0) {
+                    root["allOf"] = allOf;
+                }
+            }
+
             return root;
+        }
+
+        private static JsonObject WriteConditionalThen(
+            IEnumerable<ConditionalSchema> conditionals) {
+            var required = new JsonArray();
+            var properties = new JsonObject();
+
+            foreach(var conditional in conditionals) {
+                if(conditional.Required) {
+                    required.Add((JsonNode?)JsonValue.Create(conditional.TargetMember));
+                }
+
+                if(conditional.Minimum is not null || conditional.Maximum is not null) {
+                    var target = new JsonObject();
+                    Add(target, "minimum", conditional.Minimum);
+                    Add(target, "maximum", conditional.Maximum);
+                    properties[conditional.TargetMember] = target;
+                }
+            }
+
+            var then = new JsonObject();
+
+            if(required.Count > 0) {
+                then["required"] = required;
+            }
+
+            if(properties.Count > 0) {
+                then["properties"] = properties;
+            }
+
+            return then;
+        }
+
+        private static bool TryWriteConditionalIf(
+            (string Member, string Operator, string ValueJson, string ValueType, bool Negated) condition,
+            out JsonObject ifSchema) {
+            ifSchema = [];
+
+            if(!string.Equals(condition.Operator, "Equal", StringComparison.Ordinal)) {
+                return false;
+            }
+
+            JsonNode? value;
+
+            try {
+                value = condition.ValueType is "null" ? null : JsonNode.Parse(condition.ValueJson);
+            }
+            catch(JsonException) {
+                return false;
+            }
+
+            var property = new JsonObject { ["const"] = value };
+            var comparison = new JsonObject {
+                ["properties"] = new JsonObject { [condition.Member] = property },
+                ["required"] = new JsonArray((JsonNode?)JsonValue.Create(condition.Member))
+            };
+
+            if(condition.Negated) {
+                ifSchema["not"] = comparison;
+            } else {
+                ifSchema = comparison;
+            }
+
+            return true;
         }
 
         private string CreateDefinitionName(IValidationDescriptor descriptor) {

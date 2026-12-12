@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <TestDefinitions>
+    <UnitTest name="Sample.UserValidatorTests.Validate_Email_Invalid_ReturnsError" id="test-1">
+      <TestMethod className="Sample.UserValidatorTests" name="Validate_Email_Invalid_ReturnsError" />
+    </UnitTest>
+    <UnitTest name="Sample.UserValidatorTests.Validate_Name_Invalid_ReturnsError" id="test-2">
+      <TestMethod className="Sample.UserValidatorTests" name="Validate_Name_Invalid_ReturnsError" />
+    </UnitTest>
+  </TestDefinitions>
+  <Results>
+    <UnitTestResult testId="test-1" testName="Sample.UserValidatorTests.Validate_Email_Invalid_ReturnsError" outcome="Passed" />
+    <UnitTestResult testId="test-2" testName="Sample.UserValidatorTests.Validate_Name_Invalid_ReturnsError" outcome="Passed" />
+  </Results>
+</TestRun>

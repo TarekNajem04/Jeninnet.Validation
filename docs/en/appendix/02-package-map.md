@@ -9,7 +9,7 @@
 | `Jeninnet.Validation.Assertions` | You write tests for validators. |
 | `Jeninnet.Validation.Localization` | You want the built-in message packs for 63 cultures. |
 | `Jeninnet.Validation.Diagnostics` | You want OpenTelemetry-compatible validation traces/metrics; ProblemDetails enrichment is configured by AspNetCore. |
-| `Jeninnet.Validation.Rules.Domain` | You need optional IBAN, VAT, postal-code, national-ID, password-strength, UUID, or ULID rules. |
+| `Jeninnet.Validation.Rules.Domain` | You need optional IBAN, VAT, postal-code, national-ID, password-strength, UUID, ULID, or async uniqueness rules. |
 | `Jeninnet.Validation.Localization.AspNetCore` | You want resx/`IStringLocalizer` messages or explicit culture control in ASP.NET Core. |
 | `Jeninnet.Validation.AspNetCore` | Minimal API or MVC validation. |
 | `Jeninnet.Validation.Extensions.Validation` | Microsoft.Extensions.Validation bridge for `AddValidation()` hosts. |
@@ -84,9 +84,11 @@ Jeninnet.Validation.Localization
 - `net11.0`: additive assets for every shipping library; the DataAnnotations, Extensions.Validation,
   and OpenAPI packages additionally expose .NET 11-only APIs on those assets.
 - `netstandard2.0`: `Jeninnet.Validation.Analyzers`, so it can run in Roslyn hosts.
+- `net8.0` / `net9.0`: not shipped. Both are out of support; applications must upgrade to .NET 10
+  before adopting the packages. See [compatibility](../03-reference/06-compatibility-and-versions.md#target-framework-selection).
 
 ## Version
 
-The current preview is `1.0.0-preview.4`, implemented on the release branch; it is not yet
+The current preview is `1.0.0-preview.5`, implemented on the release branch; it is not yet
 published. The latest published preview is `1.0.0-preview.2`. All packages share the central
 version.

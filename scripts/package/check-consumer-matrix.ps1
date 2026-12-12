@@ -1,4 +1,4 @@
-﻿#
+#
 # Copyright (c) Jeninnet.
 # Part of the Jeninnet Platform.
 # Repository: https://github.com/TarekNajem04/Jeninnet.Validation
@@ -36,7 +36,7 @@
 #>
 param(
     [string]$PackagesPath = "artifacts/release/1.0.0-preview.3/packages",
-    [string]$Version = "1.0.0-preview.4",
+    [string]$Version = "1.0.0-preview.5",
     [string[]]$TargetFrameworks = @("net10.0", "net11.0"),
     [string]$OutputDirectory = "",
     [switch]$Keep
@@ -317,7 +317,7 @@ public sealed class QuickstartModelValidator : Validator<QuickstartModel>
         [pscustomobject]@{ Project = 'Jeninnet.Validation.Sample.ECommerce'; Classification = 'Excluded — out-of-solution demo uses ProjectReference, not package consumption.' },
         [pscustomobject]@{ Project = 'Jeninnet.Validation.Sample.ErrorHandling'; Classification = 'Excluded — out-of-solution demo uses ProjectReference, not package consumption.' },
         [pscustomobject]@{ Project = 'Jeninnet.Validation.Sample.FullDemo'; Classification = 'Excluded — out-of-solution demo uses ProjectReference, not package consumption.' },
-        [pscustomobject]@{ Project = 'templates/jeninnet-validator'; Classification = 'Deferred to P3-003 template publication; not a package consumer.' }
+        [pscustomobject]@{ Project = 'templates/jeninnet-validator'; Classification = 'Deferred until the template is published; not a package consumer.' }
     )
 
     if ($failures.Count -gt 0) {

@@ -130,7 +130,7 @@ public sealed partial class MessageKeyCatalogTests {
     public void RepoCatalog_IsClean() {
         var result = ComputeRepoCatalog();
 
-        MSTestAssertions.That(() => result.Constants.Should().HaveCount(53,
+        MSTestAssertions.That(() => result.Constants.Should().HaveCount(71,
             "the catalog pins the constant count; update the guard when keys change"));
         MSTestAssertions.That(() => result.Cultures.Should().HaveCount(63,
             "the catalog pins the culture count; update the guard when packs change"));

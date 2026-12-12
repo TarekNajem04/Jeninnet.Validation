@@ -33,7 +33,7 @@ public sealed class DomainRuleCatalogTests {
         try {
             var failures = Validate(rules, documentation, messageKeys, packs);
 
-            MSTestAssertions.That(() => rules.Should().HaveCount(7));
+            MSTestAssertions.That(() => rules.Should().HaveCount(8));
             MSTestAssertions.That(() => packs.Should().NotBeEmpty());
             MSTestAssertions.That(() => failures.Should().BeEmpty(string.Join(Environment.NewLine, failures)));
         }
