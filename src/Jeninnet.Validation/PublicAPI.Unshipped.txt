@@ -262,6 +262,9 @@ Jeninnet.Validation.Formats.BusinessFormatOptions.MaxBytes.get -> int
 Jeninnet.Validation.Formats.BusinessFormatOptions.MaxBytes.init -> void
 Jeninnet.Validation.Formats.BusinessFormatOptions.RegionInfoCheck.get -> bool
 Jeninnet.Validation.Formats.BusinessFormatOptions.RegionInfoCheck.init -> void
+Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>
+Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.AgeRuleBase(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, int years, System.DateOnly? asOf, bool includeToday, string? message, string? messageKey) -> void
+Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.Years.get -> int
 Jeninnet.Validation.Rules.BusinessFormatRule<T>
 Jeninnet.Validation.Rules.BusinessFormatRule<T>.BusinessFormatRule(Jeninnet.Validation.Core.IPropertyAccessor<T, string?>! accessor, Jeninnet.Validation.Formats.BusinessFormatKind kind, Jeninnet.Validation.Formats.BusinessFormatOptions? options, string? message, string? messageKey = null) -> void
 Jeninnet.Validation.Rules.BusinessFormatRule<T>.Kind.get -> string!
@@ -369,6 +372,7 @@ Jeninnet.Validation.ValidationCallOptions.Selector.init -> void
 Jeninnet.Validation.ValidationCallOptions.Timeout.get -> System.TimeSpan?
 Jeninnet.Validation.ValidationCallOptions.Timeout.init -> void
 Jeninnet.Validation.ValidationCallOptions.ValidationCallOptions() -> void
+abstract Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.IsSatisfied(int age) -> bool
 const Jeninnet.Validation.Files.FileHeaderReaders.DefaultMaxBytes = 65536 -> int
 override Jeninnet.Validation.Configuration.ValidationOptions.Equals(object? obj) -> bool
 override Jeninnet.Validation.Configuration.ValidationOptions.GetHashCode() -> int
@@ -380,6 +384,9 @@ override Jeninnet.Validation.Core.ValidationContext<T>.GetHashCode() -> int
 override Jeninnet.Validation.Formats.BusinessFormatOptions.Equals(object? obj) -> bool
 override Jeninnet.Validation.Formats.BusinessFormatOptions.GetHashCode() -> int
 override Jeninnet.Validation.Formats.BusinessFormatOptions.ToString() -> string!
+override Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.GetMessageParameters(Jeninnet.Validation.Core.ValidationContext<T> context) -> System.Collections.Generic.IDictionary<string!, object!>?
+override Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.GetMetadataParameters() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+override Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.ValidateValue(TValue value, in Jeninnet.Validation.Core.ValidationContext<T> context, Jeninnet.Validation.ValidationErrorCollector! errors) -> void
 override Jeninnet.Validation.Rules.EmailRule<T, TProperty>.GetMetadataParameters() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
 override Jeninnet.Validation.Rules.PhoneRule<T, TProperty>.GetMetadataParameters() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
 override Jeninnet.Validation.Rules.UrlRule<T, TProperty>.GetMetadataParameters() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!

@@ -9794,6 +9794,132 @@
       "reason": "Preview.5 additive API approved in preview; reviewed as additive and non-breaking.",
       "approvedBy": "Maintainer",
       "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.AgeRuleBase(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, int years, System.DateOnly? asOf, bool includeToday, string? message, string? messageKey) -> void",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.Years.get -> int",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "abstract Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.IsSatisfied(int age) -> bool",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "override Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.GetMessageParameters(Jeninnet.Validation.Core.ValidationContext<T> context) -> System.Collections.Generic.IDictionary<string!, object!>?",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "override Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.GetMetadataParameters() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net10.0",
+      "kind": "added",
+      "signature": "override Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.ValidateValue(TValue value, in Jeninnet.Validation.Core.ValidationContext<T> context, Jeninnet.Validation.ValidationErrorCollector! errors) -> void",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.AgeRuleBase(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, int years, System.DateOnly? asOf, bool includeToday, string? message, string? messageKey) -> void",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.Years.get -> int",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "abstract Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.IsSatisfied(int age) -> bool",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "override Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.GetMessageParameters(Jeninnet.Validation.Core.ValidationContext<T> context) -> System.Collections.Generic.IDictionary<string!, object!>?",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "override Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.GetMetadataParameters() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
+    },
+    {
+      "package": "Jeninnet.Validation",
+      "tfm": "net11.0",
+      "kind": "added",
+      "signature": "override Jeninnet.Validation.Rules.AgeRuleBase<T, TValue>.ValidateValue(TValue value, in Jeninnet.Validation.Core.ValidationContext<T> context, Jeninnet.Validation.ValidationErrorCollector! errors) -> void",
+      "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-12"
     }
   ]
 }

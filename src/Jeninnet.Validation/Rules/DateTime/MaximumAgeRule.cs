@@ -18,11 +18,7 @@ namespace Jeninnet.Validation.Rules;
 /// observed on March 1 in non-leap years. A future birth date is invalid; a <see langword="null"/>
 /// value passes.
 /// </remarks>
-public sealed class MaximumAgeRule<T, TValue> : SyncValidateRule<T, TValue> {
-    private readonly int _years;
-    private readonly DateOnly? _asOf;
-    private readonly bool _includeToday;
-
+public sealed class MaximumAgeRule<T, TValue> : AgeRuleBase<T, TValue> {
     /// <summary>
     /// Initializes a new instance of the <see cref="MaximumAgeRule{T, TValue}"/> class.
     /// </summary>
@@ -42,56 +38,9 @@ public sealed class MaximumAgeRule<T, TValue> : SyncValidateRule<T, TValue> {
         bool includeToday,
         string? message,
         string? messageKey = ValidationMessageKeys.MAXIMUM_AGE)
-        : base(accessor, message, messageKey) {
-        AgeRuleSupport.EnsureSupported<TValue>();
-
-        _years = years >= 0
-            ? years
-            : throw new ArgumentOutOfRangeException(nameof(years), years, "Age years must be non-negative.");
-        _asOf = asOf;
-        _includeToday = includeToday;
+        : base(accessor, years, asOf, includeToday, message, messageKey) {
     }
 
     /// <inheritdoc />
-    protected override void ValidateValue(
-        TValue value,
-        in ValidationContext<T> context,
-        ValidationErrorCollector errors) {
-        if(value is null) {
-            return;
-        }
-
-        if(!AgeRuleSupport.TryGetDate(value, out var birthDate)) {
-            return;
-        }
-
-        var today = _asOf ?? AgeRuleSupport.Today(context);
-        var effectiveToday = AgeRuleSupport.EffectiveToday(today, _includeToday);
-
-        if(birthDate > today ||
-           AgeRuleSupport.CalculateAge(birthDate, effectiveToday) > _years) {
-            AddError(errors, context);
-        }
-    }
-
-    /// <inheritdoc />
-    protected override IDictionary<string, object>? GetMessageParameters(ValidationContext<T> context) =>
-        new MessageParameterDictionary(ruleParameterCount: 2) {
-            { "0", _years },
-            { "Years", _years }
-        };
-
-    /// <inheritdoc />
-    protected override IReadOnlyDictionary<string, object?> GetMetadataParameters() {
-        var parameters = new Dictionary<string, object?>(3, StringComparer.Ordinal) {
-            { "Years", _years },
-            { "IncludeToday", _includeToday }
-        };
-
-        if(_asOf is { } asOf) {
-            parameters["AsOf"] = asOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-        }
-
-        return parameters;
-    }
+    protected override bool IsSatisfied(int age) => age <= Years;
 }
