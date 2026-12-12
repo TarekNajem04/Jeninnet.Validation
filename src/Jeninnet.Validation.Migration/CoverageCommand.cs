@@ -106,9 +106,17 @@ internal sealed class CoverageReport {
         return JsonSerializer.Serialize(payload, _jsonOptions);
     }
 
-    private int CountRules(Func<CoverageRuleResult, bool> predicate) =>
-        Validators.Sum((CoverageValidatorResult validator) =>
-            validator.Members.Sum((CoverageMemberResult member) => member.Rules.Count(predicate)));
+    private int CountRules(Func<CoverageRuleResult, bool> predicate) {
+        var count = 0;
+
+        foreach(var validator in Validators) {
+            foreach(var member in validator.Members) {
+                count += member.Rules.Count(predicate);
+            }
+        }
+
+        return count;
+    }
 }
 
 /// <summary>
@@ -292,8 +300,15 @@ internal static partial class CoverageCommand {
             }
         }
 
-        if(validators.Sum(static (ValidatorDefinition validator) =>
-                validator.Members.Sum(static (MemberDefinition member) => member.Rules.Count)) is 0) {
+        var ruleCount = 0;
+
+        foreach(var validator in validators) {
+            foreach(var member in validator.Members) {
+                ruleCount += member.Rules.Count;
+            }
+        }
+
+        if(ruleCount is 0) {
             error = "Rules JSON contains no rules to map.";
             return false;
         }
