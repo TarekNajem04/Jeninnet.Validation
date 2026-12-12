@@ -45,7 +45,7 @@ public class UrlRule<T, TProperty>(IPropertyAccessor<T, TProperty> accessor, str
         }
 
         var valid = Policy switch {
-            UrlPolicy.Absolute => Uri.TryCreate(s, UriKind.Absolute, out _),
+            UrlPolicy.Absolute => IsAbsolute(s),
             UrlPolicy.HttpOrHttps => IsHttpOrHttps(s),
             UrlPolicy.RelativeOrAbsolute => IsRelativeOrAbsolute(s),
             _ => false
@@ -67,6 +67,13 @@ public class UrlRule<T, TProperty>(IPropertyAccessor<T, TProperty> accessor, str
         (string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) ||
          string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)) &&
         !string.IsNullOrEmpty(uri.Host);
+
+    private static bool IsAbsolute(string value) =>
+        // A leading path separator is treated as a file path on Unix but as a relative reference
+        // on Windows. Require an explicit scheme so both platforms agree.
+        value.Contains(':', StringComparison.Ordinal) &&
+               Uri.TryCreate(value, UriKind.Absolute, out var uri) &&
+               !string.IsNullOrEmpty(uri.Scheme);
 
     private static bool IsRelativeOrAbsolute(string value) {
         // A raw whitespace character is not valid in an absolute URI or a relative reference.
