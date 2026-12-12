@@ -170,6 +170,80 @@ public sealed class FileUploadRuleTests {
         MSTestAssertions.That(() => dimensions.Should().ThrowExactly<ArgumentOutOfRangeException>());
     }
 
+    [TestMethod]
+    public void ContentType_MatchesExactAndWildcardMediaTypes() {
+        var rule = new ContentTypeRule<UploadModel, string?>(
+            ValidatorFactory.Accessor<UploadModel, string?>(
+                static model => model.ContentType, nameof(UploadModel.ContentType)),
+            static value => value,
+            ["image/*", "application/pdf"],
+            allowMissing: false,
+            message: null);
+
+        ValidationAssert.IsValid(RuleRunner.Run(rule, new UploadModel { ContentType = "image/png; charset=binary" }));
+        ValidationAssert.IsValid(RuleRunner.Run(rule, new UploadModel { ContentType = "APPLICATION/PDF" }));
+        ValidationAssert.HasError(RuleRunner.Run(rule, new UploadModel { ContentType = "text/plain" }), nameof(UploadModel.ContentType));
+        ValidationAssert.HasError(RuleRunner.Run(rule, new UploadModel { ContentType = string.Empty }), nameof(UploadModel.ContentType));
+
+        var allowMissing = new ContentTypeRule<UploadModel, string?>(
+            ValidatorFactory.Accessor<UploadModel, string?>(
+                static model => model.ContentType, nameof(UploadModel.ContentType)),
+            static value => value,
+            ["image/*"],
+            allowMissing: true,
+            message: null);
+
+        ValidationAssert.IsValid(RuleRunner.Run(allowMissing, new UploadModel { ContentType = string.Empty }));
+    }
+
+    [TestMethod]
+    public async Task FileSignature_ReadsFileInfoAsync() {
+        var path = Path.Combine(Path.GetTempPath(), $"jeninnet-file-{Guid.NewGuid():N}.png");
+        await File.WriteAllBytesAsync(path, Png(10, 20), TestContext.CancellationToken);
+
+        try {
+            var rule = new FileSignatureRule<UploadModel, FileInfo>(
+                ValidatorFactory.Accessor<UploadModel, FileInfo>(
+                    static model => model.File!, nameof(UploadModel.File)),
+                FileHeaderReaders.ReadFileInfoAsync,
+                [FileFormat.Png],
+                message: null);
+
+            ValidationAssert.IsValid(await RuleRunner.RunAsync(
+                rule,
+                new UploadModel { File = new FileInfo(path) },
+                TestContext.CancellationToken));
+        }
+        finally {
+            File.Delete(path);
+        }
+    }
+
+    [TestMethod]
+    public void FileSize_ReadsFileInfoAndTreatsMissingLengthAsInvalid() {
+        var path = Path.Combine(Path.GetTempPath(), $"jeninnet-file-{Guid.NewGuid():N}.bin");
+        File.WriteAllBytes(path, [1, 2, 3]);
+
+        try {
+            var rule = new FileSizeRule<UploadModel, FileInfo>(
+                ValidatorFactory.Accessor<UploadModel, FileInfo>(
+                    static model => model.File!, nameof(UploadModel.File)),
+                FileValueAdapters.GetLength,
+                min: 1,
+                max: 4,
+                message: null);
+
+            ValidationAssert.IsValid(RuleRunner.Run(rule, new UploadModel { File = new FileInfo(path) }));
+            ValidationAssert.HasError(
+                RuleRunner.Run(rule, new UploadModel { File = new FileInfo(path + ".missing") }),
+                nameof(UploadModel.File));
+        }
+        finally {
+            File.Delete(path);
+        }
+    }
+
+
     private static FileSizeRule<UploadModel, byte[]> SizeRule(long min, long max) =>
         new(
             ValidatorFactory.Accessor<UploadModel, byte[]>(
@@ -247,6 +321,8 @@ public sealed class FileUploadRuleTests {
         public Stream? Stream { get; set; }
 
         public FileInfo? File { get; set; }
+
+        public string? ContentType { get; set; }
     }
 
     private sealed class NonSeekableStream(byte[] content) : MemoryStream(content) {
