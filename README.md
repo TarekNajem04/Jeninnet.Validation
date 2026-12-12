@@ -13,7 +13,7 @@
 
 **📖 Documentation:** [tareknajem04.github.io/Jeninnet.Validation](https://tareknajem04.github.io/Jeninnet.Validation/) — the complete reference book, guides, API reference, and samples.
 
-- **Status:** `1.0.0-preview.4` — prepared for publication on `release/1.0.0-preview.4`; not yet
+- **Status:** `1.0.0-preview.5` — prepared on `v1.0.0-preview.5`; not yet
   published. The latest published preview is `1.0.0-preview.2` on
   [NuGet](https://www.nuget.org/packages/Jeninnet.Validation/1.0.0-preview.2).
 - **Documentation:** [Jeninnet.Validation reference book](https://tareknajem04.github.io/Jeninnet.Validation/)
@@ -51,7 +51,7 @@ The complete reference book is published at
   validation run on the `net11.0` assets; the `net10.0` baseline remains synchronous.
 - **One model → validator + JSON Schema + OpenAPI + client rules.** One compile-time metadata
   pipeline, no hand-maintained second source.
-- **Compile-time safety.** 33 `VAL` diagnostics and code fixes reject invalid rule configurations
+- **Compile-time safety.** 40 `VAL` diagnostics and 11 code fixes reject invalid rule configurations
   before the code runs.
 - **AOT + 0 B/op.** No runtime reflection on the validation path; the happy path is allocation-free
   ([benchmarks](docs/en/04-operations/06-benchmarks.md), [audit](docs/en/04-operations/07-allocation-audit.md)).
@@ -106,8 +106,8 @@ ignored; see [`scripts/clean/README.md`](scripts/clean/README.md) before deletin
 ## Quick start
 
 ```bash
-dotnet add package Jeninnet.Validation --version 1.0.0-preview.4
-dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.4
+dotnet add package Jeninnet.Validation --version 1.0.0-preview.5
+dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.5
 ```
 
 ```csharp
@@ -164,7 +164,7 @@ dotnet test  Jeninnet.Validation.slnx -c Release
 dotnet format Jeninnet.Validation.slnx --verify-no-changes --no-restore --exclude samples/Jeninnet.Validation.Analyzers.Sample.Console samples/Jeninnet.Validation.AotSmoke
 ```
 
-The current suite runs **1,250 tests** across 20 test assemblies on `net10.0` and `net11.0`.
+The current suite runs **1,487 tests** across 20 test assemblies on `net10.0` and `net11.0`.
 Package validation uses the packed local feed:
 
 ```bash
@@ -203,7 +203,15 @@ details.
 | [Roadmap](ROADMAP.md) | Release plan by version |
 | [Changelog](CHANGELOG.md) | Work grouped by release |
 
-Release notes: [.github/release-notes/v1.0.0-preview.4.md](.github/release-notes/v1.0.0-preview.4.md).
+Release notes: [.github/release-notes/v1.0.0-preview.5.md](.github/release-notes/v1.0.0-preview.5.md).
+
+## Using Validation with Jeninnet.CQRS
+
+`Jeninnet.CQRS` is a sibling Jeninnet package that depends on Validation; the dependency direction is
+CQRS → Validation. The full runnable example lives in the CQRS repository:
+
+- [Validation × CQRS showcase](https://github.com/TarekNajem04/Jeninnet.CQRS/tree/main/samples/Jeninnet.CQRS.Sample.ValidationShowcase)
+- [CQRS validation guide](https://github.com/TarekNajem04/Jeninnet.CQRS/blob/main/docs/guides/validation.md)
 
 ## Contributing
 

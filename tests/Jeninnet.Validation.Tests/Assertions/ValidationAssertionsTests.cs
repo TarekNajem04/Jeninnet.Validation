@@ -277,5 +277,5 @@ public sealed class ValidationAssertionsTests {
               .WithCount(1);
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

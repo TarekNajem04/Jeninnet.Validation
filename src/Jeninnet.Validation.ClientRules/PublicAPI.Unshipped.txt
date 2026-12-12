@@ -1,1 +1,24 @@
 #nullable enable
+Jeninnet.Validation.ClientRules.Forms.FormFieldHint
+Jeninnet.Validation.ClientRules.Forms.FormFieldHint.FormFieldHint() -> void
+Jeninnet.Validation.ClientRules.Forms.FormFieldHint.Input.get -> string?
+Jeninnet.Validation.ClientRules.Forms.FormFieldHint.Input.set -> void
+Jeninnet.Validation.ClientRules.Forms.FormFieldHint.Label.get -> string?
+Jeninnet.Validation.ClientRules.Forms.FormFieldHint.Label.set -> void
+Jeninnet.Validation.ClientRules.Forms.FormFieldHint.ReadOnly.get -> bool?
+Jeninnet.Validation.ClientRules.Forms.FormFieldHint.ReadOnly.set -> void
+Jeninnet.Validation.ClientRules.Forms.FormFieldHint.Visible.get -> bool?
+Jeninnet.Validation.ClientRules.Forms.FormFieldHint.Visible.set -> void
+Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions
+Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions.ClientRules.get -> Jeninnet.Validation.ClientRules.ClientRulesOptions!
+Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions.FormSchemaOptions() -> void
+Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions.Hints.get -> System.Collections.Generic.IDictionary<string!, Jeninnet.Validation.ClientRules.Forms.FormFieldHint!>!
+Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions.MaxDepth.get -> int
+Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions.MaxDepth.set -> void
+Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions.SchemaVersion.get -> string!
+Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions.SchemaVersion.set -> void
+Jeninnet.Validation.ClientRules.Forms.FormSchemaWriter
+static Jeninnet.Validation.ClientRules.Forms.FormSchemaWriter.Write(System.Collections.Generic.IEnumerable<Jeninnet.Validation.Metadata.IValidationDescriptor!>! descriptors, Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions? options = null) -> System.Text.Json.Nodes.JsonObject!
+static Jeninnet.Validation.ClientRules.Forms.FormSchemaWriter.WriteProviders(System.Collections.Generic.IEnumerable<Jeninnet.Validation.Metadata.IValidationDescriptorProvider!>! providers, Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions? options = null) -> System.Text.Json.Nodes.JsonObject!
+static Jeninnet.Validation.ClientRules.Forms.FormSchemaWriter.WriteProvidersToString(System.Collections.Generic.IEnumerable<Jeninnet.Validation.Metadata.IValidationDescriptorProvider!>! providers, Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions? options = null) -> string!
+static Jeninnet.Validation.ClientRules.Forms.FormSchemaWriter.WriteToString(System.Collections.Generic.IEnumerable<Jeninnet.Validation.Metadata.IValidationDescriptor!>! descriptors, Jeninnet.Validation.ClientRules.Forms.FormSchemaOptions? options = null) -> string!

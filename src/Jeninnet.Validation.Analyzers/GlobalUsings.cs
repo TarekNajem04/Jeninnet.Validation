@@ -5,10 +5,14 @@
 // Licensed under the MIT License.
 //
 
+global using System;
+global using System.Collections.Generic;
 global using System.Collections.Immutable;
 global using System.Composition;
 global using System.Globalization;
 global using System.Text;
+global using System.Threading;
+global using System.Threading.Tasks;
 global using Jeninnet.Validation.Analyzers.Misuse;
 global using Jeninnet.Validation.Constants;
 global using Jeninnet.Validation.Diagnostics;

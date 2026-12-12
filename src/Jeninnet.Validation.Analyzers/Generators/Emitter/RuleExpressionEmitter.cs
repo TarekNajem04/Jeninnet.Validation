@@ -49,6 +49,20 @@ internal static class RuleExpressionEmitter {
             return EmitRelativeDateRule(rule, typeName, simplePropertyType, simpleRuleType, accessor, msg);
         }
 
+        if(rule.Kind is RuleKind.MinimumAge or RuleKind.MaximumAge) {
+            return EmitAgeRule(rule, typeName, simplePropertyType, simpleRuleType, accessor, msg);
+        }
+
+        if(rule.Kind is RuleKind.FileSize or RuleKind.ContentType or RuleKind.FileSignature or RuleKind.ImageDimensions) {
+            return EmitFileRule(rule, typeName, simplePropertyType, simpleRuleType, accessor, msg);
+        }
+
+        if(rule.Kind is RuleKind.Slug or RuleKind.Hostname or RuleKind.Json or RuleKind.Xml or
+            RuleKind.SemVer or RuleKind.CountryCode or RuleKind.LanguageCode or RuleKind.CurrencyCode or
+            RuleKind.Ean13 or RuleKind.UpcA or RuleKind.HexColor) {
+            return EmitBusinessFormatRule(rule, typeName, simpleRuleType, accessor, msg);
+        }
+
         // Special handling for EnumRule which requires the enum type as second argument.
         if(rule.RuleTypeName is RuleNames.ENUM) {
             var enumType = simplePropertyType.TrimEnd('?');
@@ -67,6 +81,127 @@ internal static class RuleExpressionEmitter {
 
             _ => throw new NotSupportedException($"Rule type not handled by emitter: {rule.RuleTypeName}")
         };
+    }
+
+    private static string EmitBusinessFormatRule(
+        ValidationRuleDescriptor rule,
+        string typeName,
+        string simpleRuleType,
+        string accessor,
+        string msg) {
+        if(rule is not ParametricRuleDescriptor { Parameters.Count: >= 3 } parametric) {
+            throw new NotSupportedException($"Business format rule '{rule.RuleTypeName}' requires parameters.");
+        }
+
+        var kind = parametric.Parameters[0].Value ?? "Slug";
+        var maxBytes = parametric.Parameters[1].Value ?? "1048576";
+        var flags = int.Parse(parametric.Parameters[2].Value ?? "0", CultureInfo.InvariantCulture);
+        static string Bool(int value, int bit) => (value & bit) == bit ? "true" : "false";
+
+        return $"new {simpleRuleType}<{typeName}>({accessor}, " +
+               $"global::Jeninnet.Validation.Formats.BusinessFormatKind.{kind}, " +
+               "new global::Jeninnet.Validation.Formats.BusinessFormatOptions { " +
+               $"MaxBytes = {maxBytes}, " +
+               $"AllowAlpha3 = {Bool(flags, 1)}, " +
+               $"RegionInfoCheck = {Bool(flags, 2)}, " +
+               $"AllowThreeLetter = {Bool(flags, 4)}, " +
+               $"AllowVPrefix = {Bool(flags, 8)}, " +
+               $"AllowAlpha = {Bool(flags, 16)}, " +
+               $"AllowShort = {Bool(flags, 32)} }}, {msg})";
+    }
+
+    private static string EmitFileRule(
+        ValidationRuleDescriptor rule,
+        string typeName,
+        string simplePropertyType,
+        string simpleRuleType,
+        string accessor,
+        string msg) {
+        if(rule is not ParametricRuleDescriptor parametric) {
+            throw new NotSupportedException($"File rule '{rule.RuleTypeName}' requires parameters.");
+        }
+
+        var type = NamingUtilities.GetSimpleName(simplePropertyType.TrimEnd('?'));
+        var isByteArray = type is "byte[]" or "Byte[]";
+        var isStream = type is "Stream";
+        var isFileInfo = type is "FileInfo";
+        var isFormFile = type is "IFormFile";
+
+        var length = rule.Kind switch {
+            RuleKind.FileSize when isByteArray =>
+                "static value => value is null ? (long?)null : value.LongLength",
+            RuleKind.FileSize when isStream =>
+                "static value => value is null || !value.CanSeek ? (long?)null : value.Length",
+            RuleKind.FileSize when isFileInfo || isFormFile =>
+                "static value => value is null ? (long?)null : value.Length",
+            _ => null
+        };
+
+        var contentType = rule.Kind is RuleKind.ContentType && isFormFile
+            ? "static value => value?.ContentType"
+            : null;
+
+        string? reader = null;
+
+        if(rule.Kind is RuleKind.FileSignature or RuleKind.ImageDimensions) {
+            reader = isFormFile
+                ? "global::Jeninnet.Validation.AspNetCore.FileHeaderReaders.ReadFormFileAsync"
+                : GetHeaderReader(type);
+        }
+
+        string Parameter(int index) => parametric.Parameters[index].Value ?? "0";
+
+        return rule.Kind switch {
+            RuleKind.FileSize =>
+                $"new {simpleRuleType}<{typeName}, {simplePropertyType}>({accessor}, {length}, {Parameter(0)}, {Parameter(1)}, {msg})",
+            RuleKind.ContentType =>
+                $"new {simpleRuleType}<{typeName}, {simplePropertyType}>({accessor}, {contentType}, new string[] {{ {QuoteList(Parameter(0))} }}, {Parameter(1)}, {msg})",
+            RuleKind.FileSignature =>
+                $"new {simpleRuleType}<{typeName}, {simplePropertyType}>({accessor}, {reader}, new global::Jeninnet.Validation.Files.FileFormat[] {{ {FormatList(Parameter(0))} }}, {msg})",
+            RuleKind.ImageDimensions =>
+                $"new {simpleRuleType}<{typeName}, {simplePropertyType}>({accessor}, {reader}, {Parameter(0)}, {Parameter(1)}, {Parameter(2)}, {Parameter(3)}, {msg})",
+            _ => throw new NotSupportedException($"File rule '{rule.RuleTypeName}' is not supported.")
+        };
+    }
+
+    private static string GetHeaderReader(string type) =>
+        type switch {
+            "byte[]" or "Byte[]" => "global::Jeninnet.Validation.Files.FileHeaderReaders.ReadByteArrayAsync",
+            "Stream" => "global::Jeninnet.Validation.Files.FileHeaderReaders.ReadStreamAsync",
+            "FileInfo" => "global::Jeninnet.Validation.Files.FileHeaderReaders.ReadFileInfoAsync",
+            _ => throw new NotSupportedException($"File header inspection is not supported for '{type}'.")
+        };
+
+    private static string QuoteList(string values) =>
+        string.Join(", ", values
+            .Split(',')
+            .Select(static value => value.Trim())
+            .Where(static value => value.Length > 0)
+            .Select(static value => $"\"{value.Replace("\\", "\\\\").Replace("\"", "\\\"")}\""));
+
+    private static string FormatList(string values) =>
+        string.Join(", ", values
+            .Split(',')
+            .Select(static value => value.Trim())
+            .Where(static value => value.Length > 0)
+            .Select(static value => $"global::Jeninnet.Validation.Files.FileFormat.{value}"));
+
+    private static string EmitAgeRule(
+        ValidationRuleDescriptor rule,
+        string typeName,
+        string simplePropertyType,
+        string simpleRuleType,
+        string accessor,
+        string msg) {
+        if(rule is not ParametricRuleDescriptor { Parameters.Count: >= 2 } parametric) {
+            throw new NotSupportedException(
+                $"Age rule '{rule.RuleTypeName}' requires year-count and IncludeToday parameters.");
+        }
+
+        var years = parametric.Parameters[0].Value ?? "0";
+        var includeToday = parametric.Parameters[1].Value == "true" ? "true" : FALSE_LITERAL;
+
+        return $"new {simpleRuleType}<{typeName}, {simplePropertyType}>({accessor}, {years}, null, {includeToday}, {msg})";
     }
 
     private static string EmitRelativeDateRule(
@@ -155,6 +290,10 @@ internal static class RuleExpressionEmitter {
         var p2 = parameters.Count > 1 ? FormatParam(parameters[1].Value, parameters[1].TypeName ?? simplePropertyType) : "default";
         var p3 = parameters.Count > 2 ? FormatParam(parameters[2].Value, parameters[2].TypeName ?? "bool") : FALSE_LITERAL;
 
+        if(rule.Kind is RuleKind.Email or RuleKind.Phone or RuleKind.Url) {
+            return EmitFormatPolicyRule(rule, typeName, simplePropertyType, simpleRuleType, accessor, msg);
+        }
+
         // ------------------------------------------------------------------
         // Special handling for In and NotIn rules (array parameters)
         // ------------------------------------------------------------------
@@ -229,6 +368,31 @@ internal static class RuleExpressionEmitter {
         string accessor,
         string msg) =>
         $"new {simpleRuleType}<{typeName}, {simplePropertyType}>({accessor}, {FormatRegex(rule.Parameters[0].Value)}, {msg})";
+
+    private static string EmitFormatPolicyRule(
+        ParametricRuleDescriptor rule,
+        string typeName,
+        string simplePropertyType,
+        string simpleRuleType,
+        string accessor,
+        string msg) {
+        var parameter = rule.Parameters[0];
+        var policyType = parameter.TypeName;
+        var value = parameter.Value;
+
+        if(string.IsNullOrEmpty(policyType) || string.IsNullOrEmpty(value)) {
+            throw new InvalidOperationException($"The {rule.Kind} policy parameter is missing its type or value.");
+        }
+
+        // Enum member names can start with a letter that also looks like an exponent marker
+        // (for example E164); only a leading digit or sign is treated as a raw numeric cast.
+        var literal = value![0] is (>= '0' and <= '9') or '-' or '+'
+            ? $"(global::{policyType})({value})"
+            : $"global::{policyType}.{value}";
+        var property = rule.Kind is RuleKind.Email ? "Mode" : "Policy";
+
+        return $"new {simpleRuleType}<{typeName}, {simplePropertyType}>({accessor}, {msg}) {{ {property} = {literal} }}";
+    }
 
     private static string EmitPropertyComparisonRule(
         ParametricRuleDescriptor rule,

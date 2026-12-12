@@ -67,7 +67,11 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 - `Equal` and `NotEqual` use `EqualityComparer<T>.Default` unless the fluent overload receives an
   explicit `IEqualityComparer<T>` (for example `StringComparer.OrdinalIgnoreCase`). The attribute
   path always uses the default comparer.
-- `EmailAddress` has one built-in regex mode; there is no separate simple/regex switch.
+- `EmailAddress`, `Phone`, and `Url` default to the historical grammars. Opt-in policies are
+  shape checks, not deliverability or carrier checks. Non-default policies are `serverOnly` in
+  ClientRules; JSON Schema maps URL policies to `uri`/`uri-reference` and keeps phone advisory.
+- `EmailMode.Rfc5322` uses `System.Net.Mail.MailAddress` and rejects display names; it is a pragmatic
+  parser, not a full RFC 5322 validator. `EmailMode.Html5` allows a single-label domain.
 - `ScalePrecision` counts decimal digits from the invariant string representation. Set
   `ignoreTrailingZeros` (fluent or `IgnoreTrailingZeros = true` on the attribute) to trim trailing
   fractional zeros before counting.
@@ -105,8 +109,10 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 
 ## Inheritance and runtime dispatch
 
-- `SetInheritanceValidator` resolves only the exact runtime type. A runtime type that is not
-  registered is skipped; there is no base-type or interface fallback.
+- `SetInheritanceValidator` resolves only the exact runtime type by default. Unregistered types are
+  skipped unless the map opts into `UseNearestBaseType()` or `ThrowOnUnregisteredType()`.
+  `NearestBaseType` provides partial validation with the closest registered base class and does not
+  consult interfaces.
 - The generator walks base classes for a `[Validate]` type and merges rules from explicitly
   annotated interfaces. It does not generate validators for derived types that omit `[Validate]`.
 - Explicit interface implementations are not matched to interface members by the generator; declare
@@ -122,6 +128,72 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
   then `TimeProvider.System`). The library never converts values to the server's local time zone;
   normalize input at the boundary when the source is local.
 - A null date/time value passes relative-date rules; combine with `[NotNull]` when it is required.
+- `MinimumAge`/`MaximumAge` measure completed calendar years against the current UTC date from
+  `TimeProvider`, or a fixed `asOf` date on the fluent API. `DateOnly` is used as-is; `DateTime`
+  converts `Local` values to UTC and treats `Unspecified` as a calendar date; `DateTimeOffset` uses
+  its UTC date. A February 29 birthday is observed on March 1 in non-leap years, and a future birth
+  date fails both rules.
+- Dynamic age rules are server-only (`reason: "timeDependent"`); a fixed `asOf` rule is
+  client-capable. The browser evaluates the same calendar formula from the value's UTC date, so
+  `DateOnly` is the exact-parity representation.
+- The `MinimumAge` and `MaximumAge` message templates are currently English in every built-in
+  culture pack; native translations are pending review. Provide a custom `message` or a catalog
+  override when localized text is required now.
+
+## File uploads
+
+- File rules are validation helpers, not malware scanning, quarantine, storage, or a streaming
+  upload implementation. Rejecting a header is not a substitute for an antivirus boundary.
+- `ContentType` trusts the declared media type. It catches mismatches and missing declarations but
+  never proves the payload; combine it with `FileSignature`/`ImageDimensions`.
+- Header inspection is bounded to 64 KiB. A JPEG whose SOF marker falls after that window, or a
+  truncated header, fails validation. A seekable stream is restored; a non-seekable stream may be
+  left after the inspected header, so validate before forwarding it.
+- Header rules allocate one bounded buffer per validation. The 0 B/op claim applies to `FileSize` and
+  `ContentType`, not to signature/dimension inspection.
+- `IFormFile` rules and the form-file reader live in `Jeninnet.Validation.AspNetCore`; the core
+  package stays free of web references. The endpoint filter validates direct `IFormFile` and
+  `IFormFileCollection` parameters when a matching `IValidator<T>` is registered; otherwise it skips
+  them. Use `AddFileValidation(options => options.ValidateFormFiles = false)` (or
+  `MvcValidationOptions.FileOptions`) for an explicit opt-out.
+- `Stream`, `PipeReader`, `HttpContext`, `ClaimsPrincipal`, `CancellationToken`, and
+  `[FromServices]` parameters are treated as framework parameters, not models. Validate a model with
+  `IFormFile`/`byte[]` properties for file rules. Header rules open the form stream with the bounded
+  reader; running several header attributes on one file may read that bounded window more than once.
+  The filter never reads the raw request body itself.
+- File rules are `serverOnly: true` with `reason: "fileContent"`; JSON Schema keeps them as
+  `x-validation-rules` advisories and never claims binary content keywords.
+
+## Business formats
+
+- ISO country, language, and currency tables are generated from the .NET culture data by
+  `scripts/formats/generate-format-data.ps1` and committed. They include the regions/cultures known
+  to that runtime; uncommon codes or later ISO changes require regenerating the table and reviewing
+  the diff. No network lookup is performed.
+- `CountryCode` accepts alpha-2/alpha-3 by default; `RegionInfoCheck` is an optional additional
+  check. `LanguageCode` accepts two/three-letter codes; no culture fallback is applied unless the
+  caller supplies one through a custom rule.
+- `Json`/`Xml` check parseability only, not a caller-supplied schema or XML security policy. XML
+  prohibits DTDs and external resolvers; both reject trailing content and enforce `MaxBytes`.
+- `Ean13`/`UpcA` validate the GS1 check digit; they do not query a product registry.
+- `HexColor` accepts `#RGB`, `#RRGGBB`, and `#RRGGBBAA`; alpha/short forms can be disabled.
+- All business-format rules are `serverOnly: true` with `reason: "formatRule"`. JSON Schema maps
+  `Slug`, `Hostname`, and `SemVer` only; table/parser/checksum/color checks remain advisory.
+
+## External checks
+
+- `UniqueAsync` invokes a caller-supplied delegate; the package contains no repository, EF Core
+  dependency, connection management, retry, or background revalidation.
+- The delegate returns `true` when the value already exists. Cancellation and infrastructure
+  exceptions propagate; a database outage is never reported as "valid".
+- Caching is per validation walk (`RootData`), keyed by the delegate instance. It is not global or
+  cross-request; another request or a concurrent write can observe a different state.
+- A unique index or database constraint remains the authority. Validation is advisory and must not be
+  the only uniqueness guarantee.
+- Update scenarios can skip unchanged values through `originalValueSelector`; there is no automatic
+  change tracking.
+- The rule is async-only, fluent-only (delegates cannot be attribute arguments), and server-only in
+  client rules with `reason: "externalCheck"`.
 
 - `[Validate]` supports classes, `struct`, and `record struct` models. Validation attributes target
   properties, so fields cannot carry them; static properties are rejected with `VAL0022` rather than
@@ -132,8 +204,10 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
   validator. This avoids ambiguous generated type names and DI registrations.
 - A derived type without `[Validate]` has no generated validator even when its base type is
   annotated. Annotate the derived type explicitly or use a fluent validator.
-- `SetInheritanceValidator` resolves the exact runtime type; an unregistered runtime type is
-  skipped without base-type or interface fallback. Register every runtime type explicitly.
+- `SetInheritanceValidator` resolves the exact runtime type by default; an unregistered runtime type
+  is skipped. `UseNearestBaseType()` selects the closest registered base class, and
+  `ThrowOnUnregisteredType()` turns an unresolved type into `UnregisteredRuntimeTypeException`.
+  Neither option consults interfaces; register every accepted concrete type explicitly.
 - `[After]` / `[Before]` parse against the property type (`DateTime`, `DateTimeOffset`, `DateOnly`,
   or `TimeOnly`) with `CultureInfo.InvariantCulture`. `TimeOnly` accepts clock values such as
   `"09:30"`; date-carrying strings are rejected. Invalid values produce `VAL0021`; there is no
@@ -145,8 +219,13 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 
 - `ForEach` with a child validator still skips null elements. Use `ForEachElement(...)` with
   `NotNull()` when a missing element must be reported.
-- `IncludeProperties` / `ExcludeProperties` normalize `[0]`, `[]`, `[*]`, and custom indexers to the
-  same collection segment. Index-specific filtering (`Lines[2].Quantity`) is not supported.
+- `IncludeProperties` / `ExcludeProperties` match the displayed member path. `[]` and `[*]` are
+  index/key wildcards, an indexless path matches every element, and a numeric index or dictionary
+  key targets exactly that entry. `OverrideIndexer` changes the displayed path, so filters must use
+  the overridden value.
+- Index/key filters apply to rules whose member path carries the index or key (child validators and
+  dictionary entries). A direct `ForEachElement`/`ForEach` element rule is a single collection-level
+  rule; use a child validator when per-element selection is required.
 - `OverrideIndexer` changes error paths and message text only. The Blazor `FieldIdentifierResolver`
   falls back to the root model and full path when the custom indexer is not an integer; it does not
   throw.
@@ -158,14 +237,19 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 
 ## Input sanitization
 
-- Sanitization mutates the model in place before rules run; `Validate` on a model with
+- The default `SanitizeMode.InPlace` mutates the model before rules run; `Validate` on a model with
   `[Sanitize]` or registered sanitizers is an explicit preprocessing contract, never silent.
   Sanitizers run even when rule-set filtering selects no rules, because they are preprocessing,
   not rules.
-- Members without an accessible non-init setter cannot be sanitized; the generator rejects them
-  at build time with `VAL0027`, and fluent `.Sanitize()` without a setter throws
-  `InvalidOperationException` at configuration time. `record` positional and `init`-only members
-  must stay immutable; sanitize a writable copy instead.
+- Members without an accessible non-init setter cannot be sanitized in place; the generator rejects
+  them at build time with `VAL0027`, and fluent `.Sanitize()` without a setter throws
+  `InvalidOperationException` at configuration time. Use `SanitizeMode.Copy` on a record or record
+  struct, or sanitize a writable copy manually.
+- `SanitizeMode.Copy` is limited to records and record structs because it emits `with`; ordinary
+  classes with `init` setters still fail with `VAL0027`. All `[Sanitize]` attributes on a model must
+  use the same mode. Copy sanitization is not deep: nested objects are not copied recursively.
+  `Validate` never sanitizes automatically; call `Sanitize`/`SanitizeCopy` first and validate the
+  returned copy.
 - Only `string` and `IList<string>` members are supported; other member types are rejected with
   `VAL0027`. Collection elements cannot be sanitized inside `ForEachElement`; sanitize the
   collection member itself (for example with `Sanitize.EachElement`).
@@ -253,9 +337,11 @@ OpenAPI schema and never changes `ValidationError.MemberName`.
 - `Enum` maps to `x-enum-type` (the CLR enum name); the actual value list comes from the generated
   model schema. It is not expanded into a literal `enum` array.
 - Conditional rules (`[RequiredIf]`, `[RequiredUnless]`, `[ConditionalRange]`, and any rule gated by a
-  condition) are not emitted as unconditional schema constraints. JSON Schema keeps them as advisory.
-  Declarative constant comparisons are exported to client rules for early feedback; opaque conditions
-  remain `serverOnly: true`. Enforce all conditional rules on the server.
+  condition) are not emitted as unconditional property constraints. Declarative constant comparisons
+  produce JSON Schema `allOf` entries with `if/then`; the client payload carries the same condition
+  plus an `effect` (`required` or `range`). Opaque conditions, async rules, and custom/service
+  dependent rules remain `serverOnly: true` with a stable `reason`. Enforce all conditional rules on
+  the server.
 - `FileExtensions` uses the vendor extension `x-file-extensions`, not a JSON Schema keyword.
 - `Nested` rules compose through `$defs`/`$ref`; `ForEach` composes through `items`. The child
   validator must expose a descriptor.
@@ -281,11 +367,36 @@ client-capable forms are deliberately narrow:
 - Statically declared synchronous dependencies: a parent rule followed by its synchronous
   dependents. The payload records the parent rule index; a dependent is skipped when its parent fails
   and returns `needsServer` when the parent is unsupported.
+- Fixed-`asOf` `MinimumAge`/`MaximumAge`: the client evaluates the same calendar-age formula from
+  the value's UTC date. Dynamic age rules and the other relative-date rules remain server-only with
+  `reason: "timeDependent"`.
 
-Custom delegates, async rules, service-dependent rules, relative dates, nested/collection
+Custom delegates, async rules, service-dependent rules, dynamic relative dates, nested/collection
 composition, rule sets/templates, opaque conditions, and malformed metadata are marked
 `serverOnly: true` and return `needsServer`. The server remains authoritative, and client messages
 are early feedback only.
+
+## Form schema
+
+`FormSchemaWriter` (namespace `Jeninnet.Validation.ClientRules.Forms`) is a UI projection from the
+same descriptors, not a wire contract and not a second rule model.
+
+- `input` is a heuristic from the declared member type and supported rule kinds. It is a hint only;
+  `FormSchemaOptions.Hints` overrides it, and the consumer chooses the actual control. A custom
+  `IValidationMemberDescriptor` implementation that does not expose a member type falls back to
+  `text`.
+- `required` is true only for an unconditional `NotEmpty`/`NotNull`/`StringNotEmpty`. Conditional
+  required rules stay in `clientRules` with their condition and `effect`.
+- `readOnly` and `visible` are written only from caller hints. Validation rules do not encode UI
+  policy, and absent hints stay `null`.
+- Labels come from the descriptor display name or a caller hint; the writer does not localize.
+- `MaxDepth` (default 8) stops nested expansion and marks the field server-only with
+  `reason: "nestedDepth"`. Field-level `serverOnly` is true only when every rule is server-only;
+  rule-level flags remain authoritative.
+- Nested and collection composition is described structurally. The client runtime still does not
+  evaluate nested validators; those rules remain server-only.
+- No Blazor adapter, page generation, CSS, or component code is included. The JSON is
+  framework-neutral, and the server remains authoritative.
 
 ## Message precedence
 
@@ -333,6 +444,9 @@ override to change localized default text; the pack remains the fallback for non
 - `ar`, `he`, `ur`, and `fa` contain RTL text; the package does not set UI direction.
 - The catalog test enforces key completeness and placeholder consistency with English. A missing key or
   changed placeholder fails the test rather than falling back silently.
+- `jeninnet messages extract|diff|validate` provides the same checks for authoring, duplicate keys, and
+  untranslated values. No compile-time diagnostic is emitted because custom message keys are valid and
+  culture packs are data files; the CLI and `check-message-keys.ps1` are the gates.
 - `AddDefaultMessagePacks` exposes a mutable `IValidationMessageCatalog` for runtime additions,
   overrides, and removals. It is process-local and in-memory; changes do not survive a restart or
   propagate to other instances. Use the sibling `ILocalizationStore` for persistent or shared
@@ -410,6 +524,8 @@ override to change localized default text; the pack remains the fallback for non
 
 ## Registration and AOT
 
+- Packages ship `net10.0`/`net11.0` assets only. `net8.0` and `net9.0` are out of support and have no
+  assets; upgrade to .NET 10. See [compatibility](06-compatibility-and-versions.md#target-framework-selection).
 - `AddGeneratedValidators` (assembly and `Type[]` overloads) uses reflection and is annotated
   `[RequiresUnreferencedCode]`. Use the generated registry
   (`AddGeneratedValidatorsFromThisAssembly`) or explicit registration for trimming and Native AOT.

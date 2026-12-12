@@ -22,6 +22,32 @@ internal sealed class OtherClientRulesModel {
     public string? Code { get; set; }
 }
 
+internal sealed class PolicyClientRulesModel {
+    public string? Email { get; set; }
+    public string? Website { get; set; }
+    public string? Phone { get; set; }
+}
+
+internal sealed class ReasonClientRulesModel {
+    public string? Name { get; set; }
+    public string? Code { get; set; }
+    public string? Email { get; set; }
+    public int Age { get; set; }
+}
+
+internal sealed class FormatClientRulesModel {
+    public string? Value { get; set; }
+}
+
+internal sealed class FileClientRulesModel {
+    public byte[]? File { get; set; }
+}
+
+internal sealed class AgeClientRulesModel {
+    public DateOnly BirthDate { get; set; }
+    public DateTimeOffset? OtherDate { get; set; }
+}
+
 file sealed class ClientRulesValidator : Validator<ClientRulesModel> {
     protected override void Configure(ValidatorRuleBuilder<ClientRulesModel> builder) {
         ArgumentNullException.ThrowIfNull(builder);
@@ -50,6 +76,41 @@ file sealed class OtherClientRulesValidator : Validator<OtherClientRulesModel> {
 
         builder.RuleFor(static x => x.Code, nameof(OtherClientRulesModel.Code))
                .NotEmpty();
+    }
+}
+
+file sealed class PolicyClientRulesValidator : Validator<PolicyClientRulesModel> {
+    protected override void Configure(ValidatorRuleBuilder<PolicyClientRulesModel> builder) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.RuleFor(static x => x.Email, nameof(PolicyClientRulesModel.Email))
+               .EmailAddress(EmailMode.Html5);
+
+        builder.RuleFor(static x => x.Website, nameof(PolicyClientRulesModel.Website))
+               .Url(UrlPolicy.HttpOrHttps);
+
+        builder.RuleFor(static x => x.Phone, nameof(PolicyClientRulesModel.Phone))
+               .Phone(PhonePolicy.E164);
+    }
+}
+
+file sealed class ReasonClientRulesValidator : Validator<ReasonClientRulesModel> {
+    protected override void Configure(ValidatorRuleBuilder<ReasonClientRulesModel> builder) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.RuleFor(static x => x.Name, nameof(ReasonClientRulesModel.Name))
+               .NotEmpty()
+               .When(static model => model.Age >= 18);
+
+        builder.RuleFor(static x => x.Code, nameof(ReasonClientRulesModel.Code))
+               .Must(static async (_, cancellationToken) => {
+                   await Task.Yield();
+                   cancellationToken.ThrowIfCancellationRequested();
+                   return true;
+               });
+
+        builder.RuleFor(static x => x.Email, nameof(ReasonClientRulesModel.Email))
+               .Custom(static (_, _, _) => { });
     }
 }
 
@@ -123,6 +184,78 @@ public sealed class ClientRulesTests {
         var tagUnique = tagRules.Single(static rule => rule["rule"]!.GetValue<string>() == "UniqueItems");
         MSTestAssertions.That(() => tagUnique["serverOnly"].Should().BeNull());
         MSTestAssertions.That(() => tagUnique["messageKey"]!.GetValue<string>().Should().Be("UniqueItems"));
+    }
+
+    [TestMethod]
+    public void Writer_MarksNonDefaultFormatPoliciesServerOnly() {
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([new PolicyClientRulesValidator().Describe()]))!;
+        var members = document["validators"]![0]!["members"]!.AsArray();
+
+        foreach(var memberName in new[] { nameof(PolicyClientRulesModel.Email), nameof(PolicyClientRulesModel.Website), nameof(PolicyClientRulesModel.Phone) }) {
+            var rule = FindRules(members, memberName).Single();
+            MSTestAssertions.That(() => rule["serverOnly"]!.GetValue<bool>().Should().BeTrue());
+        }
+    }
+
+    [TestMethod]
+    public void Writer_EmitsStableReasonsForServerOnlyRules() {
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([new ReasonClientRulesValidator().Describe()]))!;
+        var members = document["validators"]![0]!["members"]!.AsArray();
+
+        var nameRule = FindRules(members, nameof(ReasonClientRulesModel.Name)).Single();
+        MSTestAssertions.That(() => nameRule["serverOnly"]!.GetValue<bool>().Should().BeTrue());
+        MSTestAssertions.That(() => nameRule["reason"]!.GetValue<string>().Should().Be("conditionOpaque"));
+
+        var codeRule = FindRules(members, nameof(ReasonClientRulesModel.Code)).Single();
+        MSTestAssertions.That(() => codeRule["serverOnly"]!.GetValue<bool>().Should().BeTrue());
+        MSTestAssertions.That(() => codeRule["reason"]!.GetValue<string>().Should().Be("asyncRule"));
+
+        var emailRule = FindRules(members, nameof(ReasonClientRulesModel.Email)).Single();
+        MSTestAssertions.That(() => emailRule["serverOnly"]!.GetValue<bool>().Should().BeTrue());
+        MSTestAssertions.That(() => emailRule["reason"]!.GetValue<string>().Should().Be("serviceDependency"));
+    }
+
+    [TestMethod]
+    public void Writer_MarksDynamicAgeRulesServerOnlyWithTimeDependentReason() {
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([new DynamicAgeClientRulesValidator().Describe()]))!;
+        var rules = FindRules(document["validators"]![0]!["members"]!.AsArray(), nameof(AgeClientRulesModel.BirthDate));
+        var rule = rules.Single();
+
+        MSTestAssertions.That(() => rule["serverOnly"]!.GetValue<bool>().Should().BeTrue());
+        MSTestAssertions.That(() => rule["reason"]!.GetValue<string>().Should().Be("timeDependent"));
+        MSTestAssertions.That(() => rule["params"]!["Years"]!.GetValue<int>().Should().Be(18));
+        MSTestAssertions.That(() => rule["params"]!["AsOf"].Should().BeNull());
+    }
+
+    [TestMethod]
+    public void Writer_EmitsFixedAgeRulesForTheClient() {
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([new FixedAgeClientRulesValidator().Describe()]))!;
+        var rules = FindRules(document["validators"]![0]!["members"]!.AsArray(), nameof(AgeClientRulesModel.BirthDate));
+        var rule = rules.Single();
+
+        MSTestAssertions.That(() => rule["serverOnly"].Should().BeNull());
+        MSTestAssertions.That(() => rule["params"]!["AsOf"]!.GetValue<string>().Should().Be("2026-06-15"));
+        MSTestAssertions.That(() => rule["params"]!["IncludeToday"]!.GetValue<bool>().Should().BeTrue());
+    }
+
+    [TestMethod]
+    public void Writer_MarksFileContentRulesServerOnly() {
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([new FileClientRulesValidator().Describe()]))!;
+        var rules = FindRules(document["validators"]![0]!["members"]!.AsArray(), nameof(FileClientRulesModel.File));
+
+        MSTestAssertions.That(() => rules.Should().HaveCount(2));
+        MSTestAssertions.That(() => rules.All(static rule => rule["serverOnly"]!.GetValue<bool>()).Should().BeTrue());
+        MSTestAssertions.That(() => rules.All(static rule => rule["reason"]!.GetValue<string>() == "fileContent").Should().BeTrue());
+    }
+
+    [TestMethod]
+    public void Writer_MarksBusinessFormatRulesServerOnly() {
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([new FormatClientRulesValidator().Describe()]))!;
+        var rules = FindRules(document["validators"]![0]!["members"]!.AsArray(), nameof(FormatClientRulesModel.Value));
+
+        MSTestAssertions.That(() => rules.Should().HaveCount(2));
+        MSTestAssertions.That(() => rules.All(static rule => rule["serverOnly"]!.GetValue<bool>()).Should().BeTrue());
+        MSTestAssertions.That(() => rules.All(static rule => rule["reason"]!.GetValue<string>() == "formatRule").Should().BeTrue());
     }
 
     [TestMethod]
@@ -404,6 +537,20 @@ public sealed class ClientRulesTests {
     [TestMethod]
     public void Generator_EmitsClientRulesCatalogWhenEnabled() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -441,8 +588,170 @@ public sealed class ClientRulesTests {
     }
 
     [TestMethod]
+    public void GeneratedAgeCatalog_MatchesTheRuntimeWriter() {
+        const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Attributes;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
+            namespace MyApp;
+
+            [Validate]
+            public sealed class Person {
+                [MinimumAge(18)]
+                public DateOnly BirthDate { get; set; }
+
+                [MaximumAge(65)]
+                public DateTimeOffset? RetiredOn { get; set; }
+            }
+            """;
+
+        var (sources, compilation) = RunGenerator(source, emitClientRules: true);
+        var catalogText = sources.Single(static text => text.Contains("ClientRulesCatalog", StringComparison.Ordinal));
+
+        using var stream = new MemoryStream();
+        var emit = compilation.Emit(stream, cancellationToken: TestCancellation);
+        MSTestAssertions.That(() => emit.Success.Should().BeTrue(
+            string.Join(Environment.NewLine, emit.Diagnostics)));
+
+        var assembly = Assembly.Load(stream.ToArray());
+        var catalog = assembly.GetType("Jeninnet.Validation.Generated.ClientRulesCatalog")!;
+        var json = (string)catalog.GetField("Json")!.GetValue(null)!;
+        var validatorType = assembly.GetTypes().Single(static type => type.Name == "PersonValidator");
+        var provider = (IValidationDescriptorProvider)Activator.CreateInstance(validatorType)!;
+        var expected = ClientRulesWriter.WriteToString([provider.Describe()]);
+
+        MSTestAssertions.That(() => catalogText.Should().Contain("Years"));
+        MSTestAssertions.That(() => catalogText.Should().Contain("timeDependent"));
+        MSTestAssertions.That(() => JsonNode.DeepEquals(JsonNode.Parse(json), JsonNode.Parse(expected))
+            .Should().BeTrue("the build-time catalog must match the descriptor-driven writer"));
+    }
+
+    [TestMethod]
+    public void GeneratedFileCatalog_MatchesTheRuntimeWriter() {
+        const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Attributes;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
+            namespace MyApp;
+
+            [Validate]
+            public sealed class Upload {
+                [FileSize(Min = 1, Max = 100)]
+                [FileSignature(FileFormat.Png)]
+                public byte[]? File { get; set; }
+            }
+            """;
+
+        var (sources, compilation) = RunGenerator(source, emitClientRules: true);
+        var catalogText = sources.Single(static text => text.Contains("ClientRulesCatalog", StringComparison.Ordinal));
+
+        using var stream = new MemoryStream();
+        var emit = compilation.Emit(stream, cancellationToken: TestCancellation);
+        MSTestAssertions.That(() => emit.Success.Should().BeTrue(
+            string.Join(Environment.NewLine, emit.Diagnostics)));
+
+        var assembly = Assembly.Load(stream.ToArray());
+        var catalog = assembly.GetType("Jeninnet.Validation.Generated.ClientRulesCatalog")!;
+        var json = (string)catalog.GetField("Json")!.GetValue(null)!;
+        var validatorType = assembly.GetTypes().Single(static type => type.Name == "UploadValidator");
+        var provider = (IValidationDescriptorProvider)Activator.CreateInstance(validatorType)!;
+        var expected = ClientRulesWriter.WriteToString([provider.Describe()]);
+
+        MSTestAssertions.That(() => catalogText.Should().Contain("fileContent"));
+        MSTestAssertions.That(() => JsonNode.DeepEquals(JsonNode.Parse(json), JsonNode.Parse(expected))
+            .Should().BeTrue("the build-time catalog must match the descriptor-driven writer"));
+    }
+
+    [TestMethod]
+    public void GeneratedFormatCatalog_MatchesTheRuntimeWriter() {
+        const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Attributes;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
+            namespace MyApp;
+
+            [Validate]
+            public sealed class Format {
+                [Slug]
+                [JsonFormat(MaxBytes = 64)]
+                public string? Value { get; set; }
+            }
+            """;
+
+        var (sources, compilation) = RunGenerator(source, emitClientRules: true);
+        var catalogText = sources.Single(static text => text.Contains("ClientRulesCatalog", StringComparison.Ordinal));
+
+        using var stream = new MemoryStream();
+        var emit = compilation.Emit(stream, cancellationToken: TestCancellation);
+        MSTestAssertions.That(() => emit.Success.Should().BeTrue(
+            string.Join(Environment.NewLine, emit.Diagnostics)));
+
+        var assembly = Assembly.Load(stream.ToArray());
+        var catalog = assembly.GetType("Jeninnet.Validation.Generated.ClientRulesCatalog")!;
+        var json = (string)catalog.GetField("Json")!.GetValue(null)!;
+        var validatorType = assembly.GetTypes().Single(static type => type.Name == "FormatValidator");
+        var provider = (IValidationDescriptorProvider)Activator.CreateInstance(validatorType)!;
+        var expected = ClientRulesWriter.WriteToString([provider.Describe()]);
+
+        MSTestAssertions.That(() => catalogText.Should().Contain("formatRule"));
+        MSTestAssertions.That(() => catalogText.Should().Contain("Kind"));
+        MSTestAssertions.That(() => JsonNode.DeepEquals(JsonNode.Parse(json), JsonNode.Parse(expected))
+            .Should().BeTrue("the build-time catalog must match the descriptor-driven writer"));
+    }
+
+    [TestMethod]
     public void Generator_ClientCatalogMarksOpaqueConditionsServerOnly() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -482,6 +791,20 @@ public sealed class ClientRulesTests {
     [TestMethod]
     public void Generator_ClientCatalogMatchesDeclarativeConditions() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -525,6 +848,19 @@ public sealed class ClientRulesTests {
             .Should().Be("Jeninnet.Validation.Rules.Domain"));
 
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using System;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
@@ -605,6 +941,20 @@ public sealed class ClientRulesTests {
     [TestMethod]
     public void Generator_DoesNotEmitCatalogByDefault() {
         const string source = """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
             namespace MyApp;
 
@@ -621,6 +971,44 @@ public sealed class ClientRulesTests {
             .Should().BeFalse("the catalog is opt-in"));
     }
 
+    private sealed class FormatClientRulesValidator : Validator<FormatClientRulesModel> {
+        protected override void Configure(ValidatorRuleBuilder<FormatClientRulesModel> builder) {
+            ArgumentNullException.ThrowIfNull(builder);
+
+            builder.RuleFor(static x => x.Value, nameof(FormatClientRulesModel.Value))
+                   .Slug()
+                   .Json();
+        }
+    }
+
+    private sealed class FileClientRulesValidator : Validator<FileClientRulesModel> {
+        protected override void Configure(ValidatorRuleBuilder<FileClientRulesModel> builder) {
+            ArgumentNullException.ThrowIfNull(builder);
+
+            builder.RuleFor(static x => x.File, nameof(FileClientRulesModel.File))
+                   .FileSize(1, 100)
+                   .FileSignature(FileFormat.Png);
+        }
+    }
+
+    private sealed class DynamicAgeClientRulesValidator : Validator<AgeClientRulesModel> {
+        protected override void Configure(ValidatorRuleBuilder<AgeClientRulesModel> builder) {
+            ArgumentNullException.ThrowIfNull(builder);
+
+            builder.RuleFor(static x => x.BirthDate, nameof(AgeClientRulesModel.BirthDate))
+                   .MinimumAge(18);
+        }
+    }
+
+    private sealed class FixedAgeClientRulesValidator : Validator<AgeClientRulesModel> {
+        protected override void Configure(ValidatorRuleBuilder<AgeClientRulesModel> builder) {
+            ArgumentNullException.ThrowIfNull(builder);
+
+            builder.RuleFor(static x => x.BirthDate, nameof(AgeClientRulesModel.BirthDate))
+                   .MinimumAge(18, new DateOnly(2026, 6, 15), message: null);
+        }
+    }
+
     private static JsonNode[] FindRules(JsonArray members, string memberName) =>
         [.. members.Single(member => member!["name"]!.GetValue<string>() == memberName)!["rules"]!
                    .AsArray()
@@ -628,7 +1016,7 @@ public sealed class ClientRulesTests {
 
     private CancellationToken TestCancellation => TestContext?.CancellationToken ?? CancellationToken.None;
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 
     private static (string[] Sources, Compilation Compilation) RunGenerator(string source, bool emitClientRules) {
         var syntaxTree = CSharpSyntaxTree.ParseText(source);
@@ -644,7 +1032,7 @@ public sealed class ClientRulesTests {
             assemblyName: "ClientRulesTestAssembly",
             syntaxTrees: [syntaxTree],
             references: references,
-            options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+            options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                          .WithNullableContextOptions(NullableContextOptions.Enable));
 
         var optionsProvider = new TestAnalyzerConfigOptionsProvider(

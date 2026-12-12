@@ -40,6 +40,8 @@ export const supportedRules = new Set([
     "ScalePrecision",
     "After",
     "Before",
+    "MinimumAge",
+    "MaximumAge",
     "PropertyEqual",
     "PropertyNotEqual",
     "PropertyGreaterThan",

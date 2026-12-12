@@ -1,9 +1,41 @@
 #nullable enable
+Jeninnet.Validation.Fluent.RuleBuilderExternalExtensions
+Jeninnet.Validation.Rules.ExternalCheckOptions
+Jeninnet.Validation.Rules.ExternalCheckOptions.<Clone>$() -> Jeninnet.Validation.Rules.ExternalCheckOptions!
+Jeninnet.Validation.Rules.ExternalCheckOptions.CacheResults.get -> bool
+Jeninnet.Validation.Rules.ExternalCheckOptions.CacheResults.init -> void
+Jeninnet.Validation.Rules.ExternalCheckOptions.Equals(Jeninnet.Validation.Rules.ExternalCheckOptions? other) -> bool
+Jeninnet.Validation.Rules.ExternalCheckOptions.ExternalCheckOptions() -> void
+Jeninnet.Validation.Rules.ExternalCheckOptions.IgnoreEmptyString.get -> bool
+Jeninnet.Validation.Rules.ExternalCheckOptions.IgnoreEmptyString.init -> void
+Jeninnet.Validation.Rules.ExternalCheckOptions.IgnoreNull.get -> bool
+Jeninnet.Validation.Rules.ExternalCheckOptions.IgnoreNull.init -> void
+Jeninnet.Validation.Rules.ExternalCheckRecorder<TValue>
+Jeninnet.Validation.Rules.ExternalCheckRecorder<TValue>.CallCount.get -> int
+Jeninnet.Validation.Rules.ExternalCheckRecorder<TValue>.Calls.get -> System.Collections.Generic.IReadOnlyList<TValue>!
+Jeninnet.Validation.Rules.ExternalCheckRecorder<TValue>.CheckAsync(TValue value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+Jeninnet.Validation.Rules.ExternalCheckRecorder<TValue>.Exists.get -> bool
+Jeninnet.Validation.Rules.ExternalCheckRecorder<TValue>.Exists.set -> void
+Jeninnet.Validation.Rules.ExternalCheckRecorder<TValue>.ExternalCheckRecorder() -> void
+Jeninnet.Validation.Rules.ExternalCheckRecorder<TValue>.Reset() -> void
 Jeninnet.Validation.Rules.PasswordPolicy.<Clone>$() -> Jeninnet.Validation.Rules.PasswordPolicy!
 Jeninnet.Validation.Rules.PasswordPolicy.Equals(Jeninnet.Validation.Rules.PasswordPolicy? other) -> bool
 Jeninnet.Validation.Rules.PasswordPolicy.PasswordPolicy() -> void
+Jeninnet.Validation.Rules.UniqueAsyncRule<T, TValue>
+Jeninnet.Validation.Rules.UniqueAsyncRule<T, TValue>.UniqueAsyncRule(Jeninnet.Validation.Core.IPropertyAccessor<T, TValue>! accessor, System.Func<TValue, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! existsAsync, Jeninnet.Validation.Rules.ExternalCheckOptions? options, System.Func<T, TValue?>? originalValueSelector, string? message, string? messageKey = "UniqueAsync") -> void
+override Jeninnet.Validation.Rules.ExternalCheckOptions.Equals(object? obj) -> bool
+override Jeninnet.Validation.Rules.ExternalCheckOptions.GetHashCode() -> int
+override Jeninnet.Validation.Rules.ExternalCheckOptions.ToString() -> string!
 override Jeninnet.Validation.Rules.PasswordPolicy.Equals(object? obj) -> bool
 override Jeninnet.Validation.Rules.PasswordPolicy.GetHashCode() -> int
 override Jeninnet.Validation.Rules.PasswordPolicy.ToString() -> string!
+static Jeninnet.Validation.Fluent.RuleBuilderExternalExtensions.UniqueAsync<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, System.Func<TValue, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! existsAsync) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderExternalExtensions.UniqueAsync<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, System.Func<TValue, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! existsAsync, Jeninnet.Validation.Rules.ExternalCheckOptions! options) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderExternalExtensions.UniqueAsync<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, System.Func<TValue, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! existsAsync, Jeninnet.Validation.Rules.ExternalCheckOptions! options, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderExternalExtensions.UniqueAsync<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, System.Func<TValue, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! existsAsync, System.Func<T, TValue?>! originalValueSelector) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderExternalExtensions.UniqueAsync<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, System.Func<TValue, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! existsAsync, System.Func<T, TValue?>! originalValueSelector, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Fluent.RuleBuilderExternalExtensions.UniqueAsync<T, TValue>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>! builder, System.Func<TValue, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! existsAsync, string? message) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, TValue>!
+static Jeninnet.Validation.Rules.ExternalCheckOptions.operator !=(Jeninnet.Validation.Rules.ExternalCheckOptions? left, Jeninnet.Validation.Rules.ExternalCheckOptions? right) -> bool
+static Jeninnet.Validation.Rules.ExternalCheckOptions.operator ==(Jeninnet.Validation.Rules.ExternalCheckOptions? left, Jeninnet.Validation.Rules.ExternalCheckOptions? right) -> bool
 static Jeninnet.Validation.Rules.PasswordPolicy.operator !=(Jeninnet.Validation.Rules.PasswordPolicy? left, Jeninnet.Validation.Rules.PasswordPolicy? right) -> bool
 static Jeninnet.Validation.Rules.PasswordPolicy.operator ==(Jeninnet.Validation.Rules.PasswordPolicy? left, Jeninnet.Validation.Rules.PasswordPolicy? right) -> bool

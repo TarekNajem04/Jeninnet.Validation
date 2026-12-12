@@ -446,6 +446,10 @@ internal static partial class ValidatorMetadataBuilder {
             parameters.Add(new RuleParameter(model.Parameter3.Name, model.Parameter3.Type));
         }
 
+        if(model.Parameter4 is not null) {
+            parameters.Add(new RuleParameter(model.Parameter4.Name, model.Parameter4.Type));
+        }
+
         if(parameters.Count > 0) {
             return new ParametricRuleDescriptor(
                 model.Kind,
@@ -526,6 +530,9 @@ internal static partial class ValidatorMetadataBuilder {
             ?? TryHandleCommonRules(propertyName, attribute, propertySymbol, propertyTypeName, attributeTypeName)
             ?? TryHandleComparisonRules(propertyName, attribute, propertyTypeName, attributeTypeName, diagnostics)
             ?? TryHandleDateTimeRules(propertyName, attribute, propertyTypeName, attributeTypeName, diagnostics)
+            ?? TryHandleAgeRules(propertyName, attribute, propertyTypeName, attributeTypeName, diagnostics)
+            ?? TryHandleFileRules(propertyName, attribute, propertyTypeName, attributeTypeName, diagnostics)
+            ?? TryHandleBusinessFormatRules(propertyName, attribute, propertyTypeName, attributeTypeName, diagnostics)
             ?? TryHandleRelativeDateRules(propertyName, attribute, propertyTypeName, attributeTypeName, diagnostics)
             ?? TryHandlePropertyComparisonRules(propertyName, attribute, propertyTypeName, attributeTypeName)
             ?? TryHandleNestedRules(propertyName, attribute, propertyTypeName, attributeTypeName)
@@ -653,6 +660,354 @@ internal static partial class ValidatorMetadataBuilder {
                 => ComparisonRuleBuilder.CreateMultipleOfRule(propertyName, attribute, propertyTypeName, diagnostics),
             _ => null
         };
+
+    private static RuleModel? TryHandleAgeRules(
+        string propertyName,
+        AttributeData attribute,
+        string propertyTypeName,
+        string name,
+        List<GeneratorDiagnostic> diagnostics) {
+        RuleKind kind;
+        string displayName;
+
+        if(name.Equals(AttributeNames.MINIMUM_AGE, StringComparison.OrdinalIgnoreCase) ||
+           name.Equals("MinimumAge", StringComparison.OrdinalIgnoreCase) ||
+           name.Equals("MinimumAgeAttribute", StringComparison.OrdinalIgnoreCase)) {
+            kind = RuleKind.MinimumAge;
+            displayName = "MinimumAge";
+        } else if(name.Equals(AttributeNames.MAXIMUM_AGE, StringComparison.OrdinalIgnoreCase) ||
+                  name.Equals("MaximumAge", StringComparison.OrdinalIgnoreCase) ||
+                  name.Equals("MaximumAgeAttribute", StringComparison.OrdinalIgnoreCase)) {
+            kind = RuleKind.MaximumAge;
+            displayName = "MaximumAge";
+        } else {
+            return null;
+        }
+
+        var simpleTypeName = GetSimpleTypeName(propertyTypeName);
+        if(simpleTypeName is not ("DateTime" or "DateTimeOffset" or "DateOnly")) {
+            diagnostics.Add(new GeneratorDiagnostic(
+                DiagnosticDescriptors.RelativeDateUnsupportedType,
+                attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation(),
+                [displayName, propertyName, propertyTypeName]));
+            return null;
+        }
+
+        var yearsParam = MetadataHelper.GetParam(attribute, 0);
+
+        if(!int.TryParse(
+               yearsParam.Value,
+               NumberStyles.Integer,
+               CultureInfo.InvariantCulture,
+               out var years) ||
+           years < 0) {
+            diagnostics.Add(new GeneratorDiagnostic(
+                DiagnosticDescriptors.InvalidAgeYears,
+                attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation(),
+                [displayName, propertyName, yearsParam.Value ?? "null"]));
+            return null;
+        }
+
+        // The attribute initializer defaults IncludeToday to true; GetNamedArgument would return
+        // false when the named argument is absent, so read it explicitly.
+        var includeToday = !MetadataHelper.TryGetNamedArgument<bool>(
+                                attribute, "IncludeToday", out var configured) ||
+                            configured;
+
+        return new RuleModel(
+            kind,
+            propertyName,
+            propertyTypeName,
+            Parameter1: new ParameterInfo(
+                years.ToString(CultureInfo.InvariantCulture),
+                typeof(int).FullName),
+            Parameter2: new ParameterInfo(includeToday ? "true" : "false", typeof(bool).FullName),
+            Message: MetadataHelper.GetMessageArgument(attribute));
+    }
+
+    private static RuleModel? TryHandleFileRules(
+        string propertyName,
+        AttributeData attribute,
+        string propertyTypeName,
+        string name,
+        List<GeneratorDiagnostic> diagnostics) {
+        RuleKind kind;
+        string displayName;
+
+        if(name.Equals(AttributeNames.FILE_SIZE, StringComparison.OrdinalIgnoreCase) ||
+           name.Equals("FileSize", StringComparison.OrdinalIgnoreCase) ||
+           name.Equals("FileSizeAttribute", StringComparison.OrdinalIgnoreCase)) {
+            kind = RuleKind.FileSize;
+            displayName = "FileSize";
+        } else if(name.Equals(AttributeNames.CONTENT_TYPE, StringComparison.OrdinalIgnoreCase) ||
+                  name.Equals("ContentType", StringComparison.OrdinalIgnoreCase) ||
+                  name.Equals("ContentTypeAttribute", StringComparison.OrdinalIgnoreCase)) {
+            kind = RuleKind.ContentType;
+            displayName = "ContentType";
+        } else if(name.Equals(AttributeNames.FILE_SIGNATURE, StringComparison.OrdinalIgnoreCase) ||
+                  name.Equals("FileSignature", StringComparison.OrdinalIgnoreCase) ||
+                  name.Equals("FileSignatureAttribute", StringComparison.OrdinalIgnoreCase)) {
+            kind = RuleKind.FileSignature;
+            displayName = "FileSignature";
+        } else if(name.Equals(AttributeNames.IMAGE_DIMENSIONS, StringComparison.OrdinalIgnoreCase) ||
+                  name.Equals("ImageDimensions", StringComparison.OrdinalIgnoreCase) ||
+                  name.Equals("ImageDimensionsAttribute", StringComparison.OrdinalIgnoreCase)) {
+            kind = RuleKind.ImageDimensions;
+            displayName = "ImageDimensions";
+        } else {
+            return null;
+        }
+
+        if(!IsSupportedFileMember(propertyTypeName, kind)) {
+            diagnostics.Add(new GeneratorDiagnostic(
+                DiagnosticDescriptors.FileRuleUnsupportedType,
+                attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation(),
+                [displayName, propertyName, propertyTypeName]));
+            return null;
+        }
+
+        var message = MetadataHelper.GetMessageArgument(attribute);
+
+        switch(kind) {
+            case RuleKind.FileSize:
+                var min = MetadataHelper.TryGetNamedArgument<long>(attribute, "Min", out var configuredMin)
+                    ? configuredMin
+                    : 0;
+                var max = MetadataHelper.TryGetNamedArgument<long>(attribute, "Max", out var configuredMax)
+                    ? configuredMax
+                    : long.MaxValue;
+
+                if(min < 0 || max < min) {
+                    diagnostics.Add(new GeneratorDiagnostic(
+                        DiagnosticDescriptors.InvalidFileRuleBounds,
+                        attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation(),
+                        [displayName, propertyName, $"{min}..{max}"]));
+                    return null;
+                }
+
+                return new RuleModel(
+                    kind,
+                    propertyName,
+                    propertyTypeName,
+                    Parameter1: new ParameterInfo(min.ToString(CultureInfo.InvariantCulture), typeof(long).FullName),
+                    Parameter2: new ParameterInfo(max.ToString(CultureInfo.InvariantCulture), typeof(long).FullName),
+                    Message: message);
+
+            case RuleKind.ContentType:
+                var contentTypes = NormalizeValues(MetadataHelper.GetArrayArgumentValues(attribute, 0));
+
+                if(contentTypes.Length is 0) {
+                    diagnostics.Add(new GeneratorDiagnostic(
+                        DiagnosticDescriptors.InvalidFileRuleBounds,
+                        attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation(),
+                        [displayName, propertyName, "no content types"]));
+                    return null;
+                }
+
+                var allowMissing = MetadataHelper.GetNamedArgument<bool>(attribute, "AllowMissing");
+
+                return new RuleModel(
+                    kind,
+                    propertyName,
+                    propertyTypeName,
+                    Parameter1: new ParameterInfo(string.Join(",", contentTypes), typeof(string).FullName),
+                    Parameter2: new ParameterInfo(allowMissing ? "true" : "false", typeof(bool).FullName),
+                    Message: message);
+
+            case RuleKind.FileSignature:
+                var formats = NormalizeValues(MetadataHelper.GetArrayArgumentValues(attribute, 0))
+                    .Where(static value => value is "Png" or "Jpeg" or "Gif" or "WebP" or "Pdf" or "Zip")
+                    .ToArray();
+
+                if(formats.Length is 0) {
+                    diagnostics.Add(new GeneratorDiagnostic(
+                        DiagnosticDescriptors.InvalidFileRuleBounds,
+                        attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation(),
+                        [displayName, propertyName, "no supported file formats"]));
+                    return null;
+                }
+
+                return new RuleModel(
+                    kind,
+                    propertyName,
+                    propertyTypeName,
+                    Parameter1: new ParameterInfo(string.Join(",", formats), typeof(string).FullName),
+                    Message: message,
+                    IsAsyncRule: true);
+
+            case RuleKind.ImageDimensions:
+                var minWidth = MetadataHelper.TryGetNamedArgument<int>(attribute, "MinWidth", out var configuredMinWidth)
+                    ? configuredMinWidth
+                    : 1;
+                var maxWidth = MetadataHelper.TryGetNamedArgument<int>(attribute, "MaxWidth", out var configuredMaxWidth)
+                    ? configuredMaxWidth
+                    : int.MaxValue;
+                var minHeight = MetadataHelper.TryGetNamedArgument<int>(attribute, "MinHeight", out var configuredMinHeight)
+                    ? configuredMinHeight
+                    : 1;
+                var maxHeight = MetadataHelper.TryGetNamedArgument<int>(attribute, "MaxHeight", out var configuredMaxHeight)
+                    ? configuredMaxHeight
+                    : int.MaxValue;
+
+                if(minWidth <= 0 || maxWidth < minWidth || minHeight <= 0 || maxHeight < minHeight) {
+                    diagnostics.Add(new GeneratorDiagnostic(
+                        DiagnosticDescriptors.InvalidFileRuleBounds,
+                        attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation(),
+                        [displayName, propertyName, $"{minWidth}x{minHeight}..{maxWidth}x{maxHeight}"]));
+                    return null;
+                }
+
+                return new RuleModel(
+                    kind,
+                    propertyName,
+                    propertyTypeName,
+                    Parameter1: new ParameterInfo(minWidth.ToString(CultureInfo.InvariantCulture), typeof(int).FullName),
+                    Parameter2: new ParameterInfo(maxWidth.ToString(CultureInfo.InvariantCulture), typeof(int).FullName),
+                    Parameter3: new ParameterInfo(minHeight.ToString(CultureInfo.InvariantCulture), typeof(int).FullName),
+                    Parameter4: new ParameterInfo(maxHeight.ToString(CultureInfo.InvariantCulture), typeof(int).FullName),
+                    Message: message,
+                    IsAsyncRule: true);
+
+            default:
+                return null;
+        }
+    }
+
+    private static bool IsSupportedFileMember(string propertyTypeName, RuleKind kind) {
+        var type = GetSimpleTypeName(propertyTypeName);
+
+        if(kind is RuleKind.ContentType) {
+            return type is "IFormFile";
+        }
+
+        return type is "byte[]" or "Byte[]" or "Stream" or "FileInfo" or "IFormFile";
+    }
+
+    private static string[] NormalizeValues(IReadOnlyList<string?> values) =>
+        [.. values
+            .Where(static value => !string.IsNullOrWhiteSpace(value))
+            .Select(static value => value!.Trim())];
+
+    private static RuleModel? TryHandleBusinessFormatRules(
+        string propertyName,
+        AttributeData attribute,
+        string propertyTypeName,
+        string name,
+        List<GeneratorDiagnostic> diagnostics) {
+        (RuleKind Kind, string DisplayName)? matched = name switch {
+            _ when name.Equals(AttributeNames.SLUG, StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("Slug", StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("SlugAttribute", StringComparison.OrdinalIgnoreCase) =>
+                (RuleKind.Slug, "Slug"),
+            _ when name.Equals(AttributeNames.HOSTNAME, StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("Hostname", StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("HostnameAttribute", StringComparison.OrdinalIgnoreCase) =>
+                (RuleKind.Hostname, "Hostname"),
+            _ when name.Equals(AttributeNames.JSON_FORMAT, StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("JsonFormat", StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("JsonFormatAttribute", StringComparison.OrdinalIgnoreCase) =>
+                (RuleKind.Json, "Json"),
+            _ when name.Equals(AttributeNames.XML_FORMAT, StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("XmlFormat", StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("XmlFormatAttribute", StringComparison.OrdinalIgnoreCase) =>
+                (RuleKind.Xml, "Xml"),
+            _ when name.Equals(AttributeNames.SEM_VER, StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("SemVer", StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("SemVerAttribute", StringComparison.OrdinalIgnoreCase) =>
+                (RuleKind.SemVer, "SemVer"),
+            _ when name.Equals(AttributeNames.COUNTRY_CODE, StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("CountryCode", StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("CountryCodeAttribute", StringComparison.OrdinalIgnoreCase) =>
+                (RuleKind.CountryCode, "CountryCode"),
+            _ when name.Equals(AttributeNames.LANGUAGE_CODE, StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("LanguageCode", StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("LanguageCodeAttribute", StringComparison.OrdinalIgnoreCase) =>
+                (RuleKind.LanguageCode, "LanguageCode"),
+            _ when name.Equals(AttributeNames.CURRENCY_CODE, StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("CurrencyCode", StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("CurrencyCodeAttribute", StringComparison.OrdinalIgnoreCase) =>
+                (RuleKind.CurrencyCode, "CurrencyCode"),
+            _ when name.Equals(AttributeNames.EAN13, StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("Ean13", StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("Ean13Attribute", StringComparison.OrdinalIgnoreCase) =>
+                (RuleKind.Ean13, "Ean13"),
+            _ when name.Equals(AttributeNames.UPC_A, StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("UpcA", StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("UpcAAttribute", StringComparison.OrdinalIgnoreCase) =>
+                (RuleKind.UpcA, "UpcA"),
+            _ when name.Equals(AttributeNames.HEX_COLOR, StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("HexColor", StringComparison.OrdinalIgnoreCase) ||
+                   name.Equals("HexColorAttribute", StringComparison.OrdinalIgnoreCase) =>
+                (RuleKind.HexColor, "HexColor"),
+            _ => null
+        };
+
+        if(matched is not { } match) {
+            return null;
+        }
+
+        var type = GetSimpleTypeName(propertyTypeName);
+
+        if(type is not ("string" or "String")) {
+            diagnostics.Add(new GeneratorDiagnostic(
+                DiagnosticDescriptors.BusinessFormatUnsupportedType,
+                attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation(),
+                [match.DisplayName, propertyName, propertyTypeName]));
+            return null;
+        }
+
+        var maxBytes = MetadataHelper.TryGetNamedArgument<int>(attribute, "MaxBytes", out var configuredMaxBytes)
+            ? configuredMaxBytes
+            : 1024 * 1024;
+
+        if(match.Kind is RuleKind.Json or RuleKind.Xml && maxBytes <= 0) {
+            diagnostics.Add(new GeneratorDiagnostic(
+                DiagnosticDescriptors.InvalidBusinessFormatOptions,
+                attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation(),
+                [match.DisplayName, propertyName, "MaxBytes must be positive"]));
+            return null;
+        }
+
+        var flags = 0;
+
+        if(GetBool(attribute, "AllowAlpha3", defaultValue: true)) {
+            flags |= 1;
+        }
+
+        if(GetBool(attribute, "RegionInfoCheck", defaultValue: false)) {
+            flags |= 2;
+        }
+
+        if(GetBool(attribute, "AllowThreeLetter", defaultValue: true)) {
+            flags |= 4;
+        }
+
+        if(GetBool(attribute, "AllowVPrefix", defaultValue: true)) {
+            flags |= 8;
+        }
+
+        if(GetBool(attribute, "AllowAlpha", defaultValue: true)) {
+            flags |= 16;
+        }
+
+        if(GetBool(attribute, "AllowShort", defaultValue: true)) {
+            flags |= 32;
+        }
+
+        return new RuleModel(
+            match.Kind,
+            propertyName,
+            propertyTypeName,
+            Parameter1: new ParameterInfo(match.Kind.ToString(), typeof(string).FullName),
+            Parameter2: new ParameterInfo(maxBytes.ToString(CultureInfo.InvariantCulture), typeof(int).FullName),
+            Parameter3: new ParameterInfo(flags.ToString(CultureInfo.InvariantCulture), typeof(int).FullName),
+            Message: MetadataHelper.GetMessageArgument(attribute));
+    }
+
+    private static bool GetBool(AttributeData attribute, string name, bool defaultValue) =>
+        MetadataHelper.TryGetNamedArgument<bool>(attribute, name, out var configured)
+            ? configured
+            : defaultValue;
 
     private static RuleModel? TryHandleRelativeDateRules(
         string propertyName,
@@ -825,9 +1180,9 @@ internal static partial class ValidatorMetadataBuilder {
         _ when name.Equals(AttributeNames.IP_ADDRESS, StringComparison.OrdinalIgnoreCase) || name.Equals("IPAddress", StringComparison.OrdinalIgnoreCase) || name.Equals("IPAddressAttribute", StringComparison.OrdinalIgnoreCase)
             => StringRuleBuilder.CreateStringOnlyRule(propertyName, RuleKind.IPAddress, attribute, propertyTypeName),
         _ when name.Equals(AttributeNames.PHONE, StringComparison.OrdinalIgnoreCase) || name.Equals("Phone", StringComparison.OrdinalIgnoreCase) || name.Equals("PhoneAttribute", StringComparison.OrdinalIgnoreCase)
-            => StringRuleBuilder.CreateStringOnlyRule(propertyName, RuleKind.Phone, attribute, propertyTypeName),
+            => StringRuleBuilder.CreatePhoneRule(propertyName, attribute, propertyTypeName),
         _ when name.Equals(AttributeNames.URL, StringComparison.OrdinalIgnoreCase) || name.Equals("Url", StringComparison.OrdinalIgnoreCase) || name.Equals("UrlAttribute", StringComparison.OrdinalIgnoreCase)
-            => StringRuleBuilder.CreateStringOnlyRule(propertyName, RuleKind.Url, attribute, propertyTypeName),
+            => StringRuleBuilder.CreateUrlRule(propertyName, attribute, propertyTypeName),
         _ => null
     };
 }

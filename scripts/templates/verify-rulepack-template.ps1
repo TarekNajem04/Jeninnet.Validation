@@ -29,7 +29,7 @@
     pwsh scripts/templates/verify-rulepack-template.ps1
 
 .EXAMPLE
-    pwsh scripts/templates/verify-rulepack-template.ps1 -EvidenceDir private/tasks/1.0.0-preview.4/evidence/P4-006
+    pwsh scripts/templates/verify-rulepack-template.ps1 -EvidenceDir artifacts/template-evidence
 #>
 param(
     [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path,
@@ -44,7 +44,7 @@ $originalNuGetPackages = $env:NUGET_PACKAGES
 $repositoryRoot = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $templateDirectory = Join-Path $repositoryRoot 'templates\jeninnet-rulepack'
 $propsPath = Join-Path $repositoryRoot 'Directory.Build.props'
-$artifactRoot = Join-Path $repositoryRoot 'artifacts\templates\P4-006'
+$artifactRoot = Join-Path $repositoryRoot 'artifacts\templates\rulepack'
 $runDirectory = Join-Path $artifactRoot ('run-' + [guid]::NewGuid().ToString('N'))
 
 if(-not (Test-Path -LiteralPath $templateDirectory -PathType Container)) {

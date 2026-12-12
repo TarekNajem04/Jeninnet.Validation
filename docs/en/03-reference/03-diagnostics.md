@@ -41,13 +41,18 @@ tested fix or the reason no automatic fix is safe, see the
 | `VAL0029` | Error | Conditional attribute has an invalid target | — | Intentional — the intended sibling member is user intent |
 | `VAL0030` | Error | Conditional attribute value is not supported | — | Intentional — the intended comparison value is user intent |
 | `VAL0031` | Error | Conditional attribute is duplicated | — | Intentional — which duplicate to keep is user intent |
-| `VAL0032` | Error | Relative date rule requires a date/time member | — | Intentional — the member type or the rule must change based on intent |
+| `VAL0032` | Error | Date rule requires a date/time member | — | Intentional — the member type or the rule must change based on intent |
 | `VAL0033` | Error | Exclusive range has equal bounds | — | Intentional — widening or switching to inclusive changes semantics |
 | `VAL0034` | Error | Invalid multiple-of divisor | — | Intentional — the intended positive divisor is user intent |
 | `VAL0035` | Error | Invalid user-defined rule factory | — | Intentional — the factory declaration must be authored |
 | `VAL0036` | Error | Invalid user-defined validation attribute | — | Intentional — the attribute shape or argument value is user intent |
+| `VAL0037` | Error | Invalid age year count | — | Intentional — the intended non-negative age is user intent |
+| `VAL0038` | Error | File rule requires a file-like member | — | Intentional — the member type or the rule must change |
+| `VAL0039` | Error | Invalid file rule bounds | — | Intentional — the intended valid range is user intent |
+| `VAL0040` | Error | Business format requires a string member | — | Intentional — the member type or the rule must change |
+| `VAL0041` | Error | Invalid business format options | — | Intentional — the size limit is user intent |
 
-The catalog has 35 diagnostics; `VAL0026` is intentionally unused. Eleven have code fixes; the other
+The catalog has 40 diagnostics; `VAL0026` is intentionally unused. Eleven have code fixes; the other
 twenty-four are intentional omissions because the correct change depends on the author's intent (the
 rule, the member type, the member name, or the factory declaration). The `Fix status` column records that decision, and
 `scripts/quality/check-analyzer-fix-coverage.ps1` verifies that every diagnostic has a row, every
@@ -63,8 +68,9 @@ provider is marked `Available`, and the release-tracking files cover the catalog
 
 `VAL0014` (redundant `[NotNull]`) and `VAL0017` (tautological rule) have safe removal fixes. The
 remaining omissions are deliberate: for example, `VAL0002`/`VAL0003` require a rule/member design
-decision, `VAL0018`–`VAL0020` require a method implementation, `VAL0027`–`VAL0034` require a
-member or value choice, and `VAL0035`–`VAL0036` require a factory or attribute declaration. The
+decision, `VAL0018`–`VAL0020` require a method implementation, `VAL0027`–`VAL0034` and `VAL0037`
+require a member or value choice, and `VAL0035`–`VAL0036` require a factory or attribute
+declaration. The
 analyzer never guesses which change the author intended.
 
 The generator emits `[AsyncOnlyValidator]` when every attribute-driven rule is asynchronous. The
@@ -333,16 +339,16 @@ The same conditional attribute type may target a given member only once. Combine
 into one attribute with the intended value, or use different targets. Different conditional
 attribute types may target the same member; their conditions are combined with AND.
 
-### `VAL0032` — relative date on an unsupported member
+### `VAL0032` — date rule on an unsupported member
 
 ```csharp
 [FutureDate]
 public string? When { get; init; } // VAL0032: string is not a date/time type
 ```
 
-`[FutureDate]` and `[PastDate]` support `DateTime`, `DateTimeOffset`, and `DateOnly` (including
-nullable variants). Change the member type or use a custom/fluent rule for other types. `TimeOnly`
-is not supported because it has no date component to compare with the current instant.
+`[FutureDate]`, `[PastDate]`, `[MinimumAge]`, and `[MaximumAge]` support `DateTime`,
+`DateTimeOffset`, and `DateOnly` (including nullable variants). Change the member type or use a
+custom/fluent rule for other types. `TimeOnly` is not supported because it has no date component.
 
 ### `VAL0033` — exclusive range with equal bounds
 
@@ -394,7 +400,63 @@ constructor and named arguments must be compile-time constants that the generato
 `typeof(...)`, and error values are rejected. Change the attribute to a single constant per argument,
 or move the non-constant data into the factory.
 
-`VAL0029`–`VAL0036` are errors and always block the build.
+### `VAL0037` — invalid age year count
+
+```csharp
+[MinimumAge(-1)] // VAL0037: the year count must be non-negative
+public DateOnly BirthDate { get; init; }
+```
+
+`[MinimumAge]` and `[MaximumAge]` require a non-negative integer year count. The rule measures
+completed calendar years; use a fixed `asOf` fluent overload when the reference date must be stable
+across calls. The generated validator is not emitted for an invalid count, so the build fails
+instead of deferring the error to configuration time.
+
+### `VAL0038` — file rule on an unsupported member
+
+```csharp
+[FileSignature(FileFormat.Png)]
+public string? Image { get; init; } // VAL0038: string is not a file payload
+```
+
+`[FileSize]`, `[FileSignature]`, and `[ImageDimensions]` support `byte[]`, `Stream`, `FileInfo`, and
+`IFormFile` (nullable variants included). `[ContentType]` is limited to `IFormFile` because BCL inputs
+do not carry a declared content type. Change the member type or use a custom/fluent rule for a
+different representation.
+
+### `VAL0039` — invalid file rule bounds
+
+```csharp
+[FileSize(Min = 10, Max = 1)] // VAL0039: reversed size range
+public byte[]? Bytes { get; init; }
+```
+
+File-size bounds must be non-negative and ordered. Image dimensions must be positive and ordered.
+The generated validator is not emitted for an invalid range; the fluent constructors throw
+`ArgumentOutOfRangeException` at configuration time for the same reason.
+
+### `VAL0040` — business format on a non-string member
+
+```csharp
+[Slug]
+public int Value { get; init; } // VAL0040: slug is a textual format
+```
+
+Slug, hostname, JSON/XML, SemVer, ISO code, barcode, and hex-color rules require a `string` member
+(nullable included). Change the member type or validate the formatted representation with a
+custom/fluent rule.
+
+### `VAL0041` — invalid business format options
+
+```csharp
+[JsonFormat(MaxBytes = 0)] // VAL0041: the size limit must be positive
+public string? Payload { get; init; }
+```
+
+JSON/XML size limits must be positive. The runtime rule rejects the same configuration with
+`ArgumentOutOfRangeException`.
+
+`VAL0029`–`VAL0041` are errors and always block the build.
 
 ## Suppression
 

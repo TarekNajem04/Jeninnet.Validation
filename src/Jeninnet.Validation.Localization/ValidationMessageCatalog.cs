@@ -14,6 +14,7 @@ namespace Jeninnet.Validation.Localization;
 internal sealed class ValidationMessageCatalog : IValidationMessageCatalog {
     private readonly Lock _writeLock = new();
     private IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> _snapshot;
+    private IReadOnlyCollection<string> _cultures;
 
     /// <summary>
     /// Initializes a new catalog from an initial set of packs.
@@ -24,11 +25,11 @@ internal sealed class ValidationMessageCatalog : IValidationMessageCatalog {
         ArgumentNullException.ThrowIfNull(initial);
 
         _snapshot = Snapshot(initial);
+        _cultures = SortedCultures(_snapshot);
     }
 
     /// <inheritdoc />
-    public IReadOnlyCollection<string> Cultures =>
-        [.. Volatile.Read(ref _snapshot).Keys.OrderBy(static culture => culture, StringComparer.Ordinal)];
+    public IReadOnlyCollection<string> Cultures => Volatile.Read(ref _cultures);
 
     /// <inheritdoc />
     public bool TryGetTemplate(string culture, string key, out string? template) {
@@ -127,8 +128,12 @@ internal sealed class ValidationMessageCatalog : IValidationMessageCatalog {
             }
 
             Volatile.Write(ref _snapshot, frozen);
+            Volatile.Write(ref _cultures, SortedCultures(frozen));
         }
     }
+
+    private static string[] SortedCultures(IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> snapshot) =>
+        [.. snapshot.Keys.OrderBy(static culture => culture, StringComparer.Ordinal)];
 
     private static string NormalizeCulture(string culture) {
         ArgumentException.ThrowIfNullOrWhiteSpace(culture);

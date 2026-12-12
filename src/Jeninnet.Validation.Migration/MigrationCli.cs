@@ -15,7 +15,7 @@ public static class MigrationCli {
     /// <summary>
     /// Runs a <c>jeninnet</c> command.
     /// </summary>
-    /// <param name="args">The command-line arguments (starting with <c>migrate</c> or <c>suggest</c>).</param>
+    /// <param name="args">The command-line arguments (starting with <c>migrate</c>, <c>suggest</c>, <c>doctor</c>, <c>coverage</c>, or <c>messages</c>).</param>
     /// <returns>The process exit code.</returns>
     public static int Run(string[] args) {
         ArgumentNullException.ThrowIfNull(args);
@@ -31,6 +31,18 @@ public static class MigrationCli {
 
         if(string.Equals(args[0], "suggest", StringComparison.OrdinalIgnoreCase)) {
             return RunSuggest(args[1..]);
+        }
+
+        if(string.Equals(args[0], "doctor", StringComparison.OrdinalIgnoreCase)) {
+            return DoctorCommand.Run(args[1..]);
+        }
+
+        if(string.Equals(args[0], "coverage", StringComparison.OrdinalIgnoreCase)) {
+            return CoverageCommand.Run(args[1..]);
+        }
+
+        if(string.Equals(args[0], "messages", StringComparison.OrdinalIgnoreCase)) {
+            return MessagesCommand.Run(args[1..]);
         }
 
         PrintUsage();
@@ -61,6 +73,9 @@ public static class MigrationCli {
         Console.WriteLine("  jeninnet migrate analyze <path> [--format markdown|json] [--output <file>] [--check]");
         Console.WriteLine("  jeninnet migrate apply <path> [--dry-run] [--check]");
         Console.WriteLine("  jeninnet suggest --samples <file.json> [--type <TypeName>] [--output <file>] [--format csharp|json|markdown] [--check]");
+        Console.WriteLine("  jeninnet doctor [<project|directory|.slnx>] [--json] [--strict]");
+        Console.WriteLine("  jeninnet coverage --rules <client-rules.json> --trx <file|directory> [--ignore <file>] [--fail-under <percent>] [--json]");
+        Console.WriteLine("  jeninnet messages extract|diff|validate [options]");
     }
 
     private static List<string> CollectSources(string path, out string? error) {

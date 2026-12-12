@@ -1,8 +1,9 @@
 # Jeninnet.Validation.Rules.Domain
 
 Optional domain rule packs for `Jeninnet.Validation`: IBAN, VAT numbers, postal codes, national
-identifiers, password strength, UUID, and ULID. The package is structural and offline: it never
-calls an external registry or tax service.
+identifiers, password strength, UUID, ULID, and an opt-in async uniqueness helper. The structural
+rules are offline and never call an external registry or tax service. `UniqueAsync` performs no I/O
+itself; it invokes a caller-supplied delegate.
 
 ## Requirements
 
@@ -69,6 +70,21 @@ public string? RequestId { get; set; }
 public string? EventId { get; set; }
 ```
 
+## External checks
+
+```csharp
+builder.RuleFor(x => x.Email, nameof(User.Email))
+       .UniqueAsync(
+           async (email, cancellationToken) =>
+               await repository.EmailExistsAsync(email, cancellationToken));
+```
+
+The delegate returns `true` when the value already exists. Null/empty values skip by default; the
+options control that and per-walk caching. Pass `x => x.OriginalEmail` for update scenarios to skip
+unchanged values. Cancellation and infrastructure failures propagate. Results are cached for one
+validation walk per delegate instance; a unique index remains the authority. The rule is
+server-only in client rules and has no schema representation.
+
 ## Supported countries
 
 | Rule | Countries |
@@ -93,7 +109,7 @@ Unsupported countries fail explicitly with `NotSupportedException` when the rule
 
 ## AOT position
 
-**AOT-compatible.** See the [25-package AOT matrix](https://github.com/TarekNajem04/Jeninnet.Validation/blob/main/docs/en/04-operations/02-aot-and-trimming.md#package-matrix).
+**AOT-compatible.** See the [package AOT matrix](https://github.com/TarekNajem04/Jeninnet.Validation/blob/main/docs/en/04-operations/02-aot-and-trimming.md#package-matrix).
 
 ## Related packages
 

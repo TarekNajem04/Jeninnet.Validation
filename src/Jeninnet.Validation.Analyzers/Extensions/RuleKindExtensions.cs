@@ -64,6 +64,23 @@ internal static class RuleKindExtensions {
             RuleKind.Before => AttributeNames.BEFORE,
             RuleKind.FutureDate => AttributeNames.FUTURE_DATE,
             RuleKind.PastDate => AttributeNames.PAST_DATE,
+            RuleKind.MinimumAge => AttributeNames.MINIMUM_AGE,
+            RuleKind.MaximumAge => AttributeNames.MAXIMUM_AGE,
+            RuleKind.FileSize => AttributeNames.FILE_SIZE,
+            RuleKind.ContentType => AttributeNames.CONTENT_TYPE,
+            RuleKind.FileSignature => AttributeNames.FILE_SIGNATURE,
+            RuleKind.ImageDimensions => AttributeNames.IMAGE_DIMENSIONS,
+            RuleKind.Slug => AttributeNames.SLUG,
+            RuleKind.Hostname => AttributeNames.HOSTNAME,
+            RuleKind.Json => AttributeNames.JSON_FORMAT,
+            RuleKind.Xml => AttributeNames.XML_FORMAT,
+            RuleKind.SemVer => AttributeNames.SEM_VER,
+            RuleKind.CountryCode => AttributeNames.COUNTRY_CODE,
+            RuleKind.LanguageCode => AttributeNames.LANGUAGE_CODE,
+            RuleKind.CurrencyCode => AttributeNames.CURRENCY_CODE,
+            RuleKind.Ean13 => AttributeNames.EAN13,
+            RuleKind.UpcA => AttributeNames.UPC_A,
+            RuleKind.HexColor => AttributeNames.HEX_COLOR,
 
             // Nested rules
             RuleKind.Nested => AttributeNames.NESTED,
@@ -149,6 +166,16 @@ internal static class RuleKindExtensions {
             RuleKind.Before => RuleNames.BEFORE,
             RuleKind.FutureDate => RuleNames.FUTURE_DATE,
             RuleKind.PastDate => RuleNames.PAST_DATE,
+            RuleKind.MinimumAge => RuleNames.MINIMUM_AGE,
+            RuleKind.MaximumAge => RuleNames.MAXIMUM_AGE,
+            RuleKind.FileSize => RuleNames.FILE_SIZE,
+            RuleKind.ContentType => RuleNames.CONTENT_TYPE,
+            RuleKind.FileSignature => RuleNames.FILE_SIGNATURE,
+            RuleKind.ImageDimensions => RuleNames.IMAGE_DIMENSIONS,
+            RuleKind.Slug or RuleKind.Hostname or RuleKind.Json or RuleKind.Xml or
+                RuleKind.SemVer or RuleKind.CountryCode or RuleKind.LanguageCode or
+                RuleKind.CurrencyCode or RuleKind.Ean13 or RuleKind.UpcA or RuleKind.HexColor =>
+                RuleNames.BUSINESS_FORMAT,
 
             // CollectNestedion rules
             RuleKind.Nested => RuleNames.NESTED_VALIDATOR,

@@ -276,6 +276,41 @@ test("is dependency-free and does not use eval or Function", async () => {
     assert.equal(/\bnew\s+Function\s*\(/.test(source), false);
 });
 
+test("evaluates fixed age rules with birthday and leap-day semantics", () => {
+    const minimum = ageValidator("MinimumAge", { Years: 18, IncludeToday: true, AsOf: "2026-06-15" });
+    assert.equal(minimum.validate({ BirthDate: "2008-06-15" }).isValid, true);
+    assert.equal(minimum.validate({ BirthDate: "2008-06-16" }).isValid, false);
+
+    const strict = ageValidator("MinimumAge", { Years: 18, IncludeToday: false, AsOf: "2026-06-15" });
+    assert.equal(strict.validate({ BirthDate: "2008-06-15" }).isValid, false);
+    assert.equal(strict.validate({ BirthDate: "2008-06-14" }).isValid, true);
+
+    const leapDay = ageValidator("MinimumAge", { Years: 18, IncludeToday: true, AsOf: "2018-02-28" });
+    assert.equal(leapDay.validate({ BirthDate: "2000-02-29" }).isValid, false);
+    assert.equal(ageValidator("MinimumAge", { Years: 18, IncludeToday: true, AsOf: "2018-03-01" })
+        .validate({ BirthDate: "2000-02-29" }).isValid, true);
+
+    const maximum = ageValidator("MaximumAge", { Years: 65, IncludeToday: true, AsOf: "2026-06-15" });
+    assert.equal(maximum.validate({ BirthDate: "1960-06-15" }).isValid, false);
+    assert.equal(maximum.validate({ BirthDate: "1961-06-15" }).isValid, true);
+
+    assert.equal(ageValidator("MinimumAge", { Years: 18, AsOf: "not-a-date" })
+        .validate({ BirthDate: "2000-01-01" }).isValid, false);
+});
+
+function ageValidator(rule, params) {
+    return createValidator({
+        schemaVersion: "1.0",
+        validators: [{
+            name: "Sample.AgeValidator",
+            members: [{
+                name: "BirthDate",
+                rules: [{ rule, messageKey: rule, severity: "Error", hasCondition: false, params }]
+            }]
+        }]
+    });
+}
+
 test("generated support matches the shared manifest", async () => {
     const manifest = JSON.parse(await readFile(new URL("../rules-manifest.json", import.meta.url), "utf8"));
     const expected = [...manifest.supportedRules].sort();

@@ -13,6 +13,19 @@ namespace Jeninnet.Validation.Tests.Generator;
 [TestClass]
 public sealed class GeneratedUniqueItemsTests {
     private const string SOURCE = """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         using System.Collections.Generic;
         using Jeninnet.Validation.Attributes;
 
@@ -88,7 +101,7 @@ public sealed class GeneratedUniqueItemsTests {
             $"GeneratedUniqueItemsAssembly_{Guid.NewGuid():N}",
             [syntaxTree],
             references,
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                 .WithNullableContextOptions(NullableContextOptions.Enable));
 
         var driver = CSharpGeneratorDriver.Create(new ValidatorGenerator());
@@ -111,5 +124,5 @@ public sealed class GeneratedUniqueItemsTests {
         return Assembly.Load(stream.ToArray());
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

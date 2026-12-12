@@ -177,5 +177,5 @@ public sealed class DisplayNameResolverTests {
         }
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

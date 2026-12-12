@@ -144,5 +144,5 @@ public sealed class ValidatorSelectorTests {
         MSTestAssertions.That(() => result.Errors.Should().BeEmpty());
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

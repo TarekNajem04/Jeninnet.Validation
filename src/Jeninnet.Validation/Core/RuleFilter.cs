@@ -32,8 +32,14 @@ internal static class RuleFilter<T> {
         in ValidationContext<T> context) where TRule : class {
         var hasRuleSets = ruleSets?.Any() == true;
         var hasExcludedRuleSets = filter.ExcludeRuleSets is { Count: > 0 };
-        var hasIncludedProperties = filter.IncludeProperties is not null;
-        var hasExcludedProperties = filter.ExcludeProperties is { Count: > 0 };
+        var includePatterns = filter.IncludeProperties is { } includeProperties
+            ? ParsePatterns(includeProperties)
+            : null;
+        var excludePatterns = filter.ExcludeProperties is { } excludeProperties
+            ? ParsePatterns(excludeProperties)
+            : null;
+        var hasIncludedProperties = includePatterns is not null;
+        var hasExcludedProperties = excludePatterns is { Length: > 0 };
 
         if(!hasRuleSets && !hasExcludedRuleSets && !hasIncludedProperties && !hasExcludedProperties && filter.Selector is null) {
             return rules;
@@ -56,11 +62,11 @@ internal static class RuleFilter<T> {
                 continue;
             }
 
-            if(!IsIncludedByMember(rule, memberPath, filter.IncludeProperties)) {
+            if(!IsIncludedByMember(rule, memberPath, includePatterns)) {
                 continue;
             }
 
-            if(IsExcludedByMember(rule, memberPath, filter.ExcludeProperties)) {
+            if(IsExcludedByMember(rule, memberPath, excludePatterns)) {
                 continue;
             }
 
@@ -100,27 +106,27 @@ internal static class RuleFilter<T> {
     private static bool IsIncludedByMember<TRule>(
         TRule rule,
         string memberPath,
-        IReadOnlyCollection<string>? includeProperties) where TRule : class {
-        if(includeProperties is null) {
+        PathPattern[]? includePatterns) where TRule : class {
+        if(includePatterns is null) {
             return true;
         }
 
         return rule is IValidationMemberRule includedMember &&
                includedMember.MemberName is { } includedName &&
-               MatchesInclude(memberPath, includedName, includeProperties);
+               MatchesInclude(memberPath, includedName, includePatterns);
     }
 
     private static bool IsExcludedByMember<TRule>(
         TRule rule,
         string memberPath,
-        IReadOnlyCollection<string>? excludeProperties) where TRule : class {
-        if(excludeProperties is null) {
+        PathPattern[]? excludePatterns) where TRule : class {
+        if(excludePatterns is null || excludePatterns.Length is 0) {
             return false;
         }
 
         return rule is IValidationMemberRule excludedMember &&
                excludedMember.MemberName is { } excludedName &&
-               MatchesExclude(memberPath, excludedName, excludeProperties);
+               MatchesExclude(memberPath, excludedName, excludePatterns);
     }
 
     private static bool IsSelectedBySelector<TRule>(
@@ -143,75 +149,160 @@ internal static class RuleFilter<T> {
     private static bool MatchesInclude(
         string memberPath,
         string memberName,
-        IReadOnlyCollection<string> patterns) {
-        var path = NormalizePath(CombineMemberPath(memberPath, memberName));
+        PathPattern[] patterns) {
+        var path = ParsePath(CombineMemberPath(memberPath, memberName));
 
-        foreach(var pattern in patterns) {
-            var normalized = NormalizePath(pattern);
-
-            if(normalized.Length is 0) {
-                continue;
-            }
-
-            if(path.Equals(normalized, StringComparison.Ordinal) ||
-               path.StartsWith(normalized + ".", StringComparison.Ordinal) ||
-               normalized.StartsWith(path + ".", StringComparison.Ordinal)) {
-                return true;
-            }
-        }
-
-        return false;
+        return patterns.Any(pattern => pattern.Matches(path, forInclude: true));
     }
 
     private static bool MatchesExclude(
         string memberPath,
         string memberName,
-        IReadOnlyCollection<string> patterns) {
-        var path = NormalizePath(CombineMemberPath(memberPath, memberName));
+        PathPattern[] patterns) {
+        var path = ParsePath(CombineMemberPath(memberPath, memberName));
 
-        foreach(var pattern in patterns) {
-            var normalized = NormalizePath(pattern);
-
-            if(normalized.Length is 0) {
-                continue;
-            }
-
-            if(path.Equals(normalized, StringComparison.Ordinal) ||
-               path.StartsWith(normalized + ".", StringComparison.Ordinal)) {
-                return true;
-            }
-        }
-
-        return false;
+        return patterns.Any(pattern => pattern.Matches(path, forInclude: false));
     }
 
     private static string CombineMemberPath(string memberPath, string memberName) =>
         string.IsNullOrEmpty(memberPath) ? memberName : $"{memberPath}.{memberName}";
 
-    private static string NormalizePath(string path) {
-        if(path.IndexOf('[') < 0) {
-            return path;
+    private static PathPattern[] ParsePatterns(IEnumerable<string> patterns) {
+        var parsed = new List<PathPattern>();
+
+        foreach(var pattern in patterns) {
+            if(string.IsNullOrWhiteSpace(pattern)) {
+                continue;
+            }
+
+            parsed.Add(new PathPattern(ParsePath(pattern)));
         }
 
-        var builder = new StringBuilder(path.Length);
-        var inIndexer = false;
+        return [.. parsed];
+    }
 
-        foreach(var character in path) {
-            if(character is '[') {
-                inIndexer = true;
+    /// <summary>
+    /// Parses a member path into member/indexer steps. Indexer content is kept verbatim so
+    /// <c>Lines[2]</c>, <c>Lines[id-1]</c>, and <c>Orders["A-100"]</c> stay distinguishable;
+    /// <c>[]</c> and <c>[*]</c> are wildcards.
+    /// </summary>
+    /// <param name="path">The member path to parse.</param>
+    private static PathStep[] ParsePath(string path) {
+        var steps = new List<PathStep>();
+        var index = 0;
+
+        while(index < path.Length) {
+            if(path[index] is '.') {
+                index++;
                 continue;
             }
 
-            if(character is ']') {
-                inIndexer = false;
+            var nameStart = index;
+
+            while(index < path.Length && path[index] is not ('.' or '[')) {
+                index++;
+            }
+
+            var name = path[nameStart..index];
+            string? indexer = null;
+
+            if(index < path.Length && path[index] is '[') {
+                indexer = ReadIndexer(path, ref index);
+            }
+
+            if(name.Length > 0) {
+                steps.Add(new PathStep(name, indexer));
+            }
+        }
+
+        return [.. steps];
+    }
+
+    private static string ReadIndexer(string path, ref int index) {
+        index++; // '['
+        var builder = new StringBuilder();
+        var quoted = false;
+
+        while(index < path.Length) {
+            var character = path[index];
+
+            // Dictionary keys escape backslashes and quotes; keep the escaped pair together so a
+            // quoted ']' cannot terminate the indexer early.
+            if(character is '\\' && quoted && index + 1 < path.Length) {
+                builder.Append(character).Append(path[index + 1]);
+                index += 2;
                 continue;
             }
 
-            if(!inIndexer) {
+            if(character is '"') {
+                quoted = !quoted;
                 builder.Append(character);
+                index++;
+                continue;
             }
+
+            if(character is ']' && !quoted) {
+                index++;
+                break;
+            }
+
+            builder.Append(character);
+            index++;
         }
 
         return builder.ToString();
+    }
+
+    private readonly record struct PathStep(string Name, string? Indexer);
+
+    private sealed class PathPattern(PathStep[] steps) {
+        private readonly PathStep[] _steps = steps;
+
+        private static bool IsWildcard(string indexer) =>
+            indexer.Length is 0 || string.Equals(indexer, "*", StringComparison.Ordinal);
+
+        public bool Matches(PathStep[] path, bool forInclude) =>
+            MatchesPrefix(path, _steps, forInclude);
+
+        private static bool MatchesPrefix(
+            ReadOnlySpan<PathStep> path,
+            ReadOnlySpan<PathStep> pattern,
+            bool forInclude) {
+            var pathIndex = 0;
+            var patternIndex = 0;
+
+            while(pathIndex < path.Length && patternIndex < pattern.Length) {
+                var pathStep = path[pathIndex];
+                var patternStep = pattern[patternIndex];
+
+                if(!string.Equals(pathStep.Name, patternStep.Name, StringComparison.Ordinal)) {
+                    return false;
+                }
+
+                if(patternStep.Indexer is not null && !IsWildcard(patternStep.Indexer)) {
+                    if(pathStep.Indexer is null) {
+                        // The path is the collection/object container (for example the ForEach
+                        // rule itself). Include it so the selected leaf can be reached, but never
+                        // exclude it: the other indices must still validate.
+                        if(!forInclude) {
+                            return false;
+                        }
+                    } else if(!string.Equals(pathStep.Indexer, patternStep.Indexer, StringComparison.Ordinal)) {
+                        return false;
+                    }
+                }
+
+                pathIndex++;
+                patternIndex++;
+            }
+
+            if(pathIndex == path.Length && patternIndex == pattern.Length) {
+                return true;
+            }
+
+            // A path that ends first is an ancestor container: include it, never exclude it.
+            // A pattern that ends first is a selected subtree: both include and exclude match it.
+            return pathIndex != path.Length || forInclude;
+        }
     }
 }

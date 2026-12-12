@@ -74,6 +74,23 @@ internal static class AttributeNames {
     public const string BEFORE = $"{BASE}.BeforeAttribute";
     public const string FUTURE_DATE = $"{BASE}.FutureDateAttribute";
     public const string PAST_DATE = $"{BASE}.PastDateAttribute";
+    public const string MINIMUM_AGE = $"{BASE}.MinimumAgeAttribute";
+    public const string MAXIMUM_AGE = $"{BASE}.MaximumAgeAttribute";
+    public const string FILE_SIZE = $"{BASE}.FileSizeAttribute";
+    public const string CONTENT_TYPE = $"{BASE}.ContentTypeAttribute";
+    public const string FILE_SIGNATURE = $"{BASE}.FileSignatureAttribute";
+    public const string IMAGE_DIMENSIONS = $"{BASE}.ImageDimensionsAttribute";
+    public const string SLUG = $"{BASE}.SlugAttribute";
+    public const string HOSTNAME = $"{BASE}.HostnameAttribute";
+    public const string JSON_FORMAT = $"{BASE}.JsonFormatAttribute";
+    public const string XML_FORMAT = $"{BASE}.XmlFormatAttribute";
+    public const string SEM_VER = $"{BASE}.SemVerAttribute";
+    public const string COUNTRY_CODE = $"{BASE}.CountryCodeAttribute";
+    public const string LANGUAGE_CODE = $"{BASE}.LanguageCodeAttribute";
+    public const string CURRENCY_CODE = $"{BASE}.CurrencyCodeAttribute";
+    public const string EAN13 = $"{BASE}.Ean13Attribute";
+    public const string UPC_A = $"{BASE}.UpcAAttribute";
+    public const string HEX_COLOR = $"{BASE}.HexColorAttribute";
 
     // Nested
 

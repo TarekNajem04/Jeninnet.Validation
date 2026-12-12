@@ -131,8 +131,10 @@ public static class ClientRulesWriter {
                 readonly severity: ClientRuleSeverity;
                 readonly hasCondition: boolean;
                 readonly condition?: ClientRuleCondition;
+                readonly effect?: "required" | "range";
                 readonly dependsOn?: number;
                 readonly serverOnly?: boolean;
+                readonly reason?: "conditionOpaque" | "asyncRule" | "serviceDependency" | "customRule" | "dependentRule" | "timeDependent" | "fileContent" | "formatRule" | "externalCheck";
                 readonly errorCode?: string;
                 readonly displayName?: string;
                 readonly messageIsAuthored?: boolean;
@@ -195,25 +197,31 @@ public static class ClientRulesWriter {
                     .Where(static member => member.Rules.Count > 0)
                     .OrderBy(static member => member.Name, StringComparer.Ordinal)) {
             var memberNode = new JsonObject {
-                ["name"] = member.Name
+                ["name"] = member.Name,
+                ["rules"] = WriteMemberRules(member.Rules, options)
             };
 
-            var rules = new JsonArray();
-            var writtenRules = new List<JsonObject>();
-
-            foreach(var rule in member.Rules) {
-                var written = WriteRule(rule, options);
-                writtenRules.Add(written);
-                rules.Add((JsonNode)written);
-            }
-
-            ApplyDependencyFallback(writtenRules);
-            memberNode["rules"] = rules;
             members.Add((JsonNode)memberNode);
         }
 
         validator["members"] = members;
         return validator;
+    }
+
+    internal static JsonArray WriteMemberRules(
+        IReadOnlyList<IValidationRuleDescriptor> ruleDescriptors,
+        ClientRulesOptions options) {
+        var rules = new JsonArray();
+        var writtenRules = new List<JsonObject>();
+
+        foreach(var rule in ruleDescriptors) {
+            var written = WriteRule(rule, options);
+            writtenRules.Add(written);
+            rules.Add((JsonNode)written);
+        }
+
+        ApplyDependencyFallback(writtenRules);
+        return rules;
     }
 
     private static JsonObject WriteRule(IValidationRuleDescriptor rule, ClientRulesOptions options) {
@@ -227,6 +235,10 @@ public static class ClientRulesWriter {
 
         if(condition is not null) {
             node["condition"] = condition;
+
+            if(GetConditionEffect(rule) is { } effect) {
+                node["effect"] = effect;
+            }
         }
 
         if(TryGetDependsOn(rule, out var dependsOn)) {
@@ -235,6 +247,10 @@ public static class ClientRulesWriter {
 
         if(ClientRuleSupport.IsServerOnly(rule, condition is not null)) {
             node["serverOnly"] = true;
+
+            if(GetServerOnlyReason(rule, condition is not null, dependsOn >= 0) is { } reason) {
+                node["reason"] = reason;
+            }
         }
 
         if(rule.MessageIsAuthored) {
@@ -270,6 +286,53 @@ public static class ClientRulesWriter {
 
         node["params"] = parameters;
         return node;
+    }
+
+    private static string? GetConditionEffect(IValidationRuleDescriptor rule) =>
+        rule.Kind switch {
+            "NotEmpty" or "StringNotEmpty" or "NotNull" => "required",
+            "InclusiveBetween" or "Range" => "range",
+            _ => null
+        };
+
+    private static string? GetServerOnlyReason(
+        IValidationRuleDescriptor rule,
+        bool hasDeclarativeCondition,
+        bool hasDependsOn) {
+        if(rule.HasCondition && !hasDeclarativeCondition) {
+            return "conditionOpaque";
+        }
+
+        if(rule.Kind is "FileSize" or "ContentType" or "FileSignature" or "ImageDimensions") {
+            return "fileContent";
+        }
+
+        if(rule.Kind is "Slug" or "Hostname" or "Json" or "Xml" or "SemVer" or "CountryCode" or
+            "LanguageCode" or "CurrencyCode" or "Ean13" or "UpcA" or "HexColor") {
+            return "formatRule";
+        }
+
+        if(rule.Kind is "UniqueAsync") {
+            return "externalCheck";
+        }
+
+        if(rule.Kind.EndsWith("Async", StringComparison.Ordinal)) {
+            return "asyncRule";
+        }
+
+        if(rule.Kind is "Custom" or "CustomAsync") {
+            return "serviceDependency";
+        }
+
+        if(rule.Kind is "Must") {
+            return "customRule";
+        }
+
+        if(ClientRuleSupport.IsTimeDependent(rule)) {
+            return "timeDependent";
+        }
+
+        return hasDependsOn ? "dependentRule" : null;
     }
 
     private static JsonObject? TryCreateCondition(IValidationRuleDescriptor rule) {

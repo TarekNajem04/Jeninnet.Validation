@@ -248,5 +248,5 @@ public sealed class CustomRuleTests {
         MSTestAssertions.That(() => (thrown is OperationCanceledException).Should().BeTrue());
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

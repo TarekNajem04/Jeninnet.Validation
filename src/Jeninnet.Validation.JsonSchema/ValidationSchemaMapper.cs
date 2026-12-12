@@ -54,7 +54,7 @@ public static class ValidationSchemaMapper {
             ["EndsWith"] = static (state, rule) =>
                 SetPattern(state.Constraints, Regex.Escape(GetValue(rule, "Value", "0") ?? string.Empty) + "$"),
             ["Email"] = static (state, _) => SetFormat(state.Constraints, "email"),
-            ["Url"] = static (state, _) => SetFormat(state.Constraints, "uri"),
+            ["Url"] = HandleUrl,
             ["IPAddress"] = static (state, _) => {
                 SetType(state.Constraints, STRING_TYPE);
                 state.Constraints.AnyOfFormats = ["ipv4", "ipv6"];
@@ -163,7 +163,23 @@ public static class ValidationSchemaMapper {
             ["ScalePrecision"] = HandleScalePrecision,
             ["PrecisionScale"] = HandleScalePrecision,
             ["After"] = static (state, _) => SetFormat(state.Constraints, "date-time"),
-            ["Before"] = static (state, _) => SetFormat(state.Constraints, "date-time")
+            ["Before"] = static (state, _) => SetFormat(state.Constraints, "date-time"),
+            ["MinimumAge"] = HandleAge,
+            ["MaximumAge"] = HandleAge,
+            ["Slug"] = static (state, _) => {
+                SetType(state.Constraints, STRING_TYPE);
+                SetPattern(state.Constraints, "^[a-z0-9]+(?:-[a-z0-9]+)*$");
+            },
+            ["Hostname"] = static (state, _) => {
+                SetType(state.Constraints, STRING_TYPE);
+                SetFormat(state.Constraints, "hostname");
+            },
+            ["SemVer"] = static (state, _) => {
+                SetType(state.Constraints, STRING_TYPE);
+                SetPattern(
+                    state.Constraints,
+                    @"^(?:[vV])?(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$");
+            }
         };
 
     /// <summary>
@@ -176,12 +192,76 @@ public static class ValidationSchemaMapper {
         ArgumentNullException.ThrowIfNull(descriptor);
 
         var properties = new Dictionary<string, ValidationSchemaConstraints>(StringComparer.Ordinal);
+        var conditionals = new List<ConditionalSchema>();
 
         foreach(var member in descriptor.Members.OrderBy(static member => member.Name, StringComparer.Ordinal)) {
             properties[member.Name] = MapMember(member);
+            CollectConditionals(member, conditionals);
         }
 
-        return new ValidationObjectSchema(descriptor.ValidatorName, properties);
+        return new ValidationObjectSchema(descriptor.ValidatorName, properties) {
+            Conditionals = conditionals
+        };
+    }
+
+    private static void CollectConditionals(
+        IValidationMemberDescriptor member,
+        List<ConditionalSchema> conditionals) {
+        foreach(var rule in member.Rules) {
+            if(!rule.HasCondition) {
+                continue;
+            }
+
+            var memberName = GetValue(rule, ClientRuleMetadataKeys.CONDITION_MEMBER);
+            var @operator = GetValue(rule, ClientRuleMetadataKeys.CONDITION_OPERATOR);
+            var valueJson = GetValue(rule, ClientRuleMetadataKeys.CONDITION_VALUE_JSON);
+            var valueType = GetValue(rule, ClientRuleMetadataKeys.CONDITION_VALUE_TYPE);
+
+            if(string.IsNullOrEmpty(memberName) ||
+               memberName.Contains('.') ||
+               memberName.Contains('[') ||
+               string.IsNullOrEmpty(@operator) ||
+               !string.Equals(@operator, "Equal", StringComparison.Ordinal) ||
+               string.IsNullOrEmpty(valueJson) ||
+               string.IsNullOrEmpty(valueType)) {
+                continue;
+            }
+
+            var negated = rule.Parameters.TryGetValue(ClientRuleMetadataKeys.CONDITION_NEGATED, out var negateValue) &&
+                          negateValue is true;
+
+            if(rule.Kind is "StringNotEmpty" or "NotEmpty" or "NotNull") {
+                conditionals.Add(new ConditionalSchema(
+                    memberName,
+                    @operator,
+                    valueJson,
+                    valueType,
+                    negated,
+                    member.Name,
+                    Required: true));
+                continue;
+            }
+
+            if(rule.Kind is "InclusiveBetween" or "Range") {
+                var minimum = TryDecimal(GetValue(rule, "Min", "0"));
+                var maximum = TryDecimal(GetValue(rule, "Max", "1"));
+
+                if(minimum is null && maximum is null) {
+                    continue;
+                }
+
+                conditionals.Add(new ConditionalSchema(
+                    memberName,
+                    @operator,
+                    valueJson,
+                    valueType,
+                    negated,
+                    member.Name,
+                    Required: false,
+                    minimum,
+                    maximum));
+            }
+        }
     }
 
     /// <summary>
@@ -219,6 +299,40 @@ public static class ValidationSchemaMapper {
 
         state.Constraints.AdvisoryRules = state.AdvisoryRules;
         return state.Constraints;
+    }
+
+    private static void HandleAge(MemberMappingState state, IValidationRuleDescriptor rule) {
+        SetType(state.Constraints, STRING_TYPE);
+        SetFormat(
+            state.Constraints,
+            IsDateOnlyMember(state.Constraints.MemberType) ? "date" : "date-time");
+
+        // JSON Schema cannot express a relative age; keep the rule visible as an advisory.
+        state.AdvisoryRules.Add(rule);
+    }
+
+    private static bool IsDateOnlyMember(Type? memberType) {
+        var type = memberType is null ? null : Nullable.GetUnderlyingType(memberType) ?? memberType;
+
+        // Untyped descriptors default to date-only, the recommended representation for birth dates.
+        return type is null || type == typeof(DateOnly);
+    }
+
+    private static void HandleUrl(MemberMappingState state, IValidationRuleDescriptor rule) {
+        var policy = GetValue(rule, "Policy");
+
+        if(string.Equals(policy, "RelativeOrAbsolute", StringComparison.Ordinal)) {
+            SetFormat(state.Constraints, "uri-reference");
+            return;
+        }
+
+        SetFormat(state.Constraints, "uri");
+
+        if(string.Equals(policy, "HttpOrHttps", StringComparison.Ordinal)) {
+            // JSON Schema patterns are case-sensitive; accept HTTP and HTTPS without relying on
+            // inline regex flags that not every consumer supports.
+            SetPattern(state.Constraints, "^[Hh][Tt][Tt][Pp][Ss]?://");
+        }
     }
 
     private static void HandleInclusiveBetween(MemberMappingState state, IValidationRuleDescriptor rule) {

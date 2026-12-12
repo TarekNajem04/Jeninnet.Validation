@@ -61,6 +61,13 @@ internal static class RuleNames {
     public const string BEFORE = $"{BASE}.BeforeRule";
     public const string FUTURE_DATE = $"{BASE}.FutureDateRule";
     public const string PAST_DATE = $"{BASE}.PastDateRule";
+    public const string MINIMUM_AGE = $"{BASE}.MinimumAgeRule";
+    public const string MAXIMUM_AGE = $"{BASE}.MaximumAgeRule";
+    public const string FILE_SIZE = $"{BASE}.FileSizeRule";
+    public const string CONTENT_TYPE = $"{BASE}.ContentTypeRule";
+    public const string FILE_SIGNATURE = $"{BASE}.FileSignatureRule";
+    public const string IMAGE_DIMENSIONS = $"{BASE}.ImageDimensionsRule";
+    public const string BUSINESS_FORMAT = $"{BASE}.BusinessFormatRule";
 
     // Nested rules
 

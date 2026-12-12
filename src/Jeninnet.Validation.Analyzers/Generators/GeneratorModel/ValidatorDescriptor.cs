@@ -22,6 +22,8 @@ namespace Jeninnet.Validation.Generators.GeneratorModel;
 /// <param name="Sanitizers">Preprocessing steps from <c>[Sanitize]</c> attributes. Stored separately
 /// from rules so sanitization never appears in descriptors or client payloads.</param>
 /// <param name="GenerateModelExtensions">Whether to emit model-level <c>Validate</c> extensions.</param>
+/// <param name="IsRecord">Whether the model is a record or record struct (enables the <c>with</c> copy path).</param>
+/// <param name="IsValueType">Whether the model is a value type (record struct).</param>
 internal sealed record ValidatorDescriptor(
     string? TargetNamespace,
     string TargetTypeName,
@@ -34,7 +36,9 @@ internal sealed record ValidatorDescriptor(
     bool OnFailureUsesHookContext = false,
     IReadOnlyList<GeneratorDiagnostic>? Diagnostics = null,
     IReadOnlyList<SanitizeStepModel>? Sanitizers = null,
-    bool GenerateModelExtensions = true
+    bool GenerateModelExtensions = true,
+    bool IsRecord = false,
+    bool IsValueType = false
 ) {
     /// <summary>
     /// Gets a value indicating whether the generator can emit a validator for this target.

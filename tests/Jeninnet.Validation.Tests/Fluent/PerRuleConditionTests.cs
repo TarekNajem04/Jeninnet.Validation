@@ -192,5 +192,5 @@ public sealed class PerRuleConditionTests {
         MSTestAssertions.That(() => result.Errors[0].Message.Should().Be("tax-positive"));
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

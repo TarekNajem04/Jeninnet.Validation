@@ -54,6 +54,43 @@ internal static class MetadataHelper {
         return values;
     }
 
+    /// <summary>
+    /// Reads an array constructor argument and formats each element, including enums and numbers.
+    /// </summary>
+    /// <param name="attribute">The attribute data.</param>
+    /// <param name="index">The constructor argument index.</param>
+    /// <returns>The formatted elements, or an empty list.</returns>
+    public static IReadOnlyList<string?> GetArrayArgumentValues(AttributeData attribute, int index) {
+        if(attribute.ConstructorArguments.Length <= index) {
+            return [];
+        }
+
+        var arg = attribute.ConstructorArguments[index];
+        if(arg.Kind is not TypedConstantKind.Array) {
+            return [FormatTypedConstant(arg)];
+        }
+
+        var values = new List<string?>(arg.Values.Length);
+        foreach(var item in arg.Values) {
+            values.Add(FormatTypedConstant(item));
+        }
+
+        return values;
+    }
+
+    private static string? FormatTypedConstant(TypedConstant constant) {
+        // Roslyn stores an enum constant as its underlying value; recover the declared field name.
+        if(constant.Type?.TypeKind is TypeKind.Enum && constant.Value is not null) {
+            foreach(var field in constant.Type.GetMembers().OfType<IFieldSymbol>()) {
+                if(field.HasConstantValue && Equals(field.ConstantValue, constant.Value)) {
+                    return field.Name;
+                }
+            }
+        }
+
+        return FormatConstant(constant.Value);
+    }
+
     public static T? GetConstructorArgument<T>(AttributeData attribute, int index, bool throwException = false, T? defaultValue = default) {
         var args = attribute.ConstructorArguments;
         if(args.Length <= index) {
@@ -90,6 +127,39 @@ internal static class MetadataHelper {
 
         value = default;
         return false;
+    }
+
+    /// <summary>
+    /// Reads a named enum argument and returns the matching member name (for example
+    /// <c>Html5</c>). This keeps the analyzer independent of the runtime enum types.
+    /// </summary>
+    /// <param name="attribute">The attribute data to read.</param>
+    /// <param name="name">The named argument.</param>
+    /// <param name="fallback">The member name to use when the argument is absent or null.</param>
+    /// <returns>The enum member name, the raw constant text, or the fallback.</returns>
+    public static string GetNamedEnumMemberName(AttributeData attribute, string name, string fallback) {
+        foreach(var named in attribute.NamedArguments) {
+            if(named.Key != name) {
+                continue;
+            }
+
+            var constant = named.Value;
+            if(constant.Value is null) {
+                return fallback;
+            }
+
+            if(constant.Type is INamedTypeSymbol enumType) {
+                foreach(var member in enumType.GetMembers().OfType<IFieldSymbol>()) {
+                    if(member.HasConstantValue && Equals(member.ConstantValue, constant.Value)) {
+                        return member.Name;
+                    }
+                }
+            }
+
+            return constant.Value.ToString() ?? fallback;
+        }
+
+        return fallback;
     }
 
     /// <summary>

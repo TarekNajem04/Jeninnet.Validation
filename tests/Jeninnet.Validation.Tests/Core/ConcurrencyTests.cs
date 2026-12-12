@@ -153,7 +153,7 @@ public sealed class ConcurrencyTests {
     private CancellationToken TestCancellation =>
         TestContext?.CancellationToken ?? CancellationToken.None;
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 
     private static ServiceProvider CreateProvider(string? displayName = null) {
         var services = new ServiceCollection();
@@ -212,5 +212,5 @@ public sealed class StaticConfigurationConcurrencyTests {
     private CancellationToken TestCancellation =>
         TestContext?.CancellationToken ?? CancellationToken.None;
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

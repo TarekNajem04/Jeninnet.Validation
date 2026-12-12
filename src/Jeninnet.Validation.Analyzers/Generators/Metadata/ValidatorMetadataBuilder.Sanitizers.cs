@@ -12,23 +12,60 @@ internal static partial class ValidatorMetadataBuilder {
         List<GeneratorDiagnostic> diagnostics) {
         var classSanitize = typeSymbol.GetAttributes().FirstOrDefault(IsSanitizeAttribute);
         var steps = new List<SanitizeStepModel>();
+        var hasCopy = false;
+        var hasInPlace = false;
 
         foreach(var property in CollectPropertyEntries(typeSymbol).Select(static entry => entry.Property)) {
-            var attribute = property.GetAttributes().FirstOrDefault(IsSanitizeAttribute) ?? classSanitize;
+            var propertySanitize = property.GetAttributes().FirstOrDefault(IsSanitizeAttribute);
+            var attribute = propertySanitize
+                ?? (classSanitize is not null && IsSanitizableType(property.Type) ? classSanitize : null);
 
             if(attribute is null) {
                 continue;
             }
 
-            var step = TryCreateSanitizeStep(property, attribute, diagnostics);
+            var isCopy = IsCopyMode(attribute);
+
+            if(isCopy && !typeSymbol.IsRecord) {
+                ReportSanitizeNotApplicable(
+                    diagnostics,
+                    attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? property.Locations.FirstOrDefault(),
+                    property.Name,
+                    "copy sanitization requires a record or record struct; use Mode = SanitizeMode.InPlace for a mutable class");
+                continue;
+            }
+
+            var step = TryCreateSanitizeStep(property, attribute, isCopy, diagnostics);
 
             if(step is not null) {
                 steps.Add(step);
+
+                if(isCopy) {
+                    hasCopy = true;
+                } else {
+                    hasInPlace = true;
+                }
             }
+        }
+
+        if(hasCopy && hasInPlace) {
+            diagnostics.Add(new GeneratorDiagnostic(
+                DiagnosticDescriptors.SanitizeNotApplicable,
+                typeSymbol.Locations.FirstOrDefault(),
+                [typeSymbol.Name, "all [Sanitize] attributes on a model must use the same mode (InPlace or Copy)"]));
         }
 
         return steps;
     }
+
+    private static bool IsCopyMode(AttributeData attribute) =>
+        string.Equals(
+            MetadataHelper.GetNamedEnumMemberName(attribute, "Mode", "InPlace"),
+            "Copy",
+            StringComparison.Ordinal);
+
+    private static bool IsSanitizableType(ITypeSymbol type) =>
+        type.IsStringOrNullableString() || IsStringList(type);
 
     private static bool IsSanitizeAttribute(AttributeData attribute) {
         var name = attribute.AttributeClass?.GetAttributeTypeName();
@@ -41,6 +78,7 @@ internal static partial class ValidatorMetadataBuilder {
     private static SanitizeStepModel? TryCreateSanitizeStep(
         IPropertySymbol property,
         AttributeData attribute,
+        bool isCopy,
         List<GeneratorDiagnostic> diagnostics) {
         var location = attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation()
                        ?? property.Locations.FirstOrDefault();
@@ -51,7 +89,17 @@ internal static partial class ValidatorMetadataBuilder {
         var toLower = MetadataHelper.GetNamedArgument<bool>(attribute, "ToLower");
         var culture = Normalize(MetadataHelper.GetNamedArgument<string>(attribute, "Culture"));
 
-        if(!trim && !normalizeWhitespace && !removeControlChars && !toUpper && !toLower && culture is null) {
+        // Culture is only meaningful with a casing flag. A bare or culture-only attribute is a
+        // documented no-op, but an unknown culture is still a configuration error.
+        if(!trim && !normalizeWhitespace && !removeControlChars && !toUpper && !toLower) {
+            if(culture is not null && !IsValidCulture(culture)) {
+                ReportSanitizeNotApplicable(
+                    diagnostics,
+                    location,
+                    property.Name,
+                    $"culture '{culture}' is not a valid culture name");
+            }
+
             return null;
         }
 
@@ -74,16 +122,18 @@ internal static partial class ValidatorMetadataBuilder {
                 diagnostics,
                 location,
                 property.Name,
-                "it has no setter. Sanitization writes the cleaned value back in place");
+                isCopy
+                    ? "it has no init or set accessor. Copy sanitization requires a settable member"
+                    : "it has no setter. Sanitization writes the cleaned value back in place");
             return null;
         }
 
-        if(setter.IsInitOnly) {
+        if(!isCopy && setter.IsInitOnly) {
             ReportSanitizeNotApplicable(
                 diagnostics,
                 location,
                 property.Name,
-                "it has an init-only setter. Sanitization requires an assignable property");
+                "it has an init-only setter. Use Mode = SanitizeMode.Copy for a record, or an assignable property");
             return null;
         }
 
@@ -96,26 +146,13 @@ internal static partial class ValidatorMetadataBuilder {
             return null;
         }
 
-        if(culture is not null) {
-            try {
-                _ = CultureInfo.GetCultureInfo(culture);
-            }
-            catch(CultureNotFoundException) {
-                ReportSanitizeNotApplicable(
-                    diagnostics,
-                    location,
-                    property.Name,
-                    $"culture '{culture}' is not a valid culture name");
-                return null;
-            }
-            catch(ArgumentException) {
-                ReportSanitizeNotApplicable(
-                    diagnostics,
-                    location,
-                    property.Name,
-                    $"culture '{culture}' is not a valid culture name");
-                return null;
-            }
+        if(culture is not null && !IsValidCulture(culture)) {
+            ReportSanitizeNotApplicable(
+                diagnostics,
+                location,
+                property.Name,
+                $"culture '{culture}' is not a valid culture name");
+            return null;
         }
 
         return new SanitizeStepModel(
@@ -127,7 +164,8 @@ internal static partial class ValidatorMetadataBuilder {
             removeControlChars,
             toUpper,
             toLower,
-            culture);
+            culture,
+            IsCopy: isCopy);
     }
 
     private static bool IsStringList(ITypeSymbol type) {
@@ -148,6 +186,19 @@ internal static partial class ValidatorMetadataBuilder {
             StringComparison.Ordinal) &&
         named.TypeArguments is { Length: 1 } &&
         named.TypeArguments[0].IsStringOrNullableString();
+
+    private static bool IsValidCulture(string culture) {
+        try {
+            _ = CultureInfo.GetCultureInfo(culture);
+            return true;
+        }
+        catch(CultureNotFoundException) {
+            return false;
+        }
+        catch(ArgumentException) {
+            return false;
+        }
+    }
 
     private static void ReportSanitizeNotApplicable(
         List<GeneratorDiagnostic> diagnostics,

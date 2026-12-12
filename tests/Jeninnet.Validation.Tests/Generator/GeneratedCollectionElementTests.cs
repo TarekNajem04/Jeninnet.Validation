@@ -14,6 +14,17 @@ namespace Jeninnet.Validation.Tests.Generator;
 [TestClass]
 public sealed class GeneratedCollectionElementTests {
     private const string SOURCE = """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         using System;
         using System.Collections.Generic;
         using Jeninnet.Validation.Attributes;
@@ -87,6 +98,28 @@ public sealed class GeneratedCollectionElementTests {
         }
     }
 
+    [TestMethod]
+    public void GeneratedValidator_FiltersASpecificCollectionIndex() {
+        var assembly = BuildAssembly();
+        var orderType = assembly.GetType("CollectionParity.Order", throwOnError: true)!;
+        var lineType = assembly.GetType("CollectionParity.OrderLine", throwOnError: true)!;
+        var generatedValidatorType = assembly.GetType("CollectionParity.OrderValidator", throwOnError: true)!;
+        var generatedLineValidatorType = assembly.GetType("CollectionParity.OrderLineValidator", throwOnError: true)!;
+        var generatedValidator = Activator.CreateInstance(
+            generatedValidatorType,
+            [Activator.CreateInstance(generatedLineValidatorType)!])!;
+        var order = CreateOrder(orderType, lineType);
+        var options = new ValidationCallOptions { IncludeProperties = ["Lines[1].Quantity"] };
+
+        var result = (ValidationResult)generatedValidatorType
+            .GetMethod("Validate", [orderType, typeof(ValidationCallOptions)])!
+            .Invoke(generatedValidator, [order, options])!;
+
+        MSTestAssertions.That(() => result.Errors
+            .Select(static error => error.MemberName)
+            .Should().BeEquivalentTo("Lines[1].Quantity"));
+    }
+
     private static object CreateOrder(Type orderType, Type lineType) {
         var listType = typeof(List<>).MakeGenericType(lineType);
         var lines = (IList)Activator.CreateInstance(listType)!;
@@ -119,7 +152,7 @@ public sealed class GeneratedCollectionElementTests {
             $"GeneratedCollectionParityAssembly_{Guid.NewGuid():N}",
             [syntaxTree],
             references,
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                 .WithNullableContextOptions(NullableContextOptions.Enable));
 
         var driver = CSharpGeneratorDriver.Create(new ValidatorGenerator());
@@ -140,5 +173,5 @@ public sealed class GeneratedCollectionElementTests {
         return Assembly.Load(stream.ToArray());
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

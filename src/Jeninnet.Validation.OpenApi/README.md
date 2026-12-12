@@ -37,9 +37,12 @@ are composed from their child descriptors when those validators are registered
 in the same `ValidationSchemaRegistry`. `Enum` rules add an `x-enum-type`
 extension.
 
-Member names are resolved through the active `JsonSerializerOptions` and
-`JsonTypeInfo`, including `camelCase`, `snake_case`, `kebab-case`, `PascalCase`,
-and `[JsonPropertyName]`. The mapping is cached per type metadata. Rules without
+Member names are resolved through the containing model's `JsonTypeInfo` from the active
+`JsonSerializerOptions`, including `camelCase`, `snake_case`, `kebab-case`, `PascalCase`,
+and `[JsonPropertyName]`. The transformer resolves the containing model from
+`JsonPropertyInfo.DeclaringType`, so per-member constraints are projected for the context
+ASP.NET Core actually supplies (the property type's `JsonTypeInfo` plus the model's
+`JsonPropertyInfo`). The mapping is cached per type metadata. Rules without
 a direct OpenAPI equivalent remain available through the descriptor and are not
 silently dropped from validation.
 

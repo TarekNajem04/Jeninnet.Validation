@@ -11,6 +11,19 @@ namespace Jeninnet.Validation.Analyzers.Tests.Diagnostics;
 public sealed class SyncAdapterAsyncValidatorAnalyzerTests {
     private const string ASYNC_VALIDATOR_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Collections.Generic;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using Jeninnet.Validation;
         using Jeninnet.Validation.DataAnnotations;
@@ -46,6 +59,19 @@ public sealed class SyncAdapterAsyncValidatorAnalyzerTests {
 
     private const string SYNC_VALIDATOR_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Collections.Generic;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using Jeninnet.Validation;
         using Jeninnet.Validation.DataAnnotations;
@@ -96,5 +122,5 @@ public sealed class SyncAdapterAsyncValidatorAnalyzerTests {
         MSTestAssertions.That(() => diagnostics.Should().NotContain(diagnostic => diagnostic.Id == "VAL0025"));
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

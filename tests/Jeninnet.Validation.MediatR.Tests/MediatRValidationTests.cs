@@ -210,7 +210,7 @@ public sealed class MediatRValidationTests {
 
     private CancellationToken TestCancellation => TestContext?.CancellationToken ?? CancellationToken.None;
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 
     private static ServiceProvider CreateProvider(
         Action<IServiceCollection>? configure = null,

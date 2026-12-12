@@ -56,7 +56,7 @@ public sealed class DefaultValidationMessageProvider : IInnerMessageProvider {
     /// <summary>
     /// Gets the built-in culture codes in ordinal order.
     /// </summary>
-    public static IReadOnlyCollection<string> SupportedCultures =>
+    public static IReadOnlyCollection<string> SupportedCultures { get; } =
         [.. _builtInPacks.Keys.OrderBy(static culture => culture, StringComparer.Ordinal)];
 
     /// <summary>

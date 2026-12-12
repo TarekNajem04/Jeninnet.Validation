@@ -196,6 +196,79 @@ public sealed class JsonSchemaTests {
     }
 
     [TestMethod]
+    public void Writer_EmitsIfThenForDeclarativeConditions() {
+        var condition = new Dictionary<string, object?> {
+            ["ClientConditionMember"] = "Mode",
+            ["ClientConditionOperator"] = "Equal",
+            ["ClientConditionValueJson"] = "\"Express\"",
+            ["ClientConditionValueType"] = "string",
+            ["ClientConditionNegated"] = false
+        };
+
+        var descriptor = new ValidationDescriptor(
+            "ConditionalValidator",
+            [
+                new ValidationMemberDescriptor("Mode", [new ValidationRuleDescriptor("NotEmpty")], typeof(string)),
+                new ValidationMemberDescriptor(
+                    "Name",
+                    [new ValidationRuleDescriptor("NotEmpty", hasCondition: true, parameters: condition)],
+                    typeof(string)),
+                new ValidationMemberDescriptor(
+                    "Quantity",
+                    [new ValidationRuleDescriptor(
+                        "InclusiveBetween",
+                        hasCondition: true,
+                        parameters: new Dictionary<string, object?>(condition) {
+                            ["Min"] = 1,
+                            ["Max"] = 10
+                        })],
+                    typeof(int))
+            ],
+            typeof(object));
+
+        var schema = JsonNode.Parse(ValidationSchemaWriter.WriteToString(descriptor))!;
+        var entry = schema["allOf"]!.AsArray()
+            .Single(static node => node!["if"]!["properties"]?["Mode"]?["const"]?.GetValue<string>() == "Express");
+
+        MSTestAssertions.That(() => entry!["then"]!["required"]!.AsArray()
+            .Select(static node => node!.GetValue<string>())
+            .Should().Contain("Name"));
+        MSTestAssertions.That(() => entry!["then"]!["properties"]!["Quantity"]!["minimum"]!.GetValue<decimal>().Should().Be(1m));
+        MSTestAssertions.That(() => entry!["then"]!["properties"]!["Quantity"]!["maximum"]!.GetValue<decimal>().Should().Be(10m));
+    }
+
+    [TestMethod]
+    public void Writer_EmitsNegatedIfForRequiredUnless() {
+        var descriptor = new ValidationDescriptor(
+            "ConditionalValidator",
+            [
+                new ValidationMemberDescriptor("Mode", [new ValidationRuleDescriptor("NotEmpty")], typeof(string)),
+                new ValidationMemberDescriptor(
+                    "Name",
+                    [new ValidationRuleDescriptor(
+                        "NotEmpty",
+                        hasCondition: true,
+                        parameters: new Dictionary<string, object?> {
+                            ["ClientConditionMember"] = "Mode",
+                            ["ClientConditionOperator"] = "Equal",
+                            ["ClientConditionValueJson"] = "\"Express\"",
+                            ["ClientConditionValueType"] = "string",
+                            ["ClientConditionNegated"] = true
+                        })],
+                    typeof(string))
+            ],
+            typeof(object));
+
+        var schema = JsonNode.Parse(ValidationSchemaWriter.WriteToString(descriptor))!;
+        var entry = schema["allOf"]!.AsArray().Single()!;
+
+        MSTestAssertions.That(() => entry["if"]!["not"]!["properties"]!["Mode"]!["const"]!.GetValue<string>().Should().Be("Express"));
+        MSTestAssertions.That(() => entry["then"]!["required"]!.AsArray()
+            .Select(static node => node!.GetValue<string>())
+            .Should().Contain("Name"));
+    }
+
+    [TestMethod]
     public void Writer_KeepsConditionalRulesAdvisory() {
         var descriptor = new ValidationDescriptor(
             "ConditionalValidator",
@@ -215,6 +288,152 @@ public sealed class JsonSchemaTests {
         MSTestAssertions.That(() => schema["required"].Should().BeNull());
         MSTestAssertions.That(() => property["minLength"].Should().BeNull());
         MSTestAssertions.That(() => property["x-validation-rules"]!.AsArray()[0]!["hasCondition"]!.GetValue<bool>().Should().BeTrue());
+    }
+
+    [TestMethod]
+    public void Writer_KeepsRelativeDateRulesAdvisoryWithoutFormatClaims() {
+        var descriptor = new ValidationDescriptor(
+            "RelativeDateValidator",
+            [
+                new ValidationMemberDescriptor(
+                    "StartsAt",
+                    [new ValidationRuleDescriptor("FutureDate")],
+                    typeof(DateTimeOffset)),
+                new ValidationMemberDescriptor(
+                    "EndsAt",
+                    [new ValidationRuleDescriptor("PastDate")],
+                    typeof(DateTimeOffset))
+            ],
+            typeof(object));
+
+        var schema = JsonNode.Parse(ValidationSchemaWriter.WriteToString(descriptor))!;
+        var startsAt = schema["properties"]!["StartsAt"]!;
+        var endsAt = schema["properties"]!["EndsAt"]!;
+
+        MSTestAssertions.That(() => startsAt["format"].Should().BeNull());
+        MSTestAssertions.That(() => startsAt["x-validation-rules"]!.AsArray()[0]!["kind"]!.GetValue<string>().Should().Be("FutureDate"));
+        MSTestAssertions.That(() => endsAt["format"].Should().BeNull());
+        MSTestAssertions.That(() => endsAt["x-validation-rules"]!.AsArray()[0]!["kind"]!.GetValue<string>().Should().Be("PastDate"));
+        MSTestAssertions.That(() => schema["required"].Should().BeNull());
+    }
+
+    [TestMethod]
+    public void Writer_MapsAgeRulesToDateFormatsAndAdvisory() {
+        var descriptor = new ValidationDescriptor(
+            "AgeValidator",
+            [
+                new ValidationMemberDescriptor(
+                    "BirthDate",
+                    [
+                        new ValidationRuleDescriptor(
+                            "MinimumAge",
+                            parameters: new Dictionary<string, object?> {
+                                ["Years"] = 18,
+                                ["IncludeToday"] = true,
+                                ["AsOf"] = "2026-06-15"
+                            })
+                    ],
+                    typeof(DateOnly)),
+                new ValidationMemberDescriptor(
+                    "Timestamp",
+                    [new ValidationRuleDescriptor("MaximumAge")],
+                    typeof(DateTime?)),
+                new ValidationMemberDescriptor(
+                    "Untyped",
+                    [new ValidationRuleDescriptor("MinimumAge")])
+            ],
+            typeof(object));
+
+        var schema = JsonNode.Parse(ValidationSchemaWriter.WriteToString(descriptor))!;
+        var birthDate = schema["properties"]!["BirthDate"]!;
+        var timestamp = schema["properties"]!["Timestamp"]!;
+        var untyped = schema["properties"]!["Untyped"]!;
+
+        MSTestAssertions.That(() => birthDate["format"]!.GetValue<string>().Should().Be("date"));
+        MSTestAssertions.That(() => birthDate["x-validation-rules"]!.AsArray()[0]!["kind"]!.GetValue<string>().Should().Be("MinimumAge"));
+        MSTestAssertions.That(() => birthDate["x-validation-rules"]!.AsArray()[0]!["parameters"]!["Years"]!.GetValue<int>().Should().Be(18));
+        MSTestAssertions.That(() => timestamp["format"]!.GetValue<string>().Should().Be("date-time"));
+        MSTestAssertions.That(() => untyped["format"]!.GetValue<string>().Should().Be("date"));
+    }
+
+    [TestMethod]
+    public void Writer_KeepsFileContentRulesAdvisoryWithoutBinaryKeywords() {
+        var descriptor = new ValidationDescriptor(
+            "FileValidator",
+            [
+                new ValidationMemberDescriptor(
+                    "Bytes",
+                    [
+                        new ValidationRuleDescriptor(
+                            "FileSize",
+                            parameters: new Dictionary<string, object?> {
+                                ["Min"] = 1L,
+                                ["Max"] = 100L
+                            }),
+                        new ValidationRuleDescriptor(
+                            "FileSignature",
+                            parameters: new Dictionary<string, object?> {
+                                ["Formats"] = "Png"
+                            })
+                    ],
+                    typeof(byte[]))
+            ],
+            typeof(object));
+
+        var schema = JsonNode.Parse(ValidationSchemaWriter.WriteToString(descriptor))!;
+        var property = schema["properties"]!["Bytes"]!;
+        var rules = property["x-validation-rules"]!.AsArray();
+
+        MSTestAssertions.That(() => property["maxLength"].Should().BeNull());
+        MSTestAssertions.That(() => property["contentMediaType"].Should().BeNull());
+        MSTestAssertions.That(() => property["format"].Should().BeNull());
+        MSTestAssertions.That(() => rules.Should().HaveCount(2));
+        MSTestAssertions.That(() => rules[0]!["kind"]!.GetValue<string>().Should().Be("FileSize"));
+        MSTestAssertions.That(() => rules[1]!["kind"]!.GetValue<string>().Should().Be("FileSignature"));
+    }
+
+    [TestMethod]
+    public void Writer_MapsSafeBusinessFormatsAndKeepsTableRulesAdvisory() {
+        var descriptor = new ValidationDescriptor(
+            "FormatValidator",
+            [
+                new ValidationMemberDescriptor("Slug", [new ValidationRuleDescriptor("Slug")], typeof(string)),
+                new ValidationMemberDescriptor("Host", [new ValidationRuleDescriptor("Hostname")], typeof(string)),
+                new ValidationMemberDescriptor("Version", [new ValidationRuleDescriptor("SemVer")], typeof(string)),
+                new ValidationMemberDescriptor("Country", [new ValidationRuleDescriptor("CountryCode")], typeof(string)),
+                new ValidationMemberDescriptor("Payload", [new ValidationRuleDescriptor("Json")], typeof(string))
+            ],
+            typeof(object));
+
+        var schema = JsonNode.Parse(ValidationSchemaWriter.WriteToString(descriptor))!;
+        var properties = schema["properties"]!;
+
+        MSTestAssertions.That(() => properties["Slug"]!["pattern"]!.GetValue<string>().Should().Contain("a-z0-9"));
+        MSTestAssertions.That(() => properties["Host"]!["format"]!.GetValue<string>().Should().Be("hostname"));
+        MSTestAssertions.That(() => properties["Version"]!["pattern"]!.GetValue<string>().Should().Contain("[1-9]"));
+        MSTestAssertions.That(() => properties["Country"]!["pattern"].Should().BeNull());
+        MSTestAssertions.That(() => properties["Country"]!["x-validation-rules"]!.AsArray()[0]!["kind"]!.GetValue<string>().Should().Be("CountryCode"));
+        MSTestAssertions.That(() => properties["Payload"]!["contentMediaType"].Should().BeNull());
+        MSTestAssertions.That(() => properties["Payload"]!["x-validation-rules"]!.AsArray()[0]!["kind"]!.GetValue<string>().Should().Be("Json"));
+    }
+
+    [TestMethod]
+    public void Writer_KeepsExternalCheckRulesAdvisory() {
+        var descriptor = new ValidationDescriptor(
+            "ExternalValidator",
+            [
+                new ValidationMemberDescriptor(
+                    "Email",
+                    [new ValidationRuleDescriptor("UniqueAsync")],
+                    typeof(string))
+            ],
+            typeof(object));
+
+        var schema = JsonNode.Parse(ValidationSchemaWriter.WriteToString(descriptor))!;
+        var property = schema["properties"]!["Email"]!;
+
+        MSTestAssertions.That(() => property["pattern"].Should().BeNull());
+        MSTestAssertions.That(() => property["x-validation-rules"]!.AsArray()[0]!["kind"]!.GetValue<string>().Should().Be("UniqueAsync"));
     }
 
     [TestMethod]

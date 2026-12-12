@@ -154,5 +154,5 @@ public sealed class ValidationMessageCatalogTests {
         return services.BuildServiceProvider();
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

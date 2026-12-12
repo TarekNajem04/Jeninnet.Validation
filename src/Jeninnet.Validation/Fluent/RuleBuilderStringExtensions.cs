@@ -4,6 +4,9 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
+// RS0027 is a heuristic: the new policy overloads add a different first parameter type and remain
+// unambiguous, while the existing optional message parameter is kept for source compatibility.
+#pragma warning disable RS0027
 namespace Jeninnet.Validation.Fluent;
 
 /// <summary>
@@ -280,6 +283,38 @@ public static class RuleBuilderStringExtensions {
         return builder;
     }
 
+    /// <summary>
+    /// Adds an email address validation rule with an explicit grammar.
+    /// </summary>
+    /// <typeparam name="T">The type being validated.</typeparam>
+    /// <typeparam name="TValue">The type of the value being validated.</typeparam>
+    /// <param name="builder">The rule builder.</param>
+    /// <param name="mode">The email grammar.</param>
+    /// <returns>The rule builder for chaining.</returns>
+    public static IRuleBuilder<T, TValue> EmailAddress<T, TValue>(
+        this IRuleBuilder<T, TValue> builder,
+        EmailMode mode) =>
+        EmailAddress(builder, mode, message: null);
+
+    /// <summary>
+    /// Adds an email address validation rule with an explicit grammar and message.
+    /// </summary>
+    /// <typeparam name="T">The type being validated.</typeparam>
+    /// <typeparam name="TValue">The type of the value being validated.</typeparam>
+    /// <param name="builder">The rule builder.</param>
+    /// <param name="mode">The email grammar.</param>
+    /// <param name="message">Optional custom error message.</param>
+    /// <returns>The rule builder for chaining.</returns>
+    public static IRuleBuilder<T, TValue> EmailAddress<T, TValue>(
+        this IRuleBuilder<T, TValue> builder,
+        EmailMode mode,
+        string? message) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.AddRule(new EmailRule<T, TValue>(builder.Accessor, message) { Mode = mode });
+        return builder;
+    }
+
     // =======================================================================
     //  CREDIT CARD
     // =======================================================================
@@ -322,6 +357,38 @@ public static class RuleBuilderStringExtensions {
         return builder;
     }
 
+    /// <summary>
+    /// Adds a phone number validation rule with an explicit policy.
+    /// </summary>
+    /// <typeparam name="T">The type being validated.</typeparam>
+    /// <typeparam name="TValue">The type of the value being validated.</typeparam>
+    /// <param name="builder">The rule builder.</param>
+    /// <param name="policy">The phone-number policy.</param>
+    /// <returns>The rule builder for chaining.</returns>
+    public static IRuleBuilder<T, TValue> Phone<T, TValue>(
+        this IRuleBuilder<T, TValue> builder,
+        PhonePolicy policy) =>
+        Phone(builder, policy, message: null);
+
+    /// <summary>
+    /// Adds a phone number validation rule with an explicit policy and message.
+    /// </summary>
+    /// <typeparam name="T">The type being validated.</typeparam>
+    /// <typeparam name="TValue">The type of the value being validated.</typeparam>
+    /// <param name="builder">The rule builder.</param>
+    /// <param name="policy">The phone-number policy.</param>
+    /// <param name="message">Optional custom error message.</param>
+    /// <returns>The rule builder for chaining.</returns>
+    public static IRuleBuilder<T, TValue> Phone<T, TValue>(
+        this IRuleBuilder<T, TValue> builder,
+        PhonePolicy policy,
+        string? message) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.AddRule(new PhoneRule<T, TValue>(builder.Accessor, message) { Policy = policy });
+        return builder;
+    }
+
     // =======================================================================
     //  URL
     // =======================================================================
@@ -340,6 +407,38 @@ public static class RuleBuilderStringExtensions {
         ArgumentNullException.ThrowIfNull(builder);
 
         builder.AddRule(new UrlRule<T, TValue>(builder.Accessor, message));
+        return builder;
+    }
+
+    /// <summary>
+    /// Adds a URL validation rule with an explicit policy.
+    /// </summary>
+    /// <typeparam name="T">The type being validated.</typeparam>
+    /// <typeparam name="TValue">The type of the value being validated.</typeparam>
+    /// <param name="builder">The rule builder.</param>
+    /// <param name="policy">The URL policy.</param>
+    /// <returns>The rule builder for chaining.</returns>
+    public static IRuleBuilder<T, TValue> Url<T, TValue>(
+        this IRuleBuilder<T, TValue> builder,
+        UrlPolicy policy) =>
+        Url(builder, policy, message: null);
+
+    /// <summary>
+    /// Adds a URL validation rule with an explicit policy and message.
+    /// </summary>
+    /// <typeparam name="T">The type being validated.</typeparam>
+    /// <typeparam name="TValue">The type of the value being validated.</typeparam>
+    /// <param name="builder">The rule builder.</param>
+    /// <param name="policy">The URL policy.</param>
+    /// <param name="message">Optional custom error message.</param>
+    /// <returns>The rule builder for chaining.</returns>
+    public static IRuleBuilder<T, TValue> Url<T, TValue>(
+        this IRuleBuilder<T, TValue> builder,
+        UrlPolicy policy,
+        string? message) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.AddRule(new UrlRule<T, TValue>(builder.Accessor, message) { Policy = policy });
         return builder;
     }
 
@@ -364,3 +463,4 @@ public static class RuleBuilderStringExtensions {
         return builder;
     }
 }
+#pragma warning restore RS0027

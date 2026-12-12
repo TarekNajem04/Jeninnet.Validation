@@ -1,7 +1,8 @@
-# Samples
+﻿# Samples
 
-The repository contains 26 sample projects across 23 directories; 21 are in the solution. Use them
-as executable documentation after reading the quick start.
+The repository contains 26 sample projects across 23 project directories; 21 are in the solution. Use
+them as executable documentation after reading the quick start. A separate tooling fixture set is
+documented below.
 
 ## Run the console sample
 
@@ -78,6 +79,12 @@ These projects are not part of the solution build but can be run individually:
 - **DtoVsDomain** — DTO validation versus domain invariants.
 - **ECommerce** — a larger end-to-end scenario.
 - **ErrorHandling** — mapping validation errors to responses.
+
+## Tooling fixtures
+
+- **Coverage** — `jeninnet coverage` sample inputs (client-rules JSON and a TRX file). This is a
+  fixture set, not a .NET project; see
+  [`samples/Jeninnet.Validation.Sample.RuleCoverage`](https://github.com/TarekNajem04/Jeninnet.Validation/tree/main/samples/Jeninnet.Validation.Sample.RuleCoverage).
 - **FullDemo** — combined core and advanced demonstration.
 
 ```bash

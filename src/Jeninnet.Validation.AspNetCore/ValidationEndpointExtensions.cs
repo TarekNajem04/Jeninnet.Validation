@@ -71,6 +71,7 @@ public static class ValidationEndpointExtensions {
         configure?.Invoke(options);
 
         services.TryAddSingleton(options);
+        services.TryAddSingleton<FileValidationOptions>(FileValidationOptions.Default);
         services.AddProblemDetails();
         services.AddExceptionHandler<ValidationExceptionHandler>();
 

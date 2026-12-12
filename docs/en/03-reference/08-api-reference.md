@@ -12,10 +12,10 @@ needs a single `using`.
 
 | Namespace | Key types | Package |
 |---|---|---|
-| `Jeninnet.Validation` | `ValidationResult`, `ValidationError`, `ValidationException`, `MessageId`, `ValidationErrorSeverity`, `CascadeMode`, `ValidationCallOptions`, `ValidationStrategy`, `ValidationErrorCollector`, `RootContextData`, `ValidationDiagnostics`, `IValidationDiagnosticsSink` | Core / Abstractions |
+| `Jeninnet.Validation` | `ValidationResult`, `ValidationError`, `ValidationException`, `UnregisteredRuntimeTypeException`, `MessageId`, `ValidationErrorSeverity`, `CascadeMode`, `ValidationCallOptions`, `ValidationStrategy`, `ValidationErrorCollector`, `RootContextData`, `ValidationDiagnostics`, `IValidationDiagnosticsSink` | Core / Abstractions |
 | `Jeninnet.Validation.Abstractions` | `IValidator<T>`, `ISyncValidator<T>`, `IAsyncValidator<T>`, `IGeneratedValidator`, rule definition contracts | Abstractions |
 | `Jeninnet.Validation.Metadata` | `IValidationDescriptor`, `IValidationMemberDescriptor`, `IValidationRuleDescriptor`, `IValidationDescriptorProvider` | Abstractions |
-| `Jeninnet.Validation.Fluent` | `Validator<T>`, `ValidatorDefinition<T>`, `ValidatorRuleBuilder<T>`, `IRuleBuilder<T, TProperty>`, `InheritanceValidator<T>`, `InheritanceValidatorMap<T>`, `ApplyConditionTo`, all fluent rule extensions | Core |
+| `Jeninnet.Validation.Fluent` | `Validator<T>`, `ValidatorDefinition<T>`, `ValidatorRuleBuilder<T>`, `IRuleBuilder<T, TProperty>`, `InheritanceValidator<T>`, `InheritanceValidatorMap<T>`, `InheritanceFallbackMode`, `ApplyConditionTo`, all fluent rule extensions | Core |
 | `Jeninnet.Validation.Rules` | Built-in rule classes (`NotNullRule`, `LengthRule`, `MustRule`, `ForEachRule`, …), reusable `RuleTemplate` / `RuleTemplate<TValue>` / `RuleTemplate<T, TValue>`, and optional domain rules (`IbanRule`, `VatNumberRule`, `PasswordStrengthRule`, …) | Core / Rules.Domain |
 | `Jeninnet.Validation.Core` | `ValidatorFactory`, `IPropertyAccessor<T, TProperty>`, `ISyncValidationRule<T>`, `IAsyncValidationRule<T>`, `CompositeValidator<T>` | Core |
 | `Jeninnet.Validation.Attributes` | `[Validate]`, `[NotEmpty]`, `[Length]`, `[Email]`, `[Regex]`, `[InclusiveBetween]`, `[PropertyEqual]`, `[ForEach]`, `[UniqueItems]`, `[Nested]`, `[RuleSet]`, and optional domain attributes (`[Iban]`, `[VatNumber]`, `[PostalCode]`, `[NationalId]`, `[PasswordStrength]`, `[Uuid]`, `[Ulid]`) | Core / Rules.Domain |
@@ -28,6 +28,7 @@ needs a single `using`.
 | `Jeninnet.Validation.JsonSchema` | `ValidationSchemaWriter`, `ValidationSchemaOptions`, `ValidationSchemaMapper` | JsonSchema |
 | `Jeninnet.Validation.OpenApi` | `AddSchemaConstraintsFromValidators`, `ValidationSchemaRegistry`, `ValidationSchemaTransformer` | OpenApi |
 | `Jeninnet.Validation.ClientRules` | `ClientRulesWriter`, `ClientRulesOptions` | ClientRules |
+| `Jeninnet.Validation.ClientRules.Forms` | `FormSchemaWriter`, `FormSchemaOptions`, `FormFieldHint` | ClientRules |
 | `Jeninnet.Validation.Rules.Domain` | `IbanRule<T>`, `VatNumberRule<T>`, `PostalCodeRule<T>`, `NationalIdRule<T>`, `PasswordStrengthRule<T>`, `UuidRule<T>`, `UlidRule<T>` and the matching attributes | Rules.Domain |
 | `Jeninnet.Validation.MediatR` | `AddValidationPipeline`, `ValidationBehavior`, `ValidationResultAccessor`, `[MediatRValidationRuleSets]` | MediatR |
 | `Jeninnet.Validation.MediatR.ErrorOr` | `ErrorOrMediatRExtensions`, `ErrorOrValidationResultMapper<TValue>` | MediatR.ErrorOr |

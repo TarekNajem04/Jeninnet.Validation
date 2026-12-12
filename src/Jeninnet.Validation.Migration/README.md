@@ -1,10 +1,11 @@
-﻿# Jeninnet.Validation.Migration
+# Jeninnet.Validation.Migration
 
-Migration assistant and rule-suggestion tool for `Jeninnet.Validation`. It scans C# sources for
+Migration assistant and diagnostics tool for `Jeninnet.Validation`. It scans C# sources for
 supported validator and attribute patterns, reports what converts cleanly and what needs a human,
 applies safe idempotent codemods, and can suggest a review-required validator skeleton from JSON
-samples. Anything it does not understand is left untouched with an explicit `// TODO(Jeninnet):`
-marker and a report entry — never a silent semantic change.
+samples. It also provides read-only project diagnostics (`doctor`) and rule-to-test coverage
+reporting (`coverage`). Anything it does not understand is left untouched with an explicit
+`// TODO(Jeninnet):` marker and a report entry — never a silent semantic change.
 
 ## Requirements
 
@@ -14,7 +15,7 @@ marker and a report entry — never a silent semantic change.
 ## Installation
 
 ```bash
-dotnet tool install --global Jeninnet.Validation.Migration --version 1.0.0-preview.4
+dotnet tool install --global Jeninnet.Validation.Migration --version 1.0.0-preview.5
 ```
 
 ## Analyze
@@ -67,6 +68,75 @@ Heuristics are conservative: presence/nullability, non-empty strings, maximum ob
 length, observed numeric ranges, email/GUID-like strings, and nested object/array review
 placeholders. The tool does not infer business rules, authorization, uniqueness, or cross-field
 constraints.
+
+## Doctor
+
+```bash
+jeninnet doctor ./src
+jeninnet doctor ./src --json
+jeninnet doctor ./src --strict
+```
+
+`doctor` is a read-only, offline project diagnostic. It inspects the project file and source text
+and reports:
+
+- target frameworks outside `net10.0`/`net11.0`;
+- missing `Jeninnet.Validation*` references, mixed package versions, and core/analyzer version
+  drift;
+- the analyzer/source-generator package when `[Validate]` is used;
+- missing `AddValidation`-style DI registration;
+- localization packages without localization registration;
+- `PublishAot`/`IsAotCompatible` without the analyzer package;
+- projects that reference the packages but contain no `[Validate]` model or `Validator<T>`.
+
+The checks are heuristic by design: the command never builds, modifies, or restores the project and
+never calls the network. `--json` emits a stable machine-readable report; `--strict` also returns a
+non-zero exit code for warnings. The command exits `2` for usage errors and `1` for blocking
+findings.
+
+## Coverage
+
+```bash
+jeninnet coverage --rules client-rules.json --trx TestResults
+jeninnet coverage --rules client-rules.json --trx TestResults --json
+jeninnet coverage --rules client-rules.json --trx TestResults --fail-under 90
+```
+
+`coverage` maps the descriptor export (`ClientRulesWriter.WriteToString(...)`) to standard VSTest
+TRX results and reports rules with no covering test. The mapping is convention-based: an executed
+test (passed or failed) covers a rule when its class or method name contains the validator/model
+name and the member name; rule-level coverage also requires the rule kind in the test name. Skipped
+and inconclusive tests do not count.
+
+- `--rules` accepts the client-rules JSON payload.
+- `--trx` accepts one `.trx` file or a directory searched recursively.
+- `--ignore` accepts a file of `validator|member|rule` patterns (`*` is a wildcard); ignored rules
+  are excluded from the totals.
+- `--fail-under` opts into a CI threshold; the command exits `1` below it.
+- `--json` emits a deterministic machine-readable report.
+
+The report is a gap finder, not proof that an assertion is meaningful. Tests that do not name the
+member or rule cannot be mapped automatically; see the
+[coverage sample](https://github.com/TarekNajem04/Jeninnet.Validation/tree/main/samples/Jeninnet.Validation.Sample.RuleCoverage).
+
+## Messages
+
+```bash
+jeninnet messages extract --source ValidationMessageKeys.cs --output keys.json
+jeninnet messages validate --resources Resources --keys keys.json
+jeninnet messages diff --left en.json --right fr.json
+```
+
+- `extract` reads the public `const string` keys from `ValidationMessageKeys.cs` and writes an
+  ordinal-sorted JSON key list (or `--format text`).
+- `validate` checks every `Resources/*.json` pack for duplicate keys, malformed JSON, empty or
+  non-string values, missing/extra keys, and placeholder drift against the canonical culture.
+  `--warnings` prints untranslated values; `--strict` also fails on them.
+- `diff` compares two packs and reports missing/extra keys plus placeholder drift.
+- `--json` produces deterministic CI-friendly output. The command never rewrites a pack.
+
+No compile-time diagnostic is added: custom message keys are valid and the packs are data files.
+The CLI plus the existing localization scripts are the authoring gates.
 
 ## CI gate
 

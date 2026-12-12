@@ -7,16 +7,35 @@
 namespace Jeninnet.Validation.Fluent;
 
 /// <summary>
+/// Selects how an inheritance validator resolves a runtime type without an exact registration.
+/// </summary>
+public enum InheritanceFallbackMode {
+    /// <summary>
+    /// Only the exact runtime type is resolved. Unregistered types are skipped unless fail-fast
+    /// dispatch is enabled.
+    /// </summary>
+    None = 0,
+
+    /// <summary>
+    /// Walks the base-class chain and uses the first registered type. Interfaces are not consulted.
+    /// </summary>
+    NearestBaseType = 1
+}
+
+/// <summary>
 /// Maps concrete runtime types to validators for a shared base type or interface.
 /// </summary>
 /// <typeparam name="TBase">The base type or interface being validated.</typeparam>
 /// <remarks>
-/// The map is an explicit dispatch table. Only the exact runtime type is resolved; a type that
-/// is not registered is skipped. Register each concrete type instead of relying on reflection or
-/// automatic discovery.
+/// The map is an explicit dispatch table. Only the exact runtime type is resolved by default; a
+/// type that is not registered is skipped. Call <see cref="UseNearestBaseType"/> to opt into
+/// base-class fallback, and <see cref="ThrowOnUnregisteredType"/> to fail fast when no entry
+/// resolves. Register each concrete type instead of relying on reflection or automatic discovery.
 /// </remarks>
 public sealed class InheritanceValidatorMap<TBase> where TBase : class {
     private readonly Dictionary<Type, IInheritanceValidatorEntry<TBase>> _entries = [];
+    private InheritanceFallbackMode _fallbackMode;
+    private bool _throwOnUnregisteredType;
 
     /// <summary>
     /// Registers a combined synchronous/asynchronous validator for <typeparamref name="TDerived"/>.
@@ -63,8 +82,59 @@ public sealed class InheritanceValidatorMap<TBase> where TBase : class {
         return AddCore<TDerived>(new InheritanceValidatorEntry<TBase, TDerived>(null, null, validator));
     }
 
-    internal bool TryResolve(Type runtimeType, out IInheritanceValidatorEntry<TBase> entry) =>
-        _entries.TryGetValue(runtimeType, out entry!);
+    internal bool TryResolve(Type runtimeType, Type declaredType, out IInheritanceValidatorEntry<TBase> entry) {
+        ArgumentNullException.ThrowIfNull(runtimeType);
+
+        if(_entries.TryGetValue(runtimeType, out entry!)) {
+            return true;
+        }
+
+        if(_fallbackMode is InheritanceFallbackMode.NearestBaseType) {
+            for(var candidate = runtimeType.BaseType;
+                candidate is not null && candidate != typeof(object);
+                candidate = candidate.BaseType) {
+                if(_entries.TryGetValue(candidate, out entry!)) {
+                    return true;
+                }
+            }
+        }
+
+        if(_throwOnUnregisteredType) {
+            throw new UnregisteredRuntimeTypeException(runtimeType, declaredType);
+        }
+
+        entry = null!;
+        return false;
+    }
+
+    /// <summary>
+    /// Enables base-class fallback for runtime types without an exact registration.
+    /// </summary>
+    /// <returns>The same map for chaining.</returns>
+    /// <remarks>
+    /// The first registered type in the base-class chain is selected. The fallback validator may not
+    /// know the derived type's extra members, so it provides partial validation only. Interfaces are
+    /// not consulted; register each concrete type that must be validated.
+    /// </remarks>
+    public InheritanceValidatorMap<TBase> UseNearestBaseType() {
+        _fallbackMode = InheritanceFallbackMode.NearestBaseType;
+        return this;
+    }
+
+    /// <summary>
+    /// Throws <see cref="UnregisteredRuntimeTypeException"/> when a runtime type has no exact or
+    /// permitted base-type registration.
+    /// </summary>
+    /// <returns>The same map for chaining.</returns>
+    /// <remarks>
+    /// The exception is a configuration error, not a validation failure. Combine with
+    /// <see cref="UseNearestBaseType"/> to validate shared base rules and throw only when nothing
+    /// matches.
+    /// </remarks>
+    public InheritanceValidatorMap<TBase> ThrowOnUnregisteredType() {
+        _throwOnUnregisteredType = true;
+        return this;
+    }
 
     private InheritanceValidatorMap<TBase> AddCore<TDerived>(IInheritanceValidatorEntry<TBase> entry)
         where TDerived : class, TBase {
@@ -85,7 +155,8 @@ public sealed class InheritanceValidatorMap<TBase> where TBase : class {
 /// <remarks>
 /// The dispatcher uses an explicit <see cref="InheritanceValidatorMap{TBase}"/>; it performs a
 /// dictionary lookup on <see cref="object.GetType"/> and never uses reflection to construct or
-/// invoke validators. Unknown runtime types are skipped.
+/// invoke validators. Unknown runtime types are skipped by default; the map can opt into base-class
+/// fallback or fail-fast dispatch.
 /// </remarks>
 public sealed class InheritanceValidator<TBase> : IValidator<TBase>, IValidationContextValidator<TBase>
     where TBase : class {
@@ -105,7 +176,7 @@ public sealed class InheritanceValidator<TBase> : IValidator<TBase>, IValidation
     public ValidationResult Validate(TBase instance) {
         ArgumentNullException.ThrowIfNull(instance);
 
-        return _map.TryResolve(instance.GetType(), out var entry)
+        return TryResolve(instance, out var entry)
             ? entry.Validate(instance)
             : ValidationResult.Success;
     }
@@ -114,7 +185,7 @@ public sealed class InheritanceValidator<TBase> : IValidator<TBase>, IValidation
     public ValidationResult Validate(TBase instance, IEnumerable<string> ruleSets) {
         ArgumentNullException.ThrowIfNull(instance);
 
-        return _map.TryResolve(instance.GetType(), out var entry)
+        return TryResolve(instance, out var entry)
             ? entry.Validate(instance, ruleSets)
             : ValidationResult.Success;
     }
@@ -123,7 +194,7 @@ public sealed class InheritanceValidator<TBase> : IValidator<TBase>, IValidation
     public ValidationResult Validate(TBase instance, ValidationContext<TBase> context) {
         ArgumentNullException.ThrowIfNull(instance);
 
-        return _map.TryResolve(instance.GetType(), out var entry)
+        return TryResolve(instance, out var entry)
             ? entry.Validate(instance, context)
             : ValidationResult.Success;
     }
@@ -132,7 +203,7 @@ public sealed class InheritanceValidator<TBase> : IValidator<TBase>, IValidation
     public ValueTask<ValidationResult> ValidateAsync(TBase instance, CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(instance);
 
-        return _map.TryResolve(instance.GetType(), out var entry)
+        return TryResolve(instance, out var entry)
             ? entry.ValidateAsync(instance, cancellationToken)
             : new ValueTask<ValidationResult>(ValidationResult.Success);
     }
@@ -144,7 +215,7 @@ public sealed class InheritanceValidator<TBase> : IValidator<TBase>, IValidation
         CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(instance);
 
-        return _map.TryResolve(instance.GetType(), out var entry)
+        return TryResolve(instance, out var entry)
             ? entry.ValidateAsync(instance, ruleSets, cancellationToken)
             : new ValueTask<ValidationResult>(ValidationResult.Success);
     }
@@ -156,10 +227,13 @@ public sealed class InheritanceValidator<TBase> : IValidator<TBase>, IValidation
         CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(instance);
 
-        return _map.TryResolve(instance.GetType(), out var entry)
+        return TryResolve(instance, out var entry)
             ? entry.ValidateAsync(instance, context, cancellationToken)
             : new ValueTask<ValidationResult>(ValidationResult.Success);
     }
+
+    private bool TryResolve(TBase instance, out IInheritanceValidatorEntry<TBase> entry) =>
+        _map.TryResolve(instance.GetType(), typeof(TBase), out entry);
 }
 
 internal interface IInheritanceValidatorEntry<TBase> where TBase : class {

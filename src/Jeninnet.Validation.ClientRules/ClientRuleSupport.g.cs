@@ -46,6 +46,8 @@ internal static partial class ClientRuleSupport {
         "ScalePrecision",
         "After",
         "Before",
+        "MinimumAge",
+        "MaximumAge",
         "PropertyEqual",
         "PropertyNotEqual",
         "PropertyGreaterThan",

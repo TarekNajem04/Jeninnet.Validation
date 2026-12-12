@@ -6,7 +6,7 @@ validator.
 ## Enable the generator
 
 ```xml
-<PackageReference Include="Jeninnet.Validation.Analyzers" Version="1.0.0-preview.4"
+<PackageReference Include="Jeninnet.Validation.Analyzers" Version="1.0.0-preview.5"
                   PrivateAssets="all" />
 ```
 
@@ -430,6 +430,87 @@ types are `DateTime`, `DateTimeOffset`, and `DateOnly` (and nullable variants); 
 types produce `VAL0032`. Null passes; add `[NotNull]` when presence is required. Relative-date rules
 are server-only and remain advisory in JSON Schema.
 
+### Age rules
+
+`[MinimumAge]` and `[MaximumAge]` measure completed calendar years against the current UTC date:
+
+```csharp
+public sealed class Person
+{
+    [MinimumAge(18)]
+    public DateOnly BirthDate { get; set; }
+
+    [MinimumAge(21, IncludeToday = false)]
+    public DateTime? DriverSince { get; set; }
+
+    [MaximumAge(65)]
+    public DateTimeOffset? RetiredOn { get; set; }
+}
+```
+
+`IncludeToday` defaults to `true`, so the birthday itself counts as reaching the age; set it to
+`false` to require the next day. A February 29 birthday is observed on March 1 in non-leap years.
+A future date fails both rules. Supported types are the same as relative dates (`DateOnly`,
+`DateTime`, `DateTimeOffset`, and nullable variants); other types produce `VAL0032`, and a negative
+year count produces `VAL0037`. `DateOnly` is recommended because `DateTime`/`DateTimeOffset` values
+are reduced to their UTC calendar date. Dynamic rules resolve `TimeProvider` from
+`ValidationCallOptions.ServiceProvider`; the fluent API also has a fixed `asOf` overload for tests
+and client parity. Dynamic age rules are server-only; fixed `asOf` rules can be evaluated by the
+client.
+
+### File uploads
+
+File rules inspect metadata or a bounded header; they never buffer the full file:
+
+```csharp
+public sealed class Upload
+{
+    [FileSize(Min = 1, Max = 5_000_000)]
+    [ContentType("image/png", "image/jpeg")]
+    [FileSignature(FileFormat.Png, FileFormat.Jpeg)]
+    [ImageDimensions(MinWidth = 64, MaxWidth = 4096, MinHeight = 64, MaxHeight = 4096)]
+    public IFormFile? Image { get; set; }
+
+    [FileSize(Max = 1_000_000)]
+    [FileSignature(FileFormat.Pdf)]
+    public Stream? Document { get; set; }
+}
+```
+
+`FileSize`, `FileSignature`, and `ImageDimensions` accept `byte[]`, `Stream`, `FileInfo`, and
+`IFormFile` (nullable variants included). `ContentType` is limited to `IFormFile` because BCL inputs
+do not carry a declared type. Header rules read at most 64 KiB, honor cancellation, and restore a
+seekable stream's position. `ContentType` is a declaration check only; use `FileSignature` to reject
+renamed payloads. Null passes, and unsupported member types produce `VAL0038`; invalid bounds produce
+`VAL0039`. All file rules are server-only in client rules and advisory in JSON Schema.
+
+### Business formats
+
+Common product formats are first-class attributes and fluent rules:
+
+```csharp
+public sealed class Product
+{
+    [Slug] public string? Slug { get; set; }
+    [Hostname] public string? Host { get; set; }
+    [JsonFormat(MaxBytes = 32_768)] public string? Payload { get; set; }
+    [XmlFormat] public string? Document { get; set; }
+    [SemVer] public string? Version { get; set; }
+    [CountryCode] public string? Country { get; set; }
+    [LanguageCode] public string? Language { get; set; }
+    [CurrencyCode] public string? Currency { get; set; }
+    [Ean13] public string? Barcode { get; set; }
+    [UpcA] public string? Upc { get; set; }
+    [HexColor] public string? Color { get; set; }
+}
+```
+
+The checks are culture-invariant and use embedded ISO tables; JSON/XML are bounded and reject
+trailing content (XML also prohibits DTDs). Null passes. Use `[NotNull]` when presence is required.
+Unsupported member types produce `VAL0040`; invalid options produce `VAL0041`. All business-format
+rules are server-only in client rules and advisory in JSON Schema, except `Slug`, `Hostname`, and
+`SemVer`, which also map to schema keywords.
+
 ## Lifecycle hooks in attributes
 
 `[PreValidate]` and `[OnFailure]` bind static methods on the model to the generated validator:
@@ -571,10 +652,26 @@ public sealed class Customer
 }
 ```
 
-A class-level `[Sanitize]` applies to every writable `string`/`IList<string>` member without its
-own `[Sanitize]`; a property-level attribute wins for that property. Members without an
-accessible non-init setter, non-string members, and unknown cultures fail the build with
-`VAL0027`. See [Rules and messages](03-rules-and-messages.md) for the fluent equivalent.
+A class-level `[Sanitize]` applies only to writable `string`/`IList<string>` members without their
+own `[Sanitize]`; a property-level attribute wins for that property, and members the class-level
+attribute cannot apply to are skipped. A property-level attribute on a non-string member, a member
+without an accessible non-init setter, or an unknown culture fails the build with `VAL0027`.
+`Culture` without `ToUpper` or `ToLower` has no effect and produces no sanitization step. See
+[Rules and messages](03-rules-and-messages.md) for the fluent equivalent.
+
+Records can use copy mode instead of mutating the original:
+
+```csharp
+[Validate]
+[Sanitize(Mode = SanitizeMode.Copy, Trim = true)]
+public sealed record Contact(string? Name, IList<string?>? Tags);
+
+var sanitized = new ContactValidator().Sanitize(original);
+```
+
+Copy mode requires a record or record struct and is emitted with a `with` expression; ordinary
+classes with `init` setters still fail with `VAL0027`. All `[Sanitize]` attributes on a model must
+use the same mode, and nested objects are not deep-copied automatically.
 
 ## Skip validation
 

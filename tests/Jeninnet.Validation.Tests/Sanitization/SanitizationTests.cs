@@ -327,6 +327,49 @@ public sealed class SanitizationTests {
                        .NotEmpty())));
     }
 
+    [TestMethod]
+    public void SanitizeOptions_AppliesTransformsInDocumentedOrder() {
+        var options = new SanitizeOptions {
+            NormalizeWhitespace = true,
+            RemoveControlChars = true,
+            ToUpper = true
+        };
+        var model = new SanitizeModel { Name = "  ada\tlovelace\0  " };
+
+        ValidationAssert.IsValid(new OptionsValidator(options).Validate(model));
+
+        MSTestAssertions.That(() => model.Name.Should().Be("ADA LOVELACE"));
+    }
+
+    [TestMethod]
+    public void SanitizeOptions_IsIdempotentAcrossRepeatedValidation() {
+        var options = new SanitizeOptions {
+            Trim = true,
+            NormalizeWhitespace = true,
+            ToUpper = true
+        };
+        var model = new SanitizeModel { Name = "  ada   lovelace  " };
+        var validator = new OptionsValidator(options);
+
+        ValidationAssert.IsValid(validator.Validate(model));
+        var first = model.Name;
+
+        ValidationAssert.IsValid(validator.Validate(model));
+
+        MSTestAssertions.That(() => model.Name.Should().Be(first));
+        MSTestAssertions.That(() => model.Name.Should().Be("ADA LOVELACE"));
+    }
+
+    [TestMethod]
+    public void SanitizeOptions_WithOnlyACultureAndNoFlag_ThrowsInsteadOfRegisteringANoOp() {
+        var options = new SanitizeOptions { Culture = CultureInfo.GetCultureInfo("tr-TR") };
+        var builder = new ValidatorRuleBuilder<SanitizeModel>([], []);
+        var ruleBuilder = builder.RuleFor(static model => model.Name, nameof(SanitizeModel.Name));
+
+        MSTestAssertions.That(() => options.Build().Should().BeEmpty());
+        MSTestAssertions.That(() => Throws<ArgumentException>(() => ruleBuilder.Sanitize(options)));
+    }
+
     private static void Throws<TException>(Action action) where TException : Exception =>
         MSTestAssertions.That(() => action.Should().Throw<TException>());
 }

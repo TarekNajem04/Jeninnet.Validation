@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "validators": [
+    {
+      "name": "Sample.UserValidator",
+      "type": "Sample.User",
+      "members": [
+        {
+          "name": "Email",
+          "rules": [
+            { "rule": "Email" }
+          ]
+        },
+        {
+          "name": "Name",
+          "rules": [
+            { "rule": "NotEmpty" }
+          ]
+        },
+        {
+          "name": "Age",
+          "rules": [
+            { "rule": "InclusiveBetween" }
+          ]
+        }
+      ]
+    }
+  ]
+}

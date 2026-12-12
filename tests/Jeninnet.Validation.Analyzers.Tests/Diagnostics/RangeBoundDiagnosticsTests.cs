@@ -13,6 +13,20 @@ public sealed class RangeBoundDiagnosticsTests {
     public void InclusiveBetween_ReversedBounds_ReportsReversedRange() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
@@ -35,6 +49,20 @@ public sealed class RangeBoundDiagnosticsTests {
     public void ExclusiveBetween_EqualBounds_ReportsVal0033() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
@@ -60,6 +88,20 @@ public sealed class RangeBoundDiagnosticsTests {
     public void ConditionalRange_ReversedBounds_ReportsReversedRange() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
@@ -84,6 +126,20 @@ public sealed class RangeBoundDiagnosticsTests {
     public void ValidRanges_ReportNoRangeDiagnostics() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Abstractions;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             using Jeninnet.Validation.Attributes;
 
             namespace TestNamespace;
@@ -123,7 +179,7 @@ public sealed class RangeBoundDiagnosticsTests {
             "TestAssembly",
             [syntaxTree],
             references,
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization"));
 
         var driver = CSharpGeneratorDriver.Create(new ValidatorGenerator());
         _ = driver.RunGeneratorsAndUpdateCompilation(compilation, out var _, out var diagnostics);

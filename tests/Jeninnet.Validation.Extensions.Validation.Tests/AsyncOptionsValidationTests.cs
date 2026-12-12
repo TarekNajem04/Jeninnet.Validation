@@ -33,7 +33,7 @@ file sealed class AsyncOptionsSettingsValidator : Validator<AsyncOptionsSettings
 
 [TestClass]
 public sealed class AsyncOptionsValidationTests {
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 
     [TestMethod]
     public async Task AsyncStartupValidator_ValidOptions_PassAsync() {
@@ -45,7 +45,7 @@ public sealed class AsyncOptionsValidationTests {
 
         await using var provider = services.BuildServiceProvider();
 
-        await ValidateStartupAsync(provider, TestContext!.CancellationToken);
+        await ValidateStartupAsync(provider, TestContext.CancellationToken);
     }
 
     [TestMethod]
@@ -57,7 +57,7 @@ public sealed class AsyncOptionsValidationTests {
                 .AddValidatedOptions();
 
         await using var provider = services.BuildServiceProvider();
-        var act = async () => await ValidateStartupAsync(provider, TestContext!.CancellationToken);
+        var act = async () => await ValidateStartupAsync(provider, TestContext.CancellationToken);
 
         await MSTestAssertions.ThatAsync(async () => {
             var exception = await act.Should().ThrowAsync<OptionsValidationException>();
@@ -77,7 +77,7 @@ public sealed class AsyncOptionsValidationTests {
                 .AddValidatedOptions();
 
         await using var provider = services.BuildServiceProvider();
-        var act = async () => await ValidateStartupAsync(provider, TestContext!.CancellationToken);
+        var act = async () => await ValidateStartupAsync(provider, TestContext.CancellationToken);
 
         await MSTestAssertions.ThatAsync(async () => {
             var exception = await act.Should().ThrowAsync<OptionsValidationException>();
@@ -95,7 +95,7 @@ public sealed class AsyncOptionsValidationTests {
                 .AddValidatedOptions();
 
         await using var provider = services.BuildServiceProvider();
-        var act = async () => await ValidateStartupAsync(provider, TestContext!.CancellationToken);
+        var act = async () => await ValidateStartupAsync(provider, TestContext.CancellationToken);
 
         await MSTestAssertions.ThatAsync(async () => {
             var exception = await act.Should().ThrowAsync<OptionsValidationException>();

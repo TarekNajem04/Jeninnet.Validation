@@ -9,7 +9,7 @@
         <IncludeBuildOutput>true</IncludeBuildOutput>
         <AssemblyName>Jeninnet.Validation.Rules.Domain</AssemblyName>
         <RootNamespace>Jeninnet.Validation</RootNamespace>
-        <Description>Optional domain rule packs for identity, finance, postal codes, passwords, UUIDs, and ULIDs.</Description>
+        <Description>Optional domain rule packs for identity, finance, postal codes, passwords, UUIDs, ULIDs, and async uniqueness checks.</Description>
         <IsAotCompatible>true</IsAotCompatible>
     </PropertyGroup>
 

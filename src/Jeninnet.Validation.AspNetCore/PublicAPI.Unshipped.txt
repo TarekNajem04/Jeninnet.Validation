@@ -1,8 +1,19 @@
 #nullable enable
+Jeninnet.Validation.AspNetCore.FileHeaderReaders
+Jeninnet.Validation.AspNetCore.FileValidationExtensions
+Jeninnet.Validation.AspNetCore.FileValidationOptions
+Jeninnet.Validation.AspNetCore.FileValidationOptions.FileValidationOptions() -> void
+Jeninnet.Validation.AspNetCore.FileValidationOptions.ValidateFileCollections.get -> bool
+Jeninnet.Validation.AspNetCore.FileValidationOptions.ValidateFileCollections.set -> void
+Jeninnet.Validation.AspNetCore.FileValidationOptions.ValidateFormFiles.get -> bool
+Jeninnet.Validation.AspNetCore.FileValidationOptions.ValidateFormFiles.set -> void
+Jeninnet.Validation.AspNetCore.FormFileRuleBuilderExtensions
 Jeninnet.Validation.AspNetCore.IValidationInterceptor
 Jeninnet.Validation.AspNetCore.IValidationInterceptor.AfterValidationAsync(Jeninnet.Validation.AspNetCore.ValidationInterceptorContext! context, Jeninnet.Validation.ValidationResult result, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.ValidationResult>
 Jeninnet.Validation.AspNetCore.IValidationInterceptor.BeforeValidationAsync(Jeninnet.Validation.AspNetCore.ValidationInterceptorContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.ValidationResult?>
 Jeninnet.Validation.AspNetCore.JeninnetValidationFilter.JeninnetValidationFilter(Jeninnet.Validation.AspNetCore.MvcValidationOptions! options, System.Collections.Generic.IEnumerable<Jeninnet.Validation.AspNetCore.IValidationInterceptor!>! interceptors) -> void
+Jeninnet.Validation.AspNetCore.MvcValidationOptions.FileOptions.get -> Jeninnet.Validation.AspNetCore.FileValidationOptions!
+Jeninnet.Validation.AspNetCore.MvcValidationOptions.FileOptions.set -> void
 Jeninnet.Validation.AspNetCore.ValidationInterceptorContext
 Jeninnet.Validation.AspNetCore.ValidationInterceptorContext.ActionDescriptor.get -> Microsoft.AspNetCore.Mvc.Abstractions.ActionDescriptor?
 Jeninnet.Validation.AspNetCore.ValidationInterceptorContext.Endpoint.get -> Microsoft.AspNetCore.Http.Endpoint?
@@ -13,5 +24,12 @@ Jeninnet.Validation.AspNetCore.ValidationInterceptorContext.ServiceProvider.get 
 Jeninnet.Validation.AspNetCore.ValidationInterceptorContext.ValidationInterceptorContext(object! instance, System.Type! modelType, string? validatorName, System.IServiceProvider! serviceProvider, Microsoft.AspNetCore.Http.HttpContext! httpContext, Microsoft.AspNetCore.Http.Endpoint? endpoint = null, Microsoft.AspNetCore.Mvc.Abstractions.ActionDescriptor? actionDescriptor = null) -> void
 Jeninnet.Validation.AspNetCore.ValidationInterceptorContext.ValidatorName.get -> string?
 Jeninnet.Validation.AspNetCore.ValidationInterceptorExtensions
+static Jeninnet.Validation.AspNetCore.FileHeaderReaders.ReadFormFileAsync(Microsoft.AspNetCore.Http.IFormFile? file, int maxBytes, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.ReadOnlyMemory<byte>>
+static Jeninnet.Validation.AspNetCore.FileValidationExtensions.AddFileValidation(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Jeninnet.Validation.AspNetCore.FileValidationOptions!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Jeninnet.Validation.AspNetCore.FormFileRuleBuilderExtensions.ContentType<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, Microsoft.AspNetCore.Http.IFormFile?>! builder, System.Collections.Generic.IEnumerable<string!>! contentTypes, bool allowMissing, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, Microsoft.AspNetCore.Http.IFormFile?>!
+static Jeninnet.Validation.AspNetCore.FormFileRuleBuilderExtensions.ContentType<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, Microsoft.AspNetCore.Http.IFormFile?>! builder, params string![]! contentTypes) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, Microsoft.AspNetCore.Http.IFormFile?>!
+static Jeninnet.Validation.AspNetCore.FormFileRuleBuilderExtensions.FileSignature<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, Microsoft.AspNetCore.Http.IFormFile?>! builder, params Jeninnet.Validation.Files.FileFormat[]! formats) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, Microsoft.AspNetCore.Http.IFormFile?>!
+static Jeninnet.Validation.AspNetCore.FormFileRuleBuilderExtensions.FileSize<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, Microsoft.AspNetCore.Http.IFormFile?>! builder, long min, long max, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, Microsoft.AspNetCore.Http.IFormFile?>!
+static Jeninnet.Validation.AspNetCore.FormFileRuleBuilderExtensions.ImageDimensions<T>(this Jeninnet.Validation.Fluent.IRuleBuilder<T, Microsoft.AspNetCore.Http.IFormFile?>! builder, int minWidth, int maxWidth, int minHeight, int maxHeight, string? message = null) -> Jeninnet.Validation.Fluent.IRuleBuilder<T, Microsoft.AspNetCore.Http.IFormFile?>!
 static Jeninnet.Validation.AspNetCore.ValidationInterceptorExtensions.AddValidationInterceptor<T>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 static Jeninnet.Validation.AspNetCore.ValidationInterceptorExtensions.AddValidationInterceptor<T>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.DependencyInjection.ServiceLifetime lifetime) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

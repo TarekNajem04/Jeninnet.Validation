@@ -7,6 +7,10 @@
 namespace Jeninnet.Validation.Generators.Metadata.Builders;
 
 internal static class StringRuleBuilder {
+    private const string EMAIL_MODE_TYPE = "Jeninnet.Validation.Rules.EmailMode";
+    private const string PHONE_POLICY_TYPE = "Jeninnet.Validation.Rules.PhonePolicy";
+    private const string URL_POLICY_TYPE = "Jeninnet.Validation.Rules.UrlPolicy";
+
     public static RuleModel CreateStringParamRule(string propertyName, RuleKind kind, AttributeData attribute, string propertyTypeName) {
         var param = MetadataHelper.GetParam(attribute, 0);
         return new RuleModel(
@@ -21,8 +25,44 @@ internal static class StringRuleBuilder {
     public static RuleModel CreateCreditCardRule(string propertyName, AttributeData attribute, string propertyTypeName) =>
         new(RuleKind.CreditCard, propertyName, propertyTypeName, Message: MetadataHelper.GetMessageArgument(attribute));
 
-    public static RuleModel CreateEmailRule(string propertyName, AttributeData attribute, string propertyTypeName) =>
-        new(RuleKind.Email, propertyName, propertyTypeName, Message: MetadataHelper.GetMessageArgument(attribute));
+    public static RuleModel CreateEmailRule(string propertyName, AttributeData attribute, string propertyTypeName) {
+        var mode = MetadataHelper.GetNamedEnumMemberName(attribute, "Mode", "Simple");
+
+        return mode is "Simple"
+            ? new(RuleKind.Email, propertyName, propertyTypeName, Message: MetadataHelper.GetMessageArgument(attribute))
+            : new RuleModel(
+                RuleKind.Email,
+                propertyName,
+                propertyTypeName,
+                Parameter1: new ParameterInfo(mode, EMAIL_MODE_TYPE),
+                Message: MetadataHelper.GetMessageArgument(attribute));
+    }
+
+    public static RuleModel CreatePhoneRule(string propertyName, AttributeData attribute, string propertyTypeName) {
+        var policy = MetadataHelper.GetNamedEnumMemberName(attribute, "Policy", "Loose");
+
+        return policy is "Loose"
+            ? new(RuleKind.Phone, propertyName, propertyTypeName, Message: MetadataHelper.GetMessageArgument(attribute))
+            : new RuleModel(
+                RuleKind.Phone,
+                propertyName,
+                propertyTypeName,
+                Parameter1: new ParameterInfo(policy, PHONE_POLICY_TYPE),
+                Message: MetadataHelper.GetMessageArgument(attribute));
+    }
+
+    public static RuleModel CreateUrlRule(string propertyName, AttributeData attribute, string propertyTypeName) {
+        var policy = MetadataHelper.GetNamedEnumMemberName(attribute, "Policy", "Absolute");
+
+        return policy is "Absolute"
+            ? new(RuleKind.Url, propertyName, propertyTypeName, Message: MetadataHelper.GetMessageArgument(attribute))
+            : new RuleModel(
+                RuleKind.Url,
+                propertyName,
+                propertyTypeName,
+                Parameter1: new ParameterInfo(policy, URL_POLICY_TYPE),
+                Message: MetadataHelper.GetMessageArgument(attribute));
+    }
 
     public static RuleModel CreateLengthRule(string propertyName, AttributeData attribute, string propertyTypeName) {
         var min = MetadataHelper.GetParam(attribute, 0);

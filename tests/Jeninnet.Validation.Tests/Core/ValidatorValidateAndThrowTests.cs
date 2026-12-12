@@ -154,5 +154,5 @@ public sealed class ValidatorValidateAndThrowTests {
             (await act.Should().ThrowAsync<ValidationException>()).Where(ex => ex.Errors.Count == 1));
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

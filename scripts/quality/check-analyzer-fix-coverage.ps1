@@ -36,6 +36,12 @@
 .PARAMETER UnshippedPath
   AnalyzerReleases.Unshipped.md. Defaults to the analyzers project file.
 
+.PARAMETER ReadmePath
+  Repository README that states the public diagnostic and code-fix counts.
+
+.PARAMETER WhyPath
+  Public "Why Jeninnet.Validation?" page that states the same counts.
+
 .OUTPUTS
   Prints the coverage summary. Exits 1 if any invariant is broken.
 
@@ -50,7 +56,9 @@ param(
     [string]$CodeFixesDirectory,
     [string]$DocumentationPath,
     [string]$ShippedPath,
-    [string]$UnshippedPath
+    [string]$UnshippedPath,
+    [string]$ReadmePath,
+    [string]$WhyPath
 )
 
 Set-StrictMode -Version Latest
@@ -71,8 +79,14 @@ if ([string]::IsNullOrWhiteSpace($ShippedPath)) {
 if ([string]::IsNullOrWhiteSpace($UnshippedPath)) {
     $UnshippedPath = Join-Path $Root 'src/Jeninnet.Validation.Analyzers/AnalyzerReleases.Unshipped.md'
 }
+if ([string]::IsNullOrWhiteSpace($ReadmePath)) {
+    $ReadmePath = Join-Path $Root 'README.md'
+}
+if ([string]::IsNullOrWhiteSpace($WhyPath)) {
+    $WhyPath = Join-Path $Root 'docs/en/01-getting-started/00-why-jeninnet.md'
+}
 
-foreach ($path in @($DiagnosticsPath, $CodeFixesDirectory, $DocumentationPath, $ShippedPath, $UnshippedPath)) {
+foreach ($path in @($DiagnosticsPath, $CodeFixesDirectory, $DocumentationPath, $ShippedPath, $UnshippedPath, $ReadmePath, $WhyPath)) {
     if (-not (Test-Path -LiteralPath $path)) {
         Write-Error "Analyzer fix coverage input not found: $path"
         exit 2
@@ -230,6 +244,35 @@ foreach ($id in $idToName.Keys) {
 }
 
 $missing = $idToName.Count - $available - $intentional
+
+# ---------------------------------------------------------------- public summary claims
+# The two public summary lines are read by users and by the README badges; a drift here is as
+# misleading as an undocumented diagnostic. Both must state "<total> `VAL` diagnostics and <fixes>
+# code fixes"; historical changelog and release-note entries are intentionally not scanned.
+$claimPattern = '(?<total>\d+)\s+`VAL`\s+diagnostics\s+(?:and|with)\s+(?<fixes>\d+)\s+code fixes'
+
+foreach ($path in @($ReadmePath, $WhyPath)) {
+    $text = [System.IO.File]::ReadAllText($path)
+    $claims = [regex]::Matches($text, $claimPattern)
+
+    if ($claims.Count -eq 0) {
+        $failures.Add("Public summary '$([System.IO.Path]::GetFileName($path))' does not state '<total> `VAL` diagnostics and <fixes> code fixes'.")
+        continue
+    }
+
+    foreach ($claim in $claims) {
+        $total = [int]$claim.Groups['total'].Value
+        $fixes = [int]$claim.Groups['fixes'].Value
+
+        if ($total -ne $idToName.Count) {
+            $failures.Add("Public summary '$([System.IO.Path]::GetFileName($path))' claims $total diagnostics; the descriptors declare $($idToName.Count).")
+        }
+
+        if ($fixes -ne $available) {
+            $failures.Add("Public summary '$([System.IO.Path]::GetFileName($path))' claims $fixes code fixes; the documentation marks $available Available.")
+        }
+    }
+}
 
 if ($failures.Count -gt 0) {
     foreach ($failure in $failures) {

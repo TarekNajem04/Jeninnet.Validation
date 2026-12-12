@@ -313,7 +313,7 @@ public static class DiagnosticDescriptors {
     /// <summary>Reported when a relative-date attribute is applied to an unsupported member type.</summary>
     public static readonly DiagnosticDescriptor RelativeDateUnsupportedType = new(
         id: "VAL0032",
-        title: "Relative date rule requires a date/time member",
+        title: "Date rule requires a date/time member",
         messageFormat: "[{0}] on \"{1}\" requires DateTime, DateTimeOffset, or DateOnly; \"{2}\" is not supported",
         category: CATEGORY_VALIDATION_GENERATOR,
         defaultSeverity: DiagnosticSeverity.Error,
@@ -355,6 +355,56 @@ public static class DiagnosticDescriptors {
         id: "VAL0036",
         title: "Invalid user-defined validation attribute",
         messageFormat: "The user-defined validation attribute \"{0}\" on \"{1}\" is invalid: {2}",
+        category: CATEGORY_VALIDATION_GENERATOR,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true
+    );
+
+    /// <summary>Reported when an age rule is configured with a negative or non-numeric year count.</summary>
+    public static readonly DiagnosticDescriptor InvalidAgeYears = new(
+        id: "VAL0037",
+        title: "Invalid age year count",
+        messageFormat: "[{0}] on \"{1}\" requires a non-negative integer year count; \"{2}\" is not valid",
+        category: CATEGORY_VALIDATION_GENERATOR,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true
+    );
+
+    /// <summary>Reported when a file-upload rule is applied to an unsupported member type.</summary>
+    public static readonly DiagnosticDescriptor FileRuleUnsupportedType = new(
+        id: "VAL0038",
+        title: "File rule requires a file-like member",
+        messageFormat: "[{0}] on \"{1}\" requires byte[], Stream, FileInfo, or IFormFile; \"{2}\" is not supported",
+        category: CATEGORY_VALIDATION_GENERATOR,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true
+    );
+
+    /// <summary>Reported when a file rule's bounds are negative or reversed.</summary>
+    public static readonly DiagnosticDescriptor InvalidFileRuleBounds = new(
+        id: "VAL0039",
+        title: "Invalid file rule bounds",
+        messageFormat: "[{0}] on \"{1}\" has invalid bounds: {2}",
+        category: CATEGORY_VALIDATION_GENERATOR,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true
+    );
+
+    /// <summary>Reported when a business-format rule is applied to a non-string member.</summary>
+    public static readonly DiagnosticDescriptor BusinessFormatUnsupportedType = new(
+        id: "VAL0040",
+        title: "Business format requires a string member",
+        messageFormat: "[{0}] on \"{1}\" requires a string member; \"{2}\" is not supported",
+        category: CATEGORY_VALIDATION_GENERATOR,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true
+    );
+
+    /// <summary>Reported when a business-format rule has invalid options.</summary>
+    public static readonly DiagnosticDescriptor InvalidBusinessFormatOptions = new(
+        id: "VAL0041",
+        title: "Invalid business format options",
+        messageFormat: "[{0}] on \"{1}\" has invalid options: {2}",
         category: CATEGORY_VALIDATION_GENERATOR,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true

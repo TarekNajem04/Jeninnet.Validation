@@ -16,6 +16,17 @@ namespace Jeninnet.Validation.Analyzers.Tests.Emitter;
 public sealed class UserDefinedAttributeRuleTests {
     private const string VALID_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System.Collections.Generic;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Fluent;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using System;
         using Jeninnet.Validation;
@@ -128,6 +139,18 @@ public sealed class UserDefinedAttributeRuleTests {
     public void Generator_WithFactoryOnBuiltInAttributeName_UsesFactoryInsteadOfBuiltInRule() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             #nullable enable
             using Jeninnet.Validation;
             using Jeninnet.Validation.Abstractions;
@@ -175,6 +198,14 @@ public sealed class UserDefinedAttributeRuleTests {
     public void GeneratedUserDefinedRule_AndEquivalentFluentRule_ProduceIdenticalErrors() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Sanitization;
             #nullable enable
             using System;
             using Jeninnet.Validation;
@@ -309,6 +340,19 @@ public sealed class UserDefinedAttributeRuleTests {
     public void Generator_WithInvalidFactory_ReportsVAL0035() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             #nullable enable
             using Jeninnet.Validation.Abstractions;
             using Jeninnet.Validation.Attributes;
@@ -338,6 +382,18 @@ public sealed class UserDefinedAttributeRuleTests {
     public void Generator_WithUnmarkedValidationBase_ReportsVAL0036() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             #nullable enable
             using System;
             using Jeninnet.Validation.Abstractions;
@@ -374,6 +430,19 @@ public sealed class UserDefinedAttributeRuleTests {
     public void Generator_WithUnsupportedArgument_ReportsVAL0036() {
         const string source =
             """
+            using System.IO;
+            using Jeninnet.Validation.Files;
+            using Jeninnet.Validation.Formats;
+            using System;
+            using System.Collections.Generic;
+            using System.Threading;
+            using System.Threading.Tasks;
+            using Jeninnet.Validation;
+            using Jeninnet.Validation.Core;
+            using Jeninnet.Validation.Fluent;
+            using Jeninnet.Validation.Metadata;
+            using Jeninnet.Validation.Rules;
+            using Jeninnet.Validation.Sanitization;
             #nullable enable
             using Jeninnet.Validation.Abstractions;
             using Jeninnet.Validation.Attributes;
@@ -417,7 +486,7 @@ public sealed class UserDefinedAttributeRuleTests {
             assemblyName,
             [syntaxTree],
             CreateReferences(),
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                 .WithNullableContextOptions(NullableContextOptions.Enable));
 
         GeneratorDriver driver = CSharpGeneratorDriver.Create(new ValidatorGenerator());
@@ -450,7 +519,7 @@ public sealed class UserDefinedAttributeRuleTests {
             "P4_002_DiagnosticsAssembly",
             [syntaxTree],
             CreateReferences(),
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                 .WithNullableContextOptions(NullableContextOptions.Enable));
 
         GeneratorDriver driver = CSharpGeneratorDriver.Create(new ValidatorGenerator());
@@ -479,5 +548,5 @@ public sealed class UserDefinedAttributeRuleTests {
         ];
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

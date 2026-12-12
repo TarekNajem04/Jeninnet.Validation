@@ -552,6 +552,38 @@
                 ]
               },
               {
+                "name": "Member39_MinimumAge",
+                "rules": [
+                  {
+                    "rule": "MinimumAge",
+                    "messageKey": null,
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": {
+                      "Years": 18,
+                      "IncludeToday": true,
+                      "AsOf": "2026-06-15"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Member40_MaximumAge",
+                "rules": [
+                  {
+                    "rule": "MaximumAge",
+                    "messageKey": null,
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "params": {
+                      "Years": 65,
+                      "IncludeToday": true,
+                      "AsOf": "2026-06-15"
+                    }
+                  }
+                ]
+              },
+              {
                 "name": "Member38_PropertyLessThanOrEqual",
                 "rules": [
                   {
@@ -620,7 +652,9 @@
         "Member35_PropertyGreaterThan": 2,
         "Member36_PropertyGreaterThanOrEqual": 1,
         "Member37_PropertyLessThan": 0,
-        "Member38_PropertyLessThanOrEqual": 1
+        "Member38_PropertyLessThanOrEqual": 1,
+        "Member39_MinimumAge": "2000-01-01",
+        "Member40_MaximumAge": "2000-01-01"
       },
       "expected": {
         "isValid": true,
@@ -809,6 +843,7 @@
                     "severity": "Error",
                     "hasCondition": true,
                     "serverOnly": true,
+                    "reason": "conditionOpaque",
                     "params": {}
                   }
                 ]
@@ -822,6 +857,7 @@
                     "severity": "Error",
                     "hasCondition": false,
                     "serverOnly": true,
+                    "reason": "customRule",
                     "params": {}
                   }
                 ]
@@ -863,6 +899,7 @@
                       "valueType": "string",
                       "negated": false
                     },
+                    "effect": "required",
                     "params": {}
                   }
                 ]
@@ -911,6 +948,7 @@
                       "valueType": "string",
                       "negated": false
                     },
+                    "effect": "required",
                     "params": {}
                   }
                 ]
@@ -952,6 +990,8 @@
                       "valueType": "date",
                       "negated": false
                     },
+                    "serverOnly": true,
+                    "reason": "conditionOpaque",
                     "params": {}
                   }
                 ]
@@ -1125,6 +1165,44 @@
             "severity": "Error"
           }
         ]
+      }
+    },
+    {
+      "name": "dynamic-age-server-only",
+      "payload": {
+        "schemaVersion": "1.0",
+        "validators": [
+          {
+            "name": "Parity.DynamicAge",
+            "members": [
+              {
+                "name": "BirthDate",
+                "rules": [
+                  {
+                    "rule": "MinimumAge",
+                    "messageKey": "MinimumAge",
+                    "severity": "Error",
+                    "hasCondition": false,
+                    "serverOnly": true,
+                    "reason": "timeDependent",
+                    "params": {
+                      "Years": 18,
+                      "IncludeToday": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "model": {
+        "BirthDate": "2000-01-01"
+      },
+      "expected": {
+        "isValid": true,
+        "needsServer": true,
+        "errors": []
       }
     }
   ]

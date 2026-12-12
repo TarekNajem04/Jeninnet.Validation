@@ -27,6 +27,7 @@ internal sealed record ParameterInfo(
 /// <param name="Parameter1">Optional first parameter.</param>
 /// <param name="Parameter2">Optional second parameter.</param>
 /// <param name="Parameter3">Optional third parameter.</param>
+/// <param name="Parameter4">Optional fourth parameter.</param>
 /// <param name="Message">Optional error message.</param>
 /// <param name="WhenAsyncCondition">Optional asynchronous 'when' condition.</param>
 /// <param name="UnlessAsyncCondition">Optional asynchronous 'unless' condition.</param>
@@ -57,6 +58,7 @@ internal sealed record RuleModel(
     ParameterInfo? Parameter1 = null,
     ParameterInfo? Parameter2 = null,
     ParameterInfo? Parameter3 = null,
+    ParameterInfo? Parameter4 = null,
 
     string? Message = null,
     string? WhenAsyncCondition = null,

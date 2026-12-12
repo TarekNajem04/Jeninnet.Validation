@@ -153,4 +153,35 @@ public sealed class ValidationObjectSchema {
     /// Gets the member constraints keyed by member name.
     /// </summary>
     public IReadOnlyDictionary<string, ValidationSchemaConstraints> Properties { get; }
+
+    /// <summary>
+    /// Gets the declarative conditional rules collected from the descriptor. The writer turns
+    /// these into JSON Schema <c>if/then</c> entries; the property is internal because the shape is
+    /// an implementation detail of the writer.
+    /// </summary>
+    internal IReadOnlyList<ConditionalSchema> Conditionals { get; init; } = [];
 }
+
+/// <summary>
+/// One declarative condition and the schema effect it enables.
+/// </summary>
+/// <param name="Member">The sibling member compared by the condition.</param>
+/// <param name="Operator">The comparison operator (currently <c>Equal</c>).</param>
+/// <param name="ValueJson">The JSON scalar constant.</param>
+/// <param name="ValueType">The JSON value category.</param>
+/// <param name="Negated">Whether the comparison is negated.</param>
+/// <param name="TargetMember">The member affected when the condition is true.</param>
+/// <param name="Required">Whether the target becomes required.</param>
+/// <param name="Minimum">The optional inclusive minimum for a range effect.</param>
+/// <param name="Maximum">The optional inclusive maximum for a range effect.</param>
+internal sealed record ConditionalSchema(
+    string Member,
+    string Operator,
+    string ValueJson,
+    string ValueType,
+    bool Negated,
+    string TargetMember,
+    bool Required,
+    decimal? Minimum = null,
+    decimal? Maximum = null
+);

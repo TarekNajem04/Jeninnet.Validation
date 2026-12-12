@@ -11,6 +11,20 @@ namespace Jeninnet.Validation.Analyzers.Tests.Diagnostics;
 public sealed class RuleForMemberNameAnalyzerTests {
     private const string MISMATCH_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Collections.Generic;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using Jeninnet.Validation.Fluent;
 
@@ -31,6 +45,20 @@ public sealed class RuleForMemberNameAnalyzerTests {
 
     private const string SAFE_SOURCE =
         """
+        using System.IO;
+        using Jeninnet.Validation.Files;
+        using Jeninnet.Validation.Formats;
+        using System;
+        using System.Collections.Generic;
+        using System.Threading;
+        using System.Threading.Tasks;
+        using Jeninnet.Validation;
+        using Jeninnet.Validation.Abstractions;
+        using Jeninnet.Validation.Attributes;
+        using Jeninnet.Validation.Core;
+        using Jeninnet.Validation.Metadata;
+        using Jeninnet.Validation.Rules;
+        using Jeninnet.Validation.Sanitization;
         #nullable enable
         using Jeninnet.Validation.Fluent;
 
@@ -101,7 +129,7 @@ public sealed class RuleForMemberNameAnalyzerTests {
     private static Document CreateDocument(AdhocWorkspace workspace, string source) {
         var project = workspace.AddProject("TestAssembly", LanguageNames.CSharp)
                                .WithCompilationOptions(
-                                   new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+                                   new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary).WithUsings("System", "System.Collections.Generic", "System.Threading", "System.Threading.Tasks", "Jeninnet.Validation", "Jeninnet.Validation.Attributes", "Jeninnet.Validation.Core", "Jeninnet.Validation.Fluent", "Jeninnet.Validation.Metadata", "Jeninnet.Validation.Rules", "Jeninnet.Validation.Sanitization")
                                        .WithNullableContextOptions(NullableContextOptions.Enable))
                                .WithParseOptions(new CSharpParseOptions(LanguageVersion.Latest))
                                .AddMetadataReferences(AnalyzerTestSupport.CreateReferences());
@@ -139,5 +167,5 @@ public sealed class RuleForMemberNameAnalyzerTests {
         return actions;
     }
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

@@ -105,5 +105,5 @@ public sealed class IcuPluralMessageTests {
             ["Count"] = count
         };
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

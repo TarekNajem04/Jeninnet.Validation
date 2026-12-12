@@ -22,6 +22,12 @@ public sealed class ValidatorRuleBuilder<T>(
     internal List<IAsyncValidationRule<T>> AsyncRules { get; } = asyncRules;
 
     /// <summary>
+    /// Gets or sets the callback that receives copy sanitization steps. Set by the owning
+    /// validator definition; keeping it separate preserves the public constructor signature.
+    /// </summary>
+    internal Action<ICopySanitizationStep<T>>? CopySanitizerCallback { get; set; }
+
+    /// <summary>
     /// Gets or sets an explicit rule-level cascade mode override applied to rule groups created by
     /// this builder. When <see langword="null"/>, groups inherit the effective
     /// <see cref="ValidationOptions.DefaultRuleLevelCascadeMode"/> at validation time.
@@ -101,6 +107,19 @@ public sealed class ValidatorRuleBuilder<T>(
         AddSanitizer(Sanitizers.ForModel(sanitizer));
     }
 
+    /// <summary>
+    /// Registers a whole-model copy sanitizer. The delegate returns a new model (for example
+    /// <c>model =&gt; model with { Name = Sanitize.Trim(model.Name) }</c>) and is invoked only by
+    /// <see cref="ICopySanitizer{T}.SanitizeCopy"/>; validation never mutates the input.
+    /// </summary>
+    /// <param name="sanitize">The copy delegate.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="sanitize"/> is null.</exception>
+    public void SanitizeCopy(Func<T, T> sanitize) {
+        ArgumentNullException.ThrowIfNull(sanitize);
+
+        AddCopySanitizer(Sanitizers.ForModelCopy(sanitize));
+    }
+
     internal void AddSanitizer(ISanitizationStep<T> sanitizer) {
         ArgumentNullException.ThrowIfNull(sanitizer);
 
@@ -110,5 +129,16 @@ public sealed class ValidatorRuleBuilder<T>(
         }
 
         addSanitizer(sanitizer);
+    }
+
+    internal void AddCopySanitizer(ICopySanitizationStep<T> sanitizer) {
+        ArgumentNullException.ThrowIfNull(sanitizer);
+
+        if(CopySanitizerCallback is null) {
+            throw new InvalidOperationException(
+                "SanitizeCopy requires a validator-owned builder. Configure sanitizers inside a validator's Configure method.");
+        }
+
+        CopySanitizerCallback(sanitizer);
     }
 }

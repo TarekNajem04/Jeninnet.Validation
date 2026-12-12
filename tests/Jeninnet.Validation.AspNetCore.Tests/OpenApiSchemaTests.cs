@@ -131,14 +131,15 @@ public sealed class OpenApiSchemaTests {
 
         MSTestAssertions.That(() => objectSchema.Required.Should().Contain(nameof(OpenApiModel.Name)));
 
+        var nameInfo = typeInfo.Properties.First(static property => property.Name == nameof(OpenApiModel.Name));
         var propertySchema = new OpenApiSchema();
         await transformer.TransformAsync(
             propertySchema,
             new OpenApiSchemaTransformerContext {
                 DocumentName = "v1",
                 ParameterDescription = null,
-                JsonTypeInfo = typeInfo,
-                JsonPropertyInfo = typeInfo.Properties.First(static property => property.Name == nameof(OpenApiModel.Name)),
+                JsonTypeInfo = typeInfo.Options.GetTypeInfo(nameInfo.PropertyType),
+                JsonPropertyInfo = nameInfo,
                 ApplicationServices = services
             },
             CancellationToken.None);
@@ -189,7 +190,7 @@ public sealed class OpenApiSchemaTests {
                 new OpenApiSchemaTransformerContext {
                     DocumentName = "v1",
                     ParameterDescription = null,
-                    JsonTypeInfo = typeInfo,
+                    JsonTypeInfo = typeInfo.Options.GetTypeInfo(firstNameInfo.PropertyType),
                     JsonPropertyInfo = firstNameInfo,
                     ApplicationServices = services
                 },
@@ -204,7 +205,7 @@ public sealed class OpenApiSchemaTests {
                 new OpenApiSchemaTransformerContext {
                     DocumentName = "v1",
                     ParameterDescription = null,
-                    JsonTypeInfo = typeInfo,
+                    JsonTypeInfo = typeInfo.Options.GetTypeInfo(codeInfo.PropertyType),
                     JsonPropertyInfo = codeInfo,
                     ApplicationServices = services
                 },

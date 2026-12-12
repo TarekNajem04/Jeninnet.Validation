@@ -48,5 +48,5 @@ public sealed class MustAsyncConditionTests {
             static (value, _) => Task.FromResult(value.Any(char.IsDigit)),
             "Must contain at least one digit.");
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; } = null!;
 }

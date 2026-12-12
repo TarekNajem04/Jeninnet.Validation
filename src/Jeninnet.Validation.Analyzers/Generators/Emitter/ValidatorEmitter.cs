@@ -123,7 +123,7 @@ internal static class ValidatorEmitter {
 
         sb.AppendLine(
             $$"""
-            public sealed partial class {{names.ClassName}} : IValidator<{{names.SimpleTypeName}}>, IValidationOptionsValidator<{{names.SimpleTypeName}}>, IValidationContextValidator<{{names.SimpleTypeName}}>, IGeneratedValidator, IValidationDescriptorProvider
+            public sealed partial class {{names.ClassName}} : IValidator<{{names.SimpleTypeName}}>, IValidationOptionsValidator<{{names.SimpleTypeName}}>, IValidationContextValidator<{{names.SimpleTypeName}}>, IGeneratedValidator, IValidationDescriptorProvider, ICopySanitizer<{{names.SimpleTypeName}}>
             {
             {{fieldDeclarations}}
             {{hookFields}}
@@ -241,7 +241,8 @@ internal static class ValidatorEmitter {
                 /// through attributes.
                 /// </summary>
                 partial void AddCustomValidators();
-            """);
+            """)
+            .AppendLine(EmitCopySanitizer(descriptor, simpleTypeName));
 
     private static string EmitSanitizers(
         ValidatorDescriptor descriptor,
@@ -252,6 +253,10 @@ internal static class ValidatorEmitter {
             .AppendLine("        {");
 
         foreach(var step in descriptor.Sanitizers ?? []) {
+            if(step.IsCopy) {
+                continue;
+            }
+
             sb.AppendLine($"            {EmitSanitizer(step, simpleTypeName, typeNamespace)},");
         }
 
@@ -264,6 +269,12 @@ internal static class ValidatorEmitter {
         string simpleTypeName,
         string typeNamespace) {
         var simplePropertyType = NamingUtilities.SimplifyTypeName(step.PropertyTypeName, typeNamespace);
+        var transforms = BuildTransforms(step);
+
+        return $"Sanitizers.Member<{simpleTypeName}, {simplePropertyType}>(static x => x.{step.PropertyName}, \"{step.PropertyName}\", static (m, v) => m.{step.PropertyName} = v!, {string.Join(", ", transforms)})";
+    }
+
+    private static List<string> BuildTransforms(SanitizeStepModel step) {
         var transforms = new List<string>();
 
         if(step.Trim) {
@@ -294,7 +305,53 @@ internal static class ValidatorEmitter {
             }
         }
 
-        return $"Sanitizers.Member<{simpleTypeName}, {simplePropertyType}>(static x => x.{step.PropertyName}, \"{step.PropertyName}\", static (m, v) => m.{step.PropertyName} = v!, {string.Join(", ", transforms)})";
+        return transforms;
+    }
+
+    private static string EmitCopySanitizer(
+        ValidatorDescriptor descriptor,
+        string simpleTypeName) {
+        var copySteps = new List<SanitizeStepModel>();
+
+        foreach(var step in descriptor.Sanitizers ?? []) {
+            if(step.IsCopy) {
+                copySteps.Add(step);
+            }
+        }
+
+        var sb = new StringBuilder();
+        sb.AppendLine("        /// <inheritdoc />")
+          .AppendLine($"        public {simpleTypeName} SanitizeCopy({simpleTypeName} instance)");
+
+        if(copySteps.Count is 0 || !descriptor.IsRecord) {
+            sb.AppendLine("        {")
+              .AppendLine("            return instance;")
+              .AppendLine("        }");
+            return sb.ToString().TrimEnd();
+        }
+
+        sb.AppendLine("        {");
+
+        if(!descriptor.IsValueType) {
+            sb.AppendLine("            ArgumentNullException.ThrowIfNull(instance);");
+        }
+
+        sb.AppendLine("            return instance with")
+          .AppendLine("            {");
+
+        foreach(var step in copySteps) {
+            var expression = $"instance.{step.PropertyName}";
+
+            foreach(var transform in BuildTransforms(step)) {
+                expression = $"{transform}({expression})";
+            }
+
+            sb.AppendLine($"                {step.PropertyName} = {expression},");
+        }
+
+        sb.AppendLine("            };")
+          .AppendLine("        }");
+        return sb.ToString().TrimEnd();
     }
 
     private static void EmitDescriptor(StringBuilder sb, string className, string simpleTypeName) => sb.AppendLine(
@@ -383,6 +440,24 @@ internal static class ValidatorEmitter {
             RuleKind.Contains or RuleKind.StartsWith or RuleKind.EndsWith => "Value",
             RuleKind.Iban or RuleKind.VatNumber or RuleKind.PostalCode or RuleKind.NationalId => "Country",
             RuleKind.PasswordStrength => index is 0 ? "Policy" : "MinLength",
+            RuleKind.MinimumAge or RuleKind.MaximumAge => index is 0 ? "Years" : "IncludeToday",
+            RuleKind.FileSize => index is 0 ? "Min" : "Max",
+            RuleKind.ContentType => index is 0 ? "ContentTypes" : "AllowMissing",
+            RuleKind.FileSignature => "Formats",
+            RuleKind.ImageDimensions => index switch {
+                0 => "MinWidth",
+                1 => "MaxWidth",
+                2 => "MinHeight",
+                _ => "MaxHeight"
+            },
+            RuleKind.Slug or RuleKind.Hostname or RuleKind.Json or RuleKind.Xml or
+                RuleKind.SemVer or RuleKind.CountryCode or RuleKind.LanguageCode or
+                RuleKind.CurrencyCode or RuleKind.Ean13 or RuleKind.UpcA or RuleKind.HexColor =>
+                index switch {
+                    0 => "Kind",
+                    1 => "MaxBytes",
+                    _ => "Flags"
+                },
             RuleKind.ScalePrecision => GetScalePrecisionParameterName(index),
             _ => index.ToString(CultureInfo.InvariantCulture)
         };
