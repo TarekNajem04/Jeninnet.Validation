@@ -10,6 +10,7 @@ namespace Jeninnet.Validation.Migration;
 /// Infers deterministic, review-required validation suggestions from JSON samples.
 /// </summary>
 internal static class SuggestEngine {
+    private const string NOT_NULL_RULE = "NotNull()";
     private static readonly Regex _emailRegex = new(
         "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking | RegexOptions.ExplicitCapture,
@@ -224,7 +225,7 @@ internal static class SuggestEngine {
         if(alwaysPresent && neverNull && property.NonNullCount > 0) {
             report.Suggestions.Add(new SuggestSuggestion(
                 property.Name,
-                "NotNull()",
+                NOT_NULL_RULE,
                 "Property was present and non-null in all samples",
                 Evidence(property, sampleCount)));
         }
@@ -243,7 +244,7 @@ internal static class SuggestEngine {
         } else if(alwaysPresent && neverNull) {
             report.Suggestions.Add(new SuggestSuggestion(
                 property.Name,
-                "NotNull()",
+                NOT_NULL_RULE,
                 "String was present and non-null in all samples; empty/whitespace values were observed or possible",
                 Evidence(property, sampleCount)));
         }
@@ -275,7 +276,7 @@ internal static class SuggestEngine {
         if(alwaysPresent && neverNull) {
             report.Suggestions.Add(new SuggestSuggestion(
                 property.Name,
-                "NotNull()",
+                NOT_NULL_RULE,
                 "Number was present and non-null in all samples",
                 Evidence(property, sampleCount)));
         }
@@ -293,7 +294,7 @@ internal static class SuggestEngine {
         if(alwaysPresent && neverNull) {
             report.Suggestions.Add(new SuggestSuggestion(
                 property.Name,
-                "NotNull()",
+                NOT_NULL_RULE,
                 "Array was present and non-null in all samples; review whether empty collections are allowed",
                 Evidence(property, sampleCount)));
         }
@@ -309,7 +310,7 @@ internal static class SuggestEngine {
         if(alwaysPresent && neverNull) {
             report.Suggestions.Add(new SuggestSuggestion(
                 property.Name,
-                "NotNull()",
+                NOT_NULL_RULE,
                 "Nested object was present and non-null in all samples",
                 Evidence(property, sampleCount)));
         }

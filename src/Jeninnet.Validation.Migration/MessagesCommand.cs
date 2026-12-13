@@ -59,6 +59,8 @@ internal sealed class MessagesReport {
 /// runtime package or rewrites a pack.
 /// </summary>
 internal static partial class MessagesCommand {
+    private const string KEYS_FILE_NAME = "ValidationMessageKeys.cs";
+    private const string PARSE_ERROR_CODE = "MSG001";
     private static readonly JsonSerializerOptions _jsonOptions = new() { WriteIndented = true };
 
     public static int Run(string[] args) {
@@ -126,8 +128,8 @@ internal static partial class MessagesCommand {
             return 2;
         }
 
-        source ??= FindUpwards("ValidationMessageKeys.cs") ??
-                    FindUpwards(Path.Combine("src", "Jeninnet.Validation.Abstractions", "Configuration", "ValidationMessageKeys.cs"));
+        source ??= FindUpwards(KEYS_FILE_NAME) ??
+                    FindUpwards(Path.Combine("src", "Jeninnet.Validation.Abstractions", "Configuration", KEYS_FILE_NAME));
 
         if(source is null) {
             Console.Error.WriteLine("Could not find ValidationMessageKeys.cs. Pass --source <file>.");
@@ -297,8 +299,8 @@ internal static partial class MessagesCommand {
                 return 1;
             }
         } else {
-            var source = FindUpwards("ValidationMessageKeys.cs") ??
-                         FindUpwards(Path.Combine("src", "Jeninnet.Validation.Abstractions", "Configuration", "ValidationMessageKeys.cs"));
+            var source = FindUpwards(KEYS_FILE_NAME) ??
+                         FindUpwards(Path.Combine("src", "Jeninnet.Validation.Abstractions", "Configuration", KEYS_FILE_NAME));
 
             if(source is null || !File.Exists(source)) {
                 Console.Error.WriteLine("Could not find ValidationMessageKeys.cs. Pass --keys <file> or --source is not available.");
@@ -493,7 +495,7 @@ internal static partial class MessagesCommand {
             text = File.ReadAllText(path);
         }
         catch(IOException exception) {
-            report.Findings.Add(new MessagesFinding("MSG001", MessagesSeverity.Error, culture, null, exception.Message));
+            report.Findings.Add(new MessagesFinding(PARSE_ERROR_CODE, MessagesSeverity.Error, culture, null, exception.Message));
             return false;
         }
 
@@ -506,7 +508,7 @@ internal static partial class MessagesCommand {
                 });
 
             if(!reader.Read() || reader.TokenType is not JsonTokenType.StartObject) {
-                report.Findings.Add(new MessagesFinding("MSG001", MessagesSeverity.Error, culture, null, "The pack root must be a JSON object."));
+                report.Findings.Add(new MessagesFinding(PARSE_ERROR_CODE, MessagesSeverity.Error, culture, null, "The pack root must be a JSON object."));
                 return false;
             }
 
@@ -516,7 +518,7 @@ internal static partial class MessagesCommand {
                 }
 
                 if(reader.TokenType is not JsonTokenType.PropertyName) {
-                    report.Findings.Add(new MessagesFinding("MSG001", MessagesSeverity.Error, culture, null, "The pack contains an unexpected JSON token."));
+                    report.Findings.Add(new MessagesFinding(PARSE_ERROR_CODE, MessagesSeverity.Error, culture, null, "The pack contains an unexpected JSON token."));
                     return false;
                 }
 
@@ -533,7 +535,7 @@ internal static partial class MessagesCommand {
 
                 if(!reader.Read() || reader.TokenType is not JsonTokenType.String) {
                     report.Findings.Add(new MessagesFinding(
-                        "MSG001",
+                        PARSE_ERROR_CODE,
                         MessagesSeverity.Error,
                         culture,
                         key,
@@ -562,7 +564,7 @@ internal static partial class MessagesCommand {
 
             if(reader.Read()) {
                 report.Findings.Add(new MessagesFinding(
-                    "MSG001",
+                    PARSE_ERROR_CODE,
                     MessagesSeverity.Error,
                     culture,
                     null,
@@ -571,7 +573,7 @@ internal static partial class MessagesCommand {
             }
         }
         catch(JsonException exception) {
-            report.Findings.Add(new MessagesFinding("MSG001", MessagesSeverity.Error, culture, null, exception.Message));
+            report.Findings.Add(new MessagesFinding(PARSE_ERROR_CODE, MessagesSeverity.Error, culture, null, exception.Message));
             return false;
         }
 

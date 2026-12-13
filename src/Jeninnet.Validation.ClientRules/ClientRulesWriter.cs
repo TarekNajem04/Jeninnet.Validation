@@ -336,39 +336,12 @@ public static class ClientRulesWriter {
     }
 
     private static JsonObject? TryCreateCondition(IValidationRuleDescriptor rule) {
-        if(!rule.HasCondition ||
-           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_MEMBER, out var member) ||
-           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_OPERATOR, out var @operator) ||
-           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_VALUE_JSON, out var valueJson) ||
-           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_VALUE_TYPE, out var valueType) ||
-           member.Contains('.') ||
-           member.Contains('[')) {
+        if(!TryGetConditionParts(rule, out var member, out var @operator, out var valueJson, out var valueType)) {
             return null;
         }
 
-        if(@operator is not ("Equal" or "NotEqual" or "GreaterThan" or "GreaterThanOrEqual" or
-                             "LessThan" or "LessThanOrEqual") ||
-           valueType is not ("string" or "number" or "boolean" or "null")) {
+        if(!TryParseConditionValue(valueType, valueJson, out var value)) {
             return null;
-        }
-
-        JsonNode? value = null;
-
-        if(valueType is "null") {
-            if(valueJson != "null") {
-                return null;
-            }
-        } else {
-            try {
-                value = JsonNode.Parse(valueJson);
-            }
-            catch(JsonException) {
-                return null;
-            }
-
-            if(value is not JsonValue jsonValue || !MatchesValueType(jsonValue, valueType)) {
-                return null;
-            }
         }
 
         var negated = rule.Parameters.TryGetValue(ClientRuleMetadataKeys.CONDITION_NEGATED, out var negateValue) &&
@@ -381,6 +354,49 @@ public static class ClientRulesWriter {
             ["valueType"] = valueType,
             ["negated"] = negated
         };
+    }
+
+    private static bool TryGetConditionParts(
+        IValidationRuleDescriptor rule,
+        out string member,
+        out string @operator,
+        out string valueJson,
+        out string valueType) {
+        member = string.Empty;
+        @operator = string.Empty;
+        valueJson = string.Empty;
+        valueType = string.Empty;
+
+        if(!rule.HasCondition ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_MEMBER, out member) ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_OPERATOR, out @operator) ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_VALUE_JSON, out valueJson) ||
+           !TryGetString(rule, ClientRuleMetadataKeys.CONDITION_VALUE_TYPE, out valueType) ||
+           member.Contains('.') ||
+           member.Contains('[')) {
+            return false;
+        }
+
+        return (@operator is "Equal" or "NotEqual" or "GreaterThan" or "GreaterThanOrEqual" or
+                    "LessThan" or "LessThanOrEqual") &&
+               (valueType is "string" or "number" or "boolean" or "null");
+    }
+
+    private static bool TryParseConditionValue(string valueType, string valueJson, out JsonNode? value) {
+        value = null;
+
+        if(valueType is "null") {
+            return valueJson is "null";
+        }
+
+        try {
+            value = JsonNode.Parse(valueJson);
+        }
+        catch(JsonException) {
+            return false;
+        }
+
+        return value is JsonValue jsonValue && MatchesValueType(jsonValue, valueType);
     }
 
     private static bool MatchesValueType(JsonValue value, string valueType) =>

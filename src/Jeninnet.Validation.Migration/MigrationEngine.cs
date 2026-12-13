@@ -68,6 +68,8 @@ internal sealed class FileMigration {
 /// are rewritten; everything else is reported for human review.
 /// </summary>
 internal static class MigrationEngine {
+    private const string RULE_FOR_NAME = "RuleFor";
+    private const string RULE_SET_NAME = "RuleSet";
     /// <summary>
     /// Analyzes and rewrites one source text.
     /// </summary>
@@ -229,7 +231,7 @@ internal static class MigrationEngine {
 
         private static bool IsRuleStatement(StatementSyntax statement) =>
             statement.DescendantNodes().OfType<InvocationExpressionSyntax>().Any(invocation =>
-                GetInvocationName(invocation.Expression) is "RuleFor" or "RuleSet");
+                GetInvocationName(invocation.Expression) is RULE_FOR_NAME or RULE_SET_NAME);
 
         private static bool ReferencesParameter(SyntaxNode node, IReadOnlyCollection<string> parameters) =>
             node.DescendantNodes().OfType<IdentifierNameSyntax>()
@@ -264,14 +266,14 @@ internal static class MigrationEngine {
                 return true;
             }
 
-            if(string.Equals(name, "RuleSet", StringComparison.Ordinal)) {
+            if(string.Equals(name, RULE_SET_NAME, StringComparison.Ordinal)) {
                 var arguments = invocation.ArgumentList.Arguments;
 
                 return arguments.Count != 2 ||
                        arguments[1].Expression is not LambdaExpressionSyntax { Body: BlockSyntax };
             }
 
-            if(string.Equals(name, "RuleFor", StringComparison.Ordinal) &&
+            if(string.Equals(name, RULE_FOR_NAME, StringComparison.Ordinal) &&
                invocation.ArgumentList.Arguments.Count == 1) {
                 var argument = invocation.ArgumentList.Arguments[0].Expression;
 
@@ -290,7 +292,7 @@ internal static class MigrationEngine {
                 "'Custom' is a source escape hatch with no safe automatic conversion: rewrite it against Jeninnet's error collector (value, context, errors) and remove this marker."),
             "Transform" => (TRANSFORM_TODO,
                 "'Transform' has no Jeninnet equivalent: rewrite the projection explicitly as a Jeninnet rule and remove this marker."),
-            "RuleSet" => (UNSUPPORTED_RULE_TODO,
+            RULE_SET_NAME => (UNSUPPORTED_RULE_TODO,
                 "The source RuleSet needs a name and a lambda with a statement block; Jeninnet RuleSet passes a rule builder to that lambda, so convert it manually."),
             _ => (UNSUPPORTED_RULE_TODO,
                 "The source RuleFor uses a selector Jeninnet cannot name automatically; add an explicit member name and convert the rule manually.")
@@ -480,7 +482,7 @@ internal static class MigrationEngine {
             StatementSyntax statement, string modelType, string receiver, bool recordFindings) {
             if(statement is ExpressionStatementSyntax ruleSetStatement &&
                ruleSetStatement.Expression is InvocationExpressionSyntax ruleSetInvocation &&
-               GetInvocationName(ruleSetInvocation.Expression) == "RuleSet") {
+               GetInvocationName(ruleSetInvocation.Expression) == RULE_SET_NAME) {
                 return ruleSetStatement.WithExpression(
                     RewriteRuleSet(ruleSetInvocation, modelType, receiver, recordFindings));
             }
@@ -528,7 +530,7 @@ internal static class MigrationEngine {
                     rewrittenBody)
                 .WithArrowToken(arrow)
                 .WithTrailingTrivia(lambda.GetTrailingTrivia());
-            var call = CreateCall(receiver, "RuleSet", invocation.Expression.GetLeadingTrivia());
+            var call = CreateCall(receiver, RULE_SET_NAME, invocation.Expression.GetLeadingTrivia());
             var secondArgument = arguments[1].WithExpression(newLambda);
             var argumentList = invocation.ArgumentList.WithArguments(arguments.Replace(arguments[1], secondArgument));
 
@@ -558,11 +560,11 @@ internal static class MigrationEngine {
                     : invocation.WithExpression(chained.WithExpression(rewrittenReceiver));
             }
 
-            if(!string.Equals(GetInvocationName(invocation.Expression), "RuleFor", StringComparison.Ordinal)) {
+            if(!string.Equals(GetInvocationName(invocation.Expression), RULE_FOR_NAME, StringComparison.Ordinal)) {
                 return expression;
             }
 
-            var builderCall = CreateCall(receiver, "RuleFor", invocation.Expression.GetLeadingTrivia());
+            var builderCall = CreateCall(receiver, RULE_FOR_NAME, invocation.Expression.GetLeadingTrivia());
 
             if(invocation.ArgumentList.Arguments.Count != 1) {
                 return invocation.WithExpression(builderCall);

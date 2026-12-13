@@ -12,6 +12,7 @@ namespace Jeninnet.Validation.Generators.Emitter;
 /// deterministic client-rules JSON for all generated validators.
 /// </summary>
 internal static class ClientRulesCatalogEmitter {
+    private const string FALSE_LITERAL = "false";
     internal const string SCHEMA_VERSION = "1.0";
     internal const string CATALOG_NAMESPACE = "Jeninnet.Validation.Generated";
     internal const string CATALOG_CLASS = "ClientRulesCatalog";
@@ -128,7 +129,7 @@ internal static class ClientRulesCatalogEmitter {
             .Append(",\"operator\":\"").Append(EscapeJson(condition.Operator)).Append('"')
             .Append(",\"value\":").Append(condition.ValueJson)
             .Append(",\"valueType\":\"").Append(EscapeJson(condition.ValueType)).Append('"')
-            .Append(",\"negated\":").Append(condition.Negated ? "true" : "false")
+            .Append(",\"negated\":").Append(condition.Negated ? "true" : FALSE_LITERAL)
             .Append('}');
 
     private static bool HasCondition(ValidationRuleDescriptor rule) =>
@@ -144,7 +145,7 @@ internal static class ClientRulesCatalogEmitter {
             .Append(",\"messageKey\":");
         AppendMessageKey(sb, ValidatorEmitter.GetDescriptorMessageKey(rule.Kind));
         sb.Append(",\"severity\":\"").Append(EscapeJson(rule.Options.Severity ?? "Error")).Append('"')
-            .Append(",\"hasCondition\":").Append(hasCondition ? "true" : "false");
+            .Append(",\"hasCondition\":").Append(hasCondition ? "true" : FALSE_LITERAL);
     }
 
     private static string GetCatalogRuleKind(RuleKind kind) =>
@@ -309,15 +310,15 @@ internal static class ClientRulesCatalogEmitter {
         }
 
         if(kind is "CountryCode") {
-            entries.Add(("AllowAlpha3", boolParameter, (flags & 1) == 1 ? "true" : "false"));
-            entries.Add(("RegionInfoCheck", boolParameter, (flags & 2) == 2 ? "true" : "false"));
+            entries.Add(("AllowAlpha3", boolParameter, (flags & 1) == 1 ? "true" : FALSE_LITERAL));
+            entries.Add(("RegionInfoCheck", boolParameter, (flags & 2) == 2 ? "true" : FALSE_LITERAL));
         } else if(kind is "LanguageCode") {
-            entries.Add(("AllowThreeLetter", boolParameter, (flags & 4) == 4 ? "true" : "false"));
+            entries.Add(("AllowThreeLetter", boolParameter, (flags & 4) == 4 ? "true" : FALSE_LITERAL));
         } else if(kind is "SemVer") {
-            entries.Add(("AllowVPrefix", boolParameter, (flags & 8) == 8 ? "true" : "false"));
+            entries.Add(("AllowVPrefix", boolParameter, (flags & 8) == 8 ? "true" : FALSE_LITERAL));
         } else if(kind is "HexColor") {
-            entries.Add(("AllowAlpha", boolParameter, (flags & 16) == 16 ? "true" : "false"));
-            entries.Add(("AllowShort", boolParameter, (flags & 32) == 32 ? "true" : "false"));
+            entries.Add(("AllowAlpha", boolParameter, (flags & 16) == 16 ? "true" : FALSE_LITERAL));
+            entries.Add(("AllowShort", boolParameter, (flags & 32) == 32 ? "true" : FALSE_LITERAL));
         }
     }
 
@@ -471,7 +472,7 @@ internal static class ClientRulesCatalogEmitter {
             return false;
         }
 
-        sb.Append(boolean ? "true" : "false");
+        sb.Append(boolean ? "true" : FALSE_LITERAL);
         return true;
     }
 

@@ -220,6 +220,10 @@ public static class FormSchemaWriter {
             ? Nullable.GetUnderlyingType(declaredType) ?? declaredType
             : typeof(object);
 
+        return InferInputFromType(memberType) ?? InferInputFromRules(rules);
+    }
+
+    private static string? InferInputFromType(Type memberType) {
         if(memberType == typeof(bool)) {
             return "checkbox";
         }
@@ -244,10 +248,10 @@ public static class FormSchemaWriter {
             return "url";
         }
 
-        if(IsCollectionType(memberType)) {
-            return "list";
-        }
+        return IsCollectionType(memberType) ? "list" : null;
+    }
 
+    private static string InferInputFromRules(JsonArray rules) {
         foreach(var rule in rules) {
             switch(rule?["rule"]?.GetValue<string>()) {
                 case "Email":

@@ -111,6 +111,22 @@ public class PhoneRule<T, TProperty>(IPropertyAccessor<T, TProperty> accessor, s
         var firstDigit = '\0';
         var hasPlus = false;
 
+        if(!TryReadNorthAmericanDigits(value, ref digits, ref firstDigit, ref hasPlus)) {
+            return false;
+        }
+
+        if(hasPlus && firstDigit is not '1') {
+            return false;
+        }
+
+        return digits is 10 || (digits is 11 && firstDigit is '1');
+    }
+
+    private static bool TryReadNorthAmericanDigits(
+        string value,
+        ref int digits,
+        ref char firstDigit,
+        ref bool hasPlus) {
         for(var i = 0; i < value.Length; i++) {
             var character = value[i];
 
@@ -135,10 +151,6 @@ public class PhoneRule<T, TProperty>(IPropertyAccessor<T, TProperty> accessor, s
             return false;
         }
 
-        if(hasPlus && firstDigit is not '1') {
-            return false;
-        }
-
-        return digits is 10 || (digits is 11 && firstDigit is '1');
+        return true;
     }
 }

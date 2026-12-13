@@ -10,6 +10,7 @@ namespace Jeninnet.Validation.Generators.Emitter;
 /// Orchestrates the emission of C# source code for a generated validator class.
 /// </summary>
 internal static class ValidatorEmitter {
+    private const string BLOCK_OPEN = "        {";
     internal const string CLASS_SUFFIX = "Validator";
     internal const string NAMESPACE_SUFFIX = "Validators";
     internal const string GENERATOR_VERSION = "1.0.0";
@@ -199,7 +200,7 @@ internal static class ValidatorEmitter {
         // Sync rules
         if(syncRules.Count > 0) {
             sb.AppendLine("        _syncRules = new()")
-              .AppendLine("        {");
+              .AppendLine(BLOCK_OPEN);
             foreach(var rule in syncRules) {
                 sb.AppendLine($"            {RuleExpressionEmitter.EmitRule(rule, simpleTypeName, typeNamespace, injected)},");
             }
@@ -212,7 +213,7 @@ internal static class ValidatorEmitter {
         // Async rules
         if(asyncRules.Count > 0) {
             sb.AppendLine("        _asyncRules = new()")
-                .AppendLine("        {");
+                .AppendLine(BLOCK_OPEN);
             foreach(var rule in asyncRules) {
                 sb.AppendLine($"            {RuleExpressionEmitter.EmitRule(rule, simpleTypeName, typeNamespace, injected)},");
             }
@@ -250,7 +251,7 @@ internal static class ValidatorEmitter {
         string typeNamespace) {
         var sb = new StringBuilder();
         sb.AppendLine("        _sanitizers = new()")
-            .AppendLine("        {");
+            .AppendLine(BLOCK_OPEN);
 
         foreach(var step in descriptor.Sanitizers ?? []) {
             if(step.IsCopy) {
@@ -324,13 +325,13 @@ internal static class ValidatorEmitter {
           .AppendLine($"        public {simpleTypeName} SanitizeCopy({simpleTypeName} instance)");
 
         if(copySteps.Count is 0 || !descriptor.IsRecord) {
-            sb.AppendLine("        {")
+            sb.AppendLine(BLOCK_OPEN)
               .AppendLine("            return instance;")
               .AppendLine("        }");
             return sb.ToString().TrimEnd();
         }
 
-        sb.AppendLine("        {");
+        sb.AppendLine(BLOCK_OPEN);
 
         if(!descriptor.IsValueType) {
             sb.AppendLine("            ArgumentNullException.ThrowIfNull(instance);");

@@ -9,6 +9,8 @@ namespace Jeninnet.Validation.Rules.Dynamic;
 internal sealed class ComparableDynamicProperty<T, TProp>(
     IPropertyAccessor<T, TProp> accessor,
     Func<JsonElement, string, TProp> parseValue) : IDynamicPropertyRuleFactory<T> {
+    private const string VALUE_KEY = "value";
+    private const string THRESHOLD_KEY = "threshold";
 
     public ComparableDynamicProperty(IPropertyAccessor<T, TProp> accessor)
         : this(accessor, CreateParser()) {
@@ -17,12 +19,12 @@ internal sealed class ComparableDynamicProperty<T, TProp>(
     public ISyncValidationRule<T> CreateRule(string kind, JsonElement ruleElement, string? message, string? code) =>
         kind switch {
             "NotNull" => new NotNullRule<T, TProp>(accessor, message, code ?? ValidationMessageKeys.NOT_NULL),
-            "Equal" => new EqualRule<T, TProp>(accessor, ReadValue(ruleElement, "value", "comparisonValue"), message, code ?? ValidationMessageKeys.EQUAL),
-            "NotEqual" => new NotEqualRule<T, TProp>(accessor, ReadValue(ruleElement, "value", "comparisonValue"), message, code ?? ValidationMessageKeys.NOT_EQUAL),
-            "GreaterThan" => new GreaterThanRule<T, TProp>(accessor, ReadValue(ruleElement, "value", "threshold"), message, code ?? ValidationMessageKeys.GREATER_THAN),
-            "GreaterThanOrEqual" => new GreaterThanOrEqualRule<T, TProp>(accessor, ReadValue(ruleElement, "value", "threshold"), message, code ?? ValidationMessageKeys.GREATER_THAN_OR_EQUAL),
-            "LessThan" => new LessThanRule<T, TProp>(accessor, ReadValue(ruleElement, "value", "threshold"), message),
-            "LessThanOrEqual" => new LessThanOrEqualRule<T, TProp>(accessor, ReadValue(ruleElement, "value", "threshold"), message, code ?? ValidationMessageKeys.LESS_THAN_OR_EQUAL),
+            "Equal" => new EqualRule<T, TProp>(accessor, ReadValue(ruleElement, VALUE_KEY, "comparisonValue"), message, code ?? ValidationMessageKeys.EQUAL),
+            "NotEqual" => new NotEqualRule<T, TProp>(accessor, ReadValue(ruleElement, VALUE_KEY, "comparisonValue"), message, code ?? ValidationMessageKeys.NOT_EQUAL),
+            "GreaterThan" => new GreaterThanRule<T, TProp>(accessor, ReadValue(ruleElement, VALUE_KEY, THRESHOLD_KEY), message, code ?? ValidationMessageKeys.GREATER_THAN),
+            "GreaterThanOrEqual" => new GreaterThanOrEqualRule<T, TProp>(accessor, ReadValue(ruleElement, VALUE_KEY, THRESHOLD_KEY), message, code ?? ValidationMessageKeys.GREATER_THAN_OR_EQUAL),
+            "LessThan" => new LessThanRule<T, TProp>(accessor, ReadValue(ruleElement, VALUE_KEY, THRESHOLD_KEY), message),
+            "LessThanOrEqual" => new LessThanOrEqualRule<T, TProp>(accessor, ReadValue(ruleElement, VALUE_KEY, THRESHOLD_KEY), message, code ?? ValidationMessageKeys.LESS_THAN_OR_EQUAL),
             "InclusiveBetween" => new InclusiveBetweenRule<T, TProp>(accessor, ReadValue(ruleElement, "from", "min"), ReadValue(ruleElement, "to", "max"), message, code ?? ValidationMessageKeys.INCLUSIVE_BETWEEN),
             "ExclusiveBetween" => new ExclusiveBetweenRule<T, TProp>(accessor, ReadValue(ruleElement, "from", "min"), ReadValue(ruleElement, "to", "max"), message, code ?? ValidationMessageKeys.EXCLUSIVE_BETWEEN),
             _ => throw new InvalidOperationException($"Unsupported rule kind '{kind}' for property '{accessor.MemberName}'.")

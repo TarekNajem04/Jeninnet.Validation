@@ -90,49 +90,18 @@ export function needsServer(result) {
 }
 
 function evaluateRule(rule, memberName, value, context, model, index, outcomes) {
-    if(rule.serverOnly === true || !supportedRules.has(rule.rule)) {
-        context.needsServer = true;
-        return { passed: true, skipped: true };
+    if(isUnsupportedRule(rule, context) || !dependencyAllows(rule, index, outcomes, context)) {
+        return skippedRule();
     }
 
-    if(rule.dependsOn !== undefined) {
-        if(!Number.isInteger(rule.dependsOn) || rule.dependsOn < 0 || rule.dependsOn >= index) {
-            context.needsServer = true;
-            return { passed: true, skipped: true };
-        }
-
-        const parent = outcomes[rule.dependsOn];
-        if(parent === undefined || parent.skipped) {
-            context.needsServer = true;
-            return { passed: true, skipped: true };
-        }
-
-        if(!parent.passed) {
-            return { passed: true, skipped: true };
-        }
-    }
-
-    if(rule.hasCondition === true) {
-        if(rule.condition === undefined) {
-            context.needsServer = true;
-            return { passed: true, skipped: true };
-        }
-
-        const applies = evaluateCondition(rule.condition, model);
-        if(applies === null) {
-            context.needsServer = true;
-            return { passed: true, skipped: true };
-        }
-
-        if(!applies) {
-            return { passed: true, skipped: true };
-        }
+    if(!conditionAllows(rule, model, context)) {
+        return skippedRule();
     }
 
     const passed = passes(rule, value, model);
     if(passed === null) {
         context.needsServer = true;
-        return { passed: true, skipped: true };
+        return skippedRule();
     }
 
     if(!passed) {
@@ -140,6 +109,57 @@ function evaluateRule(rule, memberName, value, context, model, index, outcomes) 
     }
 
     return { passed };
+}
+
+function skippedRule() {
+    return { passed: true, skipped: true };
+}
+
+function isUnsupportedRule(rule, context) {
+    if(rule.serverOnly === true || !supportedRules.has(rule.rule)) {
+        context.needsServer = true;
+        return true;
+    }
+
+    return false;
+}
+
+function dependencyAllows(rule, index, outcomes, context) {
+    if(rule.dependsOn === undefined) {
+        return true;
+    }
+
+    if(!Number.isInteger(rule.dependsOn) || rule.dependsOn < 0 || rule.dependsOn >= index) {
+        context.needsServer = true;
+        return false;
+    }
+
+    const parent = outcomes[rule.dependsOn];
+    if(parent === undefined || parent.skipped) {
+        context.needsServer = true;
+        return false;
+    }
+
+    return parent.passed;
+}
+
+function conditionAllows(rule, model, context) {
+    if(rule.hasCondition !== true) {
+        return true;
+    }
+
+    if(rule.condition === undefined) {
+        context.needsServer = true;
+        return false;
+    }
+
+    const applies = evaluateCondition(rule.condition, model);
+    if(applies === null) {
+        context.needsServer = true;
+        return false;
+    }
+
+    return applies;
 }
 
 function evaluateCondition(condition, model) {
@@ -176,28 +196,46 @@ function evaluateCondition(condition, model) {
     return condition.negated === true ? !result : result;
 }
 
+function isComparisonOperator(operator) {
+    return operator === "Equal" || operator === "NotEqual" || operator === "GreaterThan" ||
+        operator === "GreaterThanOrEqual" || operator === "LessThan" || operator === "LessThanOrEqual";
+}
+
+function comparePrimitiveValues(left, right) {
+    if(left === null || left === undefined || right === null || right === undefined) {
+        return compareNullishValues(left, right);
+    }
+
+    if(typeof left === "number" && typeof right === "number") {
+        return compareNumbers(left, right);
+    }
+
+    if(typeof left === "string" && typeof right === "string") {
+        return compareNumbers(left, right);
+    }
+
+    if(typeof left === "boolean" && typeof right === "boolean") {
+        return left === right ? 0 : 1;
+    }
+
+    return null;
+}
+
+function compareNullishValues(left, right) {
+    if(left === right || (left == null && right == null)) {
+        return 0;
+    }
+
+    return left == null ? -1 : 1;
+}
+
 function compareValues(left, operator, right) {
-    if(operator !== "Equal" && operator !== "NotEqual" && operator !== "GreaterThan" &&
-       operator !== "GreaterThanOrEqual" && operator !== "LessThan" && operator !== "LessThanOrEqual") {
+    if(!isComparisonOperator(operator)) {
         return null;
     }
 
-    let comparison;
-    if(left === null || left === undefined || right === null || right === undefined) {
-        if(left === right || (left == null && right == null)) {
-            comparison = 0;
-        } else if(left == null) {
-            comparison = -1;
-        } else {
-            comparison = 1;
-        }
-    } else if(typeof left === "number" && typeof right === "number") {
-        comparison = left === right ? 0 : (left < right ? -1 : 1);
-    } else if(typeof left === "string" && typeof right === "string") {
-        comparison = left === right ? 0 : (left < right ? -1 : 1);
-    } else if(typeof left === "boolean" && typeof right === "boolean") {
-        comparison = left === right ? 0 : 1;
-    } else {
+    const comparison = comparePrimitiveValues(left, right);
+    if(comparison === null) {
         return null;
     }
 
@@ -339,6 +377,13 @@ function passes(rule, value, model) {
         case "EndsWith":
             return isNilOrEmptyString(value) || String(value).endsWith(String(rule.params?.Value ?? ""));
 
+        default:
+            return passesCountAndComparison(rule, value, model);
+    }
+}
+
+function passesCountAndComparison(rule, value, model) {
+    switch(rule.rule) {
         case "Count":
             return isNil(value) || inRange(countOf(value), rule.params?.Min, rule.params?.Max);
 
@@ -440,13 +485,17 @@ function resolveMessage(messages, culture, messageKey, params, value) {
     const requested = typeof culture === "string" && culture.length > 0 ? culture : defaultCulture;
     const selected = selectPack(packs, requested) ?? selectPack(packs, defaultCulture) ?? {};
     const fallback = selectPack(packs, defaultCulture) ?? {};
-    const template = hasOwn(selected, messageKey)
-        ? selected[messageKey]
-        : hasOwn(fallback, messageKey)
-            ? fallback[messageKey]
-            : messageKey;
+    const template = selectTemplate(selected, fallback, messageKey);
 
     return formatMessage(template, buildFormatParams(params, value));
+}
+
+function selectTemplate(selected, fallback, messageKey) {
+    if(hasOwn(selected, messageKey)) {
+        return selected[messageKey];
+    }
+
+    return hasOwn(fallback, messageKey) ? fallback[messageKey] : messageKey;
 }
 
 function selectPack(packs, culture) {
@@ -479,17 +528,14 @@ function selectPack(packs, culture) {
 
 function hasOwn(candidate, key) {
     return candidate !== null && typeof candidate === "object" &&
-        Object.prototype.hasOwnProperty.call(candidate, key);
+        Object.hasOwn(candidate, key);
 }
 
 function buildFormatParams(params, value) {
     const result = { ...params };
 
     if(result.Count === undefined || result.Count === null) {
-        if(Array.isArray(value)) {
-            result.Count = value.length;
-        }
-        else if(typeof value === "string") {
+        if(Array.isArray(value) || typeof value === "string") {
             result.Count = value.length;
         }
     }
@@ -791,7 +837,18 @@ function compareDateParts(left, right) {
         return left.month < right.month ? -1 : 1;
     }
 
-    return left.day === right.day ? 0 : (left.day < right.day ? -1 : 1);
+    if(left.day === right.day) {
+        return 0;
+    }
+
+    return left.day < right.day ? -1 : 1;
+}
+
+function compareNumbers(left, right) {    if(left === right) {
+        return 0;
+    }
+
+    return left < right ? -1 : 1;
 }
 
 function hasDuplicateItems(value) {

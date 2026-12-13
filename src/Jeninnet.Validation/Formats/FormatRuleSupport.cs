@@ -52,7 +52,7 @@ internal static class FormatRuleSupport {
 
         foreach(var character in value) {
             if(character is '.') {
-                if(labelLength is 0 || previousDot) {
+                if(previousDot) {
                     return false;
                 }
 
@@ -77,7 +77,7 @@ internal static class FormatRuleSupport {
             previousDot = false;
         }
 
-        return labelLength > 0 && !previousDot && value[^1] is not '-';
+        return labelLength > 0 && value[^1] is not '-';
     }
 
     public static bool IsSemVer(string value, bool allowVPrefix) {
