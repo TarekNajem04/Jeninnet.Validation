@@ -29,7 +29,7 @@ public static class RuleBuilderDictionaryCollectionExtensions {
         ArgumentNullException.ThrowIfNull(builder);
 
         var rule = new ForEachDictionaryRule<T, TKey, TElement>(builder.Accessor, syncValidator, asyncValidator);
-        RegisterRule(builder, rule, syncValidator, asyncValidator);
+        RegisterRule(builder, rule, rule, syncValidator is not null, asyncValidator is not null);
         return builder;
     }
 
@@ -102,7 +102,7 @@ public static class RuleBuilderDictionaryCollectionExtensions {
         ArgumentNullException.ThrowIfNull(builder);
 
         var rule = new ForEachDictionaryRule<T, TKey, TElement>(builder.Accessor, syncValidator, asyncValidator);
-        RegisterRule(builder, rule, syncValidator, asyncValidator);
+        RegisterRule(builder, rule, rule, syncValidator is not null, asyncValidator is not null);
         return builder;
     }
 
@@ -179,7 +179,7 @@ public static class RuleBuilderDictionaryCollectionExtensions {
             instance => builder.Accessor.Getter(instance),
             builder.Accessor.MemberName);
         var rule = new ForEachDictionaryRule<T, TKey, TElement>(accessor, syncValidator, asyncValidator);
-        RegisterRule(builder, rule, syncValidator, asyncValidator);
+        RegisterRule(builder, rule, rule, syncValidator is not null, asyncValidator is not null);
         return builder;
     }
 
@@ -237,17 +237,18 @@ public static class RuleBuilderDictionaryCollectionExtensions {
         return builder.ForEach(null, validator);
     }
 
-    private static void RegisterRule<T, TProperty, TKey, TElement>(
+    private static void RegisterRule<T, TProperty>(
         IRuleBuilder<T, TProperty> builder,
-        ForEachDictionaryRule<T, TKey, TElement> rule,
-        ISyncValidator<TElement>? syncValidator,
-        IAsyncValidator<TElement>? asyncValidator) {
-        if(syncValidator is not null || asyncValidator is null) {
-            builder.AddRule(rule);
+        ISyncValidationRule<T> syncRule,
+        IAsyncValidationRule<T> asyncRule,
+        bool hasSyncValidator,
+        bool hasAsyncValidator) {
+        if(hasSyncValidator || !hasAsyncValidator) {
+            builder.AddRule(syncRule);
         }
 
-        if(asyncValidator is not null) {
-            builder.AddAsyncRule(rule);
+        if(hasAsyncValidator) {
+            builder.AddAsyncRule(asyncRule);
         }
     }
 }

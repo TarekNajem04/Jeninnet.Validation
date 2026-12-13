@@ -10,6 +10,7 @@ namespace Jeninnet.Validation.Generators.Emitter;
 /// Orchestrates the emission of C# source code for a generated validator class.
 /// </summary>
 internal static class ValidatorEmitter {
+    private const string BLOCK_OPEN = "        {";
     internal const string CLASS_SUFFIX = "Validator";
     internal const string NAMESPACE_SUFFIX = "Validators";
     internal const string GENERATOR_VERSION = "1.0.0";
@@ -199,7 +200,7 @@ internal static class ValidatorEmitter {
         // Sync rules
         if(syncRules.Count > 0) {
             sb.AppendLine("        _syncRules = new()")
-              .AppendLine("        {");
+              .AppendLine(BLOCK_OPEN);
             foreach(var rule in syncRules) {
                 sb.AppendLine($"            {RuleExpressionEmitter.EmitRule(rule, simpleTypeName, typeNamespace, injected)},");
             }
@@ -212,7 +213,7 @@ internal static class ValidatorEmitter {
         // Async rules
         if(asyncRules.Count > 0) {
             sb.AppendLine("        _asyncRules = new()")
-                .AppendLine("        {");
+                .AppendLine(BLOCK_OPEN);
             foreach(var rule in asyncRules) {
                 sb.AppendLine($"            {RuleExpressionEmitter.EmitRule(rule, simpleTypeName, typeNamespace, injected)},");
             }
@@ -250,7 +251,7 @@ internal static class ValidatorEmitter {
         string typeNamespace) {
         var sb = new StringBuilder();
         sb.AppendLine("        _sanitizers = new()")
-            .AppendLine("        {");
+            .AppendLine(BLOCK_OPEN);
 
         foreach(var step in descriptor.Sanitizers ?? []) {
             if(step.IsCopy) {
@@ -324,13 +325,13 @@ internal static class ValidatorEmitter {
           .AppendLine($"        public {simpleTypeName} SanitizeCopy({simpleTypeName} instance)");
 
         if(copySteps.Count is 0 || !descriptor.IsRecord) {
-            sb.AppendLine("        {")
+            sb.AppendLine(BLOCK_OPEN)
               .AppendLine("            return instance;")
               .AppendLine("        }");
             return sb.ToString().TrimEnd();
         }
 
-        sb.AppendLine("        {");
+        sb.AppendLine(BLOCK_OPEN);
 
         if(!descriptor.IsValueType) {
             sb.AppendLine("            ArgumentNullException.ThrowIfNull(instance);");
@@ -432,34 +433,59 @@ internal static class ValidatorEmitter {
             _ => GetSpecialParameterName(kind, index)
         };
 
-    private static string GetSpecialParameterName(RuleKind kind, int index) =>
-        kind switch {
-            RuleKind.GreaterThan or RuleKind.GreaterThanOrEqual or RuleKind.LessThan or
-            RuleKind.LessThanOrEqual or RuleKind.Equal or RuleKind.NotEqual or
-            RuleKind.After or RuleKind.Before => "Threshold",
-            RuleKind.Contains or RuleKind.StartsWith or RuleKind.EndsWith => "Value",
-            RuleKind.Iban or RuleKind.VatNumber or RuleKind.PostalCode or RuleKind.NationalId => "Country",
+    private static string GetSpecialParameterName(RuleKind kind, int index) {
+        if(GetSharedParameterName(kind) is { } shared) {
+            return shared;
+        }
+
+        return kind switch {
             RuleKind.PasswordStrength => index is 0 ? "Policy" : "MinLength",
             RuleKind.MinimumAge or RuleKind.MaximumAge => index is 0 ? "Years" : "IncludeToday",
             RuleKind.FileSize => index is 0 ? "Min" : "Max",
             RuleKind.ContentType => index is 0 ? "ContentTypes" : "AllowMissing",
             RuleKind.FileSignature => "Formats",
-            RuleKind.ImageDimensions => index switch {
-                0 => "MinWidth",
-                1 => "MaxWidth",
-                2 => "MinHeight",
-                _ => "MaxHeight"
-            },
+            RuleKind.ImageDimensions => GetImageDimensionParameterName(index),
             RuleKind.Slug or RuleKind.Hostname or RuleKind.Json or RuleKind.Xml or
                 RuleKind.SemVer or RuleKind.CountryCode or RuleKind.LanguageCode or
                 RuleKind.CurrencyCode or RuleKind.Ean13 or RuleKind.UpcA or RuleKind.HexColor =>
-                index switch {
-                    0 => "Kind",
-                    1 => "MaxBytes",
-                    _ => "Flags"
-                },
+                GetBusinessFormatParameterName(index),
             RuleKind.ScalePrecision => GetScalePrecisionParameterName(index),
             _ => index.ToString(CultureInfo.InvariantCulture)
+        };
+    }
+
+    private static string? GetSharedParameterName(RuleKind kind) {
+        if(IsThresholdKind(kind)) {
+            return "Threshold";
+        }
+
+        if(kind is RuleKind.Contains or RuleKind.StartsWith or RuleKind.EndsWith) {
+            return "Value";
+        }
+
+        return kind is RuleKind.Iban or RuleKind.VatNumber or RuleKind.PostalCode or RuleKind.NationalId
+            ? "Country"
+            : null;
+    }
+
+    private static bool IsThresholdKind(RuleKind kind) =>
+        kind is RuleKind.GreaterThan or RuleKind.GreaterThanOrEqual or RuleKind.LessThan or
+            RuleKind.LessThanOrEqual or RuleKind.Equal or RuleKind.NotEqual or
+            RuleKind.After or RuleKind.Before;
+
+    private static string GetImageDimensionParameterName(int index) =>
+        index switch {
+            0 => "MinWidth",
+            1 => "MaxWidth",
+            2 => "MinHeight",
+            _ => "MaxHeight"
+        };
+
+    private static string GetBusinessFormatParameterName(int index) =>
+        index switch {
+            0 => "Kind",
+            1 => "MaxBytes",
+            _ => "Flags"
         };
 
     private static string GetScalePrecisionParameterName(int index) =>

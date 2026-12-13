@@ -28,7 +28,7 @@ public static class RuleBuilderDictionaryFilterExtensions {
         Func<TElement, bool> predicate) {
         ArgumentNullException.ThrowIfNull(predicate);
 
-        ApplyDictionaryFilter<T, IDictionary<TKey, TElement>?, TKey, TElement>(builder, predicate, asyncFilter: null);
+        DictionaryFilter<T, IDictionary<TKey, TElement>?>.Apply<TKey, TElement>(builder, predicate, asyncFilter: null);
         return builder;
     }
 
@@ -50,7 +50,7 @@ public static class RuleBuilderDictionaryFilterExtensions {
         Func<TElement, bool> predicate) {
         ArgumentNullException.ThrowIfNull(predicate);
 
-        ApplyDictionaryFilter<T, IReadOnlyDictionary<TKey, TElement>?, TKey, TElement>(builder, predicate, asyncFilter: null);
+        DictionaryFilter<T, IReadOnlyDictionary<TKey, TElement>?>.Apply<TKey, TElement>(builder, predicate, asyncFilter: null);
         return builder;
     }
 
@@ -73,7 +73,7 @@ public static class RuleBuilderDictionaryFilterExtensions {
         where TKey : notnull {
         ArgumentNullException.ThrowIfNull(predicate);
 
-        ApplyDictionaryFilter<T, Dictionary<TKey, TElement>?, TKey, TElement>(builder, predicate, asyncFilter: null);
+        DictionaryFilter<T, Dictionary<TKey, TElement>?>.Apply<TKey, TElement>(builder, predicate, asyncFilter: null);
         return builder;
     }
 
@@ -96,7 +96,7 @@ public static class RuleBuilderDictionaryFilterExtensions {
         Func<TElement, CancellationToken, ValueTask<bool>> predicate) {
         ArgumentNullException.ThrowIfNull(predicate);
 
-        ApplyDictionaryFilter<T, IDictionary<TKey, TElement>?, TKey, TElement>(builder, filter: null, predicate);
+        DictionaryFilter<T, IDictionary<TKey, TElement>?>.Apply<TKey, TElement>(builder, filter: null, predicate);
         return builder;
     }
 
@@ -119,7 +119,7 @@ public static class RuleBuilderDictionaryFilterExtensions {
         Func<TElement, CancellationToken, ValueTask<bool>> predicate) {
         ArgumentNullException.ThrowIfNull(predicate);
 
-        ApplyDictionaryFilter<T, IReadOnlyDictionary<TKey, TElement>?, TKey, TElement>(builder, filter: null, predicate);
+        DictionaryFilter<T, IReadOnlyDictionary<TKey, TElement>?>.Apply<TKey, TElement>(builder, filter: null, predicate);
         return builder;
     }
 
@@ -143,21 +143,23 @@ public static class RuleBuilderDictionaryFilterExtensions {
         where TKey : notnull {
         ArgumentNullException.ThrowIfNull(predicate);
 
-        ApplyDictionaryFilter<T, Dictionary<TKey, TElement>?, TKey, TElement>(builder, filter: null, predicate);
+        DictionaryFilter<T, Dictionary<TKey, TElement>?>.Apply<TKey, TElement>(builder, filter: null, predicate);
         return builder;
     }
 
-    private static void ApplyDictionaryFilter<T, TCollection, TKey, TElement>(
-        IRuleBuilder<T, TCollection> builder,
-        Func<TElement, bool>? filter,
-        Func<TElement, CancellationToken, ValueTask<bool>>? asyncFilter) {
-        ArgumentNullException.ThrowIfNull(builder);
+    private static class DictionaryFilter<T, TCollection> {
+        internal static void Apply<TKey, TElement>(
+            IRuleBuilder<T, TCollection> builder,
+            Func<TElement, bool>? filter,
+            Func<TElement, CancellationToken, ValueTask<bool>>? asyncFilter) {
+            ArgumentNullException.ThrowIfNull(builder);
 
-        if(builder is not RuleBuilder<T, TCollection> concrete) {
-            throw new NotSupportedException(
-                "Collection filters require the built-in fluent RuleBuilder<T, TProperty> implementation.");
+            if(builder is not RuleBuilder<T, TCollection> concrete) {
+                throw new NotSupportedException(
+                    "Collection filters require the built-in fluent RuleBuilder<T, TProperty> implementation.");
+            }
+
+            concrete.ApplyForEachDictionaryFilter<TKey, TElement>(filter, asyncFilter);
         }
-
-        concrete.ApplyForEachDictionaryFilter<TKey, TElement>(filter, asyncFilter);
     }
 }

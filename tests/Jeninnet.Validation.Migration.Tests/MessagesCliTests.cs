@@ -212,6 +212,44 @@ public sealed class MessagesCliTests {
         MSTestAssertions.That(() => output.Should().Contain("does not exist"));
     }
 
+    [TestMethod]
+    public void Validate_ReportsPackRootErrors() {
+        var directory = CreateWorkspace();
+        var keys = WriteFile(directory, "keys.json", """["Alpha","Beta"]""");
+        WriteFile(directory, "en.json", ENGLISH_PACK);
+        WriteFile(directory, "ar.json", """["Alpha"]""");
+
+        var (exitCode, output) = Run("messages", "validate", "--resources", directory, "--keys", keys);
+
+        MSTestAssertions.That(() => exitCode.Should().Be(1));
+        MSTestAssertions.That(() => output.Should().Contain("pack root must be a JSON object"));
+    }
+
+    [TestMethod]
+    public void Validate_ReportsNonStringPackValues() {
+        var directory = CreateWorkspace();
+        var keys = WriteFile(directory, "keys.json", """["Alpha","Beta"]""");
+        WriteFile(directory, "en.json", ENGLISH_PACK);
+        WriteFile(directory, "ar.json", """{"Alpha":42,"Beta":{"Nested":"x"}}""");
+
+        var (exitCode, output) = Run("messages", "validate", "--resources", directory, "--keys", keys);
+
+        MSTestAssertions.That(() => exitCode.Should().Be(1));
+        MSTestAssertions.That(() => output.Should().Contain("Value for 'Alpha' must be a JSON string."));
+        MSTestAssertions.That(() => output.Should().Contain("Value for 'Beta' must be a JSON string."));
+    }
+
+    [TestMethod]
+    public void Extract_DiscoversCanonicalKeysFile() {
+        var directory = CreateWorkspace();
+        var output = Path.Combine(directory, "keys.json");
+
+        var (exitCode, _) = Run("messages", "extract", "--output", output);
+
+        MSTestAssertions.That(() => exitCode.Should().Be(0));
+        MSTestAssertions.That(() => File.Exists(output).Should().BeTrue());
+    }
+
     private static string CreateWorkspace() {
         var directory = Path.Combine(Path.GetTempPath(), $"jeninnet-messages-{Guid.NewGuid():N}");
         Directory.CreateDirectory(directory);

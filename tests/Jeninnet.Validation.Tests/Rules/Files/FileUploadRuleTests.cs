@@ -243,7 +243,6 @@ public sealed class FileUploadRuleTests {
         }
     }
 
-
     private static FileSizeRule<UploadModel, byte[]> SizeRule(long min, long max) =>
         new(
             ValidatorFactory.Accessor<UploadModel, byte[]>(

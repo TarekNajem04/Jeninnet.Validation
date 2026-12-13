@@ -52,7 +52,7 @@ internal static class FormatRuleSupport {
 
         foreach(var character in value) {
             if(character is '.') {
-                if(labelLength is 0 || previousDot) {
+                if(previousDot) {
                     return false;
                 }
 
@@ -61,11 +61,7 @@ internal static class FormatRuleSupport {
                 continue;
             }
 
-            if(labelLength >= 63) {
-                return false;
-            }
-
-            if(character is not ((>= 'a' and <= 'z') or (>= 'A' and <= 'Z') or (>= '0' and <= '9') or '-')) {
+            if(labelLength >= 63 || !IsHostnameCharacter(character)) {
                 return false;
             }
 
@@ -77,8 +73,11 @@ internal static class FormatRuleSupport {
             previousDot = false;
         }
 
-        return labelLength > 0 && !previousDot && value[^1] is not '-';
+        return labelLength > 0 && value[^1] is not '-';
     }
+
+    private static bool IsHostnameCharacter(char character) =>
+        character is (>= 'a' and <= 'z') or (>= 'A' and <= 'Z') or (>= '0' and <= '9') or '-';
 
     public static bool IsSemVer(string value, bool allowVPrefix) {
         var text = value.AsSpan();
@@ -272,23 +271,7 @@ internal static class FormatRuleSupport {
             var dot = value.IndexOf('.');
             var part = dot >= 0 ? value[..dot] : value;
 
-            if(part.Length is 0) {
-                return false;
-            }
-
-            var numeric = true;
-
-            foreach(var character in part) {
-                if(character is not ((>= '0' and <= '9') or (>= 'a' and <= 'z') or (>= 'A' and <= 'Z') or '-')) {
-                    return false;
-                }
-
-                if(character is < '0' or > '9') {
-                    numeric = false;
-                }
-            }
-
-            if(rejectLeadingZero && numeric && part.Length > 1 && part[0] is '0') {
+            if(!IsIdentifierPart(part, rejectLeadingZero)) {
                 return false;
             }
 
@@ -299,6 +282,29 @@ internal static class FormatRuleSupport {
             value = value[(dot + 1)..];
         }
     }
+
+    private static bool IsIdentifierPart(ReadOnlySpan<char> part, bool rejectLeadingZero) {
+        if(part.Length is 0) {
+            return false;
+        }
+
+        var numeric = true;
+
+        foreach(var character in part) {
+            if(!IsIdentifierCharacter(character)) {
+                return false;
+            }
+
+            if(character is < '0' or > '9') {
+                numeric = false;
+            }
+        }
+
+        return !rejectLeadingZero || !numeric || part.Length is 1 || part[0] is not '0';
+    }
+
+    private static bool IsIdentifierCharacter(char character) =>
+        character is (>= '0' and <= '9') or (>= 'a' and <= 'z') or (>= 'A' and <= 'Z') or '-';
 
     private static bool IsNumericIdentifier(ReadOnlySpan<char> value) {
         if(value.Length is 0) {

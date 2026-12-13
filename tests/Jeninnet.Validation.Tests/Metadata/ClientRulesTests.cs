@@ -392,6 +392,55 @@ public sealed class ClientRulesTests {
     }
 
     [TestMethod]
+    public void Writer_HandlesNullMalformedAndUnsupportedConditionValues() {
+        static ValidationRuleDescriptor Condition(
+            string member,
+            string @operator,
+            string valueJson,
+            string valueType) =>
+            new(
+                "NotEmpty",
+                hasCondition: true,
+                parameters: new Dictionary<string, object?> {
+                    ["ClientConditionMember"] = member,
+                    ["ClientConditionOperator"] = @operator,
+                    ["ClientConditionValueJson"] = valueJson,
+                    ["ClientConditionValueType"] = valueType
+                });
+
+        var descriptor = new ValidationDescriptor(
+            "Condition.Validator",
+            [
+                new ValidationMemberDescriptor(
+                    "Name",
+                    [
+                        Condition("Mode", "Equal", "null", "null"),
+                        Condition("Mode", "Equal", "1", "null"),
+                        Condition("Mode", "GreaterThan", "not-json", "number"),
+                        Condition("Mode", "GreaterThan", "{}", "number"),
+                        Condition("Mode.Value", "Equal", "\"a\"", "string"),
+                        Condition("Mode[0]", "Equal", "\"a\"", "string"),
+                        Condition("Mode", "Contains", "\"a\"", "string")
+                    ],
+                    typeof(string))
+            ],
+            typeof(string));
+
+        var document = JsonNode.Parse(ClientRulesWriter.WriteToString([descriptor]))!;
+        var rules = document["validators"]![0]!["members"]![0]!["rules"]!.AsArray();
+
+        MSTestAssertions.That(() => rules[0]!["condition"]!["value"].Should().BeNull());
+        MSTestAssertions.That(() => rules[0]!["condition"]!["valueType"]!.GetValue<string>().Should().Be("null"));
+        MSTestAssertions.That(() => rules[0]!["serverOnly"].Should().BeNull());
+
+        for(var index = 1; index < rules.Count; index++) {
+            var rule = rules[index]!;
+            MSTestAssertions.That(() => rule["condition"].Should().BeNull());
+            MSTestAssertions.That(() => rule["serverOnly"]!.GetValue<bool>().Should().BeTrue());
+        }
+    }
+
+    [TestMethod]
     public void Writer_EmitsStaticSynchronousDependenciesAndFailsClosedForServerParents() {
         var descriptor = new ValidationDescriptor(
             "Dependency.Validator",

@@ -12,6 +12,7 @@ namespace Jeninnet.Validation.Migration;
 /// changes are pending (with <c>--check</c>) or an error occurred, and <c>2</c> is a usage error.
 /// </summary>
 public static class MigrationCli {
+    private const string MARKDOWN_FORMAT = "markdown";
     /// <summary>
     /// Runs a <c>jeninnet</c> command.
     /// </summary>
@@ -139,7 +140,7 @@ public static class MigrationCli {
             return 2;
         }
 
-        if(options.Format is not ("markdown" or "json")) {
+        if(options.Format is not (MARKDOWN_FORMAT or "json")) {
             Console.Error.WriteLine($"Unknown format '{options.Format}'. Expected 'markdown' or 'json'.");
             return 2;
         }
@@ -327,7 +328,7 @@ public static class MigrationCli {
             return 2;
         }
 
-        if(options.Format is not ("csharp" or "json" or "markdown")) {
+        if(options.Format is not ("csharp" or "json" or MARKDOWN_FORMAT)) {
             Console.Error.WriteLine($"Unknown format '{options.Format}'. Expected 'csharp', 'json', or 'markdown'.");
             return 2;
         }
@@ -336,7 +337,7 @@ public static class MigrationCli {
             var report = SuggestEngine.Suggest(options.Samples, options.TypeName);
             var rendered = options.Format switch {
                 "json" => report.ToJson(),
-                "markdown" => report.ToMarkdown(),
+                MARKDOWN_FORMAT => report.ToMarkdown(),
                 _ => report.ToCSharp()
             };
 
@@ -431,7 +432,7 @@ public static class MigrationCli {
     private sealed class AnalyzeOptions {
         public string? Path { get; set; }
 
-        public string Format { get; set; } = "markdown";
+        public string Format { get; set; } = MARKDOWN_FORMAT;
 
         public string? Output { get; set; }
 

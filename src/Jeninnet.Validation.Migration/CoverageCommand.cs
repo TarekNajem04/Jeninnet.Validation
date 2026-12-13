@@ -168,68 +168,23 @@ internal static partial class CoverageCommand {
 
     private static CoverageOptions? Parse(string[] args, out int exitCode) {
         exitCode = 0;
-        string? rules = null;
-        string? trx = null;
-        string? ignore = null;
-        double? failUnder = null;
-        var json = false;
+        var options = new CoverageArguments();
 
         for(var index = 0; index < args.Length; index++) {
             var argument = args[index];
 
-            switch(argument) {
-                case "--json":
-                    json = true;
-                    break;
-                case "--help":
-                case "-h":
-                    PrintUsage();
-                    return null;
-                case "--rules":
-                    if(!TryReadOptionValue(args, ref index, argument, out rules, out exitCode)) {
-                        return null;
-                    }
+            if(argument is "--help" or "-h") {
+                PrintUsage();
+                return null;
+            }
 
-                    break;
-                case "--trx":
-                    if(!TryReadOptionValue(args, ref index, argument, out trx, out exitCode)) {
-                        return null;
-                    }
-
-                    break;
-                case "--ignore":
-                    if(!TryReadOptionValue(args, ref index, argument, out ignore, out exitCode)) {
-                        return null;
-                    }
-
-                    break;
-                case "--fail-under":
-                    if(!TryReadOptionValue(args, ref index, argument, out var value, out exitCode)) {
-                        return null;
-                    }
-
-                    if(!double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed) ||
-                       parsed is < 0 or > 100) {
-                        Console.Error.WriteLine("Option '--fail-under' requires a number between 0 and 100.");
-                        PrintUsage();
-                        exitCode = 2;
-                        return null;
-                    }
-
-                    failUnder = parsed;
-                    break;
-                default:
-                    if(argument.StartsWith("--", StringComparison.Ordinal)) {
-                        Console.Error.WriteLine($"Unknown coverage option '{argument}'.");
-                    } else {
-                        Console.Error.WriteLine($"Unexpected coverage argument '{argument}'.");
-                    }
-
-                    PrintUsage();
-                    exitCode = 2;
-                    return null;
+            if(!TryParseOption(args, ref index, argument, options, out exitCode)) {
+                return null;
             }
         }
+
+        var rules = options.Rules;
+        var trx = options.Trx;
 
         if(rules is null || trx is null) {
             Console.Error.WriteLine("Both '--rules' and '--trx' are required.");
@@ -238,7 +193,96 @@ internal static partial class CoverageCommand {
             return null;
         }
 
-        return new CoverageOptions(rules, trx, ignore, failUnder, json);
+        return new CoverageOptions(rules, trx, options.Ignore, options.FailUnder, options.Json);
+    }
+
+    private static bool TryParseOption(
+        string[] args,
+        ref int index,
+        string argument,
+        CoverageArguments options,
+        out int exitCode) {
+        exitCode = 0;
+
+        switch(argument) {
+            case "--json":
+                options.Json = true;
+                return true;
+            case "--rules":
+            case "--trx":
+            case "--ignore":
+                return TryParseValueOption(args, ref index, argument, options, out exitCode);
+            case "--fail-under":
+                return TryParseFailUnder(args, ref index, options, out exitCode);
+            default:
+                ReportUnknownArgument(argument);
+                exitCode = 2;
+                return false;
+        }
+    }
+
+    private static bool TryParseValueOption(
+        string[] args,
+        ref int index,
+        string argument,
+        CoverageArguments options,
+        out int exitCode) {
+        if(!TryReadOptionValue(args, ref index, argument, out var value, out exitCode)) {
+            return false;
+        }
+
+        switch(argument) {
+            case "--rules":
+                options.Rules = value;
+                break;
+            case "--trx":
+                options.Trx = value;
+                break;
+            default:
+                options.Ignore = value;
+                break;
+        }
+
+        return true;
+    }
+
+    private static bool TryParseFailUnder(
+        string[] args,
+        ref int index,
+        CoverageArguments options,
+        out int exitCode) {
+        if(!TryReadOptionValue(args, ref index, "--fail-under", out var value, out exitCode)) {
+            return false;
+        }
+
+        if(!double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed) ||
+           parsed is < 0 or > 100) {
+            Console.Error.WriteLine("Option '--fail-under' requires a number between 0 and 100.");
+            PrintUsage();
+            exitCode = 2;
+            return false;
+        }
+
+        options.FailUnder = parsed;
+        return true;
+    }
+
+    private static void ReportUnknownArgument(string argument) {
+        if(argument.StartsWith("--", StringComparison.Ordinal)) {
+            Console.Error.WriteLine($"Unknown coverage option '{argument}'.");
+        } else {
+            Console.Error.WriteLine($"Unexpected coverage argument '{argument}'.");
+        }
+
+        PrintUsage();
+    }
+
+    private sealed class CoverageArguments {
+        public string? Rules { get; set; }
+        public string? Trx { get; set; }
+        public string? Ignore { get; set; }
+        public double? FailUnder { get; set; }
+        public bool Json { get; set; }
     }
 
     private static bool TryReadOptionValue(

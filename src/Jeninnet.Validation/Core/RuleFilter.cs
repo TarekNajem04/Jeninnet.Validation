@@ -52,25 +52,17 @@ internal static class RuleFilter<T> {
             ? new HashSet<string>(filter.ExcludeRuleSets!, StringComparer.OrdinalIgnoreCase)
             : null;
         var selected = new List<TRule>(rules.Length);
+        var selection = new SelectionState(
+            memberPath,
+            includedRuleSets,
+            excludedRuleSets,
+            includePatterns,
+            excludePatterns,
+            filter,
+            context);
 
         foreach(var rule in rules) {
-            if(!IsIncludedByRuleSet(rule, includedRuleSets, filter.IncludeAllRuleSets)) {
-                continue;
-            }
-
-            if(IsExcludedByRuleSet(rule, excludedRuleSets)) {
-                continue;
-            }
-
-            if(!IsIncludedByMember(rule, memberPath, includePatterns)) {
-                continue;
-            }
-
-            if(IsExcludedByMember(rule, memberPath, excludePatterns)) {
-                continue;
-            }
-
-            if(!IsSelectedBySelector(rule, memberPath, filter.Selector, in context)) {
+            if(!ShouldInclude(rule, in selection)) {
                 continue;
             }
 
@@ -78,6 +70,16 @@ internal static class RuleFilter<T> {
         }
 
         return [.. selected];
+    }
+
+    private static bool ShouldInclude<TRule>(TRule rule, in SelectionState selection) where TRule : class {
+        var context = selection.Context;
+
+        return IsIncludedByRuleSet(rule, selection.IncludedRuleSets, selection.Filter.IncludeAllRuleSets) &&
+               !IsExcludedByRuleSet(rule, selection.ExcludedRuleSets) &&
+               IsIncludedByMember(rule, selection.MemberPath, selection.IncludePatterns) &&
+               !IsExcludedByMember(rule, selection.MemberPath, selection.ExcludePatterns) &&
+               IsSelectedBySelector(rule, selection.MemberPath, selection.Filter.Selector, in context);
     }
 
     private static bool IsIncludedByRuleSet<TRule>(
@@ -255,6 +257,15 @@ internal static class RuleFilter<T> {
 
     private readonly record struct PathStep(string Name, string? Indexer);
 
+    private readonly record struct SelectionState(
+        string MemberPath,
+        HashSet<string>? IncludedRuleSets,
+        HashSet<string>? ExcludedRuleSets,
+        PathPattern[]? IncludePatterns,
+        PathPattern[]? ExcludePatterns,
+        ValidationFilter Filter,
+        ValidationContext<T> Context);
+
     private sealed class PathPattern(PathStep[] steps) {
         private readonly PathStep[] _steps = steps;
 
@@ -279,17 +290,8 @@ internal static class RuleFilter<T> {
                     return false;
                 }
 
-                if(patternStep.Indexer is not null && !IsWildcard(patternStep.Indexer)) {
-                    if(pathStep.Indexer is null) {
-                        // The path is the collection/object container (for example the ForEach
-                        // rule itself). Include it so the selected leaf can be reached, but never
-                        // exclude it: the other indices must still validate.
-                        if(!forInclude) {
-                            return false;
-                        }
-                    } else if(!string.Equals(pathStep.Indexer, patternStep.Indexer, StringComparison.Ordinal)) {
-                        return false;
-                    }
+                if(!IndexerMatches(pathStep, patternStep, forInclude)) {
+                    return false;
                 }
 
                 pathIndex++;
@@ -303,6 +305,21 @@ internal static class RuleFilter<T> {
             // A path that ends first is an ancestor container: include it, never exclude it.
             // A pattern that ends first is a selected subtree: both include and exclude match it.
             return pathIndex != path.Length || forInclude;
+        }
+
+        private static bool IndexerMatches(PathStep pathStep, PathStep patternStep, bool forInclude) {
+            if(patternStep.Indexer is null || IsWildcard(patternStep.Indexer)) {
+                return true;
+            }
+
+            if(pathStep.Indexer is null) {
+                // The path is the collection/object container (for example the ForEach rule
+                // itself). Include it so the selected leaf can be reached, but never exclude it:
+                // the other indices must still validate.
+                return forInclude;
+            }
+
+            return string.Equals(pathStep.Indexer, patternStep.Indexer, StringComparison.Ordinal);
         }
     }
 }

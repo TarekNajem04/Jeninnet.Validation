@@ -10,6 +10,7 @@ namespace Jeninnet.Validation.Migration;
 /// Aggregate output of <c>jeninnet suggest</c>.
 /// </summary>
 internal sealed class SuggestReport {
+    private const string TODO_PREFIX = "TODO:";
     private static readonly JsonSerializerOptions _jsonOptions = new() { WriteIndented = true };
 
     /// <summary>Gets the target type name used in generated output.</summary>
@@ -59,8 +60,8 @@ internal sealed class SuggestReport {
         builder.AppendLine("| Property | Suggested rule | Reason | Evidence |")
             .AppendLine("|---|---|---|---|");
         foreach(var s in Suggestions) {
-            var rule = s.Rule.StartsWith("TODO:", StringComparison.Ordinal)
-                ? $"TODO: {s.Rule["TODO:".Length..]} (review)"
+            var rule = s.Rule.StartsWith(TODO_PREFIX, StringComparison.Ordinal)
+                ? $"TODO: {s.Rule[TODO_PREFIX.Length..]} (review)"
                 : s.Rule;
             builder.AppendLine(CultureInfo.InvariantCulture,
                 $"| `{Escape(s.Property)}` | `{Escape(rule)}` | {Escape(s.Reason)} | {Escape(s.Evidence)} |");
@@ -98,8 +99,8 @@ internal sealed class SuggestReport {
                 builder.AppendLine(CultureInfo.InvariantCulture,
                     $"        // TODO(Jeninnet): review suggested rule - {s.Reason}. Evidence: {s.Evidence}");
 #pragma warning restore S1135
-                if(s.Rule.StartsWith("TODO:", StringComparison.Ordinal)) {
-                    var hint = s.Rule["TODO:".Length..];
+                if(s.Rule.StartsWith(TODO_PREFIX, StringComparison.Ordinal)) {
+                    var hint = s.Rule[TODO_PREFIX.Length..];
                     builder.AppendLine(CultureInfo.InvariantCulture,
                         $"        // builder.RuleFor(static x => x.{s.Property}, nameof({TypeName}.{s.Property})).{hint}(/* review */);");
                 } else {

@@ -30,8 +30,7 @@ internal static partial class ValidatorMetadataBuilder {
         INamedTypeSymbol typeSymbol,
         ClassRuleOptions classOptions,
         List<GeneratorDiagnostic> diagnostics) {
-        if(entry.Sources.Any(static source => HasSkipValidation(source.Property))) {
-            ReportSkipValidationConflict(entry, diagnostics);
+        if(ShouldSkipProperty(entry, diagnostics)) {
             return null;
         }
 
@@ -69,13 +68,18 @@ internal static partial class ValidatorMetadataBuilder {
                     (propWhen ?? classOptions.WhenAsync) is not null ||
                     (propUnless ?? classOptions.UnlessAsync) is not null;
                 var hasAdditionalCondition =
-                    propSyncWhen is not null || propSyncWhenContext ||
-                    propSyncUnless is not null || propSyncUnlessContext ||
-                    classOptions.When is not null || classOptions.WhenHasContext ||
-                    classOptions.Unless is not null || classOptions.UnlessHasContext ||
-                    hasAsyncCondition ||
-                    (whenCondition is not null && unlessCondition is not null) ||
-                    whenHasContext || unlessHasContext;
+                    HasSyncCondition(
+                        classOptions,
+                        propSyncWhen,
+                        propSyncWhenContext,
+                        propSyncUnless,
+                        propSyncUnlessContext) ||
+                    HasRuleCondition(
+                        whenCondition,
+                        unlessCondition,
+                        whenHasContext,
+                        unlessHasContext,
+                        hasAsyncCondition);
 
                 rule = rule with {
                     PropertyTypeName = entry.Property.Type.GetFullTypeName(),
@@ -103,6 +107,36 @@ internal static partial class ValidatorMetadataBuilder {
 
         return new ValidatorPropertyDescriptor(entry.Property, [.. rules.Select(Map)]);
     }
+
+    private static bool ShouldSkipProperty(PropertyEntry entry, List<GeneratorDiagnostic> diagnostics) {
+        if(!entry.Sources.Any(static source => HasSkipValidation(source.Property))) {
+            return false;
+        }
+
+        ReportSkipValidationConflict(entry, diagnostics);
+        return true;
+    }
+
+    private static bool HasSyncCondition(
+        ClassRuleOptions classOptions,
+        string? syncWhen,
+        bool syncWhenHasContext,
+        string? syncUnless,
+        bool syncUnlessHasContext) =>
+        syncWhen is not null || syncWhenHasContext ||
+        syncUnless is not null || syncUnlessHasContext ||
+        classOptions.When is not null || classOptions.WhenHasContext ||
+        classOptions.Unless is not null || classOptions.UnlessHasContext;
+
+    private static bool HasRuleCondition(
+        string? whenCondition,
+        string? unlessCondition,
+        bool whenHasContext,
+        bool unlessHasContext,
+        bool hasAsyncCondition) =>
+        hasAsyncCondition ||
+        (whenCondition is not null && unlessCondition is not null) ||
+        whenHasContext || unlessHasContext;
 
     private static void ReportSkipValidationConflict(PropertyEntry entry, List<GeneratorDiagnostic> diagnostics) {
         if(!entry.Sources.Any(static source => source.Attributes.Any(static attribute =>

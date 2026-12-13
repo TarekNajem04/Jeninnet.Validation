@@ -247,56 +247,61 @@ internal static class ConditionalRuleBuilder {
         TypedConstant constant,
         bool negated) {
         var unwrapped = memberType.UnwrapNullable();
-        string valueJson;
-        string valueType;
+        var value = constant.IsNull
+            ? CreateNullConditionValue(memberType)
+            : TryCreateTypedConditionValue(unwrapped, constant);
 
-        if(constant.IsNull) {
-            if(!memberType.IsReferenceType && !memberType.IsNullable()) {
-                return null;
-            }
+        return value is { } created
+            ? new ClientConditionInfo(member, "Equal", created.ValueJson, created.ValueType, negated)
+            : null;
+    }
 
-            valueJson = "null";
-            valueType = "null";
-        } else if(unwrapped.IsStringOrNullableString()) {
-            if(constant.Value is not string text) {
-                return null;
-            }
+    private static (string ValueJson, string ValueType)? CreateNullConditionValue(ITypeSymbol memberType) {
+        if(!memberType.IsReferenceType && !memberType.IsNullable()) {
+            return null;
+        }
 
-            valueJson = ToJsonString(text);
-            valueType = "string";
-        } else if(unwrapped.SpecialType is SpecialType.System_Boolean) {
+        return ("null", "null");
+    }
+
+    private static (string ValueJson, string ValueType)? TryCreateTypedConditionValue(
+        ITypeSymbol unwrapped,
+        TypedConstant constant) {
+        if(unwrapped.IsStringOrNullableString()) {
+            return constant.Value is string text ? (ToJsonString(text), "string") : null;
+        }
+
+        if(unwrapped.SpecialType is SpecialType.System_Boolean) {
             if(constant.Value is not bool flag) {
                 return null;
             }
 
-            valueJson = flag ? "true" : "false";
-            valueType = "boolean";
-        } else if(unwrapped.SpecialType is SpecialType.System_Char) {
-            if(constant.Value is not char character) {
-                return null;
-            }
+            return (flag ? "true" : "false", "boolean");
+        }
 
-            valueJson = ToJsonString(character.ToString());
-            valueType = "string";
-        } else if(unwrapped.TypeKind is TypeKind.Enum) {
-            if(!IsNumericValue(constant.Value) || HasFraction(constant.Value)) {
-                return null;
-            }
+        if(unwrapped.SpecialType is SpecialType.System_Char) {
+            return constant.Value is char character ? (ToJsonString(character.ToString()), "string") : null;
+        }
 
-            valueJson = Convert.ToString(constant.Value, CultureInfo.InvariantCulture)!;
-            valueType = "number";
-        } else if(unwrapped.IsNumeric()) {
-            if(!IsIntegral(unwrapped) || !IsNumericValue(constant.Value) || HasFraction(constant.Value)) {
-                return null;
-            }
+        if(unwrapped.TypeKind is TypeKind.Enum) {
+            return TryCreateNumberConditionValue(unwrapped, constant);
+        }
 
-            valueJson = Convert.ToString(constant.Value, CultureInfo.InvariantCulture)!;
-            valueType = "number";
-        } else {
+        return unwrapped.IsNumeric() ? TryCreateNumberConditionValue(unwrapped, constant) : null;
+    }
+
+    private static (string ValueJson, string ValueType)? TryCreateNumberConditionValue(
+        ITypeSymbol unwrapped,
+        TypedConstant constant) {
+        if(unwrapped.TypeKind is not TypeKind.Enum && !IsIntegral(unwrapped)) {
             return null;
         }
 
-        return new ClientConditionInfo(member, "Equal", valueJson, valueType, negated);
+        if(!IsNumericValue(constant.Value) || HasFraction(constant.Value)) {
+            return null;
+        }
+
+        return (Convert.ToString(constant.Value, CultureInfo.InvariantCulture)!, "number");
     }
 
     private static string ToJsonString(string value) {

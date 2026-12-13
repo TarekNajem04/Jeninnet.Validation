@@ -12,6 +12,7 @@ namespace Jeninnet.Validation.Generators.Emitter;
 /// deterministic client-rules JSON for all generated validators.
 /// </summary>
 internal static class ClientRulesCatalogEmitter {
+    private const string FALSE_LITERAL = "false";
     internal const string SCHEMA_VERSION = "1.0";
     internal const string CATALOG_NAMESPACE = "Jeninnet.Validation.Generated";
     internal const string CATALOG_CLASS = "ClientRulesCatalog";
@@ -128,7 +129,7 @@ internal static class ClientRulesCatalogEmitter {
             .Append(",\"operator\":\"").Append(EscapeJson(condition.Operator)).Append('"')
             .Append(",\"value\":").Append(condition.ValueJson)
             .Append(",\"valueType\":\"").Append(EscapeJson(condition.ValueType)).Append('"')
-            .Append(",\"negated\":").Append(condition.Negated ? "true" : "false")
+            .Append(",\"negated\":").Append(condition.Negated ? "true" : FALSE_LITERAL)
             .Append('}');
 
     private static bool HasCondition(ValidationRuleDescriptor rule) =>
@@ -144,7 +145,7 @@ internal static class ClientRulesCatalogEmitter {
             .Append(",\"messageKey\":");
         AppendMessageKey(sb, ValidatorEmitter.GetDescriptorMessageKey(rule.Kind));
         sb.Append(",\"severity\":\"").Append(EscapeJson(rule.Options.Severity ?? "Error")).Append('"')
-            .Append(",\"hasCondition\":").Append(hasCondition ? "true" : "false");
+            .Append(",\"hasCondition\":").Append(hasCondition ? "true" : FALSE_LITERAL);
     }
 
     private static string GetCatalogRuleKind(RuleKind kind) =>
@@ -308,18 +309,38 @@ internal static class ClientRulesCatalogEmitter {
             return;
         }
 
-        if(kind is "CountryCode") {
-            entries.Add(("AllowAlpha3", boolParameter, (flags & 1) == 1 ? "true" : "false"));
-            entries.Add(("RegionInfoCheck", boolParameter, (flags & 2) == 2 ? "true" : "false"));
-        } else if(kind is "LanguageCode") {
-            entries.Add(("AllowThreeLetter", boolParameter, (flags & 4) == 4 ? "true" : "false"));
-        } else if(kind is "SemVer") {
-            entries.Add(("AllowVPrefix", boolParameter, (flags & 8) == 8 ? "true" : "false"));
-        } else if(kind is "HexColor") {
-            entries.Add(("AllowAlpha", boolParameter, (flags & 16) == 16 ? "true" : "false"));
-            entries.Add(("AllowShort", boolParameter, (flags & 32) == 32 ? "true" : "false"));
+        AddBusinessFormatFlagEntries(entries, kind, flags, boolParameter);
+    }
+
+    private static void AddBusinessFormatFlagEntries(
+        List<(string Name, RuleParameter? Parameter, string? Value)> entries,
+        string kind,
+        int flags,
+        RuleParameter boolParameter) {
+        switch(kind) {
+            case "CountryCode":
+                AddFlagEntry(entries, "AllowAlpha3", boolParameter, (flags & 1) == 1);
+                AddFlagEntry(entries, "RegionInfoCheck", boolParameter, (flags & 2) == 2);
+                break;
+            case "LanguageCode":
+                AddFlagEntry(entries, "AllowThreeLetter", boolParameter, (flags & 4) == 4);
+                break;
+            case "SemVer":
+                AddFlagEntry(entries, "AllowVPrefix", boolParameter, (flags & 8) == 8);
+                break;
+            case "HexColor":
+                AddFlagEntry(entries, "AllowAlpha", boolParameter, (flags & 16) == 16);
+                AddFlagEntry(entries, "AllowShort", boolParameter, (flags & 32) == 32);
+                break;
         }
     }
+
+    private static void AddFlagEntry(
+        List<(string Name, RuleParameter? Parameter, string? Value)> entries,
+        string name,
+        RuleParameter parameter,
+        bool enabled) =>
+        entries.Add((name, parameter, enabled ? "true" : FALSE_LITERAL));
 
     private static bool IsBusinessFormatKind(RuleKind kind) =>
         kind is RuleKind.Slug or RuleKind.Hostname or RuleKind.Json or RuleKind.Xml or
@@ -471,7 +492,7 @@ internal static class ClientRulesCatalogEmitter {
             return false;
         }
 
-        sb.Append(boolean ? "true" : "false");
+        sb.Append(boolean ? "true" : FALSE_LITERAL);
         return true;
     }
 

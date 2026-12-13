@@ -89,76 +89,120 @@ public sealed class ValidationDescriptorBuilder {
             return;
         }
 
-        var memberName = memberNameOverride ??
-                         (rule is IValidationMemberRule member && member.MemberName is { Length: > 0 } name
-                             ? name
-                             : "*");
-
+        var memberName = ResolveRuleMemberName(rule, memberNameOverride);
         var memberBuilder = Member(memberName);
 
         if(rule is IValidationSchemaRuleMetadata schemaRule) {
-            memberBuilder.Add(new ValidationRuleDescriptor(
-                schemaRule.Kind,
-                hasCondition: hasCondition,
-                nestedDescriptor: schemaRule.NestedDescriptor));
+            AddSchemaRule(memberBuilder, schemaRule, hasCondition);
             return;
         }
 
         if(rule is IValidationRuleContainer container) {
-            var combinedMemberName = memberNameOverride ?? container.MemberName;
-            var combinedParameters = MergeParameters(inheritedParameters, container.Parameters);
-            var combinedCondition = hasCondition || container.HasCondition;
-            var innerRules = container.InnerRules.ToArray();
-
-            if(rule is IClientDependencyContainer { IsClientCapable: true } && innerRules.Length > 0) {
-                var parentIndex = memberBuilder.Rules.Count;
-
-                for(var i = 0; i < innerRules.Length; i++) {
-                    var ruleParameters = i is 0
-                        ? combinedParameters
-                        : MergeParameters(
-                            combinedParameters,
-                            new Dictionary<string, object?> { [ClientRuleMetadataKeys.DEPENDS_ON_INDEX] = parentIndex });
-
-                    AddRule(innerRules[i], combinedMemberName, ruleParameters, combinedCondition);
-                }
-            } else {
-                foreach(var innerRule in innerRules) {
-                    AddRule(innerRule, combinedMemberName, combinedParameters, combinedCondition);
-                }
-            }
-
+            AddContainerRules(rule, container, memberNameOverride, memberBuilder, inheritedParameters, hasCondition);
             return;
         }
 
         if(rule is IRuleMetadataProvider metadata) {
-            var parameters = MergeParameters(metadata.GetMetadataParameters(), inheritedParameters);
-            var customState = metadata.CustomState;
-
-            if(ClientConditionMarker.TryParse(customState, out var conditionParameters, out var originalCustomState)) {
-                parameters = MergeParameters(parameters, conditionParameters);
-                customState = originalCustomState;
-            }
-
-            var kind = rule is IRuleMetadataKindProvider kindProvider
-                ? kindProvider.Kind
-                : metadata.Kind;
-
-            memberBuilder.MemberType ??= metadata.MemberType;
-            memberBuilder.Add(new ValidationRuleDescriptor(
-                kind,
-                metadata.MessageKey,
-                metadata.Severity,
-                hasCondition || metadata.HasCondition,
-                parameters,
-                metadata.ErrorCode,
-                metadata.DisplayName,
-                customState) {
-                MessageIsAuthored = metadata.MessageIsAuthored
-            });
+            AddMetadataRule(rule, metadata, memberBuilder, inheritedParameters, hasCondition);
             return;
         }
 
+        AddAdvisoryRule(memberBuilder, rule, inheritedParameters, hasCondition);
+    }
+
+    private static string ResolveRuleMemberName(object rule, string? memberNameOverride) =>
+        memberNameOverride ??
+        (rule is IValidationMemberRule member && member.MemberName is { Length: > 0 } name
+            ? name
+            : "*");
+
+    private static void AddSchemaRule(
+        ValidationMemberDescriptorBuilder memberBuilder,
+        IValidationSchemaRuleMetadata schemaRule,
+        bool hasCondition) =>
+        memberBuilder.Add(new ValidationRuleDescriptor(
+            schemaRule.Kind,
+            hasCondition: hasCondition,
+            nestedDescriptor: schemaRule.NestedDescriptor));
+
+    private void AddContainerRules(
+        object rule,
+        IValidationRuleContainer container,
+        string? memberNameOverride,
+        ValidationMemberDescriptorBuilder memberBuilder,
+        IReadOnlyDictionary<string, object?>? inheritedParameters,
+        bool hasCondition) {
+        var combinedMemberName = memberNameOverride ?? container.MemberName;
+        var combinedParameters = MergeParameters(inheritedParameters, container.Parameters);
+        var combinedCondition = hasCondition || container.HasCondition;
+        var innerRules = container.InnerRules.ToArray();
+
+        if(rule is IClientDependencyContainer { IsClientCapable: true } && innerRules.Length > 0) {
+            AddDependentRules(memberBuilder, innerRules, combinedMemberName, combinedParameters, combinedCondition);
+            return;
+        }
+
+        foreach(var innerRule in innerRules) {
+            AddRule(innerRule, combinedMemberName, combinedParameters, combinedCondition);
+        }
+    }
+
+    private void AddDependentRules(
+        ValidationMemberDescriptorBuilder memberBuilder,
+        object[] innerRules,
+        string? memberName,
+        IReadOnlyDictionary<string, object?>? parameters,
+        bool hasCondition) {
+        var parentIndex = memberBuilder.Rules.Count;
+
+        for(var i = 0; i < innerRules.Length; i++) {
+            var ruleParameters = i is 0
+                ? parameters
+                : MergeParameters(
+                    parameters,
+                    new Dictionary<string, object?> { [ClientRuleMetadataKeys.DEPENDS_ON_INDEX] = parentIndex });
+
+            AddRule(innerRules[i], memberName, ruleParameters, hasCondition);
+        }
+    }
+
+    private static void AddMetadataRule(
+        object rule,
+        IRuleMetadataProvider metadata,
+        ValidationMemberDescriptorBuilder memberBuilder,
+        IReadOnlyDictionary<string, object?>? inheritedParameters,
+        bool hasCondition) {
+        var parameters = MergeParameters(metadata.GetMetadataParameters(), inheritedParameters);
+        var customState = metadata.CustomState;
+
+        if(ClientConditionMarker.TryParse(customState, out var conditionParameters, out var originalCustomState)) {
+            parameters = MergeParameters(parameters, conditionParameters);
+            customState = originalCustomState;
+        }
+
+        var kind = rule is IRuleMetadataKindProvider kindProvider
+            ? kindProvider.Kind
+            : metadata.Kind;
+
+        memberBuilder.MemberType ??= metadata.MemberType;
+        memberBuilder.Add(new ValidationRuleDescriptor(
+            kind,
+            metadata.MessageKey,
+            metadata.Severity,
+            hasCondition || metadata.HasCondition,
+            parameters,
+            metadata.ErrorCode,
+            metadata.DisplayName,
+            customState) {
+            MessageIsAuthored = metadata.MessageIsAuthored
+        });
+    }
+
+    private static void AddAdvisoryRule(
+        ValidationMemberDescriptorBuilder memberBuilder,
+        object rule,
+        IReadOnlyDictionary<string, object?>? inheritedParameters,
+        bool hasCondition) {
         var advisoryParameters = MergeParameters(
             new Dictionary<string, object?> {
                 { "Reason", "Rule has no descriptor metadata." },
@@ -166,7 +210,7 @@ public sealed class ValidationDescriptorBuilder {
             },
             inheritedParameters);
 
-        Member(memberName).Add(new ValidationRuleDescriptor(
+        memberBuilder.Add(new ValidationRuleDescriptor(
             "Custom",
             hasCondition: hasCondition,
             parameters: advisoryParameters));
@@ -229,7 +273,11 @@ public sealed class ValidationMemberDescriptorBuilder {
     /// <param name="customState">The optional static custom state.</param>
     /// <returns>The same member builder for chaining.</returns>
     /// <exception cref="ArgumentException"><paramref name="kind"/> is empty or whitespace.</exception>
-    public ValidationMemberDescriptorBuilder Rule( // NOSONAR: fluent descriptor API mirrors ValidationRuleDescriptor's optional fields; a parameter object would break the public surface.
+    [SuppressMessage(
+        "Major Code Smell",
+        "S107:Methods should not have too many parameters",
+        Justification = "The fluent descriptor API mirrors ValidationRuleDescriptor's optional fields; a parameter object would break the public surface.")]
+    public ValidationMemberDescriptorBuilder Rule(
         string kind,
         string? messageKey = null,
         ValidationErrorSeverity severity = ValidationErrorSeverity.Error,

@@ -212,57 +212,81 @@ public static class ValidationSchemaMapper {
                 continue;
             }
 
-            var memberName = GetValue(rule, ClientRuleMetadataKeys.CONDITION_MEMBER);
-            var @operator = GetValue(rule, ClientRuleMetadataKeys.CONDITION_OPERATOR);
-            var valueJson = GetValue(rule, ClientRuleMetadataKeys.CONDITION_VALUE_JSON);
-            var valueType = GetValue(rule, ClientRuleMetadataKeys.CONDITION_VALUE_TYPE);
-
-            if(string.IsNullOrEmpty(memberName) ||
-               memberName.Contains('.') ||
-               memberName.Contains('[') ||
-               string.IsNullOrEmpty(@operator) ||
-               !string.Equals(@operator, "Equal", StringComparison.Ordinal) ||
-               string.IsNullOrEmpty(valueJson) ||
-               string.IsNullOrEmpty(valueType)) {
+            if(TryCreateCondition(rule) is not { } condition) {
                 continue;
             }
 
-            var negated = rule.Parameters.TryGetValue(ClientRuleMetadataKeys.CONDITION_NEGATED, out var negateValue) &&
-                          negateValue is true;
-
-            if(rule.Kind is "StringNotEmpty" or "NotEmpty" or "NotNull") {
-                conditionals.Add(new ConditionalSchema(
-                    memberName,
-                    @operator,
-                    valueJson,
-                    valueType,
-                    negated,
-                    member.Name,
-                    Required: true));
-                continue;
-            }
-
-            if(rule.Kind is "InclusiveBetween" or "Range") {
-                var minimum = TryDecimal(GetValue(rule, "Min", "0"));
-                var maximum = TryDecimal(GetValue(rule, "Max", "1"));
-
-                if(minimum is null && maximum is null) {
-                    continue;
-                }
-
-                conditionals.Add(new ConditionalSchema(
-                    memberName,
-                    @operator,
-                    valueJson,
-                    valueType,
-                    negated,
-                    member.Name,
-                    Required: false,
-                    minimum,
-                    maximum));
-            }
+            AddConditional(member, rule, in condition, conditionals);
         }
     }
+
+    private static ClientCondition? TryCreateCondition(IValidationRuleDescriptor rule) {
+        var memberName = GetValue(rule, ClientRuleMetadataKeys.CONDITION_MEMBER) ?? string.Empty;
+        var @operator = GetValue(rule, ClientRuleMetadataKeys.CONDITION_OPERATOR) ?? string.Empty;
+        var valueJson = GetValue(rule, ClientRuleMetadataKeys.CONDITION_VALUE_JSON) ?? string.Empty;
+        var valueType = GetValue(rule, ClientRuleMetadataKeys.CONDITION_VALUE_TYPE) ?? string.Empty;
+        var negated = rule.Parameters.TryGetValue(ClientRuleMetadataKeys.CONDITION_NEGATED, out var negateValue) &&
+                      negateValue is true;
+
+        if(string.IsNullOrEmpty(memberName) ||
+           memberName.Contains('.') ||
+           memberName.Contains('[') ||
+           string.IsNullOrEmpty(@operator) ||
+           !string.Equals(@operator, "Equal", StringComparison.Ordinal) ||
+           string.IsNullOrEmpty(valueJson) ||
+           string.IsNullOrEmpty(valueType)) {
+            return null;
+        }
+
+        return new ClientCondition(memberName, @operator, valueJson, valueType, negated);
+    }
+
+    private static void AddConditional(
+        IValidationMemberDescriptor member,
+        IValidationRuleDescriptor rule,
+        in ClientCondition condition,
+        List<ConditionalSchema> conditionals) {
+        if(rule.Kind is "StringNotEmpty" or "NotEmpty" or "NotNull") {
+            conditionals.Add(new ConditionalSchema(
+                condition.MemberName,
+                condition.Operator,
+                condition.ValueJson,
+                condition.ValueType,
+                condition.Negated,
+                member.Name,
+                Required: true));
+            return;
+        }
+
+        if(rule.Kind is not ("InclusiveBetween" or "Range")) {
+            return;
+        }
+
+        var minimum = TryDecimal(GetValue(rule, "Min", "0"));
+        var maximum = TryDecimal(GetValue(rule, "Max", "1"));
+
+        if(minimum is null && maximum is null) {
+            return;
+        }
+
+        conditionals.Add(new ConditionalSchema(
+            condition.MemberName,
+            condition.Operator,
+            condition.ValueJson,
+            condition.ValueType,
+            condition.Negated,
+            member.Name,
+            Required: false,
+            minimum,
+            maximum));
+    }
+
+    private readonly record struct ClientCondition(
+        string MemberName,
+        string Operator,
+        string ValueJson,
+        string ValueType,
+        bool Negated);
 
     /// <summary>
     /// Maps one member's rules to schema constraints.
