@@ -45,7 +45,7 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 ### Verified
 - Build: 0 warnings / 0 errors; format clean.
-- Tests: 1,487/1,487 across 20 test assemblies on `net10.0` and `net11.0`.
+- Tests: 1,496/1,496 across 20 test assemblies on `net10.0` and `net11.0`.
 - Release gates: 31 gates — 29 passed, 2 reported-only (coverage/sonar), 0 failed; report under
   `artifacts/release/1.0.0-preview.5/`.
 

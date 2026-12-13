@@ -81,7 +81,7 @@ and `Not planned`.
 | Version | `1.0.0-preview.5` (central, `Directory.Build.props`) |
 | Target frameworks | `net10.0` baseline + `net11.0` additive for every shipping library; analyzer `netstandard2.0`; Migration `net10.0` |
 | Build | **Verified:** 0 warnings / 0 errors on a clean Release build |
-| Tests | **Verified:** 1,487/1,487 across 20 test assemblies on `net10.0` and `net11.0` |
+| Tests | **Verified:** 1,496/1,496 across 20 test assemblies on `net10.0` and `net11.0` |
 | Packages | **Verified:** 28 packable packages; contents, budget, consumer smoke, and consumer matrix |
 | Public API | **Verified:** 28 package baselines; reviewed additive changes |
 | Release gates | **Verified locally:** 31 gates — 29 passed, 2 reported-only (coverage/sonar), report under `artifacts/release/1.0.0-preview.5/` |
