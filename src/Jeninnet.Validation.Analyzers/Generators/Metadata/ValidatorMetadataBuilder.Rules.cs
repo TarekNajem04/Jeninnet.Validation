@@ -13,7 +13,7 @@ internal static partial class ValidatorMetadataBuilder {
         (AttributeNames.IMAGE_DIMENSIONS, "ImageDimensions", RuleKind.ImageDimensions, "ImageDimensions")
     ];
 
-    private static readonly (string Canonical, string ShortName, RuleKind Kind, string DisplayName)[] BusinessFormatNames = [
+    private static readonly (string Canonical, string ShortName, RuleKind Kind, string DisplayName)[] _businessFormatNames = [
         (AttributeNames.SLUG, "Slug", RuleKind.Slug, "Slug"),
         (AttributeNames.HOSTNAME, "Hostname", RuleKind.Hostname, "Hostname"),
         (AttributeNames.JSON_FORMAT, "JsonFormat", RuleKind.Json, "Json"),
@@ -968,7 +968,7 @@ internal static partial class ValidatorMetadataBuilder {
     }
 
     private static bool TryResolveBusinessFormat(string name, out (RuleKind Kind, string DisplayName) match) {
-        var resolved = BusinessFormatNames
+        var resolved = _businessFormatNames
             .Where(entry => MatchesAttributeName(name, entry.Canonical, entry.ShortName))
             .Select(static entry => ((RuleKind Kind, string DisplayName)?)(entry.Kind, entry.DisplayName))
             .FirstOrDefault();
