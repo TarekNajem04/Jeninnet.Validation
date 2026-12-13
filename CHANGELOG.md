@@ -4,7 +4,7 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 ---
 
-## 1.0.0-preview.5 — 2026-12-12
+## 1.0.0-preview.5 — 2026-12-13
 
 ### Added
 - File-upload validation pack: `FileSize`, `ContentType`, `FileSignature`, and `ImageDimensions`
@@ -54,7 +54,7 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 | Version | Status |
 |---|---|
-| `1.0.0-preview.5` | Prepared 2026-12-12; publication pending |
+| `1.0.0-preview.5` | Released 2026-12-13 |
 | `1.0.0-preview.4` | Released 2026-12-03 |
 | `1.0.0-preview.2` | Released 2026-11-17 |
 | `1.0.0-preview.1` | Released 2026-11-13 |
