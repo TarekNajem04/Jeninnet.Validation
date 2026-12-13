@@ -68,15 +68,18 @@ internal static partial class ValidatorMetadataBuilder {
                     (propWhen ?? classOptions.WhenAsync) is not null ||
                     (propUnless ?? classOptions.UnlessAsync) is not null;
                 var hasAdditionalCondition =
-                    HasAdditionalCondition(
+                    HasSyncCondition(
                         classOptions,
                         propSyncWhen,
                         propSyncWhenContext,
                         propSyncUnless,
-                        propSyncUnlessContext,
-                        hasAsyncCondition) ||
-                    (whenCondition is not null && unlessCondition is not null) ||
-                    whenHasContext || unlessHasContext;
+                        propSyncUnlessContext) ||
+                    HasRuleCondition(
+                        whenCondition,
+                        unlessCondition,
+                        whenHasContext,
+                        unlessHasContext,
+                        hasAsyncCondition);
 
                 rule = rule with {
                     PropertyTypeName = entry.Property.Type.GetFullTypeName(),
@@ -114,18 +117,26 @@ internal static partial class ValidatorMetadataBuilder {
         return true;
     }
 
-    private static bool HasAdditionalCondition(
+    private static bool HasSyncCondition(
         ClassRuleOptions classOptions,
         string? syncWhen,
         bool syncWhenHasContext,
         string? syncUnless,
-        bool syncUnlessHasContext,
-        bool hasAsyncCondition) =>
+        bool syncUnlessHasContext) =>
         syncWhen is not null || syncWhenHasContext ||
         syncUnless is not null || syncUnlessHasContext ||
         classOptions.When is not null || classOptions.WhenHasContext ||
-        classOptions.Unless is not null || classOptions.UnlessHasContext ||
-        hasAsyncCondition;
+        classOptions.Unless is not null || classOptions.UnlessHasContext;
+
+    private static bool HasRuleCondition(
+        string? whenCondition,
+        string? unlessCondition,
+        bool whenHasContext,
+        bool unlessHasContext,
+        bool hasAsyncCondition) =>
+        hasAsyncCondition ||
+        (whenCondition is not null && unlessCondition is not null) ||
+        whenHasContext || unlessHasContext;
 
     private static void ReportSkipValidationConflict(PropertyEntry entry, List<GeneratorDiagnostic> diagnostics) {
         if(!entry.Sources.Any(static source => source.Attributes.Any(static attribute =>

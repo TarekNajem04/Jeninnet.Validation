@@ -273,7 +273,11 @@ public sealed class ValidationMemberDescriptorBuilder {
     /// <param name="customState">The optional static custom state.</param>
     /// <returns>The same member builder for chaining.</returns>
     /// <exception cref="ArgumentException"><paramref name="kind"/> is empty or whitespace.</exception>
-    public ValidationMemberDescriptorBuilder Rule( // NOSONAR: fluent descriptor API mirrors ValidationRuleDescriptor's optional fields; a parameter object would break the public surface.
+    [SuppressMessage(
+        "Major Code Smell",
+        "S107:Methods should not have too many parameters",
+        Justification = "The fluent descriptor API mirrors ValidationRuleDescriptor's optional fields; a parameter object would break the public surface.")]
+    public ValidationMemberDescriptorBuilder Rule(
         string kind,
         string? messageKey = null,
         ValidationErrorSeverity severity = ValidationErrorSeverity.Error,
