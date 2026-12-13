@@ -434,16 +434,8 @@ internal static class ValidatorEmitter {
         };
 
     private static string GetSpecialParameterName(RuleKind kind, int index) {
-        if(IsThresholdKind(kind)) {
-            return "Threshold";
-        }
-
-        if(kind is RuleKind.Contains or RuleKind.StartsWith or RuleKind.EndsWith) {
-            return "Value";
-        }
-
-        if(kind is RuleKind.Iban or RuleKind.VatNumber or RuleKind.PostalCode or RuleKind.NationalId) {
-            return "Country";
+        if(GetSharedParameterName(kind) is { } shared) {
+            return shared;
         }
 
         return kind switch {
@@ -460,6 +452,20 @@ internal static class ValidatorEmitter {
             RuleKind.ScalePrecision => GetScalePrecisionParameterName(index),
             _ => index.ToString(CultureInfo.InvariantCulture)
         };
+    }
+
+    private static string? GetSharedParameterName(RuleKind kind) {
+        if(IsThresholdKind(kind)) {
+            return "Threshold";
+        }
+
+        if(kind is RuleKind.Contains or RuleKind.StartsWith or RuleKind.EndsWith) {
+            return "Value";
+        }
+
+        return kind is RuleKind.Iban or RuleKind.VatNumber or RuleKind.PostalCode or RuleKind.NationalId
+            ? "Country"
+            : null;
     }
 
     private static bool IsThresholdKind(RuleKind kind) =>

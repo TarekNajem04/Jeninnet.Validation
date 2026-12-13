@@ -30,8 +30,7 @@ internal static partial class ValidatorMetadataBuilder {
         INamedTypeSymbol typeSymbol,
         ClassRuleOptions classOptions,
         List<GeneratorDiagnostic> diagnostics) {
-        if(entry.Sources.Any(static source => HasSkipValidation(source.Property))) {
-            ReportSkipValidationConflict(entry, diagnostics);
+        if(ShouldSkipProperty(entry, diagnostics)) {
             return null;
         }
 
@@ -104,6 +103,15 @@ internal static partial class ValidatorMetadataBuilder {
         }
 
         return new ValidatorPropertyDescriptor(entry.Property, [.. rules.Select(Map)]);
+    }
+
+    private static bool ShouldSkipProperty(PropertyEntry entry, List<GeneratorDiagnostic> diagnostics) {
+        if(!entry.Sources.Any(static source => HasSkipValidation(source.Property))) {
+            return false;
+        }
+
+        ReportSkipValidationConflict(entry, diagnostics);
+        return true;
     }
 
     private static bool HasAdditionalCondition(

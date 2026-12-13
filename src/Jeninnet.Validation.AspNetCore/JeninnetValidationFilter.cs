@@ -51,9 +51,10 @@ public sealed class JeninnetValidationFilter(
                 continue;
             }
 
-            var validation = await ValidateArgumentAsync(argument, context, ruleSets, requestServices).ConfigureAwait(false);
-            hasErrors |= validation.HasErrors;
-            validatedModelType ??= validation.ValidatedModelType;
+            var (argumentHasErrors, argumentModelType) = await ValidateArgumentAsync(
+                argument, context, ruleSets, requestServices).ConfigureAwait(false);
+            hasErrors |= argumentHasErrors;
+            validatedModelType ??= argumentModelType;
         }
 
         if(hasErrors) {

@@ -212,53 +212,47 @@ public static class ValidationSchemaMapper {
                 continue;
             }
 
-            if(!TryCreateCondition(rule, out var memberName, out var @operator, out var valueJson, out var valueType, out var negated)) {
+            if(TryCreateCondition(rule) is not { } condition) {
                 continue;
             }
 
-            AddConditional(member, rule, memberName, @operator, valueJson, valueType, negated, conditionals);
+            AddConditional(member, rule, in condition, conditionals);
         }
     }
 
-    private static bool TryCreateCondition(
-        IValidationRuleDescriptor rule,
-        out string memberName,
-        out string @operator,
-        out string valueJson,
-        out string valueType,
-        out bool negated) {
-        memberName = GetValue(rule, ClientRuleMetadataKeys.CONDITION_MEMBER) ?? string.Empty;
-        @operator = GetValue(rule, ClientRuleMetadataKeys.CONDITION_OPERATOR) ?? string.Empty;
-        valueJson = GetValue(rule, ClientRuleMetadataKeys.CONDITION_VALUE_JSON) ?? string.Empty;
-        valueType = GetValue(rule, ClientRuleMetadataKeys.CONDITION_VALUE_TYPE) ?? string.Empty;
-        negated = rule.Parameters.TryGetValue(ClientRuleMetadataKeys.CONDITION_NEGATED, out var negateValue) &&
-                  negateValue is true;
+    private static ClientCondition? TryCreateCondition(IValidationRuleDescriptor rule) {
+        var memberName = GetValue(rule, ClientRuleMetadataKeys.CONDITION_MEMBER) ?? string.Empty;
+        var @operator = GetValue(rule, ClientRuleMetadataKeys.CONDITION_OPERATOR) ?? string.Empty;
+        var valueJson = GetValue(rule, ClientRuleMetadataKeys.CONDITION_VALUE_JSON) ?? string.Empty;
+        var valueType = GetValue(rule, ClientRuleMetadataKeys.CONDITION_VALUE_TYPE) ?? string.Empty;
+        var negated = rule.Parameters.TryGetValue(ClientRuleMetadataKeys.CONDITION_NEGATED, out var negateValue) &&
+                      negateValue is true;
 
-        return !string.IsNullOrEmpty(memberName) &&
-               !memberName.Contains('.') &&
-               !memberName.Contains('[') &&
-               !string.IsNullOrEmpty(@operator) &&
-               string.Equals(@operator, "Equal", StringComparison.Ordinal) &&
-               !string.IsNullOrEmpty(valueJson) &&
-               !string.IsNullOrEmpty(valueType);
+        if(string.IsNullOrEmpty(memberName) ||
+           memberName.Contains('.') ||
+           memberName.Contains('[') ||
+           string.IsNullOrEmpty(@operator) ||
+           !string.Equals(@operator, "Equal", StringComparison.Ordinal) ||
+           string.IsNullOrEmpty(valueJson) ||
+           string.IsNullOrEmpty(valueType)) {
+            return null;
+        }
+
+        return new ClientCondition(memberName, @operator, valueJson, valueType, negated);
     }
 
     private static void AddConditional(
         IValidationMemberDescriptor member,
         IValidationRuleDescriptor rule,
-        string memberName,
-        string @operator,
-        string valueJson,
-        string valueType,
-        bool negated,
+        in ClientCondition condition,
         List<ConditionalSchema> conditionals) {
         if(rule.Kind is "StringNotEmpty" or "NotEmpty" or "NotNull") {
             conditionals.Add(new ConditionalSchema(
-                memberName,
-                @operator,
-                valueJson,
-                valueType,
-                negated,
+                condition.MemberName,
+                condition.Operator,
+                condition.ValueJson,
+                condition.ValueType,
+                condition.Negated,
                 member.Name,
                 Required: true));
             return;
@@ -276,16 +270,23 @@ public static class ValidationSchemaMapper {
         }
 
         conditionals.Add(new ConditionalSchema(
-            memberName,
-            @operator,
-            valueJson,
-            valueType,
-            negated,
+            condition.MemberName,
+            condition.Operator,
+            condition.ValueJson,
+            condition.ValueType,
+            condition.Negated,
             member.Name,
             Required: false,
             minimum,
             maximum));
     }
+
+    private readonly record struct ClientCondition(
+        string MemberName,
+        string Operator,
+        string ValueJson,
+        string ValueType,
+        bool Negated);
 
     /// <summary>
     /// Maps one member's rules to schema constraints.
