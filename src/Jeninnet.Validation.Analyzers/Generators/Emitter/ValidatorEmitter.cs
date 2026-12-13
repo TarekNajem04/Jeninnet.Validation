@@ -433,34 +433,53 @@ internal static class ValidatorEmitter {
             _ => GetSpecialParameterName(kind, index)
         };
 
-    private static string GetSpecialParameterName(RuleKind kind, int index) =>
-        kind switch {
-            RuleKind.GreaterThan or RuleKind.GreaterThanOrEqual or RuleKind.LessThan or
-            RuleKind.LessThanOrEqual or RuleKind.Equal or RuleKind.NotEqual or
-            RuleKind.After or RuleKind.Before => "Threshold",
-            RuleKind.Contains or RuleKind.StartsWith or RuleKind.EndsWith => "Value",
-            RuleKind.Iban or RuleKind.VatNumber or RuleKind.PostalCode or RuleKind.NationalId => "Country",
+    private static string GetSpecialParameterName(RuleKind kind, int index) {
+        if(IsThresholdKind(kind)) {
+            return "Threshold";
+        }
+
+        if(kind is RuleKind.Contains or RuleKind.StartsWith or RuleKind.EndsWith) {
+            return "Value";
+        }
+
+        if(kind is RuleKind.Iban or RuleKind.VatNumber or RuleKind.PostalCode or RuleKind.NationalId) {
+            return "Country";
+        }
+
+        return kind switch {
             RuleKind.PasswordStrength => index is 0 ? "Policy" : "MinLength",
             RuleKind.MinimumAge or RuleKind.MaximumAge => index is 0 ? "Years" : "IncludeToday",
             RuleKind.FileSize => index is 0 ? "Min" : "Max",
             RuleKind.ContentType => index is 0 ? "ContentTypes" : "AllowMissing",
             RuleKind.FileSignature => "Formats",
-            RuleKind.ImageDimensions => index switch {
-                0 => "MinWidth",
-                1 => "MaxWidth",
-                2 => "MinHeight",
-                _ => "MaxHeight"
-            },
+            RuleKind.ImageDimensions => GetImageDimensionParameterName(index),
             RuleKind.Slug or RuleKind.Hostname or RuleKind.Json or RuleKind.Xml or
                 RuleKind.SemVer or RuleKind.CountryCode or RuleKind.LanguageCode or
                 RuleKind.CurrencyCode or RuleKind.Ean13 or RuleKind.UpcA or RuleKind.HexColor =>
-                index switch {
-                    0 => "Kind",
-                    1 => "MaxBytes",
-                    _ => "Flags"
-                },
+                GetBusinessFormatParameterName(index),
             RuleKind.ScalePrecision => GetScalePrecisionParameterName(index),
             _ => index.ToString(CultureInfo.InvariantCulture)
+        };
+    }
+
+    private static bool IsThresholdKind(RuleKind kind) =>
+        kind is RuleKind.GreaterThan or RuleKind.GreaterThanOrEqual or RuleKind.LessThan or
+            RuleKind.LessThanOrEqual or RuleKind.Equal or RuleKind.NotEqual or
+            RuleKind.After or RuleKind.Before;
+
+    private static string GetImageDimensionParameterName(int index) =>
+        index switch {
+            0 => "MinWidth",
+            1 => "MaxWidth",
+            2 => "MinHeight",
+            _ => "MaxHeight"
+        };
+
+    private static string GetBusinessFormatParameterName(int index) =>
+        index switch {
+            0 => "Kind",
+            1 => "MaxBytes",
+            _ => "Flags"
         };
 
     private static string GetScalePrecisionParameterName(int index) =>

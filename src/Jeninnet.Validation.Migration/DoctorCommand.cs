@@ -215,6 +215,32 @@ internal static class DoctorCommand {
             return report;
         }
 
+        ReportFrameworkFindings(report, frameworks);
+        ReportVersionFindings(report, validationPackages);
+
+        var sources = ReadSources(projectDirectory);
+        var usesValidateAttribute = sources.Any(static source => source.Contains("[Validate", StringComparison.Ordinal));
+        var usesFluentValidator = sources.Any(static source => source.Contains("Validator<", StringComparison.Ordinal));
+
+        ReportAnalyzerFindings(report, validationPackages, usesValidateAttribute);
+        ReportRegistrationFindings(report, sources);
+
+        var publishAot = string.Equals(Property("PublishAot"), "true", StringComparison.OrdinalIgnoreCase);
+        var aotCompatible = string.Equals(Property("IsAotCompatible"), "true", StringComparison.OrdinalIgnoreCase);
+        ReportAotFindings(report, publishAot, aotCompatible, validationPackages, usesValidateAttribute);
+
+        ReportLocalizationFindings(report, validationPackages, sources);
+        ReportUsageFindings(report, usesValidateAttribute, usesFluentValidator);
+
+        report.Findings.Sort(static (left, right) => {
+            var severity = right.Severity.CompareTo(left.Severity);
+            return severity != 0 ? severity : string.CompareOrdinal(left.Code, right.Code);
+        });
+
+        return report;
+    }
+
+    private static void ReportFrameworkFindings(DoctorProjectReport report, string[] frameworks) {
         if(frameworks.Length > 0 && !frameworks.Any(static framework => framework is "net10.0" or "net11.0")) {
             report.Findings.Add(new DoctorFinding(
                 "DOCTOR002",
@@ -222,7 +248,9 @@ internal static class DoctorCommand {
                 "The project does not target net10.0 or net11.0.",
                 $"Target framework(s): {string.Join(", ", frameworks)}."));
         }
+    }
 
+    private static void ReportVersionFindings(DoctorProjectReport report, List<PackageReference> validationPackages) {
         var versions = validationPackages
             .Where(static package => !string.IsNullOrWhiteSpace(package.Version))
             .Select(static package => package.Version!)
@@ -237,12 +265,14 @@ internal static class DoctorCommand {
                 "Jeninnet.Validation package versions are mixed.",
                 string.Join(", ", versions)));
         }
+    }
 
+    private static void ReportAnalyzerFindings(
+        DoctorProjectReport report,
+        List<PackageReference> validationPackages,
+        bool usesValidateAttribute) {
         var core = validationPackages.FirstOrDefault(static package => package.Id is "Jeninnet.Validation");
         var analyzer = validationPackages.FirstOrDefault(static package => package.Id is "Jeninnet.Validation.Analyzers");
-        var sources = ReadSources(projectDirectory);
-        var usesValidateAttribute = sources.Any(static source => source.Contains("[Validate", StringComparison.Ordinal));
-        var usesFluentValidator = sources.Any(static source => source.Contains("Validator<", StringComparison.Ordinal));
 
         if(analyzer is null) {
             report.Findings.Add(new DoctorFinding(
@@ -272,7 +302,9 @@ internal static class DoctorCommand {
                 "Quickstart already bundles the common packages; explicit references may be redundant.",
                 "Keep explicit references only when they are intentionally pinned or optional."));
         }
+    }
 
+    private static void ReportRegistrationFindings(DoctorProjectReport report, List<string> sources) {
         var hasRegistration = sources.Any(static source =>
             source.Contains("AddValidation(", StringComparison.Ordinal) ||
             source.Contains("AddValidationCore(", StringComparison.Ordinal) ||
@@ -286,10 +318,14 @@ internal static class DoctorCommand {
                 "No AddValidation-style DI registration was found.",
                 "Register validators with AddValidation(), AddValidationCore(), AddGeneratedValidators(), or AddValidatorsFromAssembly()."));
         }
+    }
 
-        var publishAot = string.Equals(Property("PublishAot"), "true", StringComparison.OrdinalIgnoreCase);
-        var aotCompatible = string.Equals(Property("IsAotCompatible"), "true", StringComparison.OrdinalIgnoreCase);
-
+    private static void ReportAotFindings(
+        DoctorProjectReport report,
+        bool publishAot,
+        bool aotCompatible,
+        List<PackageReference> validationPackages,
+        bool usesValidateAttribute) {
         if(publishAot || aotCompatible) {
             report.Findings.Add(new DoctorFinding(
                 "DOCTOR011",
@@ -298,31 +334,45 @@ internal static class DoctorCommand {
                 "Verify the package matrix and prefer generated or fluent validators; see the AOT and trimming guide."));
         }
 
-        if(publishAot && usesValidateAttribute && analyzer is null) {
+        var hasAnalyzer = validationPackages.Any(static package => package.Id is "Jeninnet.Validation.Analyzers");
+
+        if(publishAot && usesValidateAttribute && !hasAnalyzer) {
             report.Findings.Add(new DoctorFinding(
                 "DOCTOR006",
                 DoctorSeverity.Warning,
                 "PublishAot is enabled without the analyzer/source-generator package.",
                 "Generated validators are the AOT-friendly path; add Jeninnet.Validation.Analyzers or use fluent validators."));
         }
+    }
 
+    private static void ReportLocalizationFindings(
+        DoctorProjectReport report,
+        List<PackageReference> validationPackages,
+        List<string> sources) {
         var hasLocalizationPackage = validationPackages.Any(static package =>
             package.Id is "Jeninnet.Validation.Localization" or "Jeninnet.Validation.Localization.AspNetCore");
 
-        if(hasLocalizationPackage) {
-            var hasLocalizationRegistration = sources.Any(static source =>
-                source.Contains("AddValidationLocalization(", StringComparison.Ordinal) ||
-                source.Contains("AddLocalization(", StringComparison.Ordinal));
-
-            if(!hasLocalizationRegistration) {
-                report.Findings.Add(new DoctorFinding(
-                    "DOCTOR008",
-                    DoctorSeverity.Warning,
-                    "A localization package is referenced but no localization registration was found.",
-                    "Register the localization pipeline with AddValidationLocalization() or the host's AddLocalization()."));
-            }
+        if(!hasLocalizationPackage) {
+            return;
         }
 
+        var hasLocalizationRegistration = sources.Any(static source =>
+            source.Contains("AddValidationLocalization(", StringComparison.Ordinal) ||
+            source.Contains("AddLocalization(", StringComparison.Ordinal));
+
+        if(!hasLocalizationRegistration) {
+            report.Findings.Add(new DoctorFinding(
+                "DOCTOR008",
+                DoctorSeverity.Warning,
+                "A localization package is referenced but no localization registration was found.",
+                "Register the localization pipeline with AddValidationLocalization() or the host's AddLocalization()."));
+        }
+    }
+
+    private static void ReportUsageFindings(
+        DoctorProjectReport report,
+        bool usesValidateAttribute,
+        bool usesFluentValidator) {
         if(!usesValidateAttribute && !usesFluentValidator) {
             report.Findings.Add(new DoctorFinding(
                 "DOCTOR012",
@@ -330,13 +380,6 @@ internal static class DoctorCommand {
                 "No [Validate] model or fluent Validator<T> was found in the project sources.",
                 "The package is referenced, but this project does not appear to author validators."));
         }
-
-        report.Findings.Sort(static (left, right) => {
-            var severity = right.Severity.CompareTo(left.Severity);
-            return severity != 0 ? severity : string.CompareOrdinal(left.Code, right.Code);
-        });
-
-        return report;
     }
 
     private static List<PackageReference> ReadPackages(XDocument document, XNamespace ns) {

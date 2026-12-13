@@ -110,6 +110,24 @@ internal static class FileContentInspector {
         var index = 2;
 
         while(index + 3 < header.Length) {
+            var segment = FindNextJpegSegment(header, index);
+
+            if(segment is not { } found) {
+                return false;
+            }
+
+            if(IsJpegStartOfFrame(found.Marker)) {
+                return TryReadJpegFrame(header, found, out width, out height);
+            }
+
+            index = found.Index + 2 + found.SegmentLength;
+        }
+
+        return false;
+    }
+
+    private static JpegSegment? FindNextJpegSegment(ReadOnlySpan<byte> header, int index) {
+        while(index + 3 < header.Length) {
             if(header[index] is not 0xFF) {
                 index++;
                 continue;
@@ -128,30 +146,42 @@ internal static class FileContentInspector {
             }
 
             if(index + 4 > header.Length) {
-                return false;
+                return null;
             }
 
             var segmentLength = (header[index + 2] << 8) | header[index + 3];
 
             if(segmentLength < 2 || index + 2 + segmentLength > header.Length) {
-                return false;
+                return null;
             }
 
-            if(marker is >= 0xC0 and <= 0xCF and not 0xC4 and not 0xC8 and not 0xCC) {
-                if(segmentLength < 7 || index + 9 > header.Length) {
-                    return false;
-                }
-
-                height = (header[index + 5] << 8) | header[index + 6];
-                width = (header[index + 7] << 8) | header[index + 8];
-                return width > 0 && height > 0;
-            }
-
-            index += 2 + segmentLength;
+            return new JpegSegment(index, marker, segmentLength);
         }
 
-        return false;
+        return null;
     }
+
+    private static bool IsJpegStartOfFrame(byte marker) =>
+        marker is >= 0xC0 and <= 0xCF and not 0xC4 and not 0xC8 and not 0xCC;
+
+    private static bool TryReadJpegFrame(
+        ReadOnlySpan<byte> header,
+        JpegSegment segment,
+        out int width,
+        out int height) {
+        width = 0;
+        height = 0;
+
+        if(segment.SegmentLength < 7 || segment.Index + 9 > header.Length) {
+            return false;
+        }
+
+        height = (header[segment.Index + 5] << 8) | header[segment.Index + 6];
+        width = (header[segment.Index + 7] << 8) | header[segment.Index + 8];
+        return width > 0 && height > 0;
+    }
+
+    private readonly record struct JpegSegment(int Index, byte Marker, int SegmentLength);
 
     private static bool TryGetWebPDimensions(ReadOnlySpan<byte> header, out int width, out int height) {
         width = 0;

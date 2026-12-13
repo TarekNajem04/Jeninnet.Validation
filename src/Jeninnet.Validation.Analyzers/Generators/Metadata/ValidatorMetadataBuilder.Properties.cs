@@ -69,11 +69,13 @@ internal static partial class ValidatorMetadataBuilder {
                     (propWhen ?? classOptions.WhenAsync) is not null ||
                     (propUnless ?? classOptions.UnlessAsync) is not null;
                 var hasAdditionalCondition =
-                    propSyncWhen is not null || propSyncWhenContext ||
-                    propSyncUnless is not null || propSyncUnlessContext ||
-                    classOptions.When is not null || classOptions.WhenHasContext ||
-                    classOptions.Unless is not null || classOptions.UnlessHasContext ||
-                    hasAsyncCondition ||
+                    HasAdditionalCondition(
+                        classOptions,
+                        propSyncWhen,
+                        propSyncWhenContext,
+                        propSyncUnless,
+                        propSyncUnlessContext,
+                        hasAsyncCondition) ||
                     (whenCondition is not null && unlessCondition is not null) ||
                     whenHasContext || unlessHasContext;
 
@@ -103,6 +105,19 @@ internal static partial class ValidatorMetadataBuilder {
 
         return new ValidatorPropertyDescriptor(entry.Property, [.. rules.Select(Map)]);
     }
+
+    private static bool HasAdditionalCondition(
+        ClassRuleOptions classOptions,
+        string? syncWhen,
+        bool syncWhenHasContext,
+        string? syncUnless,
+        bool syncUnlessHasContext,
+        bool hasAsyncCondition) =>
+        syncWhen is not null || syncWhenHasContext ||
+        syncUnless is not null || syncUnlessHasContext ||
+        classOptions.When is not null || classOptions.WhenHasContext ||
+        classOptions.Unless is not null || classOptions.UnlessHasContext ||
+        hasAsyncCondition;
 
     private static void ReportSkipValidationConflict(PropertyEntry entry, List<GeneratorDiagnostic> diagnostics) {
         if(!entry.Sources.Any(static source => source.Attributes.Any(static attribute =>

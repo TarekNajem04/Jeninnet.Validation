@@ -88,11 +88,13 @@ public sealed class FormatPolicyRuleTests {
     [DataRow(PhonePolicy.E164, "+14155552671", true)]
     [DataRow(PhonePolicy.E164, "14155552671", false)]
     [DataRow(PhonePolicy.E164, "+0123456789", false)]
+    [DataRow(PhonePolicy.E164, "+1415555A671", false)]
     [DataRow(PhonePolicy.NorthAmerican, "(555) 123-4567", true)]
     [DataRow(PhonePolicy.NorthAmerican, "+1 555 123 4567", true)]
     [DataRow(PhonePolicy.NorthAmerican, "1-555-123-4567", true)]
     [DataRow(PhonePolicy.NorthAmerican, "+44 20 7946 0958", false)]
     [DataRow(PhonePolicy.NorthAmerican, "555-123-456", false)]
+    [DataRow(PhonePolicy.NorthAmerican, "555-123-4567x", false)]
     public void PhonePolicy_AppliesTheSelectedShape(PhonePolicy policy, string value, bool valid) {
         var result = RuleRunner.Run(
             new PhoneRule<PolicyRegistration, string?>(

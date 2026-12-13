@@ -51,93 +51,134 @@ public sealed class JeninnetValidationFilter(
                 continue;
             }
 
-            if(argument.Value is IFormFile formFile) {
-                if(options.FileOptions.ValidateFormFiles) {
-                    hasErrors |= await ValidateFileAsync(
-                        formFile,
-                        typeof(IFormFile),
-                        argument.Key,
-                        context,
-                        ruleSets,
-                        requestServices).ConfigureAwait(false);
-                }
-
-                continue;
-            }
-
-            if(argument.Value is IFormFileCollection files) {
-                if(options.FileOptions.ValidateFileCollections) {
-                    hasErrors |= await ValidateFileCollectionAsync(
-                        files,
-                        argument.Key,
-                        context,
-                        ruleSets,
-                        requestServices).ConfigureAwait(false);
-                }
-
-                continue;
-            }
-
-            var model = argument.Value;
-            var modelType = model.GetType();
-            var validatorInterface = _validatorInterfaces.GetOrAdd(
-                modelType, static type => typeof(IValidator<>).MakeGenericType(type));
-            var validator = requestServices.GetService(validatorInterface)
-                ?? ValidationConfiguration.CreateValidator(modelType, requestServices);
-
-            if(validator is null) {
-                continue;
-            }
-
-            validatedModelType ??= modelType.FullName ?? modelType.Name;
-            var invoker = ValidationInvoker.Invokers.GetOrAdd(modelType, static type => ValidationInvoker.Create(type));
-            var interceptorContext = new ValidationInterceptorContext(
-                model,
-                modelType,
-                validator.GetType().FullName,
-                requestServices,
-                context.HttpContext,
-                context.HttpContext.GetEndpoint(),
-                context.ActionDescriptor);
-            var result = _interceptors is null || _interceptors.Count is 0
-                ? await invoker(validator, model, ruleSets, requestServices, context.HttpContext.RequestAborted)
-                    .ConfigureAwait(false)
-                : await ValidationInterceptorInvoker.InvokeAsync(
-                    _interceptors,
-                    interceptorContext,
-                    cancellationToken => invoker(validator, model, ruleSets, requestServices, cancellationToken),
-                    context.HttpContext.RequestAborted).ConfigureAwait(false);
-
-            if(result.IsValid) {
-                continue;
-            }
-
-            hasErrors = true;
-            var localizer = context.HttpContext.RequestServices.GetService<IMessageLocalizer>();
-
-            foreach(var error in result.Errors) {
-                var key = options.ModelStateKeySelector?.Invoke(error) ?? error.MemberName;
-                context.ModelState.AddModelError(
-                    key,
-                    await FormatAsync(error, localizer, context.HttpContext.RequestAborted).ConfigureAwait(false));
-            }
+            var validation = await ValidateArgumentAsync(argument, context, ruleSets, requestServices).ConfigureAwait(false);
+            hasErrors |= validation.HasErrors;
+            validatedModelType ??= validation.ValidatedModelType;
         }
 
         if(hasErrors) {
-            var elapsed = Stopwatch.GetElapsedTime(started);
-            var problem = new ValidationProblemDetails(context.ModelState);
-            ValidationProblemExtensions.EnrichProblem(
-                problem,
-                context.HttpContext,
-                options.ProblemOptions,
-                validatedModelType,
-                elapsed);
-
-            context.Result = new BadRequestObjectResult(problem);
+            SetProblemResult(context, validatedModelType, started);
             return;
         }
 
         await next().ConfigureAwait(false);
+    }
+
+    private async ValueTask<(bool HasErrors, string? ValidatedModelType)> ValidateArgumentAsync(
+        KeyValuePair<string, object?> argument,
+        ActionExecutingContext context,
+        IEnumerable<string>? ruleSets,
+        IServiceProvider requestServices) {
+        var hasErrors = false;
+
+        if(argument.Value is IFormFile formFile) {
+            if(options.FileOptions.ValidateFormFiles) {
+                hasErrors = await ValidateFileAsync(
+                    formFile,
+                    typeof(IFormFile),
+                    argument.Key,
+                    context,
+                    ruleSets,
+                    requestServices).ConfigureAwait(false);
+            }
+
+            return (hasErrors, null);
+        }
+
+        if(argument.Value is IFormFileCollection files) {
+            if(options.FileOptions.ValidateFileCollections) {
+                hasErrors = await ValidateFileCollectionAsync(
+                    files,
+                    argument.Key,
+                    context,
+                    ruleSets,
+                    requestServices).ConfigureAwait(false);
+            }
+
+            return (hasErrors, null);
+        }
+
+        return await ValidateModelAsync(argument.Value!, context, ruleSets, requestServices).ConfigureAwait(false);
+    }
+
+    private async ValueTask<(bool HasErrors, string? ValidatedModelType)> ValidateModelAsync(
+        object model,
+        ActionExecutingContext context,
+        IEnumerable<string>? ruleSets,
+        IServiceProvider requestServices) {
+        var modelType = model.GetType();
+        var validatorInterface = _validatorInterfaces.GetOrAdd(
+            modelType, static type => typeof(IValidator<>).MakeGenericType(type));
+        var validator = requestServices.GetService(validatorInterface)
+            ?? ValidationConfiguration.CreateValidator(modelType, requestServices);
+
+        if(validator is null) {
+            return (false, null);
+        }
+
+        var validatedModelType = modelType.FullName ?? modelType.Name;
+        var result = await InvokeValidatorAsync(validator, model, ruleSets, requestServices, context).ConfigureAwait(false);
+
+        if(result.IsValid) {
+            return (false, validatedModelType);
+        }
+
+        await AddModelErrorsAsync(result, context).ConfigureAwait(false);
+        return (true, validatedModelType);
+    }
+
+    private async ValueTask<ValidationResult> InvokeValidatorAsync(
+        object validator,
+        object model,
+        IEnumerable<string>? ruleSets,
+        IServiceProvider requestServices,
+        ActionExecutingContext context) {
+        var modelType = model.GetType();
+        var invoker = ValidationInvoker.Invokers.GetOrAdd(modelType, static type => ValidationInvoker.Create(type));
+
+        if(_interceptors is null || _interceptors.Count is 0) {
+            return await invoker(validator, model, ruleSets, requestServices, context.HttpContext.RequestAborted)
+                .ConfigureAwait(false);
+        }
+
+        var interceptorContext = new ValidationInterceptorContext(
+            model,
+            modelType,
+            validator.GetType().FullName,
+            requestServices,
+            context.HttpContext,
+            context.HttpContext.GetEndpoint(),
+            context.ActionDescriptor);
+
+        return await ValidationInterceptorInvoker.InvokeAsync(
+            _interceptors,
+            interceptorContext,
+            cancellationToken => invoker(validator, model, ruleSets, requestServices, cancellationToken),
+            context.HttpContext.RequestAborted).ConfigureAwait(false);
+    }
+
+    private async ValueTask AddModelErrorsAsync(ValidationResult result, ActionExecutingContext context) {
+        var localizer = context.HttpContext.RequestServices.GetService<IMessageLocalizer>();
+
+        foreach(var error in result.Errors) {
+            var key = options.ModelStateKeySelector?.Invoke(error) ?? error.MemberName;
+            context.ModelState.AddModelError(
+                key,
+                await FormatAsync(error, localizer, context.HttpContext.RequestAborted).ConfigureAwait(false));
+        }
+    }
+
+    private void SetProblemResult(ActionExecutingContext context, string? validatedModelType, long started) {
+        var elapsed = Stopwatch.GetElapsedTime(started);
+        var problem = new ValidationProblemDetails(context.ModelState);
+        ValidationProblemExtensions.EnrichProblem(
+            problem,
+            context.HttpContext,
+            options.ProblemOptions,
+            validatedModelType,
+            elapsed);
+
+        context.Result = new BadRequestObjectResult(problem);
     }
 
     private async ValueTask<bool> ValidateFileAsync(

@@ -52,9 +52,17 @@ internal static class RuleFilter<T> {
             ? new HashSet<string>(filter.ExcludeRuleSets!, StringComparer.OrdinalIgnoreCase)
             : null;
         var selected = new List<TRule>(rules.Length);
+        var selection = new SelectionState(
+            memberPath,
+            includedRuleSets,
+            excludedRuleSets,
+            includePatterns,
+            excludePatterns,
+            filter,
+            context);
 
         foreach(var rule in rules) {
-            if(!ShouldInclude(rule, memberPath, includedRuleSets, excludedRuleSets, includePatterns, excludePatterns, filter, in context)) {
+            if(!ShouldInclude(rule, in selection)) {
                 continue;
             }
 
@@ -64,20 +72,15 @@ internal static class RuleFilter<T> {
         return [.. selected];
     }
 
-    private static bool ShouldInclude<TRule>(
-        TRule rule,
-        string memberPath,
-        HashSet<string>? includedRuleSets,
-        HashSet<string>? excludedRuleSets,
-        PathPattern[]? includePatterns,
-        PathPattern[]? excludePatterns,
-        ValidationFilter filter,
-        in ValidationContext<T> context) where TRule : class =>
-        IsIncludedByRuleSet(rule, includedRuleSets, filter.IncludeAllRuleSets) &&
-        !IsExcludedByRuleSet(rule, excludedRuleSets) &&
-        IsIncludedByMember(rule, memberPath, includePatterns) &&
-        !IsExcludedByMember(rule, memberPath, excludePatterns) &&
-        IsSelectedBySelector(rule, memberPath, filter.Selector, in context);
+    private static bool ShouldInclude<TRule>(TRule rule, in SelectionState selection) where TRule : class {
+        var context = selection.Context;
+
+        return IsIncludedByRuleSet(rule, selection.IncludedRuleSets, selection.Filter.IncludeAllRuleSets) &&
+               !IsExcludedByRuleSet(rule, selection.ExcludedRuleSets) &&
+               IsIncludedByMember(rule, selection.MemberPath, selection.IncludePatterns) &&
+               !IsExcludedByMember(rule, selection.MemberPath, selection.ExcludePatterns) &&
+               IsSelectedBySelector(rule, selection.MemberPath, selection.Filter.Selector, in context);
+    }
 
     private static bool IsIncludedByRuleSet<TRule>(
         TRule rule,
@@ -253,6 +256,15 @@ internal static class RuleFilter<T> {
     }
 
     private readonly record struct PathStep(string Name, string? Indexer);
+
+    private readonly record struct SelectionState(
+        string MemberPath,
+        HashSet<string>? IncludedRuleSets,
+        HashSet<string>? ExcludedRuleSets,
+        PathPattern[]? IncludePatterns,
+        PathPattern[]? ExcludePatterns,
+        ValidationFilter Filter,
+        ValidationContext<T> Context);
 
     private sealed class PathPattern(PathStep[] steps) {
         private readonly PathStep[] _steps = steps;

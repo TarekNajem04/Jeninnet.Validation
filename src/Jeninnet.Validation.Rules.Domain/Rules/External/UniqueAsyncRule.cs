@@ -66,43 +66,49 @@ public sealed class UniqueAsyncRule<T, TValue> : AsyncValidateRule<T, TValue> {
         CancellationToken cancellationToken) {
         cancellationToken.ThrowIfCancellationRequested();
 
-        if(value is null) {
-            if(_options.IgnoreNull) {
-                return;
-            }
-        } else if(value is string text && _options.IgnoreEmptyString && text.Length is 0) {
+        if(ShouldSkip(value, context)) {
             return;
         }
 
-        if(_originalValueSelector is not null &&
-           EqualityComparer<TValue>.Default.Equals(value, _originalValueSelector(context.Instance))) {
-            return;
-        }
-
-        var exists = false;
-
-        if(_options.CacheResults && value is not null && context.RootData is { } rootData) {
-            var cache = rootData.GetOrAdd<Dictionary<object, bool>>(
-                _cacheKey,
-                static () => [with(EqualityComparer<object>.Default)]);
-
-            if(cache.TryGetValue(value, out exists)) {
-                if(exists) {
-                    AddError(errors, context);
-                }
-
-                return;
-            }
-
-            exists = await _existsAsync(value, cancellationToken).ConfigureAwait(false);
-            cache[value] = exists;
-        } else {
-            exists = await _existsAsync(value, cancellationToken).ConfigureAwait(false);
-        }
+        var exists = await ExistsAsync(value, context, cancellationToken).ConfigureAwait(false);
 
         if(exists) {
             AddError(errors, context);
         }
+    }
+
+    private bool ShouldSkip(TValue value, ValidationContext<T> context) {
+        if(value is null) {
+            return _options.IgnoreNull;
+        }
+
+        if(value is string text && _options.IgnoreEmptyString && text.Length is 0) {
+            return true;
+        }
+
+        return _originalValueSelector is not null &&
+               EqualityComparer<TValue>.Default.Equals(value, _originalValueSelector(context.Instance));
+    }
+
+    private async ValueTask<bool> ExistsAsync(
+        TValue value,
+        ValidationContext<T> context,
+        CancellationToken cancellationToken) {
+        if(!_options.CacheResults || value is null || context.RootData is not { } rootData) {
+            return await _existsAsync(value, cancellationToken).ConfigureAwait(false);
+        }
+
+        var cache = rootData.GetOrAdd<Dictionary<object, bool>>(
+            _cacheKey,
+            static () => [with(EqualityComparer<object>.Default)]);
+
+        if(cache.TryGetValue(value, out var cached)) {
+            return cached;
+        }
+
+        var exists = await _existsAsync(value, cancellationToken).ConfigureAwait(false);
+        cache[value] = exists;
+        return exists;
     }
 
     /// <inheritdoc />

@@ -309,18 +309,38 @@ internal static class ClientRulesCatalogEmitter {
             return;
         }
 
-        if(kind is "CountryCode") {
-            entries.Add(("AllowAlpha3", boolParameter, (flags & 1) == 1 ? "true" : FALSE_LITERAL));
-            entries.Add(("RegionInfoCheck", boolParameter, (flags & 2) == 2 ? "true" : FALSE_LITERAL));
-        } else if(kind is "LanguageCode") {
-            entries.Add(("AllowThreeLetter", boolParameter, (flags & 4) == 4 ? "true" : FALSE_LITERAL));
-        } else if(kind is "SemVer") {
-            entries.Add(("AllowVPrefix", boolParameter, (flags & 8) == 8 ? "true" : FALSE_LITERAL));
-        } else if(kind is "HexColor") {
-            entries.Add(("AllowAlpha", boolParameter, (flags & 16) == 16 ? "true" : FALSE_LITERAL));
-            entries.Add(("AllowShort", boolParameter, (flags & 32) == 32 ? "true" : FALSE_LITERAL));
+        AddBusinessFormatFlagEntries(entries, kind, flags, boolParameter);
+    }
+
+    private static void AddBusinessFormatFlagEntries(
+        List<(string Name, RuleParameter? Parameter, string? Value)> entries,
+        string kind,
+        int flags,
+        RuleParameter boolParameter) {
+        switch(kind) {
+            case "CountryCode":
+                AddFlagEntry(entries, "AllowAlpha3", boolParameter, (flags & 1) == 1);
+                AddFlagEntry(entries, "RegionInfoCheck", boolParameter, (flags & 2) == 2);
+                break;
+            case "LanguageCode":
+                AddFlagEntry(entries, "AllowThreeLetter", boolParameter, (flags & 4) == 4);
+                break;
+            case "SemVer":
+                AddFlagEntry(entries, "AllowVPrefix", boolParameter, (flags & 8) == 8);
+                break;
+            case "HexColor":
+                AddFlagEntry(entries, "AllowAlpha", boolParameter, (flags & 16) == 16);
+                AddFlagEntry(entries, "AllowShort", boolParameter, (flags & 32) == 32);
+                break;
         }
     }
+
+    private static void AddFlagEntry(
+        List<(string Name, RuleParameter? Parameter, string? Value)> entries,
+        string name,
+        RuleParameter parameter,
+        bool enabled) =>
+        entries.Add((name, parameter, enabled ? "true" : FALSE_LITERAL));
 
     private static bool IsBusinessFormatKind(RuleKind kind) =>
         kind is RuleKind.Slug or RuleKind.Hostname or RuleKind.Json or RuleKind.Xml or

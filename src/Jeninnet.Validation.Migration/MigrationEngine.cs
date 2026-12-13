@@ -316,58 +316,75 @@ internal static class MigrationEngine {
             var validatorBase = node.BaseList?.Types.FirstOrDefault(static baseType =>
                 baseType.Type is TypeSyntax type && IsAbstractValidatorName(type));
 
-            if(validatorBase is null) {
+            if(validatorBase is null || !IsAbstractValidatorBase(validatorBase, out var modelType)) {
                 return base.VisitClassDeclaration(node);
             }
 
-            if(!IsAbstractValidatorBase(validatorBase, out var modelType)) {
-                return base.VisitClassDeclaration(node);
-            }
-
-            var constructors = node.Members.OfType<ConstructorDeclarationSyntax>().ToList();
-            var originalConstructor = constructors is [var singleConstructor] ? singleConstructor : null;
+            var originalConstructor = node.Members.OfType<ConstructorDeclarationSyntax>().ToList() is [var singleConstructor]
+                ? singleConstructor
+                : null;
             var originalStatements = originalConstructor?.Body?.Statements ?? [];
-            string? constructorBlockReason = null;
+            var blockReason = GetConstructorBlockReason(node, originalConstructor, originalStatements);
 
-            if(originalConstructor is null) {
-                constructorBlockReason =
-                    $"Class '{node.Identifier.Text}' derives from the source validator base class but does not have exactly one constructor; Jeninnet Configure has a fixed builder signature, so convert it to Configure manually.";
-            } else if(originalConstructor.Initializer is not null) {
-                constructorBlockReason =
-                    $"Constructor of '{node.Identifier.Text}' has a base/this initializer; Jeninnet Configure takes only the rule builder, so migrate its arguments manually.";
-            } else {
-                var scopeNames = GetConstructorScopeNames(originalConstructor);
-                var ruleStatements = originalStatements.Where(IsRuleStatement).ToList();
-                var constructorHasParameters = originalConstructor.ParameterList.Parameters.Any();
-
-                if(constructorHasParameters && ruleStatements is []) {
-                    constructorBlockReason =
-                        $"Constructor of '{node.Identifier.Text}' takes parameters but contains no rules to move to Configure; convert it manually.";
-                } else if(ruleStatements.Any(statement => ReferencesParameter(statement, scopeNames))) {
-                    constructorBlockReason =
-                        $"Constructor of '{node.Identifier.Text}' declares parameters or locals that rule statements use directly; Jeninnet Configure cannot capture constructor-local state, so convert these rules to context.ServiceProvider access manually.";
-                } else if(!constructorHasParameters && originalStatements.Any(statement => !IsRuleStatement(statement))) {
-                    constructorBlockReason =
-                        $"Constructor of '{node.Identifier.Text}' contains statements Jeninnet Configure cannot preserve; move only the rules to Configure manually.";
-                }
-            }
-
-            if(constructorBlockReason is not null) {
-                if(!HasMarker(node, CONSTRUCTOR_TODO)) {
-                    migration.AddNeedsReview(new MigrationFinding(
-                        MigrationFinding.NeedsReview,
-                        GetLine(node),
-                        constructorBlockReason));
-                    return base.VisitClassDeclaration(AddMarker(node, CONSTRUCTOR_TODO));
-                }
-
-                return base.VisitClassDeclaration(node);
+            if(blockReason is not null) {
+                return RecordBlockedConstructor(node, blockReason);
             }
 
             if(originalConstructor is null || HasUnsupportedRulePattern(originalConstructor)) {
                 return base.VisitClassDeclaration(node);
             }
 
+            return RewriteValidatorClass(node, originalConstructor, originalStatements, modelType);
+        }
+
+        private SyntaxNode? RecordBlockedConstructor(ClassDeclarationSyntax node, string reason) {
+            if(HasMarker(node, CONSTRUCTOR_TODO)) {
+                return base.VisitClassDeclaration(node);
+            }
+
+            migration.AddNeedsReview(new MigrationFinding(
+                MigrationFinding.NeedsReview,
+                GetLine(node),
+                reason));
+            return base.VisitClassDeclaration(AddMarker(node, CONSTRUCTOR_TODO));
+        }
+
+        private static string? GetConstructorBlockReason(
+            ClassDeclarationSyntax node,
+            ConstructorDeclarationSyntax? originalConstructor,
+            SyntaxList<StatementSyntax> originalStatements) {
+            if(originalConstructor is null) {
+                return $"Class '{node.Identifier.Text}' derives from the source validator base class but does not have exactly one constructor; Jeninnet Configure has a fixed builder signature, so convert it to Configure manually.";
+            }
+
+            if(originalConstructor.Initializer is not null) {
+                return $"Constructor of '{node.Identifier.Text}' has a base/this initializer; Jeninnet Configure takes only the rule builder, so migrate its arguments manually.";
+            }
+
+            var scopeNames = GetConstructorScopeNames(originalConstructor);
+            var ruleStatements = originalStatements.Where(IsRuleStatement).ToList();
+            var constructorHasParameters = originalConstructor.ParameterList.Parameters.Any();
+
+            if(constructorHasParameters && ruleStatements is []) {
+                return $"Constructor of '{node.Identifier.Text}' takes parameters but contains no rules to move to Configure; convert it manually.";
+            }
+
+            if(ruleStatements.Any(statement => ReferencesParameter(statement, scopeNames))) {
+                return $"Constructor of '{node.Identifier.Text}' declares parameters or locals that rule statements use directly; Jeninnet Configure cannot capture constructor-local state, so convert these rules to context.ServiceProvider access manually.";
+            }
+
+            if(!constructorHasParameters && originalStatements.Any(statement => !IsRuleStatement(statement))) {
+                return $"Constructor of '{node.Identifier.Text}' contains statements Jeninnet Configure cannot preserve; move only the rules to Configure manually.";
+            }
+
+            return null;
+        }
+
+        private ClassDeclarationSyntax RewriteValidatorClass(
+            ClassDeclarationSyntax node,
+            ConstructorDeclarationSyntax originalConstructor,
+            SyntaxList<StatementSyntax> originalStatements,
+            string modelType) {
             var originalConstructorLine = GetLine(originalConstructor);
             var hasInjectedParameters = originalConstructor.ParameterList.Parameters.Any();
 
@@ -377,73 +394,15 @@ internal static class MigrationEngine {
             // rewrite runs on the base-visited statements with recording disabled.
             RecordRuleForFindings(originalStatements, modelType, "builder");
 
-            var rewritten = (ClassDeclarationSyntax)base.VisitClassDeclaration(node)!;
-            var baseList = rewritten.BaseList;
-            var rewrittenBase = baseList?.Types.FirstOrDefault(static baseType =>
-                baseType.Type is TypeSyntax type && IsAbstractValidatorName(type));
-
-            if(baseList is null || rewrittenBase is null) {
-                return rewritten;
-            }
-
-            var newBase = SyntaxFactory.SimpleBaseType(SyntaxFactory.ParseTypeName($"Validator<{modelType}>"));
-            var bases = newBase.WithLeadingTrivia(rewrittenBase.GetLeadingTrivia())
-                               .WithTrailingTrivia(rewrittenBase.GetTrailingTrivia());
-            rewritten = rewritten.WithBaseList(baseList.WithTypes(
-                baseList.Types.Replace(rewrittenBase, bases)));
-
+            var rewritten = RewriteBaseList((ClassDeclarationSyntax)base.VisitClassDeclaration(node)!, modelType);
             var constructor = rewritten.Members.OfType<ConstructorDeclarationSyntax>().Single();
             var configureStatements = hasInjectedParameters
                 ? SyntaxFactory.List((constructor.Body?.Statements ?? []).Where(IsRuleStatement))
                 : constructor.Body?.Statements ?? [];
-
-            var ctorLeading = constructor.GetLeadingTrivia().ToFullString();
-            var braceEol = GetNewLine(constructor);
-
-            var memberIndent = "    ";
-            var lastBreak = ctorLeading.LastIndexOf('\n');
-            if(lastBreak >= 0 && lastBreak + 1 < ctorLeading.Length) {
-                memberIndent = ctorLeading[(lastBreak + 1)..];
-            }
-
-            if(memberIndent.Length == 0) {
-                memberIndent = "    ";
-            }
-
-            var header = (MethodDeclarationSyntax)SyntaxFactory.ParseMemberDeclaration(
-                $"protected override void Configure(ValidatorRuleBuilder<{modelType}> builder)")!;
-            var braceLeading = SyntaxFactory.TriviaList(
-                SyntaxFactory.EndOfLine(braceEol),
-                SyntaxFactory.Whitespace(memberIndent));
-            var closeBrace = SyntaxFactory.Token(SyntaxKind.CloseBraceToken)
-                .WithLeadingTrivia(SyntaxFactory.Whitespace(memberIndent));
-            if(hasInjectedParameters) {
-                closeBrace = closeBrace.WithTrailingTrivia(SyntaxFactory.EndOfLine(braceEol));
-            }
-
-            var body = SyntaxFactory.Block(
-                SyntaxFactory.Token(SyntaxKind.OpenBraceToken)
-                    .WithLeadingTrivia(braceLeading)
-                    .WithTrailingTrivia(SyntaxFactory.EndOfLine(braceEol)),
-                RewriteStatements(configureStatements, modelType, "builder", recordFindings: false),
-                closeBrace);
-            var configure = header
-                .WithBody(body)
-                .WithLeadingTrivia(hasInjectedParameters
-                    ? braceLeading
-                    : constructor.GetLeadingTrivia())
-                .WithTrailingTrivia(hasInjectedParameters
-                    ? SyntaxFactory.TriviaList()
-                    : constructor.GetTrailingTrivia());
+            var configure = CreateConfigureMethod(constructor, configureStatements, modelType, hasInjectedParameters);
 
             if(hasInjectedParameters) {
-                var remaining = SyntaxFactory.List(
-                    (constructor.Body?.Statements ?? []).Where(statement => !IsRuleStatement(statement)));
-                var constructorBody = (constructor.Body ?? SyntaxFactory.Block()).WithStatements(remaining);
-                rewritten = rewritten.WithMembers(rewritten.Members.Replace(
-                        constructor, constructor.WithBody(constructorBody)))
-                    .AddMembers(configure);
-
+                rewritten = MoveRulesOutOfConstructor(rewritten, constructor, configure);
                 migration.AddConverted(new MigrationFinding(
                     MigrationFinding.ConstructorRulesExtracted,
                     originalConstructorLine,
@@ -458,6 +417,83 @@ internal static class MigrationEngine {
                 $"Class '{node.Identifier.Text}' converts from the source validator base class to Jeninnet Validator<{modelType}> with Configure: Jeninnet builds rules in the overridden Configure method instead of the constructor."));
 
             return rewritten;
+        }
+
+        private static ClassDeclarationSyntax RewriteBaseList(ClassDeclarationSyntax rewritten, string modelType) {
+            var baseList = rewritten.BaseList;
+            var rewrittenBase = baseList?.Types.FirstOrDefault(static baseType =>
+                baseType.Type is TypeSyntax type && IsAbstractValidatorName(type));
+
+            if(baseList is null || rewrittenBase is null) {
+                return rewritten;
+            }
+
+            var newBase = SyntaxFactory.SimpleBaseType(SyntaxFactory.ParseTypeName($"Validator<{modelType}>"));
+            var bases = newBase.WithLeadingTrivia(rewrittenBase.GetLeadingTrivia())
+                               .WithTrailingTrivia(rewrittenBase.GetTrailingTrivia());
+            return rewritten.WithBaseList(baseList.WithTypes(
+                baseList.Types.Replace(rewrittenBase, bases)));
+        }
+
+        private MethodDeclarationSyntax CreateConfigureMethod(
+            ConstructorDeclarationSyntax constructor,
+            SyntaxList<StatementSyntax> statements,
+            string modelType,
+            bool hasInjectedParameters) {
+            var ctorLeading = constructor.GetLeadingTrivia().ToFullString();
+            var braceEol = GetNewLine(constructor);
+            var memberIndent = GetMemberIndent(ctorLeading);
+            var braceLeading = SyntaxFactory.TriviaList(
+                SyntaxFactory.EndOfLine(braceEol),
+                SyntaxFactory.Whitespace(memberIndent));
+            var closeBrace = SyntaxFactory.Token(SyntaxKind.CloseBraceToken)
+                .WithLeadingTrivia(SyntaxFactory.Whitespace(memberIndent));
+
+            if(hasInjectedParameters) {
+                closeBrace = closeBrace.WithTrailingTrivia(SyntaxFactory.EndOfLine(braceEol));
+            }
+
+            var body = SyntaxFactory.Block(
+                SyntaxFactory.Token(SyntaxKind.OpenBraceToken)
+                    .WithLeadingTrivia(braceLeading)
+                    .WithTrailingTrivia(SyntaxFactory.EndOfLine(braceEol)),
+                RewriteStatements(statements, modelType, "builder", recordFindings: false),
+                closeBrace);
+            var header = (MethodDeclarationSyntax)SyntaxFactory.ParseMemberDeclaration(
+                $"protected override void Configure(ValidatorRuleBuilder<{modelType}> builder)")!;
+
+            return header
+                .WithBody(body)
+                .WithLeadingTrivia(hasInjectedParameters
+                    ? braceLeading
+                    : constructor.GetLeadingTrivia())
+                .WithTrailingTrivia(hasInjectedParameters
+                    ? SyntaxFactory.TriviaList()
+                    : constructor.GetTrailingTrivia());
+        }
+
+        private static string GetMemberIndent(string leading) {
+            var lastBreak = leading.LastIndexOf('\n');
+
+            if(lastBreak < 0 || lastBreak + 1 >= leading.Length) {
+                return "    ";
+            }
+
+            var indent = leading[(lastBreak + 1)..];
+            return indent.Length == 0 ? "    " : indent;
+        }
+
+        private static ClassDeclarationSyntax MoveRulesOutOfConstructor(
+            ClassDeclarationSyntax rewritten,
+            ConstructorDeclarationSyntax constructor,
+            MethodDeclarationSyntax configure) {
+            var remaining = SyntaxFactory.List(
+                (constructor.Body?.Statements ?? []).Where(statement => !IsRuleStatement(statement)));
+            var constructorBody = (constructor.Body ?? SyntaxFactory.Block()).WithStatements(remaining);
+
+            return rewritten.WithMembers(rewritten.Members.Replace(
+                    constructor, constructor.WithBody(constructorBody)))
+                .AddMembers(configure);
         }
 
         private void RecordRuleForFindings(

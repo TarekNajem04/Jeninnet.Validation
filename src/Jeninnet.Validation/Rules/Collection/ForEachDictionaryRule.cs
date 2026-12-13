@@ -4,6 +4,8 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
+using System.Diagnostics.CodeAnalysis;
+
 namespace Jeninnet.Validation.Rules;
 
 /// <summary>
@@ -16,6 +18,10 @@ namespace Jeninnet.Validation.Rules;
 /// <param name="accessor">The dictionary accessor.</param>
 /// <param name="syncValidator">The synchronous validator for the values.</param>
 /// <param name="asyncValidator">The asynchronous validator for the values.</param>
+[SuppressMessage(
+    "Major Code Smell",
+    "S2436:Classes should not have too many generic parameters",
+    Justification = "A dictionary rule inherently carries the parent model, key, and value types.")]
 internal sealed class ForEachDictionaryRule<T, TKey, TValue>(
     IPropertyAccessor<T, IEnumerable<KeyValuePair<TKey, TValue>>?> accessor,
     ISyncValidator<TValue>? syncValidator,

@@ -91,45 +91,15 @@ internal static partial class MessagesCommand {
     }
 
     private static int Extract(string[] args) {
-        string? source = null;
-        string? output = null;
-        var format = "json";
+        var options = new ExtractArguments();
 
-        for(var index = 0; index < args.Length; index++) {
-            var argument = args[index];
-
-            if(IsHelp(argument)) {
-                PrintUsage();
-                return 0;
-            }
-
-            if(argument is "--source" or "--output" or "--format") {
-                if(!TryReadValue(args, ref index, argument, out var value)) {
-                    return 2;
-                }
-
-                if(argument is "--source") {
-                    source = value;
-                } else if(argument is "--output") {
-                    output = value;
-                } else {
-                    format = value.ToLowerInvariant();
-                }
-
-                continue;
-            }
-
-            Console.Error.WriteLine($"Unknown extract argument '{argument}'.");
-            return 2;
+        if(!TryParseExtractArguments(args, options, out var exitCode)) {
+            return exitCode;
         }
 
-        if(format is not ("json" or "text")) {
-            Console.Error.WriteLine("The extract format must be 'json' or 'text'.");
-            return 2;
-        }
-
-        source ??= FindUpwards(KEYS_FILE_NAME) ??
-                    FindUpwards(Path.Combine("src", "Jeninnet.Validation.Abstractions", "Configuration", KEYS_FILE_NAME));
+        var source = options.Source ??
+                     FindUpwards(KEYS_FILE_NAME) ??
+                     FindUpwards(Path.Combine("src", "Jeninnet.Validation.Abstractions", "Configuration", KEYS_FILE_NAME));
 
         if(source is null) {
             Console.Error.WriteLine("Could not find ValidationMessageKeys.cs. Pass --source <file>.");
@@ -146,60 +116,87 @@ internal static partial class MessagesCommand {
             return 1;
         }
 
-        var text = format is "text"
-            ? string.Join(Environment.NewLine, keys) + Environment.NewLine
-            : JsonSerializer.Serialize(keys, _jsonOptions);
-
-        if(output is null) {
-            Console.Write(text);
-        } else {
-            var directory = Path.GetDirectoryName(Path.GetFullPath(output));
-
-            if(directory is not null) {
-                Directory.CreateDirectory(directory);
-            }
-
-            File.WriteAllText(output, text);
-        }
-
+        WriteKeys(options, keys);
         return 0;
     }
 
-    private static int Diff(string[] args) {
-        string? left = null;
-        string? right = null;
-        var json = false;
+    private static bool TryParseExtractArguments(string[] args, ExtractArguments options, out int exitCode) {
+        exitCode = 0;
 
         for(var index = 0; index < args.Length; index++) {
             var argument = args[index];
 
             if(IsHelp(argument)) {
                 PrintUsage();
-                return 0;
+                return false;
             }
 
-            if(argument is "--left" or "--right") {
+            if(argument is "--source" or "--output" or "--format") {
                 if(!TryReadValue(args, ref index, argument, out var value)) {
-                    return 2;
+                    exitCode = 2;
+                    return false;
                 }
 
-                if(argument is "--left") {
-                    left = value;
-                } else {
-                    right = value;
-                }
-
+                AssignExtractOption(options, argument, value);
                 continue;
             }
 
-            if(argument is "--json") {
-                json = true;
-                continue;
-            }
-
-            Console.Error.WriteLine($"Unknown diff argument '{argument}'.");
-            return 2;
+            Console.Error.WriteLine($"Unknown extract argument '{argument}'.");
+            exitCode = 2;
+            return false;
         }
+
+        if(options.Format is not ("json" or "text")) {
+            Console.Error.WriteLine("The extract format must be 'json' or 'text'.");
+            exitCode = 2;
+            return false;
+        }
+
+        return true;
+    }
+
+    private static void AssignExtractOption(ExtractArguments options, string argument, string value) {
+        switch(argument) {
+            case "--source":
+                options.Source = value;
+                break;
+            case "--output":
+                options.Output = value;
+                break;
+            default:
+                options.Format = value.ToLowerInvariant();
+                break;
+        }
+    }
+
+    private static void WriteKeys(ExtractArguments options, List<string> keys) {
+        var text = options.Format is "text"
+            ? string.Join(Environment.NewLine, keys) + Environment.NewLine
+            : JsonSerializer.Serialize(keys, _jsonOptions);
+
+        if(options.Output is null) {
+            Console.Write(text);
+            return;
+        }
+
+        var directory = Path.GetDirectoryName(Path.GetFullPath(options.Output));
+
+        if(directory is not null) {
+            Directory.CreateDirectory(directory);
+        }
+
+        File.WriteAllText(options.Output, text);
+    }
+
+    private static int Diff(string[] args) {
+        var options = new DiffArguments();
+
+        if(!TryParseDiffArguments(args, options, out var exitCode)) {
+            return exitCode;
+        }
+
+        var left = options.Left;
+        var right = options.Right;
 
         if(left is null || right is null) {
             Console.Error.WriteLine("The diff command requires --left <pack.json> and --right <pack.json>.");
@@ -224,123 +221,200 @@ internal static partial class MessagesCommand {
             return 0;
         }
 
-        if(json) {
-            Console.WriteLine(report.ToJson(cultures: 2, keys: leftPack.Count));
-        } else {
-            RenderFindings(report, includeWarnings: true);
-        }
-
+        RenderReport(report, options.Json, cultures: 2, keys: leftPack.Count, includeWarnings: true);
         return 1;
     }
 
-    private static int Validate(string[] args) {
-        string? resources = null;
-        string? keysPath = null;
-        var canonicalCulture = "en";
-        var strict = false;
-        var json = false;
-        var showWarnings = false;
+    private static bool TryParseDiffArguments(string[] args, DiffArguments options, out int exitCode) {
+        exitCode = 0;
 
         for(var index = 0; index < args.Length; index++) {
             var argument = args[index];
 
             if(IsHelp(argument)) {
                 PrintUsage();
-                return 0;
+                return false;
             }
 
-            if(argument is "--resources" or "--keys" or "--canonical") {
+            if(argument is "--left" or "--right") {
                 if(!TryReadValue(args, ref index, argument, out var value)) {
-                    return 2;
+                    exitCode = 2;
+                    return false;
                 }
 
-                if(argument is "--resources") {
-                    resources = value;
-                } else if(argument is "--keys") {
-                    keysPath = value;
+                if(argument is "--left") {
+                    options.Left = value;
                 } else {
-                    canonicalCulture = value;
+                    options.Right = value;
                 }
 
-                continue;
-            }
-
-            if(argument is "--strict") {
-                strict = true;
-                continue;
-            }
-
-            if(argument is "--warnings") {
-                showWarnings = true;
                 continue;
             }
 
             if(argument is "--json") {
-                json = true;
+                options.Json = true;
                 continue;
             }
 
-            Console.Error.WriteLine($"Unknown validate argument '{argument}'.");
-            return 2;
+            Console.Error.WriteLine($"Unknown diff argument '{argument}'.");
+            exitCode = 2;
+            return false;
         }
 
-        resources ??= FindUpwards(Path.Combine("src", "Jeninnet.Validation.Localization", "Resources"));
+        return true;
+    }
 
-        if(resources is null || !Directory.Exists(resources)) {
-            Console.Error.WriteLine("Could not find the message-pack directory. Pass --resources <dir>.");
-            return 1;
+    private static int Validate(string[] args) {
+        var options = new ValidateArguments();
+
+        if(!TryParseValidateArguments(args, options, out var exitCode)) {
+            return exitCode;
         }
 
-        List<string>? expectedKeys = null;
-
-        if(keysPath is not null) {
-            if(!TryReadKeysFile(keysPath, out expectedKeys, out var keysError)) {
-                Console.Error.WriteLine(keysError);
-                return 1;
-            }
-        } else {
-            var source = FindUpwards(KEYS_FILE_NAME) ??
-                         FindUpwards(Path.Combine("src", "Jeninnet.Validation.Abstractions", "Configuration", KEYS_FILE_NAME));
-
-            if(source is null || !File.Exists(source)) {
-                Console.Error.WriteLine("Could not find ValidationMessageKeys.cs. Pass --keys <file> or --source is not available.");
-                return 1;
-            }
-
-            if(!TryReadKeys(source, out expectedKeys, out var sourceError)) {
-                Console.Error.WriteLine(sourceError);
-                return 1;
-            }
+        if(!TryResolveValidateInputs(options, out var expectedKeys, out exitCode)) {
+            return exitCode;
         }
 
-        var files = Directory.EnumerateFiles(resources, "*.json", SearchOption.TopDirectoryOnly)
-            .Where(file => keysPath is null ||
-                           !string.Equals(
-                               Path.GetFullPath(file),
-                               Path.GetFullPath(keysPath),
-                               StringComparison.OrdinalIgnoreCase))
-            .OrderBy(static file => file, StringComparer.Ordinal)
-            .ToList();
+        var files = GetPackFiles(options.Resources!, options.KeysPath);
 
         if(files.Count is 0) {
-            Console.Error.WriteLine($"No JSON message packs found in '{resources}'.");
+            Console.Error.WriteLine($"No JSON message packs found in '{options.Resources}'.");
             return 1;
         }
 
-        var canonicalPath = Path.Combine(resources, canonicalCulture + ".json");
+        var canonicalPath = Path.Combine(options.Resources!, options.CanonicalCulture + ".json");
 
-        if(!files.Any(file => string.Equals(Path.GetFullPath(file), Path.GetFullPath(canonicalPath), StringComparison.OrdinalIgnoreCase))) {
-            Console.Error.WriteLine($"The canonical pack '{canonicalCulture}.json' was not found.");
+        if(!files.Any(file => PathsEqual(file, canonicalPath))) {
+            Console.Error.WriteLine($"The canonical pack '{options.CanonicalCulture}.json' was not found.");
             return 1;
         }
 
+        var (report, keys) = ValidatePacks(files, canonicalPath, options.CanonicalCulture, expectedKeys);
+
+        RenderReport(report, options.Json, files.Count, keys, options.ShowWarnings);
+        return report.ErrorCount > 0 || (options.Strict && report.WarningCount > 0) ? 1 : 0;
+    }
+
+    private static bool TryParseValidateArguments(string[] args, ValidateArguments options, out int exitCode) {
+        exitCode = 0;
+
+        for(var index = 0; index < args.Length; index++) {
+            var argument = args[index];
+
+            if(IsHelp(argument)) {
+                PrintUsage();
+                return false;
+            }
+
+            if(argument is "--resources" or "--keys" or "--canonical") {
+                if(!TryReadValue(args, ref index, argument, out var value)) {
+                    exitCode = 2;
+                    return false;
+                }
+
+                AssignValidateValueOption(options, argument, value);
+                continue;
+            }
+
+            if(!TryApplyValidateFlag(options, argument)) {
+                Console.Error.WriteLine($"Unknown validate argument '{argument}'.");
+                exitCode = 2;
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static void AssignValidateValueOption(ValidateArguments options, string argument, string value) {
+        switch(argument) {
+            case "--resources":
+                options.Resources = value;
+                break;
+            case "--keys":
+                options.KeysPath = value;
+                break;
+            default:
+                options.CanonicalCulture = value;
+                break;
+        }
+    }
+
+    private static bool TryApplyValidateFlag(ValidateArguments options, string argument) {
+        switch(argument) {
+            case "--strict":
+                options.Strict = true;
+                return true;
+            case "--warnings":
+                options.ShowWarnings = true;
+                return true;
+            case "--json":
+                options.Json = true;
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private static bool TryResolveValidateInputs(
+        ValidateArguments options,
+        out List<string> expectedKeys,
+        out int exitCode) {
+        expectedKeys = [];
+        exitCode = 0;
+        options.Resources ??= FindUpwards(Path.Combine("src", "Jeninnet.Validation.Localization", "Resources"));
+
+        if(options.Resources is null || !Directory.Exists(options.Resources)) {
+            Console.Error.WriteLine("Could not find the message-pack directory. Pass --resources <dir>.");
+            exitCode = 1;
+            return false;
+        }
+
+        if(options.KeysPath is not null) {
+            if(TryReadKeysFile(options.KeysPath, out expectedKeys, out var keysError)) {
+                return true;
+            }
+
+            Console.Error.WriteLine(keysError);
+            exitCode = 1;
+            return false;
+        }
+
+        var source = FindUpwards(KEYS_FILE_NAME) ??
+                     FindUpwards(Path.Combine("src", "Jeninnet.Validation.Abstractions", "Configuration", KEYS_FILE_NAME));
+
+        if(source is null || !File.Exists(source)) {
+            Console.Error.WriteLine("Could not find ValidationMessageKeys.cs. Pass --keys <file> or --source is not available.");
+            exitCode = 1;
+            return false;
+        }
+
+        if(TryReadKeys(source, out expectedKeys, out var sourceError)) {
+            return true;
+        }
+
+        Console.Error.WriteLine(sourceError);
+        exitCode = 1;
+        return false;
+    }
+
+    private static List<string> GetPackFiles(string resources, string? keysPath) =>
+        [.. Directory.EnumerateFiles(resources, "*.json", SearchOption.TopDirectoryOnly)
+            .Where(file => keysPath is null || !PathsEqual(file, keysPath))
+            .OrderBy(static file => file, StringComparer.Ordinal)];
+
+    private static bool PathsEqual(string left, string right) =>
+        string.Equals(Path.GetFullPath(left), Path.GetFullPath(right), StringComparison.OrdinalIgnoreCase);
+
+    private static (MessagesReport Report, int Keys) ValidatePacks(
+        List<string> files,
+        string canonicalPath,
+        string canonicalCulture,
+        List<string> expectedKeys) {
         var report = new MessagesReport();
         var canonical = ReadPack(canonicalPath, report);
-        var cultures = 0;
-        var keys = canonical.Count;
 
         foreach(var file in files) {
-            cultures++;
             var culture = Path.GetFileNameWithoutExtension(file);
             var pack = string.Equals(file, canonicalPath, StringComparison.OrdinalIgnoreCase)
                 ? canonical
@@ -349,13 +423,41 @@ internal static partial class MessagesCommand {
             CompareWithCanonical(canonical, pack, culture, canonicalCulture, expectedKeys, report);
         }
 
+        return (report, canonical.Count);
+    }
+
+    private static void RenderReport(
+        MessagesReport report,
+        bool json,
+        int cultures,
+        int keys,
+        bool includeWarnings) {
         if(json) {
             Console.WriteLine(report.ToJson(cultures, keys));
         } else {
-            RenderFindings(report, showWarnings);
+            RenderFindings(report, includeWarnings);
         }
+    }
 
-        return report.ErrorCount > 0 || (strict && report.WarningCount > 0) ? 1 : 0;
+    private sealed class ExtractArguments {
+        public string? Source { get; set; }
+        public string? Output { get; set; }
+        public string Format { get; set; } = "json";
+    }
+
+    private sealed class DiffArguments {
+        public string? Left { get; set; }
+        public string? Right { get; set; }
+        public bool Json { get; set; }
+    }
+
+    private sealed class ValidateArguments {
+        public string? Resources { get; set; }
+        public string? KeysPath { get; set; }
+        public string CanonicalCulture { get; set; } = "en";
+        public bool Strict { get; set; }
+        public bool Json { get; set; }
+        public bool ShowWarnings { get; set; }
     }
 
     private static void ComparePacks(
@@ -512,65 +614,7 @@ internal static partial class MessagesCommand {
                 return false;
             }
 
-            while(reader.Read()) {
-                if(reader.TokenType is JsonTokenType.EndObject) {
-                    break;
-                }
-
-                if(reader.TokenType is not JsonTokenType.PropertyName) {
-                    report.Findings.Add(new MessagesFinding(PARSE_ERROR_CODE, MessagesSeverity.Error, culture, null, "The pack contains an unexpected JSON token."));
-                    return false;
-                }
-
-                var key = reader.GetString()!;
-
-                if(messages.ContainsKey(key)) {
-                    report.Findings.Add(new MessagesFinding(
-                        "MSG006",
-                        MessagesSeverity.Error,
-                        culture,
-                        key,
-                        $"Pack '{culture}' contains duplicate key '{key}'."));
-                }
-
-                if(!reader.Read() || reader.TokenType is not JsonTokenType.String) {
-                    report.Findings.Add(new MessagesFinding(
-                        PARSE_ERROR_CODE,
-                        MessagesSeverity.Error,
-                        culture,
-                        key,
-                        $"Value for '{key}' must be a JSON string."));
-
-                    if(reader.TokenType is JsonTokenType.StartObject or JsonTokenType.StartArray) {
-                        reader.Skip();
-                    }
-
-                    continue;
-                }
-
-                var template = reader.GetString()!;
-
-                if(template.Length is 0) {
-                    report.Findings.Add(new MessagesFinding(
-                        "MSG007",
-                        MessagesSeverity.Error,
-                        culture,
-                        key,
-                        $"Template for '{key}' must not be empty."));
-                }
-
-                messages.TryAdd(key, template);
-            }
-
-            if(reader.Read()) {
-                report.Findings.Add(new MessagesFinding(
-                    PARSE_ERROR_CODE,
-                    MessagesSeverity.Error,
-                    culture,
-                    null,
-                    "The pack contains trailing content after the root object."));
-                return false;
-            }
+            ReadPackEntries(ref reader, culture, messages, report);
         }
         catch(JsonException exception) {
             report.Findings.Add(new MessagesFinding(PARSE_ERROR_CODE, MessagesSeverity.Error, culture, null, exception.Message));
@@ -578,6 +622,73 @@ internal static partial class MessagesCommand {
         }
 
         return true;
+    }
+
+    private static void ReadPackEntries(
+        ref Utf8JsonReader reader,
+        string culture,
+        SortedDictionary<string, string> messages,
+        MessagesReport report) {
+        while(reader.Read()) {
+            if(reader.TokenType is JsonTokenType.EndObject) {
+                return;
+            }
+
+            var key = reader.GetString()!;
+            ReportDuplicatePackKey(messages, report, culture, key);
+
+            if(!reader.Read() || reader.TokenType is not JsonTokenType.String) {
+                ReportNonStringPackValue(ref reader, report, culture, key);
+                continue;
+            }
+
+            var template = reader.GetString()!;
+
+            if(template.Length is 0) {
+                report.Findings.Add(new MessagesFinding(
+                    "MSG007",
+                    MessagesSeverity.Error,
+                    culture,
+                    key,
+                    $"Template for '{key}' must not be empty."));
+            }
+
+            messages.TryAdd(key, template);
+        }
+    }
+
+    private static void ReportDuplicatePackKey(
+        SortedDictionary<string, string> messages,
+        MessagesReport report,
+        string culture,
+        string key) {
+        if(!messages.ContainsKey(key)) {
+            return;
+        }
+
+        report.Findings.Add(new MessagesFinding(
+            "MSG006",
+            MessagesSeverity.Error,
+            culture,
+            key,
+            $"Pack '{culture}' contains duplicate key '{key}'."));
+    }
+
+    private static void ReportNonStringPackValue(
+        ref Utf8JsonReader reader,
+        MessagesReport report,
+        string culture,
+        string key) {
+        report.Findings.Add(new MessagesFinding(
+            PARSE_ERROR_CODE,
+            MessagesSeverity.Error,
+            culture,
+            key,
+            $"Value for '{key}' must be a JSON string."));
+
+        if(reader.TokenType is JsonTokenType.StartObject or JsonTokenType.StartArray) {
+            reader.Skip();
+        }
     }
 
     private static bool TryReadKeysFile(string path, out List<string> keys, out string error) {

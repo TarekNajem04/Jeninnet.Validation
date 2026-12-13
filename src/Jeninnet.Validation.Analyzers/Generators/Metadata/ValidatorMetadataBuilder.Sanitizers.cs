@@ -16,35 +16,18 @@ internal static partial class ValidatorMetadataBuilder {
         var hasInPlace = false;
 
         foreach(var property in CollectPropertyEntries(typeSymbol).Select(static entry => entry.Property)) {
-            var propertySanitize = property.GetAttributes().FirstOrDefault(IsSanitizeAttribute);
-            var attribute = propertySanitize
-                ?? (classSanitize is not null && IsSanitizableType(property.Type) ? classSanitize : null);
+            var result = TryCreatePropertySanitizeStep(property, classSanitize, typeSymbol, diagnostics);
 
-            if(attribute is null) {
+            if(result is not { } created) {
                 continue;
             }
 
-            var isCopy = IsCopyMode(attribute);
+            steps.Add(created.Step);
 
-            if(isCopy && !typeSymbol.IsRecord) {
-                ReportSanitizeNotApplicable(
-                    diagnostics,
-                    attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? property.Locations.FirstOrDefault(),
-                    property.Name,
-                    "copy sanitization requires a record or record struct; use Mode = SanitizeMode.InPlace for a mutable class");
-                continue;
-            }
-
-            var step = TryCreateSanitizeStep(property, attribute, isCopy, diagnostics);
-
-            if(step is not null) {
-                steps.Add(step);
-
-                if(isCopy) {
-                    hasCopy = true;
-                } else {
-                    hasInPlace = true;
-                }
+            if(created.IsCopy) {
+                hasCopy = true;
+            } else {
+                hasInPlace = true;
             }
         }
 
@@ -58,8 +41,74 @@ internal static partial class ValidatorMetadataBuilder {
         return steps;
     }
 
-    private static bool IsCopyMode(AttributeData attribute) =>
-        string.Equals(
+    private static (SanitizeStepModel Step, bool IsCopy)? TryCreatePropertySanitizeStep(
+        IPropertySymbol property,
+        AttributeData? classSanitize,
+        INamedTypeSymbol typeSymbol,
+        List<GeneratorDiagnostic> diagnostics) {
+        var attribute = property.GetAttributes().FirstOrDefault(IsSanitizeAttribute) ??
+                        (classSanitize is not null && IsSanitizableType(property.Type) ? classSanitize : null);
+
+        if(attribute is null) {
+            return null;
+        }
+
+        var isCopy = IsCopyMode(attribute);
+
+        if(isCopy && !typeSymbol.IsRecord) {
+            ReportSanitizeNotApplicable(
+                diagnostics,
+                attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? property.Locations.FirstOrDefault(),
+                property.Name,
+                "copy sanitization requires a record or record struct; use Mode = SanitizeMode.InPlace for a mutable class");
+            return null;
+        }
+
+        var step = TryCreateSanitizeStep(property, attribute, isCopy, diagnostics);
+
+        return step is null ? null : (step, isCopy);
+    }
+
+    private static bool ValidateSanitizeSetter(
+        IPropertySymbol property,
+        bool isCopy,
+        Location? location,
+        List<GeneratorDiagnostic> diagnostics) {
+        var setter = property.SetMethod;
+
+        if(setter is null) {
+            ReportSanitizeNotApplicable(
+                diagnostics,
+                location,
+                property.Name,
+                isCopy
+                    ? "it has no init or set accessor. Copy sanitization requires a settable member"
+                    : "it has no setter. Sanitization writes the cleaned value back in place");
+            return false;
+        }
+
+        if(!isCopy && setter.IsInitOnly) {
+            ReportSanitizeNotApplicable(
+                diagnostics,
+                location,
+                property.Name,
+                "it has an init-only setter. Use Mode = SanitizeMode.Copy for a record, or an assignable property");
+            return false;
+        }
+
+        if(setter.DeclaredAccessibility is not (Accessibility.Public or Accessibility.Internal)) {
+            ReportSanitizeNotApplicable(
+                diagnostics,
+                location,
+                property.Name,
+                "its setter is not accessible. Sanitization requires a public or internal setter");
+            return false;
+        }
+
+        return true;
+    }
+
+    private static bool IsCopyMode(AttributeData attribute) => string.Equals(
             MetadataHelper.GetNamedEnumMemberName(attribute, "Mode", "InPlace"),
             "Copy",
             StringComparison.Ordinal);
@@ -115,34 +164,7 @@ internal static partial class ValidatorMetadataBuilder {
             return null;
         }
 
-        var setter = property.SetMethod;
-
-        if(setter is null) {
-            ReportSanitizeNotApplicable(
-                diagnostics,
-                location,
-                property.Name,
-                isCopy
-                    ? "it has no init or set accessor. Copy sanitization requires a settable member"
-                    : "it has no setter. Sanitization writes the cleaned value back in place");
-            return null;
-        }
-
-        if(!isCopy && setter.IsInitOnly) {
-            ReportSanitizeNotApplicable(
-                diagnostics,
-                location,
-                property.Name,
-                "it has an init-only setter. Use Mode = SanitizeMode.Copy for a record, or an assignable property");
-            return null;
-        }
-
-        if(setter.DeclaredAccessibility is not (Accessibility.Public or Accessibility.Internal)) {
-            ReportSanitizeNotApplicable(
-                diagnostics,
-                location,
-                property.Name,
-                "its setter is not accessible. Sanitization requires a public or internal setter");
+        if(!ValidateSanitizeSetter(property, isCopy, location, diagnostics)) {
             return null;
         }
 
