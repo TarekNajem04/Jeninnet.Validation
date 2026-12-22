@@ -13,7 +13,7 @@ validation; on .NET 10 it uses the `IValidatableInfo` path.
 ## Installation
 
 ```bash
-dotnet add package Jeninnet.Validation.Extensions.Validation --version 1.0.0-preview.3
+dotnet add package Jeninnet.Validation.Extensions.Validation --version 1.0.0-preview.5
 ```
 
 ## Usage

@@ -13,9 +13,9 @@
 
 **📖 Documentation:** [tareknajem04.github.io/Jeninnet.Validation](https://tareknajem04.github.io/Jeninnet.Validation/) — the complete reference book, guides, API reference, and samples.
 
-- **Status:** `1.0.0-preview.5` — prepared on `v1.0.0-preview.5`; not yet
-  published. The latest published preview is `1.0.0-preview.2` on
-  [NuGet](https://www.nuget.org/packages/Jeninnet.Validation/1.0.0-preview.2).
+- **Status:** `1.0.0-preview.5` — published to NuGet on 2026-12-13. The latest published preview
+  is `1.0.0-preview.5` on
+  [NuGet](https://www.nuget.org/packages/Jeninnet.Validation/1.0.0-preview.5).
 - **Documentation:** [Jeninnet.Validation reference book](https://tareknajem04.github.io/Jeninnet.Validation/)
   ([source](docs/en/README.md)) and the
   [Why Jeninnet?](docs/en/01-getting-started/00-why-jeninnet.md) decision page.

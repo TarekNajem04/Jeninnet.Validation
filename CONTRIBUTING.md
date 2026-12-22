@@ -8,12 +8,11 @@ long-term API stability.
 
 ## Current Project Status
 
-Jeninnet.Validation is in an API stabilization phase. The current preview, `1.0.0-preview.3`, is
-implemented on the release branch; it is not yet published. It is built for the 25 packable
-packages on the .NET 10 baseline and adds the .NET 11 async DataAnnotations and Options bridges
-plus the central Roslynator setup. The latest published preview is `1.0.0-preview.2`. The project remains pre-stable, and the public surface can
-still change before `1.0.0`; every change is nevertheless recorded in a committed public-API
-baseline.
+Jeninnet.Validation is in an API stabilization phase. The current preview, `1.0.0-preview.5`, is
+published to NuGet (2026-12-13) as 28 packable packages on the .NET 10 baseline with additive
+.NET 11 assets for every shipping library. The latest published preview is `1.0.0-preview.5`.
+The project remains pre-stable, and the public surface can still change before `1.0.0`; every
+change is nevertheless recorded in a committed public-API baseline.
 
 During this stage, the project's internal architecture, CI/CD pipelines, quality gates, release
 process, and public APIs are still being refined and validated.

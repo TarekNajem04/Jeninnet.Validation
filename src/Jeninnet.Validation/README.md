@@ -10,13 +10,13 @@ high-throughput services, trimming, and Native AOT.
 ## Installation
 
 ```bash
-dotnet add package Jeninnet.Validation --version 1.0.0-preview.3
+dotnet add package Jeninnet.Validation --version 1.0.0-preview.5
 ```
 
 Attribute-driven validation also requires the analyzer package:
 
 ```bash
-dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.3
+dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.5
 ```
 
 The analyzer package is a build-time dependency. It is applied to the consuming project

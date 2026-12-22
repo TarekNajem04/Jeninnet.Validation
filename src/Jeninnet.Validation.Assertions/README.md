@@ -12,7 +12,7 @@ framework can consume it.
 ## Installation
 
 ```bash
-dotnet add package Jeninnet.Validation.Assertions --version 1.0.0-preview.3
+dotnet add package Jeninnet.Validation.Assertions --version 1.0.0-preview.5
 ```
 
 ## Quick start

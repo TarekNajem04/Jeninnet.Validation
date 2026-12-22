@@ -12,7 +12,7 @@ MVC model binding, Blazor's `DataAnnotationsValidator`, and custom
 ## Installation
 
 ```bash
-dotnet add package Jeninnet.Validation.DataAnnotations --version 1.0.0-preview.3
+dotnet add package Jeninnet.Validation.DataAnnotations --version 1.0.0-preview.5
 ```
 
 ## Class-level attribute
