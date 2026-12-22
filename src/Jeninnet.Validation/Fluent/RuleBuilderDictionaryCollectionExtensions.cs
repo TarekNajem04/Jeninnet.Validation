@@ -12,7 +12,7 @@ namespace Jeninnet.Validation.Fluent;
 /// </summary>
 public static class RuleBuilderDictionaryCollectionExtensions {
     /// <summary>
-    /// Applies a child validator to each value of a mutable dictionary.
+    /// Applies synchronous and asynchronous child validators to each value of a mutable dictionary.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>
@@ -34,7 +34,7 @@ public static class RuleBuilderDictionaryCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each value of a mutable dictionary.
+    /// Applies a combined synchronous and asynchronous child validator to each value of a mutable dictionary.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>
@@ -85,7 +85,7 @@ public static class RuleBuilderDictionaryCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each value of a read-only dictionary.
+    /// Applies synchronous and asynchronous child validators to each value of a read-only dictionary.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>
@@ -107,7 +107,7 @@ public static class RuleBuilderDictionaryCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each value of a read-only dictionary.
+    /// Applies a combined synchronous and asynchronous child validator to each value of a read-only dictionary.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>
@@ -158,7 +158,7 @@ public static class RuleBuilderDictionaryCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each value of a concrete dictionary.
+    /// Applies synchronous and asynchronous child validators to each value of a concrete dictionary.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>
@@ -184,7 +184,7 @@ public static class RuleBuilderDictionaryCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each value of a concrete dictionary.
+    /// Applies a combined synchronous and asynchronous child validator to each value of a concrete dictionary.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>

@@ -10,6 +10,9 @@ namespace Jeninnet.Validation.Tests.Rules.Common;
 // Shared domain model used across common-rule tests.
 // ---------------------------------------------------------------------------
 
+/// <summary>
+/// Shared domain model used across common-rule tests (name, email, id, age, and tags).
+/// </summary>
 internal sealed class Person {
     public string? Name { get; init; }
     public string? Email { get; init; }

@@ -44,21 +44,24 @@ public sealed class ForEachRule<T, TElement>(
 
     private Func<TElement, CancellationToken, ValueTask<bool>>? _asyncFilter;
     /// <summary>
-    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with the specified property accessor and validators.
+    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with an
+    /// <see cref="IEnumerable{TElement}"/> accessor and a synchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The validator.</param>
     public ForEachRule(IPropertyAccessor<T, IEnumerable<TElement>?> accessor, ISyncValidator<TElement> validator) : this(accessor, validator, null) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with the specified property accessor and validators.
+    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with an
+    /// <see cref="IEnumerable{TElement}"/> accessor and an asynchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The validator.</param>
     public ForEachRule(IPropertyAccessor<T, IEnumerable<TElement>?> accessor, IAsyncValidator<TElement> validator) : this(accessor, null, validator) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with the specified property accessor and validators.
+    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with an
+    /// <see cref="ICollection{TElement}"/> accessor and both a synchronous and an asynchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The validator.</param>
@@ -67,7 +70,8 @@ public sealed class ForEachRule<T, TElement>(
         : this(GetAccessor(accessor), validator, asyncValidator) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with the specified property accessor and validator.
+    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with an
+    /// <see cref="ICollection{TElement}"/> accessor and a synchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The validator.</param>
@@ -75,7 +79,8 @@ public sealed class ForEachRule<T, TElement>(
         : this(accessor, validator, null) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with the specified property accessor and validator.
+    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with an
+    /// <see cref="ICollection{TElement}"/> accessor and an asynchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The validator.</param>
@@ -83,7 +88,8 @@ public sealed class ForEachRule<T, TElement>(
         : this(accessor, null, validator) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with the specified property accessor and validators.
+    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with an
+    /// <see cref="IList{TElement}"/> accessor and both a synchronous and an asynchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="syncValidator">The synchronous validator.</param>
@@ -92,7 +98,8 @@ public sealed class ForEachRule<T, TElement>(
         : this(GetAccessor(accessor), syncValidator, asyncValidator) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with the specified property accessor and validator.
+    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with an
+    /// <see cref="IList{TElement}"/> accessor and a synchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The validator.</param>
@@ -100,7 +107,8 @@ public sealed class ForEachRule<T, TElement>(
         : this(accessor, validator, null) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with the specified property accessor and validator.
+    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with an
+    /// <see cref="IList{TElement}"/> accessor and an asynchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The validator.</param>
@@ -108,7 +116,8 @@ public sealed class ForEachRule<T, TElement>(
         : this(accessor, null, validator) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with the specified property accessor and validators.
+    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with a
+    /// <see cref="List{TElement}"/> accessor and both a synchronous and an asynchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="syncValidator">The synchronous validator.</param>
@@ -117,7 +126,8 @@ public sealed class ForEachRule<T, TElement>(
         : this(GetAccessor(accessor), syncValidator, asyncValidator) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with the specified property accessor and validator.
+    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with a
+    /// <see cref="List{TElement}"/> accessor and a synchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The validator.</param>
@@ -125,7 +135,8 @@ public sealed class ForEachRule<T, TElement>(
         : this(accessor, validator, null) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with the specified property accessor and validator.
+    /// Initializes a new instance of the <see cref="ForEachRule{T, TElement}"/> class with a
+    /// <see cref="List{TElement}"/> accessor and an asynchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The validator.</param>

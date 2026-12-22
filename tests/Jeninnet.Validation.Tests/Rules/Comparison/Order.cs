@@ -10,6 +10,10 @@ namespace Jeninnet.Validation.Tests.Rules.Comparison;
 // Domain stub
 // ---------------------------------------------------------------------------
 
+/// <summary>
+/// Order stub whose quantity, discount, total, and status fields the comparison-rule
+/// tests validate (greater-than, less-than, between, and their optional variants).
+/// </summary>
 internal sealed class Order {
     public int Quantity { get; init; }
     public int? OptionalQuantity { get; init; }

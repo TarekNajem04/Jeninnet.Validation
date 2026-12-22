@@ -30,7 +30,9 @@ public sealed class EditContextValidationCoordinator<TModel> : IDisposable
     private bool _disposed;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="EditContextValidationCoordinator{TModel}"/> class.
+    /// Initializes a new instance of the <see cref="EditContextValidationCoordinator{TModel}"/> class
+    /// that validates on field changes when <paramref name="validateOnFieldChanged"/> is
+    /// <see langword="true"/>.
     /// </summary>
     /// <param name="editContext">The Blazor edit context.</param>
     /// <param name="validator">The validator.</param>
@@ -50,7 +52,8 @@ public sealed class EditContextValidationCoordinator<TModel> : IDisposable
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="EditContextValidationCoordinator{TModel}"/> class.
+    /// Initializes a new instance of the <see cref="EditContextValidationCoordinator{TModel}"/> class
+    /// with the specified validation options.
     /// </summary>
     /// <param name="editContext">The Blazor edit context.</param>
     /// <param name="validator">The validator.</param>

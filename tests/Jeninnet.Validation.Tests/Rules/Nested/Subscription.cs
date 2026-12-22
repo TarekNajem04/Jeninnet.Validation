@@ -10,6 +10,9 @@ namespace Jeninnet.Validation.Tests.Rules.Nested;
 // DateTime tests
 // ---------------------------------------------------------------------------
 
+/// <summary>
+/// Subscription model with start and end dates used by the date-time rule tests.
+/// </summary>
 internal sealed class Subscription {
     public DateTime StartDate { get; init; }
     public DateTime? EndDate { get; init; }

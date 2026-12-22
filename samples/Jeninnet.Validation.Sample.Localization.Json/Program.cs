@@ -49,11 +49,12 @@ var s2 = new ServiceCollection();
 s2.AddSingleton(new LocalizationOptions { DefaultCulture = "en" });
 JeninnetLocalizationExtensions.AddLocalization(s2);
 
-#pragma warning disable CA1861
-// Uses explicit culture list overload: resolves {baseDir}/Messages/{culture}.json
+// Uses explicit culture list overload: resolves {baseDir}/Messages/{culture}.json.
+// The list is a local so the array is not passed as a constant argument (CA1861).
+string[] cultures = ["en", "ar", "nl"];
 s2.AddJsonLocalizationProviders(
     baseDirectory: baseDir,
-    cultures: ["en", "ar", "nl"],
+    cultures: cultures,
     subdirectory: "Messages"
 );
 

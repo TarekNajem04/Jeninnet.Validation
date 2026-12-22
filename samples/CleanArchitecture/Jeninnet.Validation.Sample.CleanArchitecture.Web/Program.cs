@@ -38,6 +38,7 @@ var validProduct = new CreateProductRequest("Laptop", "ELE-0010", 999.99m, 10);
 var invalidProduct = new CreateProductRequest("", "bad", -5m, -1);
 
 Console.WriteLine();
-#pragma warning disable S6966
-Console.WriteLine($"Valid product: {productValidator.Validate(validProduct).IsValid} (expected: True)");
-Console.WriteLine($"Invalid product errors: {productValidator.Validate(invalidProduct).Errors.Count} (expected: 4+)");
+var validProductResult = await productValidator.ValidateAsync(validProduct);
+Console.WriteLine($"Valid product: {validProductResult.IsValid} (expected: True)");
+var invalidProductResult = await productValidator.ValidateAsync(invalidProduct);
+Console.WriteLine($"Invalid product errors: {invalidProductResult.Errors.Count} (expected: 4+)");

@@ -77,7 +77,7 @@ public static class ClientRulesWriter {
     }
 
     /// <summary>
-    /// Writes a client-rules document as indented JSON.
+    /// Writes a client-rules document built from validation descriptors as indented JSON.
     /// </summary>
     /// <param name="descriptors">The validator descriptors.</param>
     /// <param name="options">Optional export options.</param>
@@ -88,7 +88,7 @@ public static class ClientRulesWriter {
         Write(descriptors, options).ToJsonString(new JsonSerializerOptions { WriteIndented = true });
 
     /// <summary>
-    /// Writes a client-rules document as indented JSON.
+    /// Writes a client-rules document built from descriptor providers as indented JSON.
     /// </summary>
     /// <param name="providers">The descriptor providers.</param>
     /// <param name="options">Optional export options.</param>

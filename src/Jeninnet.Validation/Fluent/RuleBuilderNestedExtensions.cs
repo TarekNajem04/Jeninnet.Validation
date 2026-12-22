@@ -14,7 +14,8 @@ public static class RuleBuilderNestedExtensions {
     //  Nested
     // =======================================================================
     /// <summary>
-    /// Applies a child validator to the property.
+    /// Applies a child validator to the property using the specified synchronous and
+    /// asynchronous validators.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TProperty">The property type.</typeparam>
@@ -46,7 +47,7 @@ public static class RuleBuilderNestedExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to the property.
+    /// Applies a combined synchronous and asynchronous child validator to the property.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TProperty">The property type.</typeparam>
@@ -61,7 +62,7 @@ public static class RuleBuilderNestedExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to the property.
+    /// Applies a synchronous child validator to the property.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TProperty">The property type.</typeparam>

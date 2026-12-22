@@ -193,6 +193,15 @@
     </PropertyGroup>
 
     <PropertyGroup>
+        <!--
+          1591 (missing XML comment) is suppressed only for unit-test, sample, and non-shipping
+          projects: their types are not the published API contract, so IntelliSense documentation
+          is not part of any consumer-facing surface. Shipping src/** keeps
+          GenerateDocumentationFile together with TreatWarningsAsErrors, which turns a missing
+          public comment into a build error. Shared test infrastructure (helpers, fixtures,
+          custom assertions) is documented explicitly under the repository's documentation
+          policy regardless of this suppression.
+        -->
         <NoWarn Condition="'$(IsUnitTestProject)' == 'true' Or '$(IsSampleProject)' == 'true' Or '$(IsNonShippingProject)' == 'true'">$(NoWarn);1591</NoWarn>
     </PropertyGroup>
 

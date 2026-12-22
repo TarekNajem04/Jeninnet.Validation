@@ -11,7 +11,8 @@ namespace Jeninnet.Validation.Fluent;
 /// </summary>
 public static class RuleBuilderCollectionExtensions {
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies synchronous and asynchronous child validators to each element of the
+    /// <see cref="IEnumerable{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -39,7 +40,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies a combined synchronous and asynchronous child validator to each element of the
+    /// <see cref="IEnumerable{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -54,7 +56,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies a synchronous child validator to each element of the
+    /// <see cref="IEnumerable{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -69,7 +72,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies an async child validator to each element of the collection.
+    /// Applies an asynchronous child validator to each element of the
+    /// <see cref="IEnumerable{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -88,7 +92,8 @@ public static class RuleBuilderCollectionExtensions {
     // =======================================================================
 
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies synchronous and asynchronous child validators to each element of the
+    /// <see cref="ICollection{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -116,7 +121,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies a combined synchronous and asynchronous child validator to each element of the
+    /// <see cref="ICollection{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -131,7 +137,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies a synchronous child validator to each element of the
+    /// <see cref="ICollection{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -146,7 +153,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies an async child validator to each element of the collection.
+    /// Applies an asynchronous child validator to each element of the
+    /// <see cref="ICollection{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -165,7 +173,8 @@ public static class RuleBuilderCollectionExtensions {
     // =======================================================================
 
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies synchronous and asynchronous child validators to each element of the
+    /// <see cref="IList{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -193,7 +202,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies a combined synchronous and asynchronous child validator to each element of the
+    /// <see cref="IList{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -208,7 +218,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies a synchronous child validator to each element of the
+    /// <see cref="IList{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -223,7 +234,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies an async child validator to each element of the collection.
+    /// Applies an asynchronous child validator to each element of the
+    /// <see cref="IList{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -242,7 +254,8 @@ public static class RuleBuilderCollectionExtensions {
     // =======================================================================
 
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies synchronous and asynchronous child validators to each element of the
+    /// <see cref="List{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -270,7 +283,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies a combined synchronous and asynchronous child validator to each element of the
+    /// <see cref="List{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -285,7 +299,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each element of the collection.
+    /// Applies a synchronous child validator to each element of the
+    /// <see cref="List{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -300,7 +315,8 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies an async child validator to each element of the collection.
+    /// Applies an asynchronous child validator to each element of the
+    /// <see cref="List{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements in the collection.</typeparam>
@@ -319,7 +335,7 @@ public static class RuleBuilderCollectionExtensions {
     // =======================================================================
 
     /// <summary>
-    /// Applies a child validator to each element of the array.
+    /// Applies synchronous and asynchronous child validators to each element of the array.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -350,7 +366,7 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each element of the array.
+    /// Applies a combined synchronous and asynchronous child validator to each element of the array.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -365,7 +381,7 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies a child validator to each element of the array.
+    /// Applies a synchronous child validator to each element of the array.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -380,7 +396,7 @@ public static class RuleBuilderCollectionExtensions {
     }
 
     /// <summary>
-    /// Applies an async child validator to each element of the array.
+    /// Applies an asynchronous child validator to each element of the array.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>

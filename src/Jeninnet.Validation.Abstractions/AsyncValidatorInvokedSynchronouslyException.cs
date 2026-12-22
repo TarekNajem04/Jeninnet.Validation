@@ -30,7 +30,8 @@ public sealed class AsyncValidatorInvokedSynchronouslyException : Exception {
     public int AsyncRuleCount { get; }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="AsyncValidatorInvokedSynchronouslyException"/> class.
+    /// Initializes a new instance of the <see cref="AsyncValidatorInvokedSynchronouslyException"/> class
+    /// with the validator type name and the asynchronous rule count.
     /// </summary>
     /// <param name="validatorTypeName">The name of the validator type that was invoked synchronously.</param>
     /// <param name="asyncRuleCount">The number of asynchronous rules the validator declares.</param>
@@ -63,7 +64,8 @@ public sealed class AsyncValidatorInvokedSynchronouslyException : Exception {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="AsyncValidatorInvokedSynchronouslyException"/> class.
+    /// Initializes a new instance of the <see cref="AsyncValidatorInvokedSynchronouslyException"/> class
+    /// with default property values.
     /// </summary>
     public AsyncValidatorInvokedSynchronouslyException() {
     }
