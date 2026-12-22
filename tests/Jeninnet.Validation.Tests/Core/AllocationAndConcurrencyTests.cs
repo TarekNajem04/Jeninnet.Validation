@@ -75,17 +75,8 @@ public sealed class AllocationAndConcurrencyTests {
         var validator = new AllocationModelValidator();
         var model = new AllocationModel { Name = "Valid", Age = 25 };
 
-        for(var i = 0; i < 1_000; i++) {
-            validator.Validate(model);
-        }
+        var allocated = MeasureAllocatedBytes(() => validator.Validate(model));
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
-
-        for(var i = 0; i < 1_000; i++) {
-            validator.Validate(model);
-        }
-
-        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
 #if DEBUG
         // Debug codegen allocates the pooled collector per call; Release is zero.
         const int maximumAllocated = 32 * 1_000;
@@ -102,17 +93,8 @@ public sealed class AllocationAndConcurrencyTests {
         var validator = new AllocationModelValidator();
         var invalid = new AllocationModel { Name = "", Age = 100 };
 
-        for(var i = 0; i < 1_000; i++) {
-            _ = validator.Validate(invalid);
-        }
+        var allocated = MeasureAllocatedBytes(() => _ = validator.Validate(invalid));
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
-
-        for(var i = 0; i < 1_000; i++) {
-            _ = validator.Validate(invalid);
-        }
-
-        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
 #if DEBUG
         // Debug codegen rents the pooled collector differently; keep only a runaway guard.
         const int maximumAllocated = 64 * 1_000 * 1_000;
@@ -124,6 +106,55 @@ public sealed class AllocationAndConcurrencyTests {
         MSTestAssertions.That(() => (allocated <= maximumAllocated).Should().BeTrue(
             $"the invalid path should stay within the reviewed allocation budget, but allocated {allocated} bytes"));
     }
+
+    /// <summary>
+    /// Warms the hot path up for 1,000 calls, then measures the bytes one further 1,000-call
+    /// sequence allocates — always on a dedicated thread.
+    /// <para>
+    /// A dedicated thread is mandatory: this assembly parallelizes at method level, so a test
+    /// normally executes on a thread-pool thread. During the measured window another test's
+    /// continuation (for example an awaited <c>ValidateAsync</c> from a sibling test) can be
+    /// scheduled onto that same thread, and its bytes are then charged to this measurement —
+    /// the cause of the intermittent zero-budget failures on the non-Windows CI runners.
+    /// No thread-pool work can ever run on the thread created here, so the measurement sees
+    /// only the hot path under test. The budget itself is unchanged: zero in Release.
+    /// </para>
+    /// </summary>
+    /// <param name="call">One hot-path validation call to warm up and then measure.</param>
+    /// <returns>The bytes the dedicated thread allocated during the measured window.</returns>
+    private static long MeasureAllocatedBytes(Action call) {
+        ArgumentNullException.ThrowIfNull(call);
+
+        long allocated = 0L;
+        var measurementThread = new Thread(() => {
+            for(var i = 0; i < WarmupCalls; i++) {
+                call();
+            }
+
+            var before = GC.GetAllocatedBytesForCurrentThread();
+
+            for(var i = 0; i < MeasuredCalls; i++) {
+                call();
+            }
+
+            allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        }) {
+            IsBackground = true,
+            Name = "Jeninnet.Validation.AllocationMeasurement",
+        };
+
+        measurementThread.Start();
+        measurementThread.Join();
+
+        return allocated;
+    }
+
+    /// <summary>Calls executed before the measured window so JIT tier-up and lazy first-use
+    /// initialization settle outside the measurement.</summary>
+    private const int WarmupCalls = 1_000;
+
+    /// <summary>Calls inside the measured window; the asserted budget applies to this window.</summary>
+    private const int MeasuredCalls = 1_000;
 
     [TestMethod]
     public void Validate_InvalidPathAcrossThreads_DoesNotLeakErrors() {
