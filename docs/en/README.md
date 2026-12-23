@@ -77,6 +77,7 @@ It is written for application developers and library authors.
 21. [gRPC](02-guides/23-grpc.md)
 22. [Migration codemod](02-guides/24-migration-codemod.md)
 23. [Reusable rule packs](02-guides/25-rule-packs.md)
+24. [Dynamic rules (JSON)](02-guides/26-dynamic-rules.md)
 
 ### Part 3 — Cookbook
 

@@ -95,7 +95,7 @@ signature; an optional `previousSignature` narrows it further):
 {
   "schemaVersion": 1,
   "baselineRef": "v1.0.0-preview.2",
-  "targetVersion": "1.0.0-preview.3",
+  "targetVersion": "1.0.0-preview.5",
   "approvals": [
     {
       "package": "Jeninnet.Validation.DataAnnotations",

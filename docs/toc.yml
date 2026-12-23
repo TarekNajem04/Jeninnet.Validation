@@ -67,6 +67,8 @@
       href: en/02-guides/24-migration-codemod.md
     - name: Reusable rule packs
       href: en/02-guides/25-rule-packs.md
+    - name: Dynamic rules (JSON)
+      href: en/02-guides/26-dynamic-rules.md
 
 - name: Cookbook
   items:

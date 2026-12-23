@@ -8,7 +8,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Jeninnet.Validation" Version="1.0.0-preview.3" />
+        <PackageReference Include="Jeninnet.Validation" Version="1.0.0-preview.5" />
     </ItemGroup>
 
 </Project>

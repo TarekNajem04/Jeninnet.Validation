@@ -773,6 +773,12 @@ try {
         $gate.LogPath = Join-Path $logsDirectory '10-readme-claims.log'
         [void]$gates.Add($gate)
 
+        $gate = New-Gate -Name 'doc-consistency' -Category 'Docs' -Command 'check-doc-consistency.ps1' -Evidence 'Package map, release gate table, count claims, version stamps, and documentation reachability match the tree.' -Skip:$SkipDocs -Action {
+            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/docs/check-doc-consistency.ps1')
+        }
+        $gate.LogPath = Join-Path $logsDirectory '10b-doc-consistency.log'
+        [void]$gates.Add($gate)
+
         $gate = New-Gate -Name 'analyzer-fix-coverage' -Category 'Quality' -Command 'check-analyzer-fix-coverage.ps1' -Evidence 'Every diagnostic has a fix status, every provider is reflected, and release tracking covers the catalog.' -Skip:$SkipAnalyzerFixes -Action {
             Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/quality/check-analyzer-fix-coverage.ps1')
         }

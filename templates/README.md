@@ -9,7 +9,7 @@ dotnet new install ./templates/jeninnet-validator
 dotnet new jeninnet-validator -n MyCompany.Validation -o src/MyCompany.Validation
 ```
 
-The generated project references `Jeninnet.Validation` `1.0.0-preview.3` and targets .NET 10.
+The generated project references `Jeninnet.Validation` `1.0.0-preview.5` and targets .NET 10.
 Restore works once the preview package is available from your configured feed.
 
 To uninstall the template:
@@ -30,7 +30,7 @@ resources, public API baselines, tests, and a separate consumer sample.
 ```bash
 dotnet new install ./templates/jeninnet-rulepack
 dotnet new jeninnet-rulepack -n MyCompany.Validation -o src/MyCompany.Validation \
-  --productVersion 1.0.0-preview.3 \
+  --productVersion 1.0.0-preview.5 \
   --repositoryUrl https://github.com/your-org/your-repository
 ```
 
@@ -50,7 +50,7 @@ consumption contract.
 ## Requirements
 
 - .NET 10 SDK.
-- A configured NuGet feed that can resolve `Jeninnet.Validation` `1.0.0-preview.3`.
+- A configured NuGet feed that can resolve `Jeninnet.Validation` `1.0.0-preview.5`.
 
 ## Related
 
