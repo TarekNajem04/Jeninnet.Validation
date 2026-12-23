@@ -7,14 +7,11 @@
 
 namespace Jeninnet.Validation.Sample.Authentication.Validators;
 
-public sealed class ChangePasswordRequestValidator : Validator<ChangePasswordRequest>
-{
-    protected override void Configure(ValidatorRuleBuilder<ChangePasswordRequest> builder)
-    {
+public sealed class ChangePasswordRequestValidator : Validator<ChangePasswordRequest> {
+    protected override void Configure(ValidatorRuleBuilder<ChangePasswordRequest> builder) {
         ArgumentNullException.ThrowIfNull(builder);
 
-        builder.RuleSet("Default", rules =>
-        {
+        builder.RuleSet("Default", rules => {
             rules.RuleFor(static x => x.CurrentPassword, "CurrentPassword")
                 .NotEmpty()
                 .WithMessage("Current password is required.");
@@ -30,8 +27,7 @@ public sealed class ChangePasswordRequestValidator : Validator<ChangePasswordReq
                 .WithMessage("Please confirm your new password.");
         });
 
-        builder.RuleSet("PasswordMatch", rules =>
-        {
+        builder.RuleSet("PasswordMatch", rules => {
             rules.RuleFor(static x => x.NewPassword, "NewPassword")
                 .Must(password => password != null)
                 .WithMessage("New password must differ from current password.");

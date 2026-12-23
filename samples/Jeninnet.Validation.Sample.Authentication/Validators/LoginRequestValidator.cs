@@ -7,12 +7,9 @@
 
 namespace Jeninnet.Validation.Sample.Authentication.Validators;
 
-public sealed class LoginRequestValidator : Validator<LoginRequest>
-{
-    protected override void Configure(ValidatorRuleBuilder<LoginRequest> builder)
-    {
-        builder.RuleSet("Default", rules =>
-        {
+public sealed class LoginRequestValidator : Validator<LoginRequest> {
+    protected override void Configure(ValidatorRuleBuilder<LoginRequest> builder) =>
+        builder.RuleSet("Default", rules => {
             rules.RuleFor(static x => x.Username, "Username")
                 .NotEmpty()
                 .WithMessage("Username is required.")
@@ -22,5 +19,4 @@ public sealed class LoginRequestValidator : Validator<LoginRequest>
                 .NotEmpty()
                 .WithMessage("Password is required.");
         });
-    }
 }

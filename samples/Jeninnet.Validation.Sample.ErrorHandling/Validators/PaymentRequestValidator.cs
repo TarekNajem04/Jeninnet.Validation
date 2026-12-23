@@ -7,12 +7,10 @@
 
 namespace Jeninnet.Validation.Sample.ErrorHandling.Validators;
 
-public sealed class PaymentRequestValidator : Validator<PaymentRequest>
-{
+public sealed class PaymentRequestValidator : Validator<PaymentRequest> {
     private static readonly string[] _allowedCurrencies = ["USD", "EUR", "GBP"];
 
-    protected override void Configure(ValidatorRuleBuilder<PaymentRequest> builder)
-    {
+    protected override void Configure(ValidatorRuleBuilder<PaymentRequest> builder) {
         ArgumentNullException.ThrowIfNull(builder);
 
         // Error-level — blocks processing

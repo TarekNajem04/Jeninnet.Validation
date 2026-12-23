@@ -7,16 +7,13 @@
 
 namespace Jeninnet.Validation.Sample.Authentication.Validators;
 
-public sealed class RegisterRequestValidator : Validator<RegisterRequest>
-{
+public sealed class RegisterRequestValidator : Validator<RegisterRequest> {
 #pragma warning disable IDE1006 // Naming rule violation
     public const string PasswordStrengthRuleSet = "PasswordStrength";
 #pragma warning restore IDE1006
 
-    protected override void Configure(ValidatorRuleBuilder<RegisterRequest> builder)
-    {
-        builder.RuleSet("Default", rules =>
-        {
+    protected override void Configure(ValidatorRuleBuilder<RegisterRequest> builder) {
+        builder.RuleSet("Default", rules => {
             rules.RuleFor(static x => x.Username, "Username")
                 .NotEmpty()
                 .Length(3, 30);
@@ -39,8 +36,7 @@ public sealed class RegisterRequestValidator : Validator<RegisterRequest>
                 .WithMessage("You must be at least 13 years old.");
         });
 
-        builder.RuleSet(PasswordStrengthRuleSet, rules =>
-        {
+        builder.RuleSet(PasswordStrengthRuleSet, rules => {
             rules.RuleFor(static x => x.Password, "Password")
                 .MinimumLength(8)
                 .WithMessage("Password must be at least 8 characters.");

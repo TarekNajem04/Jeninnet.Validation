@@ -7,10 +7,8 @@
 
 namespace Jeninnet.Validation.Sample.DtoVsDomain.Validators;
 
-public sealed class CreateUserDtoValidator : Validator<CreateUserDto>
-{
-    protected override void Configure(ValidatorRuleBuilder<CreateUserDto> builder)
-    {
+public sealed class CreateUserDtoValidator : Validator<CreateUserDto> {
+    protected override void Configure(ValidatorRuleBuilder<CreateUserDto> builder) {
         ArgumentNullException.ThrowIfNull(builder);
 
         builder.RuleFor(static d => d.Username, "Username")

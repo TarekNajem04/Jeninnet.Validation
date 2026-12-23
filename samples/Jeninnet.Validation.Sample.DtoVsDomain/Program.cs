@@ -29,8 +29,9 @@ var invalidDto = new CreateUserDto(
 var dtoResult = await createValidator.ValidateAsync(invalidDto);
 
 Console.WriteLine("DTO validation errors:");
-foreach (var err in dtoResult.Errors)
+foreach(var err in dtoResult.Errors) {
     Console.WriteLine($"  [{err.MemberName}] {err.Message}");
+}
 
 Console.WriteLine($"  Valid: {dtoResult.IsValid}");
 Console.WriteLine();
@@ -71,8 +72,7 @@ var validDto = new CreateUserDto(
 
 var validResult = await createValidator.ValidateAsync(validDto);
 
-if (validResult.IsValid)
-{
+if(validResult.IsValid) {
     // Map DTO to domain entity (simulated)
     var newUser = new User(
         Id: Guid.NewGuid().ToString(),
@@ -84,9 +84,7 @@ if (validResult.IsValid)
 
     Console.WriteLine($"  Domain User created: Id={newUser.Id}");
     Console.WriteLine($"  Username={newUser.Username}, Email={newUser.Email}");
-}
-else
-{
+} else {
     Console.WriteLine("  DTO validation FAILED — domain entity not created.");
 }
 

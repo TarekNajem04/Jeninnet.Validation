@@ -7,10 +7,8 @@
 
 namespace Jeninnet.Validation.Sample.Authentication.Validators;
 
-public sealed class ForgotPasswordRequestValidator : Validator<ForgotPasswordRequest>
-{
-    protected override void Configure(ValidatorRuleBuilder<ForgotPasswordRequest> builder)
-    {
+public sealed class ForgotPasswordRequestValidator : Validator<ForgotPasswordRequest> {
+    protected override void Configure(ValidatorRuleBuilder<ForgotPasswordRequest> builder) {
         ArgumentNullException.ThrowIfNull(builder);
         builder.RuleFor(static x => x.Email, "Email")
             .NotEmpty()

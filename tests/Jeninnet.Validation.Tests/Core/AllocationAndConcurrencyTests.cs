@@ -125,15 +125,15 @@ public sealed class AllocationAndConcurrencyTests {
     private static long MeasureAllocatedBytes(Action call) {
         ArgumentNullException.ThrowIfNull(call);
 
-        long allocated = 0L;
+        var allocated = 0L;
         var measurementThread = new Thread(() => {
-            for(var i = 0; i < WarmupCalls; i++) {
+            for(var i = 0; i < WARMUP_CALLS; i++) {
                 call();
             }
 
             var before = GC.GetAllocatedBytesForCurrentThread();
 
-            for(var i = 0; i < MeasuredCalls; i++) {
+            for(var i = 0; i < MEASURED_CALLS; i++) {
                 call();
             }
 
@@ -151,10 +151,10 @@ public sealed class AllocationAndConcurrencyTests {
 
     /// <summary>Calls executed before the measured window so JIT tier-up and lazy first-use
     /// initialization settle outside the measurement.</summary>
-    private const int WarmupCalls = 1_000;
+    private const int WARMUP_CALLS = 1_000;
 
     /// <summary>Calls inside the measured window; the asserted budget applies to this window.</summary>
-    private const int MeasuredCalls = 1_000;
+    private const int MEASURED_CALLS = 1_000;
 
     [TestMethod]
     public void Validate_InvalidPathAcrossThreads_DoesNotLeakErrors() {

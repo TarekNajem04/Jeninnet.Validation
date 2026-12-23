@@ -113,7 +113,7 @@ public sealed class TestValidateSelectionTests {
 
     [TestMethod]
     public void TestValidate_WithEmptyRuleSets_ThrowsArgumentException() {
-        var act = () => _validator.TestValidate(new SelectionModel(), Array.Empty<string>());
+        var act = () => _validator.TestValidate(new SelectionModel(), []);
 
         MSTestAssertions.That(() => act.Should().ThrowExactly<ArgumentException>());
     }
@@ -158,11 +158,11 @@ public sealed class TestValidateSelectionTests {
         var act = () => new PlainSyncValidator().TestValidate(new SelectionModel(), ["adult"]);
 
         MSTestAssertions.That(() => act.Should().ThrowExactly<NotSupportedException>()
-            .Which.Message.Should().Contain(nameof(IValidationOptionsValidator<SelectionModel>)));
+            .Which.Message.Should().Contain(nameof(IValidationOptionsValidator<>)));
     }
 
     [TestMethod]
-    public async Task TestValidateAsync_WithRuleSet_RunsOnlyThatSet() {
+    public async Task TestValidateAsync_WithRuleSet_RunsOnlyThatSetAsync() {
         var validator = new AsyncSelectionValidator();
         var test = await validator.TestValidateAsync(
             new SelectionModel { Email = "invalid" },
@@ -174,7 +174,7 @@ public sealed class TestValidateSelectionTests {
     }
 
     [TestMethod]
-    public async Task TestValidateAsync_WithSelectorMatchingNothing_ThrowsSelectionException() {
+    public async Task TestValidateAsync_WithSelectorMatchingNothing_ThrowsSelectionExceptionAsync() {
         var validator = new AsyncSelectionValidator();
 
         var act = async () => await validator.TestValidateAsync(

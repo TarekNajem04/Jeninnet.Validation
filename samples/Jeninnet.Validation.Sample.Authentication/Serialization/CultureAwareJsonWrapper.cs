@@ -12,22 +12,25 @@ namespace Jeninnet.Validation.Sample.Authentication.Serialization;
 /// </summary>
 /// <param name="providers">The available providers keyed by culture name.</param>
 internal sealed class CultureAwareJsonWrapper(IReadOnlyDictionary<string, JsonMessageProvider> providers)
-    : IInnerMessageProvider
-{
-    public async ValueTask<string?> GetMessageTemplateAsync(string key, CultureInfo culture, CancellationToken cancellationToken = default)
-    {
+    : IInnerMessageProvider {
+    public async ValueTask<string?> GetMessageTemplateAsync(string key, CultureInfo culture, CancellationToken cancellationToken = default) {
         var current = culture;
-        while (current is not null)
-        {
-            if (providers.TryGetValue(current.Name, out var provider) ||
-                providers.TryGetValue(current.TwoLetterISOLanguageName, out provider))
-            {
+        while(current is not null) {
+            if(providers.TryGetValue(current.Name, out var provider) ||
+                providers.TryGetValue(current.TwoLetterISOLanguageName, out provider)) {
                 var result = await provider.GetMessageTemplateAsync(key, culture, cancellationToken).ConfigureAwait(false);
-                if (result is not null) return result;
+                if(result is not null) {
+                    return result;
+                }
             }
-            if (current == CultureInfo.InvariantCulture) break;
+
+            if(current == CultureInfo.InvariantCulture) {
+                break;
+            }
+
             current = current.Parent;
         }
+
         return null;
     }
 }

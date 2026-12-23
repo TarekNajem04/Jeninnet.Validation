@@ -7,12 +7,9 @@
 
 namespace Jeninnet.Validation.Sample.Authentication.Validators;
 
-public sealed class ResetPasswordRequestValidator : Validator<ResetPasswordRequest>
-{
-    protected override void Configure(ValidatorRuleBuilder<ResetPasswordRequest> builder)
-    {
-        builder.RuleSet("Default", rules =>
-        {
+public sealed class ResetPasswordRequestValidator : Validator<ResetPasswordRequest> {
+    protected override void Configure(ValidatorRuleBuilder<ResetPasswordRequest> builder) {
+        builder.RuleSet("Default", rules => {
             rules.RuleFor(static x => x.Token, "Token")
                 .NotEmpty()
                 .WithMessage("Reset token is required.");
@@ -23,8 +20,7 @@ public sealed class ResetPasswordRequestValidator : Validator<ResetPasswordReque
                 .Length(8, 128);
         });
 
-        builder.RuleSet("PasswordStrength", rules =>
-        {
+        builder.RuleSet("PasswordStrength", rules => {
             rules.RuleFor(static x => x.NewPassword, "NewPassword")
                 .Matches("[A-Z]")
                 .WithMessage("New password must contain an uppercase letter.");
@@ -35,10 +31,8 @@ public sealed class ResetPasswordRequestValidator : Validator<ResetPasswordReque
         });
 
         builder.RuleSet("Confirmation", rules =>
-        {
             rules.RuleFor(static x => x.ConfirmNewPassword, "ConfirmNewPassword")
                 .NotEmpty()
-                .WithMessage("Please confirm your new password.");
-        });
+                .WithMessage("Please confirm your new password."));
     }
 }
