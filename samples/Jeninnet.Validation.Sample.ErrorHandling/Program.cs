@@ -5,13 +5,6 @@
 // Licensed under the MIT License.
 //
 
-//
-// Copyright (c) Jeninnet.
-// Part of the Jeninnet Platform.
-// Repository: https://github.com/TarekNajem04/Jeninnet.Platform/
-// Licensed under the MIT License.
-//
-
 Console.WriteLine("=== ERROR HANDLING COOKBOOK SAMPLE ===");
 Console.WriteLine("Demonstrates ValidationResult, ValidateAndThrow,");
 Console.WriteLine("CustomState, Severity, ErrorCode, and multiple errors.");

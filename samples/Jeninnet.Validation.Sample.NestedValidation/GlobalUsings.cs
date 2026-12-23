@@ -5,3 +5,5 @@
 // Licensed under the MIT License.
 //
 global using Jeninnet.Validation.Fluent;
+global using Jeninnet.Validation.Sample.NestedValidation.Models;
+global using Jeninnet.Validation.Sample.NestedValidation.Validators;

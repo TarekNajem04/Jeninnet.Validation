@@ -5,13 +5,6 @@
 // Licensed under the MIT License.
 //
 
-//
-// Copyright (c) Jeninnet.
-// Part of the Jeninnet Platform.
-// Repository: https://github.com/TarekNajem04/Jeninnet.Platform/
-// Licensed under the MIT License.
-//
-
 Console.WriteLine("=== DTO vs DOMAIN SAMPLE ===");
 Console.WriteLine("Demonstrates separation of concerns between API DTOs,");
 Console.WriteLine("domain entities, and validation logic.");

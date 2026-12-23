@@ -29,7 +29,7 @@ var result = new OrderValidator().Validate(order);
 |---|---|
 | `SampleData.cs` | Builds the intentionally invalid order graph. |
 | `Models.cs` | Domain model definitions. |
-| `Entities/`, `DataTransfareObjects/`, `ValueObjects/` | Layered domain types used by the samples. |
+| `Entities/`, `DataTransferObjects/`, `ValueObjects/` | Layered domain types used by the samples. |
 
 ## Related
 

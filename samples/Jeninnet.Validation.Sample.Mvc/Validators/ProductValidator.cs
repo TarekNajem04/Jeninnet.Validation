@@ -37,8 +37,3 @@ public sealed class ProductValidator : Validator<ProductViewModel> {
                .ForEach(new TagValidator());
     }
 }
-
-file sealed class TagValidator : Validator<string> {
-    protected override void Configure(ValidatorRuleBuilder<string> builder) =>
-        builder.RuleFor(static x => x, "Tag").NotEmpty();
-}

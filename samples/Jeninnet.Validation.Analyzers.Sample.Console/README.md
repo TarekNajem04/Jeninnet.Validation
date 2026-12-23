@@ -26,7 +26,7 @@ dotnet run --project samples/Jeninnet.Validation.Analyzers.Sample.Console
 |---|---|
 | `Program.cs` | Builds the container and runs the generated validators. |
 | `SampleData.cs` | Creates an invalid order for the demo. |
-| `Domain/DataTransfareObjects/Models.cs` | Attribute-decorated model types. |
+| `Domain/DataTransferObjects/` | Attribute-decorated model types (one type per file). |
 | `UserValidatorTask.cs`, `OrderValidatorTask.cs` | Demo scenarios for generated validation. |
 | `UserDefined/UserDefinedAttributes.cs` | Marker-based attributes, factories, and the `Ticket` model. |
 | `UserDefined/UserDefinedRuleTask.cs` | Runs the generated validator for both custom rules. |

@@ -16,6 +16,7 @@ global using Jeninnet.Localization.Providers.Memory.Options;
 global using Jeninnet.Validation;
 global using Jeninnet.Validation.Abstractions;
 global using Jeninnet.Validation.AotSmoke;
+global using Jeninnet.Validation.AotSmoke.Models;
 global using Jeninnet.Validation.AotSmoke.Validators;
 global using Jeninnet.Validation.Attributes;
 global using Jeninnet.Validation.Catalog;
