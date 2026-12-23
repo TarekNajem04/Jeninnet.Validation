@@ -7,6 +7,9 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 ## Unreleased
 
 ### Added
+- `TestValidate` / `TestValidateAsync` overloads that run a validator against a rule set or an
+  `IValidatorSelector`, with an explicit `ValidationSelectionException` when the selection matches
+  no rule instead of a silently empty result.
 - A binary API surface gate (`scripts/api/compare-binary-api.ps1`) compares the packed packages
   with the packages published for the previous release tag and fails on removed members or changed
   signatures, with additions reported separately. The release runner runs it after packing, and

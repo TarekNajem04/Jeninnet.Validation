@@ -43,7 +43,14 @@ test.ShouldNotHaveValidationErrorFor(nameof(User.Age));
 
 var asyncTest = await validator.TestValidateAsync(model, cancellationToken);
 asyncTest.ShouldNotHaveValidationErrors();
+
+var adult = validator.TestValidate(model, ["adult"]);
+var selected = validator.TestValidate(model, selector);
 ```
+
+`TestValidate(model, ruleSets)` runs only the named rule sets; `TestValidate(model, selector)` runs
+only the rules an `IValidatorSelector` allows. Both throw `ValidationSelectionException` when the
+selection matches no rule, so an empty selection never passes silently.
 
 ## Matchers
 
@@ -63,8 +70,12 @@ asyncTest.ShouldNotHaveValidationErrors();
 
 - Assertions throw `ValidationAssertionException`; the message lists the actual errors
   (member, message key/message, code, severity).
-- `TestValidate` / `TestValidateAsync` throw `ArgumentNullException` for a null validator or a
-  null model instance.
+- `TestValidate` / `TestValidateAsync` throw `ArgumentNullException` for a null validator, a
+  null model instance, null rule sets, or a null selector, and `ArgumentException` for an empty
+  rule-set collection.
+- The rule-set and selector overloads throw `NotSupportedException` when the validator does not
+  implement `IValidationOptionsValidator<T>`, and `ValidationSelectionException` when the
+  selection matches no rule.
 - `ValidationResult` is a value type, so there is no null-result path.
 
 ## Dependencies
