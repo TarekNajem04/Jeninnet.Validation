@@ -17,7 +17,7 @@ The generated folder contains:
 - `samples/` — a separate console consumer that resolves the generated validator through
   `AddValidation()` without manual registration.
 
-The template targets .NET 10 and references `Jeninnet.Validation` `1.0.0-preview.5`. It is a
+The template targets .NET 10 and references `Jeninnet.Validation` `1.0.0-preview.6`. It is a
 repository-local template, not a shipped NuGet package.
 
 ## Build and verify

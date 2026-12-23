@@ -21,7 +21,7 @@ ASP.NET Core integration for `Jeninnet.Validation`:
 ## Installation
 
 ```bash
-dotnet add package Jeninnet.Validation.AspNetCore --version 1.0.0-preview.5
+dotnet add package Jeninnet.Validation.AspNetCore --version 1.0.0-preview.6
 ```
 
 ## Minimal API

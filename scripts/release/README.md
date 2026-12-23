@@ -19,7 +19,7 @@ script from the publish workflow, so local and CI evidence have the same shape.
 Run every required gate and write the report under `artifacts/release/<version>/`:
 
 ```powershell
-pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.5
+pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.6
 ```
 
 Run a fast local iteration while keeping the report shape:

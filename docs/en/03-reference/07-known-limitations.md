@@ -439,7 +439,7 @@ override to change localized default text; the pack remains the fallback for non
 - The package ships 63 cultures; additional languages follow the contribution path and require a
   native-speaker review before merge.
 - Every message key is translated in all 63 culture packs, including the file, age,
-  business-format, and uniqueness keys introduced in `1.0.0-preview.5`. No non-English pack
+  business-format, and uniqueness keys introduced in `1.0.0-preview.6`. No non-English pack
   ships English text.
 - Culture packs preserve script and region subtags (`zh-Hans`, `pt-BR`), while the pipeline still
   resolves regional requests such as `fr-FR` through the neutral `fr` pack.

@@ -72,8 +72,8 @@ Methodology and caveats: [Benchmarks](../04-operations/06-benchmarks.md).
 published preview (`1.0.0-preview.5`):
 
 ```bash
-dotnet add package Jeninnet.Validation --version 1.0.0-preview.5
-dotnet add package Jeninnet.Validation.Localization --version 1.0.0-preview.5
+dotnet add package Jeninnet.Validation --version 1.0.0-preview.6
+dotnet add package Jeninnet.Validation.Localization --version 1.0.0-preview.6
 ```
 
 From a clone of this repository, you can also generate a starting project:

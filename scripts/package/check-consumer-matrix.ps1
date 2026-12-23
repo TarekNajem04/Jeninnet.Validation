@@ -32,11 +32,11 @@
   Keep the temporary workspace for inspection.
 
 .EXAMPLE
-  pwsh scripts/package/check-consumer-matrix.ps1 -PackagesPath artifacts/release/1.0.0-preview.5/packages
+  pwsh scripts/package/check-consumer-matrix.ps1 -PackagesPath artifacts/release/1.0.0-preview.6/packages
 #>
 param(
-    [string]$PackagesPath = "artifacts/release/1.0.0-preview.5/packages",
-    [string]$Version = "1.0.0-preview.5",
+    [string]$PackagesPath = "artifacts/release/1.0.0-preview.6/packages",
+    [string]$Version = "1.0.0-preview.6",
     [string[]]$TargetFrameworks = @("net10.0", "net11.0"),
     [string]$OutputDirectory = "",
     [switch]$Keep

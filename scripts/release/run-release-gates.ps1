@@ -112,7 +112,7 @@
     SONAR_TOKEN_LOCAL) instead of SonarCloud when the Sonar gate runs.
 
 .EXAMPLE
-    pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.5
+    pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.6
 
 .EXAMPLE
     pwsh scripts/release/run-release-gates.ps1 -SkipPackages -SkipAot

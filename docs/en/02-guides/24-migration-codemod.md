@@ -8,7 +8,7 @@ second time changes nothing.
 ## Install and inspect
 
 ```bash
-dotnet tool install --global Jeninnet.Validation.Migration --version 1.0.0-preview.5
+dotnet tool install --global Jeninnet.Validation.Migration --version 1.0.0-preview.6
 jeninnet migrate analyze ./src --format markdown --output migration-report.md
 ```
 

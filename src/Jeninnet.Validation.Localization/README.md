@@ -59,7 +59,7 @@ record.
 ## Installation
 
 ```xml
-<PackageReference Include="Jeninnet.Validation.Localization" Version="1.0.0-preview.5" />
+<PackageReference Include="Jeninnet.Validation.Localization" Version="1.0.0-preview.6" />
 ```
 
 ## Register

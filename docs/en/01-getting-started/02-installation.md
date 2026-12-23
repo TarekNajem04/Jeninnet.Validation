@@ -38,12 +38,12 @@
 | `Jeninnet.Validation.MediatR.CSharpFunctionalExtensions` | MediatR failures as `CSharpFunctionalExtensions.Result<T>`. |
 | `Jeninnet.Validation.Migration` | `jeninnet` migration assistant and rule-suggestion tool (dotnet tool). |
 
-The current preview is `1.0.0-preview.5`, published to NuGet on 2026-12-13. The latest published
-preview is `1.0.0-preview.5`. The examples below use `1.0.0-preview.5`.
+The current preview is `1.0.0-preview.5`, published to NuGet on 2026-12-13. The latest
+published preview is `1.0.0-preview.5`. The examples below use `1.0.0-preview.6`.
 
 ```bash
-dotnet add package Jeninnet.Validation --version 1.0.0-preview.5
-dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.5
+dotnet add package Jeninnet.Validation --version 1.0.0-preview.6
+dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.6
 ```
 
 ## Create a project from the template
@@ -56,7 +56,7 @@ dotnet new jeninnet-validator -n MyCompany.Validation -o src/MyCompany.Validatio
 ```
 
 The generated class library targets .NET 10 and references `Jeninnet.Validation`
-`1.0.0-preview.5`. Replace the sample `Customer` rules with your own.
+`1.0.0-preview.6`. Replace the sample `Customer` rules with your own.
 
 ## Register validators
 
@@ -99,7 +99,7 @@ should use `AddValidation()` or explicit registration.
 Reference the analyzer project/package:
 
 ```xml
-<PackageReference Include="Jeninnet.Validation.Analyzers" Version="1.0.0-preview.5"
+<PackageReference Include="Jeninnet.Validation.Analyzers" Version="1.0.0-preview.6"
                   PrivateAssets="all" />
 ```
 

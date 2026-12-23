@@ -5,9 +5,9 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Jeninnet.Validation" Version="1.0.0-preview.5" />
-    <PackageVersion Include="Jeninnet.Validation.Abstractions" Version="1.0.0-preview.5" />
-    <PackageVersion Include="Jeninnet.Validation.Analyzers" Version="1.0.0-preview.5" />
+    <PackageVersion Include="Jeninnet.Validation" Version="1.0.0-preview.6" />
+    <PackageVersion Include="Jeninnet.Validation.Abstractions" Version="1.0.0-preview.6" />
+    <PackageVersion Include="Jeninnet.Validation.Analyzers" Version="1.0.0-preview.6" />
     <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />

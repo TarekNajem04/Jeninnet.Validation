@@ -53,7 +53,7 @@ MediatR, Swashbuckle, NSwag, JSON Schema, client rules, quickstart), installs th
 analyzer runtime leakage, and runs a missing-package negative test.
 
 ```powershell
-pwsh scripts/package/check-consumer-matrix.ps1 -PackagesPath artifacts/release/1.0.0-preview.5/packages
+pwsh scripts/package/check-consumer-matrix.ps1 -PackagesPath artifacts/release/1.0.0-preview.6/packages
 ```
 
 The report is written under `artifacts/consumer-matrix/<version>/`. The release runner exposes it as

@@ -8,7 +8,7 @@ long-term API stability.
 
 ## Current Project Status
 
-Jeninnet.Validation is in an API stabilization phase. The current preview, `1.0.0-preview.5`, is
+Jeninnet.Validation is in an API stabilization phase. The current preview, `1.0.0-preview.6`, is
 published to NuGet (2026-12-13) as 28 packable packages on the .NET 10 baseline with additive
 .NET 11 assets for every shipping library. The latest published preview is `1.0.0-preview.5`.
 The project remains pre-stable, and the public surface can still change before `1.0.0`; every

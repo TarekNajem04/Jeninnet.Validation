@@ -60,6 +60,18 @@ added in preview.5, and dependency/CI governance — before any new feature surf
   checks as every other change; workflow path filters and the branch ruleset agree on which checks
   a pull request must report.
 
+## Version snapshot
+
+| Dimension | Status |
+|---|---|
+| Version | `1.0.0-preview.6` (central, `Directory.Build.props`) |
+| Build | **Verified:** 0 warnings / 0 errors on a Release build |
+| Tests | **Verified:** 1,509/1,509 across 20 test assemblies on `net10.0` and `net11.0` |
+| Packages | **Verified:** 28 packable packages; contents, budget, versions, consumer smoke and matrix green |
+| Public API | Additive only: reviewed `Unshipped` entries with explicit diff approvals; the binary surface gate is green |
+| Release gates | **Verified locally:** 33 gates, 0 failed (3 skipped by switch), report under `artifacts/release/1.0.0-preview.6/` |
+| Sonar | **Verified locally:** quality gate OK, 0 open issues, 82.0% new-code coverage, 0.0% duplicated lines |
+
 ## Release gates
 
 - [ ] Version alignment, release notes, and the full release-gate runner on `1.0.0-preview.6`.

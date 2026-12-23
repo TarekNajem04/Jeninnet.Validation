@@ -8,8 +8,8 @@
   DataAnnotations, Extensions.Validation, and OpenAPI packages additionally expose .NET 11-only
   APIs on those assets.
 - C# 15, built with the .NET 11 SDK.
-- The current preview is `1.0.0-preview.5`, published to NuGet on 2026-12-13. The latest published
-  preview is `1.0.0-preview.5`.
+- The current preview is `1.0.0-preview.5`, published to NuGet on 2026-12-13. The latest
+  published preview is `1.0.0-preview.5`.
 
 ## Compatibility matrix
 
@@ -47,7 +47,7 @@ the `net10.0` asset uses the 10.0.x options surface and does not reference an 11
 The product version is centralized in `Directory.Build.props`:
 
 ```xml
-<Version>1.0.0-preview.5</Version>
+<Version>1.0.0-preview.6</Version>
 <FileVersion>1.0.0.0</FileVersion>
 <AssemblyVersion>1.0.0.0</AssemblyVersion>
 <PackageVersion>$(Version)</PackageVersion>
@@ -81,9 +81,9 @@ NuGet package version is the prerelease value.
 6. Re-generate JSON Schema, OpenAPI, and client rules; the descriptor shape can change.
 
 ```xml
-<PackageReference Include="Jeninnet.Validation" Version="1.0.0-preview.5" />
-<PackageReference Include="Jeninnet.Validation.AspNetCore" Version="1.0.0-preview.5" />
-<PackageReference Include="Jeninnet.Validation.Localization" Version="1.0.0-preview.5" />
+<PackageReference Include="Jeninnet.Validation" Version="1.0.0-preview.6" />
+<PackageReference Include="Jeninnet.Validation.AspNetCore" Version="1.0.0-preview.6" />
+<PackageReference Include="Jeninnet.Validation.Localization" Version="1.0.0-preview.6" />
 ```
 
 ## Public API baselines
