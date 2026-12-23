@@ -111,6 +111,42 @@ public sealed partial class DefaultMessagePackTests {
                 .ToHashSet(StringComparer.Ordinal);
     }
 
+    /// <summary>
+    /// Intentional exceptions to the no-English-outside-English rule, as <c>"&lt;culture&gt;:&lt;key&gt;"</c>
+    /// pairs. The list starts empty because every pack translates every key; any new entry must carry
+    /// a written justification in this comment explaining why the English text ships on purpose.
+    /// </summary>
+    private static readonly HashSet<string> _allowedEnglishTemplates = [];
+
+    [TestMethod]
+    public void Packs_ShipNoEnglishTextOutsideTheEnglishPack() {
+        var english = DefaultValidationMessageProvider.GetPack("en");
+
+        foreach(var culture in DefaultValidationMessageProvider.SupportedCultures) {
+            if(string.Equals(culture, "en", StringComparison.OrdinalIgnoreCase)) {
+                continue;
+            }
+
+            var pack = DefaultValidationMessageProvider.GetPack(culture);
+
+            foreach(var (key, template) in english) {
+                if(!pack.TryGetValue(key, out var actual)) {
+                    MSTestAssertions.That(() => false.Should().BeTrue(
+                        $"Pack '{culture}' is missing key '{key}', so its translation cannot be verified."));
+                    continue;
+                }
+
+                if(!string.Equals(actual, template, StringComparison.Ordinal)) {
+                    continue;
+                }
+
+                var exempt = _allowedEnglishTemplates.Contains($"{culture}:{key}");
+                MSTestAssertions.That(() => exempt.Should().BeTrue(
+                    $"Pack '{culture}' key '{key}' ships the English template; translate it or add a justified allow-list entry."));
+            }
+        }
+    }
+
     [TestMethod]
     public void Packs_HaveNonEmptyTemplatesAndNoReplacementCharacters() {
         foreach(var culture in DefaultValidationMessageProvider.SupportedCultures) {
