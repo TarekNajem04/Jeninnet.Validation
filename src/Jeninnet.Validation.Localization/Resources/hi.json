@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} एक मान्य EAN-13 संख्या होनी चाहिए।",
   "UpcA": "{PropertyName} एक मान्य UPC-A संख्या होनी चाहिए।",
   "HexColor": "{PropertyName} एक मान्य हेक्साडेसिमल रंग होना चाहिए।",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} पहले से उपयोग में है।",
     "Invalid": "{PropertyName} मान्य नहीं है।",
     "Null": "{PropertyName} null होना चाहिए।",
     "Empty": "{PropertyName} खाली होना चाहिए।",

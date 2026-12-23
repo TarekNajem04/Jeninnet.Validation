@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} yaroqli EAN-13 raqami boʻlishi kerak.",
   "UpcA": "{PropertyName} yaroqli UPC-A raqami boʻlishi kerak.",
   "HexColor": "{PropertyName} yaroqli oltizilik rang boʻlishi kerak.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} allaqachon ishlatilmoqda.",
     "Invalid": "{PropertyName} noto‘g‘ri.",
     "Null": "{PropertyName} null boʻlishi kerak.",
     "Empty": "{PropertyName} boʻsh boʻlishi kerak.",

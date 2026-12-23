@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} ایک درست EAN-13 نمبر ہونا چاہیے۔",
   "UpcA": "{PropertyName} ایک درست UPC-A نمبر ہونا چاہیے۔",
   "HexColor": "{PropertyName} ایک درست ہیکسیڈیسیمل رنگ ہونا چاہیے۔",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} پہلے سے استعمال میں ہے۔",
     "Invalid": "{PropertyName} درست نہیں ہے۔",
     "Null": "{PropertyName} null ہونا چاہیے۔",
     "Empty": "{PropertyName} خالی ہونا چاہیے۔",

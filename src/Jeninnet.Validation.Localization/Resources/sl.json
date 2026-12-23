@@ -56,7 +56,7 @@
   "Ean13": "Polje {PropertyName} mora biti veljaven EAN-13 številka.",
   "UpcA": "Polje {PropertyName} mora biti veljaven UPC-A številka.",
   "HexColor": "Polje {PropertyName} mora biti veljavna šestnajstiška barva.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "Polje {PropertyName} se že uporablja.",
     "Invalid": "Polje {PropertyName} ni veljavno.",
     "Null": "Polje {PropertyName} mora biti null.",
     "Empty": "Polje {PropertyName} mora biti prazno.",

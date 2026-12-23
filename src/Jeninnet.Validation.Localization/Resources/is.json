@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} verður að vera gildur EAN-13 -númer.",
   "UpcA": "{PropertyName} verður að vera gildur UPC-A -númer.",
   "HexColor": "{PropertyName} verður að vera gildur sextándakerfis litur.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} er þegar í notkun.",
     "Invalid": "{PropertyName} er ógilt.",
     "Null": "{PropertyName} verður að vera núll.",
     "Empty": "{PropertyName} verður að vera tómt.",

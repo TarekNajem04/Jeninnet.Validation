@@ -56,7 +56,7 @@
   "Ean13": "Полето {PropertyName} трябва да е валиден номер EAN-13.",
   "UpcA": "Полето {PropertyName} трябва да е валиден номер UPC-A.",
   "HexColor": "Полето {PropertyName} трябва да е валиден шестнадесетичен цвят.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "Полето {PropertyName} вече се използва.",
     "Invalid": "Полето {PropertyName} е невалидно.",
     "Null": "Полето {PropertyName} трябва да е null.",
     "Empty": "Полето {PropertyName} трябва да е празно.",

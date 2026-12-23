@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} мора да биде валиден EAN-13 број.",
   "UpcA": "{PropertyName} мора да биде валиден UPC-A број.",
   "HexColor": "{PropertyName} мора да биде валидна шеснаесетична боја.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} веќе се користи.",
     "Invalid": "{PropertyName} е неважечка.",
     "Null": "{PropertyName} мора да биде нула.",
     "Empty": "{PropertyName} мора да биде празна.",

@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} täytyy olla kelvollinen EAN-13 -numero.",
   "UpcA": "{PropertyName} täytyy olla kelvollinen UPC-A -numero.",
   "HexColor": "{PropertyName} täytyy olla kelvollinen heksadesimaaliväri.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} on jo käytössä.",
     "Invalid": "{PropertyName} on virheellinen.",
     "Null": "{PropertyName} täytyy olla null.",
     "Empty": "{PropertyName} täytyy olla tyhjä.",

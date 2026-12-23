@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} érvényes EAN-13-szám kell, hogy legyen.",
   "UpcA": "{PropertyName} érvényes UPC-A-szám kell, hogy legyen.",
   "HexColor": "{PropertyName} érvényes hexaszín kell, hogy legyen.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "A(z) {PropertyName} már használatban van.",
     "Invalid": "{PropertyName} érvénytelen.",
     "Null": "{PropertyName} null értékűnek kell lennie.",
     "Empty": "{PropertyName} üresnek kell lennie.",

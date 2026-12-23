@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} უნდა იყოს მოქმედი EAN-13 ნომერი.",
   "UpcA": "{PropertyName} უნდა იყოს მოქმედი UPC-A ნომერი.",
   "HexColor": "{PropertyName} უნდა იყოს მოქმედი თექვსმეტობითი ფერი.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} უკვე გამოიყენება.",
     "Invalid": "{PropertyName} არასწორია.",
     "Null": "{PropertyName} უნდა იყოს null.",
     "Empty": "{PropertyName} ცარიელი უნდა იყოს.",

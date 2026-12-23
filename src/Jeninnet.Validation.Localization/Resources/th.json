@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} ต้องเป็นเลข EAN-13 ที่ถูกต้อง",
   "UpcA": "{PropertyName} ต้องเป็นเลข UPC-A ที่ถูกต้อง",
   "HexColor": "{PropertyName} ต้องเป็นสีฐานสิบหกที่ถูกต้อง",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} ถูกใช้งานอยู่แล้ว",
     "Invalid": "{PropertyName} ไม่ถูกต้อง",
     "Null": "{PropertyName} ต้องเป็น null",
     "Empty": "{PropertyName} ต้องว่างเปล่า",

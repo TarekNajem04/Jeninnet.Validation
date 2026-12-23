@@ -56,7 +56,7 @@
   "Ean13": "Το πεδίο {PropertyName} πρέπει να είναι έγκυρος αριθμός EAN-13.",
   "UpcA": "Το πεδίο {PropertyName} πρέπει να είναι έγκυρος αριθμός UPC-A.",
   "HexColor": "Το πεδίο {PropertyName} πρέπει να είναι έγκυρο εξαδεκαδικό χρώμα.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "Το πεδίο {PropertyName} χρησιμοποιείται ήδη.",
     "Invalid": "Το πεδίο {PropertyName} δεν είναι έγκυρο.",
     "Null": "Το πεδίο {PropertyName} πρέπει να είναι null.",
     "Empty": "Το πεδίο {PropertyName} πρέπει να είναι κενό.",

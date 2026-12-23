@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} একটি বৈধ EAN-13 নম্বর হতে হবে৷",
   "UpcA": "{PropertyName} একটি বৈধ UPC-A নম্বর হতে হবে৷",
   "HexColor": "{PropertyName} একটি বৈধ হেক্সাডেসিমেল রঙ হতে হবে৷",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} ইতিমধ্যে ব্যবহৃত হচ্ছে।",
     "Invalid": "{PropertyName} অবৈধ৷",
     "Null": "{PropertyName} অবশ্যই শূন্য হতে হবে।",
     "Empty": "{PropertyName} খালি হতে হবে।",

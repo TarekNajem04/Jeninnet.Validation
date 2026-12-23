@@ -56,7 +56,7 @@
   "Ean13": "Väli {PropertyName} peab olema kehtiv EAN-13 number.",
   "UpcA": "Väli {PropertyName} peab olema kehtiv UPC-A number.",
   "HexColor": "Väli {PropertyName} peab olema kehtiv kuueteistkümnendvärv.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "Väli {PropertyName} on juba kasutusel.",
     "Invalid": "Väli {PropertyName} ei ole kehtiv.",
     "Null": "Väli {PropertyName} peab olema null.",
     "Empty": "Väli {PropertyName} peab olema tühi.",

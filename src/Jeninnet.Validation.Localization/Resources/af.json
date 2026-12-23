@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} moet 'n geldige EAN-13-nommer wees.",
   "UpcA": "{PropertyName} moet 'n geldige UPC-A-nommer wees.",
   "HexColor": "{PropertyName} moet 'n geldige sesdesienstelsel-kleur wees.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} word al gebruik.",
     "Invalid": "{PropertyName} is ongeldig.",
     "Null": "{PropertyName} moet null wees.",
     "Empty": "{PropertyName} moet leeg wees.",

@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} має бути дійсним номером EAN-13.",
   "UpcA": "{PropertyName} має бути дійсним номером UPC-A.",
   "HexColor": "{PropertyName} має бути дійсним шістнадцятковим кольором.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} вже використовується.",
     "Invalid": "{PropertyName} є недійсним.",
     "Null": "{PropertyName} повинно мати значення null.",
     "Empty": "{PropertyName} повинно бути порожнім.",

@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} は有効な EAN-13 番号である必要があります。",
   "UpcA": "{PropertyName} は有効な UPC-A 番号である必要があります。",
   "HexColor": "{PropertyName} は有効な 16 進カラーである必要があります。",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} は既に使用されています。",
     "Invalid": "{PropertyName} は無効です。",
     "Null": "{PropertyName} は null である必要があります。",
     "Empty": "{PropertyName} は空である必要があります。",

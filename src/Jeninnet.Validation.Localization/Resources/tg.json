@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} бояд рақами EAN-13 бошад.",
   "UpcA": "{PropertyName} бояд рақами UPC-A бошад.",
   "HexColor": "{PropertyName} бояд ранги шашзандаи бошад.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} аллакай истифода мешавад.",
     "Invalid": "{PropertyName} нодуруст аст.",
     "Null": "{PropertyName} бояд нул бошад.",
     "Empty": "{PropertyName} бояд холӣ бошад.",

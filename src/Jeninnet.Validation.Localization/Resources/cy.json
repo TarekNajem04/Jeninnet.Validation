@@ -56,7 +56,7 @@
   "Ean13": "Rhaid i {PropertyName} fod yn rhif EAN-13 dilys.",
   "UpcA": "Rhaid i {PropertyName} fod yn rhif UPC-A dilys.",
   "HexColor": "Rhaid i {PropertyName} fod yn liw deg-echelinol dilys.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "Mae {PropertyName} eisoes yn cael ei ddefnyddio.",
     "Invalid": "Mae {PropertyName} yn annilys.",
     "Null": "Rhaid i {PropertyName} fod yn null.",
     "Empty": "Rhaid i {PropertyName} fod yn wag.",

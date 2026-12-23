@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} måste vara ett giltigt EAN-13-nummer.",
   "UpcA": "{PropertyName} måste vara ett giltigt UPC-A-nummer.",
   "HexColor": "{PropertyName} måste vara en giltig hexadecimal färg.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} används redan.",
     "Invalid": "{PropertyName} är ogiltigt.",
     "Null": "{PropertyName} måste vara null.",
     "Empty": "{PropertyName} måste vara tomt.",

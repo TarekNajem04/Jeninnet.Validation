@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} должен быть действительным номером EAN-13.",
   "UpcA": "{PropertyName} должен быть действительным номером UPC-A.",
   "HexColor": "{PropertyName} должен быть действительным шестнадцатеричным цветом.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} уже используется.",
     "Invalid": "{PropertyName} недействительно.",
     "Null": "{PropertyName} должно быть null.",
     "Empty": "{PropertyName} должно быть пустым.",

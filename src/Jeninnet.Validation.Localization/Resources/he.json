@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} חייב להיות מספר EAN-13 תקין.",
   "UpcA": "{PropertyName} חייב להיות מספר UPC-A תקין.",
   "HexColor": "{PropertyName} חייב להיות צבע הקסצימלי תקין.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} כבר נמצא בשימוש.",
     "Invalid": "{PropertyName} אינו חוקי.",
     "Null": "{PropertyName} חייב להיות null.",
     "Empty": "{PropertyName} חייב להיות ריק.",

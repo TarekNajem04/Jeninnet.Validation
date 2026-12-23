@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} павінен быць сапраўдным нумарам EAN-13.",
   "UpcA": "{PropertyName} павінен быць сапраўдным нумарам UPC-A.",
   "HexColor": "{PropertyName} павінен быць сапраўдным шаснаццярычным колерам.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} ужо выкарыстоўваецца.",
     "Invalid": "{PropertyName} недапушчальны.",
     "Null": "{PropertyName} павінна быць нулявым.",
     "Empty": "{PropertyName} павінна быць пустым.",

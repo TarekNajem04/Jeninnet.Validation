@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} phải là số EAN-13 hợp lệ.",
   "UpcA": "{PropertyName} phải là số UPC-A hợp lệ.",
   "HexColor": "{PropertyName} phải là màu hệ thập lục hợp lệ.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} đã được sử dụng.",
     "Invalid": "{PropertyName} không hợp lệ.",
     "Null": "{PropertyName} phải là null.",
     "Empty": "{PropertyName} phải trống.",

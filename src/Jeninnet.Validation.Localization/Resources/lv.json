@@ -56,7 +56,7 @@
   "Ean13": "Laukam {PropertyName} jābūt derīgam EAN-13 numuram.",
   "UpcA": "Laukam {PropertyName} jābūt derīgam UPC-A numuram.",
   "HexColor": "Laukam {PropertyName} jābūt derīgai sešpadsmitnieka krāsai.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "Lauks {PropertyName} jau tiek izmantots.",
     "Invalid": "Lauks {PropertyName} nav derīgs.",
     "Null": "Laukam {PropertyName} jābūt null.",
     "Empty": "Laukam {PropertyName} jābūt tukšam.",

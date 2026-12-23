@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} சரியான EAN-13 எண்ணாக இருக்க வேண்டும்.",
   "UpcA": "{PropertyName} சரியான UPC-A எண்ணாக இருக்க வேண்டும்.",
   "HexColor": "{PropertyName} சரியான பதினாற்ம நிறமாக இருக்க வேண்டும்.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} ஏற்கனவே பயன்பாட்டில் உள்ளது.",
     "Invalid": "{PropertyName} தவறானது.",
     "Null": "{PropertyName} கண்டிப்பாக பூஜ்யமாக இருக்க வேண்டும்.",
     "Empty": "{PropertyName} காலியாக இருக்க வேண்டும்.",

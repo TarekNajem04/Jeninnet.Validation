@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} 必須是有效的 EAN-13 編號。",
   "UpcA": "{PropertyName} 必須是有效的 UPC-A 編號。",
   "HexColor": "{PropertyName} 必須是有效的十六進位顏色。",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} 已被使用。",
     "Invalid": "{PropertyName} 無效。",
     "Null": "{PropertyName} 必須為空。",
     "Empty": "{PropertyName} 必須為空。",

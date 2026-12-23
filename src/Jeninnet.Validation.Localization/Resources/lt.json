@@ -56,7 +56,7 @@
   "Ean13": "Laukas {PropertyName} turi būti galiojantis EAN-13 numeris.",
   "UpcA": "Laukas {PropertyName} turi būti galiojantis UPC-A numeris.",
   "HexColor": "Laukas {PropertyName} turi būti galiojanti šešioliktainė spalva.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "Laukas {PropertyName} jau naudojamas.",
     "Invalid": "Laukas {PropertyName} yra negaliojantis.",
     "Null": "Laukas {PropertyName} turi būti null.",
     "Empty": "Laukas {PropertyName} turi būti tuščias.",

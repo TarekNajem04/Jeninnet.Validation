@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} sto esser in numer EAN-13 valid.",
   "UpcA": "{PropertyName} sto esser in numer UPC-A valid.",
   "HexColor": "{PropertyName} sto esser in colur esadecimal valid.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} sto vegl utilisà.",
     "Invalid": "{PropertyName} è nunvalaivel.",
     "Null": "{PropertyName} sto esser null.",
     "Empty": "{PropertyName} sto esser vid.",

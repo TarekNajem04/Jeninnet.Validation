@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} trebuie să fie un număr EAN-13 valid.",
   "UpcA": "{PropertyName} trebuie să fie un număr UPC-A valid.",
   "HexColor": "{PropertyName} trebuie să fie o culoare hexazecimală validă.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} este deja utilizat.",
     "Invalid": "{PropertyName} este invalid.",
     "Null": "{PropertyName} trebuie să fie null.",
     "Empty": "{PropertyName} trebuie să fie gol.",

@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} musí být platné číslo EAN-13.",
   "UpcA": "{PropertyName} musí být platné číslo UPC-A.",
   "HexColor": "{PropertyName} musí být platná šestnáctková barva.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} se již používá.",
     "Invalid": "{PropertyName} je neplatné.",
     "Null": "{PropertyName} musí být null.",
     "Empty": "{PropertyName} musí být prázdné.",

@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} жўрал EAN-13 рақами бўлиши керак.",
   "UpcA": "{PropertyName} жўрал UPC-A рақами бўлиши керак.",
   "HexColor": "{PropertyName} жўрал олтизўлқ ранг бўлиши керак.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} аллақай ишлатилмоқда.",
     "Invalid": "{PropertyName} ното‘г‘ри.",
     "Null": "{PropertyName} нулл боʻлиши керак.",
     "Empty": "{PropertyName} боʻш боʻлиши керак.",

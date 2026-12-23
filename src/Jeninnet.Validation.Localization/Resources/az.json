@@ -56,7 +56,7 @@
   "Ean13": "{PropertyName} etibarlı Ean13 nömrəsi olmalıdır.",
   "UpcA": "{PropertyName} etibarlı UPC-A nömrəsi olmalıdır.",
   "HexColor": "{PropertyName} etibarlı onaltılıq rəng olmalıdır.",
-  "UniqueAsync": "{PropertyName} is already in use.",
+  "UniqueAsync": "{PropertyName} artıq istifadə olunur.",
     "Invalid": "{PropertyName} yanlışdır.",
     "Null": "{PropertyName} null olmalıdır.",
     "Empty": "{PropertyName} boş olmalıdır.",
