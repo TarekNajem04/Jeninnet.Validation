@@ -111,3 +111,6 @@ The Sonar scope focuses on runtime code:
   locally and in CI.
 - The main-branch warning applies to SonarCloud only. A local SonarQube server analyzes the
   working copy and has no branch concept, so branch parameters are omitted in local mode.
+- Every run starts from a clean scanner state: a leftover `.sonarqube` directory is removed
+  before `begin` re-creates it, so an interrupted session can never leave an incomplete state
+  behind that makes each local build print an "analysis targets file not found" line.
