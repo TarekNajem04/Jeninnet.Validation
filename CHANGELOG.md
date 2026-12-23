@@ -4,6 +4,17 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 ---
 
+## Unreleased
+
+### Fixed
+- All 63 culture packs now translate the 18 message keys introduced in `1.0.0-preview.5`
+  (file-upload, age, business-format, and uniqueness rules); no non-English pack ships English
+  text. Translations are machine-assisted drafts pending native-speaker review, matching the
+  existing contribution policy.
+- The localization tests fail when a non-English pack ships an English template, so a key added to
+  `en.json` alone or synced back as English fails the test suite instead of shipping untranslated.
+  Intentional exceptions must be allow-listed with a written justification.
+
 ## 1.0.0-preview.5 — 2026-12-13
 
 ### Added

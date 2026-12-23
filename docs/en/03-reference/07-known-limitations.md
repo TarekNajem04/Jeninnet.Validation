@@ -138,10 +138,6 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 - Dynamic age rules are server-only (`reason: "timeDependent"`); a fixed `asOf` rule is
   client-capable. The browser evaluates the same calendar formula from the value's UTC date, so
   `DateOnly` is the exact-parity representation.
-- The `MinimumAge` and `MaximumAge` message templates — like the other message keys added in
-  `1.0.0-preview.5` — are still English in 61 of the 62 non-English culture packs; only `ar`
-  carries them. Provide a custom `message` or a catalog override when localized text is required
-  now; see [Localization packs](#localization-packs).
 
 ## File uploads
 
@@ -442,15 +438,16 @@ override to change localized default text; the pack remains the fallback for non
 
 - The package ships 63 cultures; additional languages follow the contribution path and require a
   native-speaker review before merge.
-- As of `1.0.0-preview.5`, 18 message keys (file, age, business-format, and uniqueness rules) are
-  still English in 61 of the 62 non-English packs; only `ar` translates them. The catalog test
-  enforces key completeness and placeholder parity, not translation coverage, so the gap is visible
-  rather than silent, and `jeninnet messages diff` lists the untranslated values.
+- Every message key is translated in all 63 culture packs, including the file, age,
+  business-format, and uniqueness keys introduced in `1.0.0-preview.5`. No non-English pack
+  ships English text.
 - Culture packs preserve script and region subtags (`zh-Hans`, `pt-BR`), while the pipeline still
   resolves regional requests such as `fr-FR` through the neutral `fr` pack.
 - `ar`, `he`, `ur`, and `fa` contain RTL text; the package does not set UI direction.
-- The catalog test enforces key completeness and placeholder consistency with English. A missing key or
-  changed placeholder fails the test rather than falling back silently.
+- The catalog test enforces key completeness and placeholder consistency with English, and the
+  pack tests fail when a non-English pack ships an English template; an allow-listed exception must
+  carry a written justification. A missing key, changed placeholder, or untranslated value fails the
+  test rather than falling back silently.
 - `jeninnet messages extract|diff|validate` provides the same checks for authoring, duplicate keys, and
   untranslated values. No compile-time diagnostic is emitted because custom message keys are valid and
   culture packs are data files; the CLI and `check-message-keys.ps1` are the gates.

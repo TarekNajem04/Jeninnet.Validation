@@ -53,7 +53,7 @@ added in preview.5, and dependency/CI governance — before any new feature surf
 - [ ] **Deterministic zero-allocation gate.** The happy-path allocation test reports the same
   result on the Windows, Ubuntu, and macOS runners so the published hot-path claim is checked
   everywhere instead of failing intermittently on two of them.
-- [ ] **Localization completeness.** The 18 message keys added in preview.5 are translated in the
+- [x] **Localization completeness.** The 18 message keys added in preview.5 are translated in the
   61 culture packs that still fall back to English, with a gate that rejects a future key shipping
   English-only across every pack.
 - [ ] **Dependency and CI governance.** Open dependency updates land through the same required
