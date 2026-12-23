@@ -19,7 +19,7 @@ script from the publish workflow, so local and CI evidence have the same shape.
 Run every required gate and write the report under `artifacts/release/<version>/`:
 
 ```powershell
-pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.3
+pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.5
 ```
 
 Run a fast local iteration while keeping the report shape:
@@ -64,16 +64,17 @@ pwsh scripts/release/run-release-gates.ps1 -IncludeCoverage -IncludeSonar
 | `readme-claims` | `-SkipDocs` | — | README project and packable-count claims |
 | `analyzer-fix-coverage` | `-SkipAnalyzerFixes` | — | Diagnostic → fix → docs matrix and release tracking |
 | `diagnostic-gallery` | `-SkipDocs` | — | Generated diagnostic pages match the data source byte-for-byte |
+| `contract-fingerprint` | `-SkipContractFingerprint` | `build` | Deterministic descriptor fingerprints on `net10.0`/`net11.0` match the baseline |
 | `arabic-text` | `-SkipDocs` | — | Arabic text and hidden-control check |
 | `client-support` | `-SkipClientSupport` | — | C#/JS support lists match the manifest |
 | `client` | `-SkipClient` | — | JavaScript client runtime tests |
 | `vulnerability` | `-SkipVulnerability` | `restore` | NuGet vulnerability audit |
-| `package-pack` | `-SkipPackages` | `build` | Pack all 25 packages with package validation |
+| `package-pack` | `-SkipPackages` | `build` | Pack all 28 packages with package validation |
 | `package-contents` | — | `package-pack` | Package asset/content check |
 | `package-budget` | — | `package-pack` | Dependencies, assets, metadata, and reviewed size budgets |
 | `package-versions` | — | `package-pack` | Package file names match the product version |
 | `consumer-smoke` | `-SkipConsumer` | `package-pack` | Packed-package consumer smoke on `net10.0`/`net11.0` |
-| `consumer-matrix` | `-SkipConsumer` | `package-pack` | 25 packages × 2 TFMs, isolated feed, nine host scenarios, negative test |
+| `consumer-matrix` | `-SkipConsumer` | `package-pack` | 28 packages × 2 TFMs, isolated feed, ten host scenarios, negative test |
 | `aot-support` | `-SkipAotSupport` | — | Every package has an explicit AOT/trim position |
 | `aot-smoke` | `-SkipAot` | `build` | NativeAOT publish and run |
 | `coverage` | `-SkipCoverage` | `build` | Reported-only unless `-IncludeCoverage` |

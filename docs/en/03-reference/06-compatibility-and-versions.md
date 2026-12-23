@@ -25,7 +25,7 @@
 | Native AOT / trimming | `Jeninnet.Validation`, `Abstractions`, `Assertions`, `ClientRules`, `Diagnostics`, `Extensions.Validation`, `JsonSchema`, `Localization`, `Rules.Domain` |
 | Host integration | `AspNetCore`, `Localization.AspNetCore`, `MediatR`, `OpenApi`, `DataAnnotations`, `Blazor` follow the host’s AOT posture; `DataAnnotations`, `Blazor`, and `Localization.AspNetCore` are not AOT targets |
 
-The repository ships 25 packable packages. See the [package map](../appendix/02-package-map.md).
+The repository ships 28 packable packages. See the [package map](../appendix/02-package-map.md).
 
 Async DataAnnotations (`Validator.ValidateObjectAsync`) is a `net11.0` capability. Async Options
 (`IAsyncValidateOptions<T>` through `ValidateOnStart`) is available on both `net10.0` and `net11.0`;

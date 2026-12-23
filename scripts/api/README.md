@@ -82,8 +82,8 @@ per-TFM `PublicAPI.*.<tfm>.txt` files, and compares the working tree with a rele
 pwsh scripts/api/compare-public-api.ps1 -BaselineRef v1.0.0-preview.2
 ```
 
-It writes `artifacts/api-diff/<version>/api-diff.md` and `api-diff.json`. The report covers all 25
-packable projects and both TFMs for the five dual-target packages; the analyzer is reported only on
+It writes `artifacts/api-diff/<version>/api-diff.md` and `api-diff.json`. The report covers all 28
+packable projects and both TFMs for the 27 dual-target packages; the analyzer is reported only on
 `netstandard2.0`.
 
 The gate fails when any added, removed, or changed public API entry lacks an explicit approval in

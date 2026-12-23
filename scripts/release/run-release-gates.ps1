@@ -105,7 +105,7 @@
     Run the Sonar preview instead of marking it reported-only.
 
 .EXAMPLE
-    pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.3
+    pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.5
 
 .EXAMPLE
     pwsh scripts/release/run-release-gates.ps1 -SkipPackages -SkipAot
