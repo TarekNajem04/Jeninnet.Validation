@@ -6,6 +6,12 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 ## Unreleased
 
+### Added
+- A binary API surface gate (`scripts/api/compare-binary-api.ps1`) compares the packed packages
+  with the packages published for the previous release tag and fails on removed members or changed
+  signatures, with additions reported separately. The release runner runs it after packing, and
+  `scripts/api/test-binary-api-gate.ps1` proves it fails closed.
+
 ### Fixed
 - All 63 culture packs now translate the 18 message keys introduced in `1.0.0-preview.5`
   (file-upload, age, business-format, and uniqueness rules); no non-English pack ships English

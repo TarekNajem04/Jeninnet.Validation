@@ -15,7 +15,7 @@ PowerShell tooling for repository maintenance. Each script is preview-first unle
 | `scripts/assets` | Generates the brand icon master and the 128×128 NuGet package icon | `generate-icon.ps1` |
 | `scripts/quality` | Verifies source headers, the explicit AOT/trim support matrix, analyzer fix coverage, localization review status, and deterministic validation contract fingerprints | `check-source-headers.ps1`, `check-aot-support-matrix.ps1`, `check-analyzer-fix-coverage.ps1`, `check-localization-review-status.ps1`, `check-contract-fingerprints.ps1` |
 | `scripts/docs` | Verifies documentation links, README project/count/state claims, cross-file consistency of counts, versions, tables, and page reachability, generated API coverage, Arabic text, and generates/checks the diagnostic gallery | `check-doc-links.ps1`, `check-readme-claims.ps1`, `check-doc-consistency.ps1`, `check-api-reference.ps1`, `check-arabic-text.ps1`, `generate-diagnostic-gallery.ps1` |
-| `scripts/api` | Checks public-API baselines, diffs the surface against a release tag, proves the RS0016/RS0017 gate, and syncs Unshipped/Shipped entries | [README](api/README.md) |
+| `scripts/api` | Checks public-API baselines, diffs the source and binary surfaces against release packages and tags, proves the RS0016/RS0017 gate, and syncs Unshipped/Shipped entries | [README](api/README.md) |
 | `scripts/package` | Verifies package contents, dependency/asset/size budgets, and the consumer smoke test | [README](package/README.md) |
 | `scripts/localization` | Checks the message-key catalog (constants vs packs), with an allow-list and a deterministic report | [README](localization/README.md) |
 

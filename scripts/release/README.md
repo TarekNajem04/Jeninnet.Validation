@@ -35,7 +35,7 @@ pwsh scripts/release/run-release-gates.ps1 `
   -SkipRestore -SkipBuild -SkipTests -SkipFormat `
   -SkipSourceHeaders -SkipApiBaselines -SkipApiGateSelfTest `
   -SkipApiDiff -SkipMessageKeys -SkipDocs -SkipClientSupport -SkipClient -SkipVulnerability `
-  -SkipPackages -SkipConsumer -SkipAotSupport -SkipAot -SkipCoverage -SkipSonar
+  -SkipPackages -SkipBinaryApi -SkipConsumer -SkipAotSupport -SkipAot -SkipCoverage -SkipSonar
 ```
 
 Run the external coverage/Sonar steps when their credentials and baselines exist:
@@ -74,6 +74,7 @@ pwsh scripts/release/run-release-gates.ps1 -IncludeCoverage -IncludeSonar
 | `package-contents` | — | `package-pack` | Package asset/content check |
 | `package-budget` | — | `package-pack` | Dependencies, assets, metadata, and reviewed size budgets |
 | `package-versions` | — | `package-pack` | Package file names match the product version |
+| `binary-api-diff` | `-SkipBinaryApi` | `package-pack` | Binary API surface of the packed packages against the published `v1.0.0-preview.5` packages |
 | `consumer-smoke` | `-SkipConsumer` | `package-pack` | Packed-package consumer smoke on `net10.0`/`net11.0` |
 | `consumer-matrix` | `-SkipConsumer` | `package-pack` | 28 packages × 2 TFMs, isolated feed, ten host scenarios, negative test |
 | `aot-support` | `-SkipAotSupport` | — | Every package has an explicit AOT/trim position |
@@ -83,7 +84,9 @@ pwsh scripts/release/run-release-gates.ps1 -IncludeCoverage -IncludeSonar
 
 A skipped dependency causes its dependants to be skipped with a reason. The final command succeeds
 only when no required gate failed; reported-only gates do not fail the command but are counted
-separately. The `api-diff` gate writes its own report under `artifacts/api-diff/<version>/`.
+separately. The `api-diff` gate writes its own report under `artifacts/api-diff/<version>/`, and the
+`binary-api-diff` gate writes its report and per-package surface dumps under
+`artifacts/api-binary-diff/<version>/`.
 
 ## Report
 

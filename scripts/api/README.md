@@ -117,6 +117,44 @@ expects exit code `1`, verifies the report names a `removed` change, and restore
 pwsh scripts/api/test-api-diff-gate.ps1
 ```
 
+## Binary surface diff against published packages
+
+`compare-public-api.ps1` compares source baselines; `compare-binary-api.ps1` compares the compiled
+surface of the packed packages with the packages published for a baseline tag:
+
+```powershell
+pwsh scripts/api/compare-binary-api.ps1 -PackagesPath artifacts/packages
+pwsh scripts/api/compare-binary-api.ps1 -BaselineTag v1.0.0-preview.4
+```
+
+It opens every managed assembly under `lib/`, `ref/`, and `analyzers/dotnet/cs/` inside each
+`.nupkg` with `System.Reflection.Metadata` (the extractor lives in `BinarySurface.cs`; no extra
+dependency) and records the public and protected contract per package and target framework: types
+with their base types, interfaces, and constraints, plus fields, methods, properties, and events
+with full parameter signatures. Assemblies under `tools/` are not part of the library surface and
+are not compared; a package with no library surface is reported as a note.
+
+The baseline is derived from artifacts, never hand-written: when `-BaselinePackagesPath` is not
+given, the packages are downloaded from the NuGet flat container into
+`artifacts/api-binary/baseline/<version>/` and cached there for later runs.
+
+- Removed entries and changed signatures fail the gate: a compiled consumer of the baseline would
+  break.
+- Added entries are reported separately and do not fail the gate.
+- The report is written to `artifacts/api-binary-diff/<version>/binary-api-diff.{md,json}` together
+  with the full baseline and current surface dumps under `surfaces/`.
+
+At release time, refresh the baseline by moving the `-BaselineTag` default (and the value the
+release runner passes) to the tag that was just published.
+
+To prove the gate fails closed, run the negative test. It compiles two fixture assemblies that
+differ by one public member, packs them, expects a `removed` change with exit code `1`, and also
+proves that identical packages pass:
+
+```powershell
+pwsh scripts/api/test-binary-api-gate.ps1
+```
+
 ## Add a new packable project
 
 1. Create `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt` with `#nullable enable` as the first

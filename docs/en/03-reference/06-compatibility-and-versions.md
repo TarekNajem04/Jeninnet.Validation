@@ -112,6 +112,18 @@ that no longer exists (`RS0017`) fails `dotnet build` and the `api-baselines` CI
   `pwsh scripts/api/test-public-api-gate.ps1` proves the `RS0016`/`RS0017` behavior in a throwaway
   project.
 
+## Binary API surface
+
+The source baselines are complemented by a package-level check:
+`pwsh scripts/api/compare-binary-api.ps1` compares the compiled public and protected surface of
+the packed packages with the packages published for the baseline release tag, per package and
+target framework. It fails on any removed member or changed signature, reports additions
+separately, and writes its report and per-package surface dumps under
+`artifacts/api-binary-diff/<version>/`. The baseline is always derived from the published packages
+(or a local package folder), never hand-written, and is refreshed by moving the baseline tag to the
+release that was just published. The release runner runs this as the `binary-api-diff` gate after
+packing.
+
 ## Obsolete and breaking changes
 
 - Public API changes are never silent.

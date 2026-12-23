@@ -1,4 +1,4 @@
-﻿#
+#
 # Copyright (c) Jeninnet.
 # Part of the Jeninnet Platform.
 # Repository: https://github.com/TarekNajem04/Jeninnet.Validation
@@ -83,6 +83,9 @@
 .PARAMETER SkipPackages
     Skip package packing and every package-dependent gate.
 
+.PARAMETER SkipBinaryApi
+    Skip the binary API surface diff against the published baseline packages.
+
 .PARAMETER SkipConsumer
     Skip only the packed-package consumer smoke test.
 
@@ -111,7 +114,7 @@
     pwsh scripts/release/run-release-gates.ps1 -SkipPackages -SkipAot
 
 .EXAMPLE
-    pwsh scripts/release/run-release-gates.ps1 -SkipRestore -SkipBuild -SkipTests -SkipFormat -SkipSourceHeaders -SkipApiBaselines -SkipApiGateSelfTest -SkipApiDiff -SkipMessageKeys -SkipAnalyzerFixes -SkipContractFingerprint -SkipClientSupport -SkipClient -SkipVulnerability -SkipPackages -SkipConsumer -SkipAotSupport -SkipAot -SkipCoverage -SkipSonar
+    pwsh scripts/release/run-release-gates.ps1 -SkipRestore -SkipBuild -SkipTests -SkipFormat -SkipSourceHeaders -SkipApiBaselines -SkipApiGateSelfTest -SkipApiDiff -SkipMessageKeys -SkipAnalyzerFixes -SkipContractFingerprint -SkipClientSupport -SkipClient -SkipVulnerability -SkipPackages -SkipBinaryApi -SkipConsumer -SkipAotSupport -SkipAot -SkipCoverage -SkipSonar
 #>
 
 [CmdletBinding()]
@@ -137,6 +140,7 @@ param(
     [switch]$SkipClient,
     [switch]$SkipVulnerability,
     [switch]$SkipPackages,
+    [switch]$SkipBinaryApi,
     [switch]$SkipConsumer,
     [switch]$SkipAotSupport,
     [switch]$SkipAot,
@@ -864,6 +868,16 @@ try {
             Write-Host "All $($packages.Count) packages match version $productVersion."
         }
         $gate.LogPath = Join-Path $logsDirectory '16-package-versions.log'
+        [void]$gates.Add($gate)
+
+        $gate = New-Gate -Name 'binary-api-diff' -Category 'Quality' -Command 'compare-binary-api.ps1' -Evidence 'The packed binary surface keeps every published member with no signature changes; additions are reported separately.' -DependsOn @('package-pack') -Skip:$SkipBinaryApi -Action {
+            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/api/compare-binary-api.ps1') -Arguments @(
+                '-BaselineTag', 'v1.0.0-preview.5',
+                '-PackagesPath', $packagesDirectory,
+                '-OutputRoot', (Join-Path $repositoryRoot 'artifacts/api-binary-diff')
+            )
+        }
+        $gate.LogPath = Join-Path $logsDirectory '16a-binary-api-diff.log'
         [void]$gates.Add($gate)
 
         $gate = New-Gate -Name 'consumer-smoke' -Category 'Packages' -Command 'check-consumer-smoke.ps1' -Evidence 'Packed packages restore and validate on net10.0/net11.0.' -DependsOn @('package-pack') -Skip:$SkipConsumer -Action {
