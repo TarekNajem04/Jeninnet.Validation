@@ -42,6 +42,9 @@ Run the external coverage/Sonar steps when their credentials and baselines exist
 
 ```powershell
 pwsh scripts/release/run-release-gates.ps1 -IncludeCoverage -IncludeSonar
+
+# Local SonarQube instead of SonarCloud (token from SONAR_TOKEN_LOCAL)
+pwsh scripts/release/run-release-gates.ps1 -IncludeCoverage -IncludeSonar -LocalSonar
 ```
 
 ## Gates
@@ -80,7 +83,7 @@ pwsh scripts/release/run-release-gates.ps1 -IncludeCoverage -IncludeSonar
 | `aot-support` | `-SkipAotSupport` | — | Every package has an explicit AOT/trim position |
 | `aot-smoke` | `-SkipAot` | `build` | NativeAOT publish and run |
 | `coverage` | `-SkipCoverage` | `build` | Reported-only unless `-IncludeCoverage` |
-| `sonar` | `-SkipSonar` | `build` | Reported-only unless `-IncludeSonar` |
+| `sonar` | `-SkipSonar` | `build` | Reported-only unless `-IncludeSonar`; `-LocalSonar` targets a local SonarQube |
 
 A skipped dependency causes its dependants to be skipped with a reason. The final command succeeds
 only when no required gate failed; reported-only gates do not fail the command but are counted

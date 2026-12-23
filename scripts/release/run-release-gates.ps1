@@ -107,6 +107,10 @@
 .PARAMETER IncludeSonar
     Run the Sonar preview instead of marking it reported-only.
 
+.PARAMETER LocalSonar
+    Target a local SonarQube server (default http://localhost:9000, token from
+    SONAR_TOKEN_LOCAL) instead of SonarCloud when the Sonar gate runs.
+
 .EXAMPLE
     pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.5
 
@@ -147,7 +151,8 @@ param(
     [switch]$SkipCoverage,
     [switch]$SkipSonar,
     [switch]$IncludeCoverage,
-    [switch]$IncludeSonar
+    [switch]$IncludeSonar,
+    [switch]$LocalSonar
 )
 
 Set-StrictMode -Version Latest
@@ -956,8 +961,14 @@ try {
         [void]$gates.Add($gate)
 
         $sonarReportedOnly = -not $IncludeSonar.IsPresent
-        $gate = New-Gate -Name 'sonar' -Category 'External' -Command 'sonar/preview.ps1 -FailOnQualityGate' -Evidence 'Sonar quality-gate evidence.' -DependsOn @('build') -Skip:$SkipSonar -ReportedOnly:$sonarReportedOnly -ReportedOnlyReason 'Reported-only: Sonar token/credentials are external; pass -IncludeSonar when configured.' -Action {
-            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/sonar/preview.ps1') -Arguments @('-FailOnQualityGate')
+        $sonarArguments = @('-FailOnQualityGate')
+
+        if ($LocalSonar) {
+            $sonarArguments += '-Local'
+        }
+
+        $gate = New-Gate -Name 'sonar' -Category 'External' -Command ('sonar/preview.ps1 ' + ($sonarArguments -join ' ')) -Evidence 'Sonar quality-gate evidence.' -DependsOn @('build') -Skip:$SkipSonar -ReportedOnly:$sonarReportedOnly -ReportedOnlyReason 'Reported-only: Sonar token/credentials are external; pass -IncludeSonar when configured.' -Action {
+            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/sonar/preview.ps1') -Arguments $sonarArguments
         }
         $gate.LogPath = Join-Path $logsDirectory '20-sonar.log'
         [void]$gates.Add($gate)
