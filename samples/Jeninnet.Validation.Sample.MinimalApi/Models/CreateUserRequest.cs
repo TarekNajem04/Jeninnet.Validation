@@ -12,5 +12,3 @@ public sealed record CreateUserRequest(
     int Age,
     string? MiddleName,
     AddressModel? HomeAddress);
-
-public sealed record AddressModel(string? Street, string? City);

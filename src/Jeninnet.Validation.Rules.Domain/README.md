@@ -13,7 +13,7 @@ itself; it invokes a caller-supplied delegate.
 ## Installation
 
 ```xml
-<PackageReference Include="Jeninnet.Validation.Rules.Domain" Version="1.0.0-preview.3" />
+<PackageReference Include="Jeninnet.Validation.Rules.Domain" Version="1.0.0-preview.6" />
 ```
 
 ## Fluent usage

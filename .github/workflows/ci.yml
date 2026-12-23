@@ -32,28 +32,15 @@ on:
   pull_request:
     branches:
       - main
-    paths:
-      - 'src/**'
-      - 'tests/**'
-      - 'samples/**'
-      - 'client/**'
-      - 'docs/**'
-      - 'scripts/**'
-      - 'scripts/api/**'
-      - 'scripts/localization/**'
-      - '**.csproj'
-      - '**.slnx'
-      - '**/PublicAPI.*.txt'
-      - '**/ValidationMessageKeys.cs'
-      - '**/MessageKeyAllowList.json'
-      - 'src/Jeninnet.Validation.Localization/Resources/*.json'
-      - 'Directory.Build.props'
-      - 'Directory.Build.targets'
-      - 'Directory.Packages.props'
-      - 'global.json'
-      - 'README.md'
-      - '.editorconfig'
-      - '.github/workflows/ci.yml'
+    # Deliberately no paths filter. The branch ruleset on main requires status
+    # checks reported by this workflow (Build & Test per OS, Format,
+    # Architecture Tests, Package Validation) with strict enforcement, and a
+    # workflow that never triggers never reports them: a pull request touching
+    # only .config/** or another workflow file would sit on "Waiting for
+    # status to be reported" until an administrator merge bypasses the very
+    # gate the ruleset exists to enforce. Every pull request must therefore
+    # run these jobs whatever files it changes. The push trigger above keeps
+    # its paths filter because no required context depends on push runs.
 
 permissions:
   contents: read

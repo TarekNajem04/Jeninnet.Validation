@@ -13,7 +13,7 @@ schemas.
 ## Installation
 
 ```bash
-dotnet add package Jeninnet.Validation.OpenApi --version 1.0.0-preview.3
+dotnet add package Jeninnet.Validation.OpenApi --version 1.0.0-preview.6
 ```
 
 ## Usage

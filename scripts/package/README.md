@@ -48,12 +48,12 @@ comparison and the runtime-analyzer rule fail the gate.
 
 `check-consumer-matrix.ps1` copies the packed packages into an empty temporary feed and creates
 package-only consumers (no `ProjectReference`) on `net10.0` and `net11.0`. It records the selected
-asset for every package, builds nine host scenarios (core, Minimal API, MVC/ProblemDetails, Blazor,
-MediatR, Swashbuckle, NSwag, JSON Schema, client rules), installs the migration tool, rejects
+asset for every package, builds ten host scenarios (core, Minimal API, MVC/ProblemDetails, Blazor,
+MediatR, Swashbuckle, NSwag, JSON Schema, client rules, quickstart), installs the migration tool, rejects
 analyzer runtime leakage, and runs a missing-package negative test.
 
 ```powershell
-pwsh scripts/package/check-consumer-matrix.ps1 -PackagesPath artifacts/release/1.0.0-preview.3/packages
+pwsh scripts/package/check-consumer-matrix.ps1 -PackagesPath artifacts/release/1.0.0-preview.6/packages
 ```
 
 The report is written under `artifacts/consumer-matrix/<version>/`. The release runner exposes it as
@@ -61,6 +61,6 @@ the `consumer-matrix` gate after `package-pack`.
 
 ## Baseline scope
 
-The current baseline covers all 27 packable packages, including the dual-target libraries and
+The current baseline covers all 28 packable packages, including the dual-target libraries and
 the analyzer package. The Migration tool package uses `tools/net10.0/any` assets and is classified
 separately from runtime libraries.

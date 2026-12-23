@@ -32,11 +32,11 @@
   Keep the temporary workspace for inspection.
 
 .EXAMPLE
-  pwsh scripts/package/check-consumer-matrix.ps1 -PackagesPath artifacts/release/1.0.0-preview.3/packages
+  pwsh scripts/package/check-consumer-matrix.ps1 -PackagesPath artifacts/release/1.0.0-preview.6/packages
 #>
 param(
-    [string]$PackagesPath = "artifacts/release/1.0.0-preview.3/packages",
-    [string]$Version = "1.0.0-preview.5",
+    [string]$PackagesPath = "artifacts/release/1.0.0-preview.6/packages",
+    [string]$Version = "1.0.0-preview.6",
     [string[]]$TargetFrameworks = @("net10.0", "net11.0"),
     [string]$OutputDirectory = "",
     [switch]$Keep
@@ -54,9 +54,10 @@ if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
 }
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 
+$expectedPackageCount = 28
 $packages = @(Get-ChildItem -LiteralPath $resolvedPackages -Filter '*.nupkg' -File | Sort-Object Name)
-if ($packages.Count -ne 28) {
-    throw "Expected 26 packages in '$resolvedPackages', found $($packages.Count)."
+if ($packages.Count -ne $expectedPackageCount) {
+    throw "Expected $expectedPackageCount packages in '$resolvedPackages', found $($packages.Count)."
 }
 
 $budget = Get-Content (Join-Path $repositoryRoot 'scripts/package/package-dependency-budget.json') -Raw | ConvertFrom-Json

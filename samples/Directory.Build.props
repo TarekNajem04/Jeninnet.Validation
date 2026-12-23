@@ -3,11 +3,18 @@
     <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
     <!--
-        Sample applications demonstrate the packages; they are never published as packages.
-        Setting this here (rather than in each sample) keeps the public-API analyzer and the
-        package-validation gates scoped to the shipping src packages.
+        Shared settings for every sample project.
+
+        Samples are runnable demonstrations, so executable output is the default; the few
+        class libraries (Domain, Localization.Base, Localization.Infrastructure, AotModels)
+        override it with <OutputType>Library</OutputType>.
+
+        Samples are never published as packages. Setting this here (rather than in each
+        sample) keeps the public-API analyzer and the package-validation gates scoped to
+        the shipping src packages.
     -->
     <PropertyGroup>
+        <OutputType>Exe</OutputType>
         <IsPackable>false</IsPackable>
     </PropertyGroup>
 

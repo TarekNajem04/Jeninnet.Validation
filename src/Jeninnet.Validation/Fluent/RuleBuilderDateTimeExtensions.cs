@@ -77,7 +77,7 @@ public static class RuleBuilderDateTimeExtensions {
         AddAgeRule(builder, years, asOf: null, includeToday: true, message: null, minimum: true);
 
     /// <summary>
-    /// Adds a minimum-age rule evaluated against the current UTC date.
+    /// Adds a minimum-age rule evaluated against the current UTC date with the specified message.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TValue">The date member type.</typeparam>
@@ -93,7 +93,8 @@ public static class RuleBuilderDateTimeExtensions {
         AddAgeRule(builder, years, asOf: null, includeToday: true, message, minimum: true);
 
     /// <summary>
-    /// Adds a minimum-age rule evaluated against the current UTC date with an explicit birthday policy.
+    /// Adds a minimum-age rule evaluated against the current UTC date with an explicit birthday
+    /// policy and the specified message.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TValue">The date member type.</typeparam>
@@ -111,7 +112,8 @@ public static class RuleBuilderDateTimeExtensions {
         AddAgeRule(builder, years, asOf: null, includeToday, message, minimum: true);
 
     /// <summary>
-    /// Adds a deterministic minimum-age rule evaluated against a fixed reference date.
+    /// Adds a deterministic minimum-age rule evaluated against a fixed reference date with the
+    /// specified message.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TValue">The date member type.</typeparam>
@@ -214,7 +216,7 @@ public static class RuleBuilderDateTimeExtensions {
         AddAgeRule(builder, years, asOf: null, includeToday: true, message: null, minimum: false);
 
     /// <summary>
-    /// Adds a maximum-age rule evaluated against the current UTC date.
+    /// Adds a maximum-age rule evaluated against the current UTC date with the specified message.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TValue">The date member type.</typeparam>
@@ -230,7 +232,8 @@ public static class RuleBuilderDateTimeExtensions {
         AddAgeRule(builder, years, asOf: null, includeToday: true, message, minimum: false);
 
     /// <summary>
-    /// Adds a maximum-age rule evaluated against the current UTC date with an explicit birthday policy.
+    /// Adds a maximum-age rule evaluated against the current UTC date with an explicit birthday
+    /// policy and the specified message.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TValue">The date member type.</typeparam>
@@ -248,7 +251,8 @@ public static class RuleBuilderDateTimeExtensions {
         AddAgeRule(builder, years, asOf: null, includeToday, message, minimum: false);
 
     /// <summary>
-    /// Adds a deterministic maximum-age rule evaluated against a fixed reference date.
+    /// Adds a deterministic maximum-age rule evaluated against a fixed reference date with the
+    /// specified message.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TValue">The date member type.</typeparam>

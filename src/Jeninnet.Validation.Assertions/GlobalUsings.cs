@@ -7,3 +7,5 @@
 global using System.Linq.Expressions;
 global using Jeninnet.Validation;
 global using Jeninnet.Validation.Abstractions;
+global using Jeninnet.Validation.Core;
+global using Jeninnet.Validation.Metadata;

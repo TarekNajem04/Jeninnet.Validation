@@ -25,11 +25,12 @@ and `Not planned`.
 
 | Release line | Status | Scope |
 |---|---|---|
-| `1.0.0-preview.5` | **Prepared 2026-12-12** | Daily-user rule pack, file/age/business formats, form schema, dispatch options, tooling; publication pending. |
-| `1.0.0-preview.4` | **Released 2026-12-03** | Async bridges promoted; post-preview fixes, refactors, release-gate remediations, and full release gates green. |
+| `1.0.0-preview.6` | **Planned** | Post-publication truthfulness, deterministic zero-allocation gate, localization of the preview.5 message keys, dependency/CI governance; release gates and publication last. |
+| `1.0.0-preview.5` | **Released 2026-12-13** | Daily-user rule pack, file/age/business formats, form schema, dispatch options, tooling; published to NuGet with all 28 packages. |
+| `1.0.0-preview.4` | **Released 2026-12-03** | Opt-in Quickstart meta-package, universal `net10.0`/`net11.0` dual-targeting, CodeQL, dictionary validation, advanced test assertions; full release gates green. |
+| `1.0.0-preview.3` | **Released 2026-11-27** | .NET 11 async DataAnnotations and Options bridges, opt-in rule decision trace, central Roslynator setup, release-gate runner, and the clean-feed consumer matrix. |
 | `1.0.0-preview.2` | **Released 2026-11-17** | .NET 10 (LTS) baseline restored; .NET 11 bridge packages and OpenAPI keep net11 assets |
 | `1.0.0-preview.1` | **Released 2026-11-13** | .NET 11 (STS) first preview; .NET 11 + C# 15 platform and authoring features |
-| `1.0.0-preview.4` … `preview.N` | **Superseded by 1.0.0-preview.4 release** | Post-preview work completed and released in `1.0.0-preview.4`. |
 | `1.0.0-rc.1` … `rc.N` | **Conditional** | Release-candidate hardening; release-blocking fixes only |
 | `1.0.0` | **Planned** | First stable release |
 | `1.1.0-preview.1` … `1.1.0` | **Planned** | Follow-up .NET 11 feedback and additive API review (async bridges promoted to preview.3) |
@@ -38,9 +39,47 @@ and `Not planned`.
 
 ---
 
+# 1.0.0-preview.6 — Planned
+
+**Goal:** close the gaps the `1.0.0-preview.5` publication exposed — truthful documents, a
+deterministic zero-allocation gate on every CI runner, complete localization for the message keys
+added in preview.5, and dependency/CI governance — before any new feature surface is considered.
+
+## Planned scope
+
+- [ ] **Post-publication truthfulness.** Every public document describes the shipped state
+  (`1.0.0-preview.5` published 2026-12-13), and the README-claims gate verifies publication
+  statements instead of expecting pre-publication wording.
+- [ ] **Deterministic zero-allocation gate.** The happy-path allocation test reports the same
+  result on the Windows, Ubuntu, and macOS runners so the published hot-path claim is checked
+  everywhere instead of failing intermittently on two of them.
+- [x] **Localization completeness.** The 18 message keys added in preview.5 are translated in the
+  61 culture packs that still fall back to English, with a gate that rejects a future key shipping
+  English-only across every pack.
+- [ ] **Dependency and CI governance.** Open dependency updates land through the same required
+  checks as every other change; workflow path filters and the branch ruleset agree on which checks
+  a pull request must report.
+
+## Version snapshot
+
+| Dimension | Status |
+|---|---|
+| Version | `1.0.0-preview.6` (central, `Directory.Build.props`) |
+| Build | **Verified:** 0 warnings / 0 errors on a Release build |
+| Tests | **Verified:** 1,509/1,509 across 20 test assemblies on `net10.0` and `net11.0` |
+| Packages | **Verified:** 28 packable packages; contents, budget, versions, consumer smoke and matrix green |
+| Public API | Additive only: reviewed `Unshipped` entries with explicit diff approvals; the binary surface gate is green |
+| Release gates | **Verified locally:** 33 gates, 0 failed (3 skipped by switch), report under `artifacts/release/1.0.0-preview.6/` |
+| Sonar | **Verified locally:** quality gate OK, 0 open issues, 82.0% new-code coverage, 0.0% duplicated lines |
+
+## Release gates
+
+- [ ] Version alignment, release notes, and the full release-gate runner on `1.0.0-preview.6`.
+- [ ] Tag, GitHub Release, and all 28 packages published to NuGet.
+
 ---
 
-# 1.0.0-preview.5 — Prepared 2026-12-12
+# 1.0.0-preview.5 — Released 2026-12-13
 
 **Goal:** ship the daily-user validation pack, close the release-confidence work, and keep the
 `net10.0` baseline and additive `net11.0` assets unchanged.
@@ -71,8 +110,8 @@ and `Not planned`.
 - The `net8.0`/`net9.0` reach evaluation was rejected: both frameworks are out of support,
   and the current dependency graph cannot produce honest assets. `net10.0`/`net11.0` remain the only
   targets.
-- Publication remains pending; the release gate stops at version alignment and the full local
-  release gate. No tag, push, or NuGet publication is part of this branch.
+- Publication completed on 2026-12-13: the release commit was tagged `v1.0.0-preview.5`, the
+  GitHub Release was published as a pre-release, and all 28 packages were indexed on NuGet.
 
 ## Version snapshot
 
@@ -101,8 +140,8 @@ Release gates passed on a clean commit; tag `v1.0.0-preview.4` published via Git
   client rules for the documented ASP.NET Core scenario; analyzers stay explicit.
 - [x] **Dual-target every shipping library.** All 24 libraries now ship `net10.0` and
   `net11.0` assets (was 5). Quickstart gained a proper `net11.0` dependency group, resolving the
-  original NU1605 downgrade. `Analyzers` stays `netstandard2.0`; `Migration` stays `net10.0`..
-- [x] **CodeQL workflow.** `.github/workflows/codeql.yml` (manual build mode, .NET 11 SDK +.NET 10 runtime, triggers on `main`/PR/schedule).
+  original NU1605 downgrade. `Analyzers` stays `netstandard2.0`; `Migration` stays `net10.0`.
+- [x] **CodeQL workflow.** `.github/workflows/codeql.yml` (manual build mode, .NET 11 SDK + .NET 10 runtime, triggers on `main`/PR/schedule).
 - [x] **Analyzer hygiene.** S4136 overload grouping fixed in `CompositeValidator`; intentional
   `VAL0011`/`VAL0012` sample diagnostics restored for analyzer-package testing.
 - [x] **Documentation refresh.** README, book introduction, compatibility, package map, AOT matrix,
@@ -125,10 +164,11 @@ Release gates passed on a clean commit; tag `v1.0.0-preview.4` published via Git
 
 ---
 
-# 1.0.0-preview.4 — Released 2026-12-03
+# 1.0.0-preview.3 — Released 2026-11-27
 
 **Goal:** ship the two .NET 11 async bridges promoted from `1.1.0`, keep the `net10.0` baseline
-unchanged, and close the preview release gates.
+unchanged, and close the preview release gates. Tagged `v1.0.0-preview.3` and published to NuGet
+on 2026-11-27.
 
 **Scope re-cut (2026-11-23):** a maintainer value review promoted async DataAnnotations and async
 Options into this release. The post-1.0 candidates remain deferred. No other feature is added
@@ -150,24 +190,23 @@ without another explicit re-cut.
 
 | Dimension | Status |
 |---|---|
-| Version | `1.0.0-preview.4` (central, `Directory.Build.props`) |
-| Target frameworks | `net10.0` baseline for every shipping library; `net11.0` additive assets for every shipping library; analyzer `netstandard2.0` |
+| Version | `1.0.0-preview.3` (central, `Directory.Build.props`) |
+| Target frameworks | `net10.0` baseline for every shipping library; `net11.0` additive assets for `DataAnnotations`, `Extensions.Validation`, and the three OpenAPI adapters; analyzer `netstandard2.0`; Migration `net10.0` |
 | Build | **Verified:** 0 warnings / 0 errors on a clean Release build |
-| Tests | **Verified:** 1,250/1,250 across 20 test assemblies on `net10.0` and `net11.0` |
+| Tests | **Verified:** 1,142/1,142 at the release-prepared commit `f274bbd`; test-only commits followed before the merge |
 | Format/docs | **Verified:** `dotnet format`, doc links, README claims, Arabic text, source headers, docfx metadata/build, and API reference |
-| AOT/trimming | **Verified:** 13 AOT-compatible packages; 28-package matrix; NativeAOT smoke covers core, JSON Schema, client rules, and the Microsoft OpenAPI applier; CI verifies `linux-x64` |
-| Packages | **Verified:** 28 packable packages; contents, central-version alignment, dual-TFM consumer smoke, and local-feed dry run |
-| Public API | **Verified:** 28 package baselines, including the per-TFM net11 DataAnnotations override |
-| Release gates | **Verified locally:** 31 gates — 29 passed, 2 reported-only; report under `artifacts/release/local/1.0.0-preview.4/` |
+| Packages | **Verified:** 25 packable packages at the tag; contents, central-version alignment, and local-feed dry run |
+| Public API | **Verified:** baselines for all 25 packable projects, including the per-TFM net11 DataAnnotations override |
+| Release gates | **Verified locally:** 31 gates — 29 passed, 2 reported-only (coverage/sonar) at the release-prepared commit |
 | API freeze | **Verified:** diff against `v1.0.0-preview.2`; 1 approved additive API, 0 removals, 0 signature changes |
-| Coverage | **Local SonarQube:** 81.6% coverage, 0.0% duplicated lines, 0 open issues; CI SonarCloud/ReportGenerator remains a pre-publication check |
+| Coverage | **Local SonarQube:** 81.6% coverage, 0.0% duplicated lines, 0 open issues; client JavaScript coverage imported via LCOV |
 
 ## Open gates
 
 - [x] **MUST — Build, test, format, headers, docs, AOT, package, and consumer evidence.** Verified on
   the preview.3 branch.
 - [x] **MUST — Release gate runner.** Local run green with 31 gates: 29 passed and 2 reported-only
-  external gates; the publish workflow uploads `release-gates-1.0.0-preview.4` from
+  external gates; the publish workflow uploads `release-gates-1.0.0-preview.3` from
   `scripts/release/run-release-gates.ps1`.
 - [x] **MUST — Local coverage/Sonar evidence.** Local SonarQube at `c35344c`: 81.6% coverage,
   0.0% duplicated lines, 0 open issues; client JavaScript coverage is imported via LCOV.
@@ -175,9 +214,10 @@ without another explicit re-cut.
   pushed and before NuGet publication, then fix any workflow findings.
 - [x] **SHOULD — Examples matrix.** The runnable samples cover core, advanced, async, integration,
   localization, diagnostics, and client-rule scenarios.
-- [ ] **MUST — Version alignment.** Central and package versions agree; the tag and published
-  packages are created at publication.
-- [ ] **MUST — Preview.3 publication.** Push to NuGet and tag only after the gates are green.
+- [x] **MUST — Version alignment.** Central and package versions agreed at the release-prepared
+  commit; the tag and published packages were created at publication on 2026-11-27.
+- [x] **MUST — Preview.3 publication.** `1.0.0-preview.3` was pushed to NuGet and tagged on
+  2026-11-27.
 - [x] **SHOULD — Release notes** with the preview delta.
 - [ ] **SHOULD — Template package.** Publish `Jeninnet.Validation.Templates` after the preview feed
   is live.
@@ -295,9 +335,9 @@ It was published to NuGet on 2026-11-17.
 
 ## Moved out of this version (historical; async bridges promoted on 2026-11-23)
 
-- **Promoted to `1.0.0-preview.4` (2026-11-23) — Async DataAnnotations bridge.**
+- **Promoted to `1.0.0-preview.3` (2026-11-23) — Async DataAnnotations bridge.**
   `AsyncValidationAttribute`, `IAsyncValidatableObject`, and `Validator.ValidateObjectAsync` support.
-- **Promoted to `1.0.0-preview.4` (2026-11-23) — Async Options validation.**
+- **Promoted to `1.0.0-preview.3` (2026-11-23) — Async Options validation.**
   `IAsyncStartupValidator`/`IAsyncValidateOptions<T>` support.
 - **Post-1.0 candidates (deferred, demand-driven):** ReactiveUI/ReactiveValidation integration,
   custom-attribute source generation, and client message packs.

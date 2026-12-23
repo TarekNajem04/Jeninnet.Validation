@@ -4,6 +4,8 @@
 // Repository: https://github.com/TarekNajem04/Jeninnet.Validation
 // Licensed under the MIT License.
 //
+using Jeninnet.Validation.Sample.Console.AdvancedFeatures;
+
 var services = new ServiceCollection();
 
 // Register validators

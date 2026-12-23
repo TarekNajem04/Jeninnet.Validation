@@ -13,9 +13,3 @@ public sealed class Order {
     public DateTime OrderDate { get; set; }
     public List<OrderLine> Lines { get; set; } = [];
 }
-
-public sealed class OrderLine {
-    public string ProductName { get; set; } = string.Empty;
-    public int Quantity { get; set; }
-    public decimal UnitPrice { get; set; }
-}

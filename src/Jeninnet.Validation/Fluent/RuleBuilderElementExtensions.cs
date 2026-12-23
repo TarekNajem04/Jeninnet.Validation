@@ -135,7 +135,8 @@ public static class RuleBuilderElementExtensions {
     }
 
     /// <summary>
-    /// Overrides the indexer used by the immediately preceding collection rule.
+    /// Overrides the indexer used by the immediately preceding collection rule for an
+    /// <see cref="ICollection{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -150,7 +151,8 @@ public static class RuleBuilderElementExtensions {
     }
 
     /// <summary>
-    /// Overrides the indexer used by the immediately preceding collection rule.
+    /// Overrides the indexer used by the immediately preceding collection rule for an
+    /// <see cref="IList{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -165,7 +167,8 @@ public static class RuleBuilderElementExtensions {
     }
 
     /// <summary>
-    /// Overrides the indexer used by the immediately preceding collection rule.
+    /// Overrides the indexer used by the immediately preceding collection rule for a
+    /// <see cref="List{TElement}"/> collection.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -180,7 +183,7 @@ public static class RuleBuilderElementExtensions {
     }
 
     /// <summary>
-    /// Overrides the indexer used by the immediately preceding collection rule.
+    /// Overrides the indexer used by the immediately preceding collection rule for an array.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>

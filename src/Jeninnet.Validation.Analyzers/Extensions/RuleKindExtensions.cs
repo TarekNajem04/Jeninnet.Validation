@@ -28,7 +28,7 @@ internal static class RuleKindExtensions {
     }
 
     /// <summary>
-    /// Gets the full name of the rule associated with the specified RuleKind.
+    /// Gets the full validation attribute name associated with the specified rule kind.
     /// </summary>
     /// <param name="kind">The RuleKind enum value.</param>
     /// <returns> The full name of the rule as a string.</returns>
@@ -127,7 +127,7 @@ internal static class RuleKindExtensions {
         };
 
     /// <summary>
-    /// Gets the full name of the rule associated with the specified RuleKind.
+    /// Gets the full validation rule name associated with the specified rule kind.
     /// </summary>
     /// <param name="kind">The RuleKind enum value.</param>
     /// <returns> The full name of the rule as a string.</returns>

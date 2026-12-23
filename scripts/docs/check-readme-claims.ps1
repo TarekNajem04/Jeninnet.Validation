@@ -11,7 +11,8 @@
   Verifies that the project names and the claims in README.md are backed by reality: every
   backticked "Jeninnet.Validation.*" name must exist as a project, the "N packable projects"
   claim must match src/, the test count must match the release notes and ROADMAP, the AOT counts
-  must match the support matrix, the preview wording must distinguish branch from publication,
+  must match the support matrix, the preview wording must name the latest released preview and
+  reject stale pre-publication claims,
   and the generator registration wording must match the emitter source.
 
 .PARAMETER ReadmePath
@@ -193,37 +194,84 @@ else {
     }
 }
 
-# ---------------------------------------------------------------- preview-state wording
-$stateFiles = @(
+# ---------------------------------------------------------------- publication-truth claims
+# The latest released version is the first "Released" row of the CHANGELOG Versions table; every
+# claim file must agree with it and must not carry pre-publication wording.
+$changelogPath = Join-Path $repositoryRoot 'CHANGELOG.md'
+$publishedVersion = $null
+if (Test-Path -LiteralPath $changelogPath) {
+    $changelogText = [System.IO.File]::ReadAllText($changelogPath)
+    $publishedMatch = [regex]::Match($changelogText, '\|\s*`(?<version>[^`]+)`\s*\|\s*Released\b')
+    if ($publishedMatch.Success) { $publishedVersion = $publishedMatch.Groups['version'].Value }
+}
+if ($null -eq $publishedVersion) {
+    [void]$claimFailures.Add('CHANGELOG.md Versions table has no "Released" row to validate publication claims against.')
+}
+
+$forbiddenPublicationPhrases = @(
+    'not yet published',
+    'in preparation',
+    'Prepared on `release/',
+    'Prepared 20',
+    'publication remains pending'
+)
+
+$publicationClaimFiles = [ordered]@{
+    'README.md'                                             = $ReadmePath
+    'ROADMAP.md'                                            = $null
+    'CHANGELOG.md'                                          = $null
+    'CONTRIBUTING.md'                                       = $null
+    'docs/en/01-getting-started/00-why-jeninnet.md'         = $null
+    'docs/en/01-getting-started/01-introduction.md'         = $null
+    'docs/en/01-getting-started/02-installation.md'         = $null
+    'docs/en/03-reference/06-compatibility-and-versions.md' = $null
+    'docs/en/04-operations/05-faq.md'                       = $null
+    'docs/en/appendix/02-package-map.md'                    = $null
+}
+
+$versionedClaimRequired = @(
+    'README.md',
+    'CONTRIBUTING.md',
+    'docs/en/01-getting-started/00-why-jeninnet.md',
     'docs/en/01-getting-started/01-introduction.md',
     'docs/en/01-getting-started/02-installation.md',
     'docs/en/03-reference/06-compatibility-and-versions.md',
     'docs/en/04-operations/05-faq.md',
-    'docs/en/appendix/02-package-map.md',
-    'CONTRIBUTING.md'
+    'docs/en/appendix/02-package-map.md'
 )
-$previewPhrase = 'implemented on the release branch; it is not yet published'
 
-foreach ($relativePath in $stateFiles) {
-    $statePath = Join-Path $repositoryRoot $relativePath
-    if (-not (Test-Path -LiteralPath $statePath)) {
-        [void]$claimFailures.Add("Preview-state file not found: $relativePath")
+$latestPublishedPattern = 'latest published preview[^`]*`(?<version>[^`]+)`'
+$publicationTexts = @{}
+foreach ($entry in $publicationClaimFiles.GetEnumerator()) {
+    $claimPath = if ($null -ne $entry.Value) { $entry.Value } else { Join-Path $repositoryRoot $entry.Key }
+    if (-not (Test-Path -LiteralPath $claimPath)) {
+        [void]$claimFailures.Add("Publication-claim file not found: $($entry.Key)")
         continue
     }
 
-    $normalizedState = ([System.IO.File]::ReadAllText($statePath)) -replace '\s+', ' '
-    if ($normalizedState -notmatch [regex]::Escape($previewPhrase)) {
-        [void]$claimFailures.Add("$relativePath does not distinguish 'implemented on branch' from 'published'")
+    $normalizedClaim = ([System.IO.File]::ReadAllText($claimPath)) -replace '\s+', ' '
+    $publicationTexts[$entry.Key] = $normalizedClaim
+
+    foreach ($phrase in $forbiddenPublicationPhrases) {
+        if ($normalizedClaim -match [regex]::Escape($phrase)) {
+            [void]$claimFailures.Add("$($entry.Key) carries the stale publication phrase '$phrase'")
+        }
+    }
+
+    if ($normalizedClaim -match 'publication[^.]*\bpending\b|pending[^.]*\bpublication\b') {
+        [void]$claimFailures.Add("$($entry.Key) links 'publication' with 'pending' in one sentence")
+    }
+
+    $latestMatch = [regex]::Match($normalizedClaim, $latestPublishedPattern)
+    if ($latestMatch.Success -and $null -ne $publishedVersion -and $latestMatch.Groups['version'].Value -ne $publishedVersion) {
+        [void]$claimFailures.Add("$($entry.Key) names '$($latestMatch.Groups['version'].Value)' as the latest published preview but CHANGELOG records '$publishedVersion'")
     }
 }
 
-foreach ($relativePath in @('CHANGELOG.md') + $stateFiles) {
-    $statePath = Join-Path $repositoryRoot $relativePath
-    if (-not (Test-Path -LiteralPath $statePath)) { continue }
-
-    $normalizedState = ([System.IO.File]::ReadAllText($statePath)) -replace '\s+', ' '
-    if ($normalizedState -match 'in preparation') {
-        [void]$claimFailures.Add("$relativePath still uses the ambiguous phrase 'in preparation'")
+foreach ($relativePath in $versionedClaimRequired) {
+    if (-not $publicationTexts.ContainsKey($relativePath)) { continue }
+    if (-not [regex]::IsMatch($publicationTexts[$relativePath], $latestPublishedPattern)) {
+        [void]$claimFailures.Add("$relativePath does not state the latest published preview with its version")
     }
 }
 
@@ -262,7 +310,7 @@ Write-Host "Checked $($tokens.Count) project-name claim(s) against $($knownProje
 Write-Host "Packable-project claim: $(if ($countMatch.Success) { $countMatch.Groups['count'].Value } else { '(absent)' }) vs $packableCount src project(s) with IsPackable=true."
 Write-Host "Test-count claim: README $(if ($readmeCountMatch.Success) { $readmeCountMatch.Groups['count'].Value } else { '(absent)' }); release notes and ROADMAP cross-checked."
 Write-Host "AOT-count claim: docs cross-checked against scripts/quality/aot-support-matrix.json."
-Write-Host "Preview wording: $($stateFiles.Count) state file(s) checked for branch/publication clarity."
+Write-Host "Publication truth: $($publicationClaimFiles.Count) claim file(s) checked against CHANGELOG release '$publishedVersion'; stale pre-publication wording rejected."
 Write-Host "Generator registration: emitter and analyzer README checked for the module initializer and generated-registry entry point."
 
 if ($unresolved.Count -gt 0 -or $countFailures.Count -gt 0 -or $claimFailures.Count -gt 0) {

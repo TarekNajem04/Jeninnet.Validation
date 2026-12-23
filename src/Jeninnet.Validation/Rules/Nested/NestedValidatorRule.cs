@@ -41,21 +41,24 @@ public sealed class NestedValidatorRule<T, TValue>(
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="NestedValidatorRule{T, TProperty}"/> class.
+    /// Initializes a new instance of the <see cref="NestedValidatorRule{T, TProperty}"/> class
+    /// with a combined synchronous and asynchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The validator to apply.</param>
     public NestedValidatorRule(IPropertyAccessor<T, TValue?> accessor, IValidator<TValue> validator) : this(accessor, validator, validator) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="NestedValidatorRule{T, TProperty}"/> class.
+    /// Initializes a new instance of the <see cref="NestedValidatorRule{T, TProperty}"/> class
+    /// with a synchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The sync validator to apply.</param>
     public NestedValidatorRule(IPropertyAccessor<T, TValue?> accessor, ISyncValidator<TValue> validator) : this(accessor, validator, null) { }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="NestedValidatorRule{T, TProperty}"/> class.
+    /// Initializes a new instance of the <see cref="NestedValidatorRule{T, TProperty}"/> class
+    /// with an asynchronous validator.
     /// </summary>
     /// <param name="accessor">The property accessor.</param>
     /// <param name="validator">The async validator to apply.</param>

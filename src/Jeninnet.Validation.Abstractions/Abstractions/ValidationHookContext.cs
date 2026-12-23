@@ -33,7 +33,8 @@ public readonly struct ValidationHookContext(
     public IServiceProvider? ServiceProvider { get; } = serviceProvider;
 
     /// <summary>
-    /// Resolves a service from the caller-provided provider without an ambient fallback.
+    /// Resolves a service of the specified type from the caller-provided provider without
+    /// an ambient fallback.
     /// </summary>
     /// <param name="serviceType">The service type.</param>
     /// <returns>The service instance, or <see langword="null"/> when no provider is available or
@@ -46,7 +47,8 @@ public readonly struct ValidationHookContext(
     }
 
     /// <summary>
-    /// Resolves a service from the caller-provided provider without an ambient fallback.
+    /// Resolves a service of type <typeparamref name="T"/> from the caller-provided provider
+    /// without an ambient fallback.
     /// </summary>
     /// <typeparam name="T">The service type.</typeparam>
     /// <returns>The service instance, or <see langword="default"/> when no provider is available or

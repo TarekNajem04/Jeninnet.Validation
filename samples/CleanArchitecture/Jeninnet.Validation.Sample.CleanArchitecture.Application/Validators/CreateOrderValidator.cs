@@ -22,18 +22,3 @@ public sealed class CreateOrderValidator : Validator<CreateOrderRequest> {
             .ForEach(new OrderLinePriceValidator());
     }
 }
-
-file sealed class OrderLineNameValidator : Validator<OrderLineDto> {
-    protected override void Configure(ValidatorRuleBuilder<OrderLineDto> builder) =>
-        builder.RuleFor(static l => l.ProductName, "ProductName").NotEmpty();
-}
-
-file sealed class OrderLineQuantityValidator : Validator<OrderLineDto> {
-    protected override void Configure(ValidatorRuleBuilder<OrderLineDto> builder) =>
-        builder.RuleFor(static l => l.Quantity, "Quantity").InclusiveBetween(1, 999);
-}
-
-file sealed class OrderLinePriceValidator : Validator<OrderLineDto> {
-    protected override void Configure(ValidatorRuleBuilder<OrderLineDto> builder) =>
-        builder.RuleFor(static l => l.UnitPrice, "UnitPrice").GreaterThan(0m);
-}

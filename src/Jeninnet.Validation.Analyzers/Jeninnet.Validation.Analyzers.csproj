@@ -1,12 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-    <!--
-        Package Version Strategy
-        1.0.0  initial release
-        1.2.0  new features
-        1.1.1  bug fix
-        2.0.0  breaking change        
-    -->
     <PropertyGroup>
         <TargetFramework>netstandard2.0</TargetFramework>
         <AssemblyName>Jeninnet.Validation.Analyzers</AssemblyName>

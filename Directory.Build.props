@@ -2,11 +2,16 @@
 
     <PropertyGroup>
         <!--
-          .NET 10 (LTS) is the baseline. Every shipping library now opts in to net11.0 by
-          overriding TargetFrameworks in its own project file; the analyzer stays on
-          netstandard2.0 because it runs inside Roslyn.
+          .NET 10 (LTS) is the baseline. Every shipping library opts in to net11.0 through the
+          shared RuntimeTargetFrameworks property below; the analyzer stays on netstandard2.0
+          because it runs inside Roslyn.
         -->
         <TargetFramework>net10.0</TargetFramework>
+        <!--
+          Single source of truth for the standard supported runtime set.
+          Projects that need the standard set use $(RuntimeTargetFrameworks); projects that need
+          fewer or extra target frameworks keep an explicit list and explain the exception.
+        -->
         <RuntimeTargetFrameworks>net10.0;net11.0</RuntimeTargetFrameworks>
         <LangVersion>15.0</LangVersion>
         <!--<OutputPath>$(SolutionDir)output</OutputPath>-->
@@ -100,7 +105,14 @@
             Projects must NOT declare their own <Version>.
             AssemblyVersion and FileVersion must stay numeric because they cannot carry a prerelease label.
         -->
-        <Version>1.0.0-preview.5</Version>
+        <!--
+            Package Version Strategy
+            1.0.0  initial release
+            1.2.0  new features
+            1.1.1  bug fix
+            2.0.0  breaking change
+        -->
+        <Version>1.0.0-preview.6</Version>
         <FileVersion>1.0.0.0</FileVersion>
         <AssemblyVersion>1.0.0.0</AssemblyVersion>
         <PackageVersion>$(Version)</PackageVersion>
@@ -193,6 +205,15 @@
     </PropertyGroup>
 
     <PropertyGroup>
+        <!--
+          1591 (missing XML comment) is suppressed only for unit-test, sample, and non-shipping
+          projects: their types are not the published API contract, so IntelliSense documentation
+          is not part of any consumer-facing surface. Shipping src/** keeps
+          GenerateDocumentationFile together with TreatWarningsAsErrors, which turns a missing
+          public comment into a build error. Shared test infrastructure (helpers, fixtures,
+          custom assertions) is documented explicitly under the repository's documentation
+          policy regardless of this suppression.
+        -->
         <NoWarn Condition="'$(IsUnitTestProject)' == 'true' Or '$(IsSampleProject)' == 'true' Or '$(IsNonShippingProject)' == 'true'">$(NoWarn);1591</NoWarn>
     </PropertyGroup>
 

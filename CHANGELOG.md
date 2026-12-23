@@ -4,6 +4,26 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 ---
 
+## Unreleased
+
+### Added
+- `TestValidate` / `TestValidateAsync` overloads that run a validator against a rule set or an
+  `IValidatorSelector`, with an explicit `ValidationSelectionException` when the selection matches
+  no rule instead of a silently empty result.
+- A binary API surface gate (`scripts/api/compare-binary-api.ps1`) compares the packed packages
+  with the packages published for the previous release tag and fails on removed members or changed
+  signatures, with additions reported separately. The release runner runs it after packing, and
+  `scripts/api/test-binary-api-gate.ps1` proves it fails closed.
+
+### Fixed
+- All 63 culture packs now translate the 18 message keys introduced in `1.0.0-preview.5`
+  (file-upload, age, business-format, and uniqueness rules); no non-English pack ships English
+  text. Translations are machine-assisted drafts pending native-speaker review, matching the
+  existing contribution policy.
+- The localization tests fail when a non-English pack ships an English template, so a key added to
+  `en.json` alone or synced back as English fails the test suite instead of shipping untranslated.
+  Intentional exceptions must be allow-listed with a written justification.
+
 ## 1.0.0-preview.5 — 2026-12-13
 
 ### Added
@@ -56,6 +76,7 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 |---|---|
 | `1.0.0-preview.5` | Released 2026-12-13 |
 | `1.0.0-preview.4` | Released 2026-12-03 |
+| `1.0.0-preview.3` | Released 2026-11-27 |
 | `1.0.0-preview.2` | Released 2026-11-17 |
 | `1.0.0-preview.1` | Released 2026-11-13 |
 | `Pre-1.0.0` | Historical development (2026-06 – 2026-11) |
@@ -99,27 +120,26 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 ---
 
-## 1.0.0-preview.4 — release record
+## 1.0.0-preview.3 — 2026-11-27
 
-**Status:** Prepared on `release/1.0.0-preview.4`; NuGet publication and the release tag are
-pending. The latest published preview remains `1.0.0-preview.2`.
+**Status:** Released on 2026-11-27; tagged `v1.0.0-preview.3` and published to NuGet.
 
 ### Summary
 
-- Promoted the two.NET 11-only async bridges into this preview after a maintainer value review:
+- Promoted the two .NET 11-only async bridges into this preview after a maintainer value review:
   asynchronous DataAnnotations validation and asynchronous Options validation. The `net10.0` assets
   remain synchronous; the async paths are additive on `net11.0`.
 - Added Roslynator 5.0.1 to central package management and applied the three analyzer packages to
   every C# project through `Directory.Build.props`, with `PrivateAssets=all`.
 - Fixed nine `RCS9004`, `RCS9006`, and `RCS9007` diagnostics instead of suppressing them.
-- The two.NET 11 async capabilities are implemented; the.NET 10 baseline remains unchanged.
-- Release preparation is complete locally: **1,142/1,142 tests**, 31 release gates
+- The two .NET 11 async capabilities are implemented; the .NET 10 baseline remains unchanged.
+- Release preparation completed locally: **1,142/1,142 tests**, 31 release gates
   (29 passed, 2 reported-only), and local SonarQube **81.6% coverage / 0.0% duplication /
-  0 open issues**. CI SonarCloud/ReportGenerator remains a pre-publication check.
+  0 open issues**. CI SonarCloud/ReportGenerator was still pending at that stage.
 - Client JavaScript tests now feed their coverage into Sonar through a normalized LCOV report.
 - The runnable samples were reviewed as the example matrix for core, advanced, async,
   integration, localization, diagnostics, and client-rule scenarios.
-- Product version is `1.0.0-preview.4`.
+- Product version is `1.0.0-preview.3`.
 
 ### Async DataAnnotations (.NET 11)
 

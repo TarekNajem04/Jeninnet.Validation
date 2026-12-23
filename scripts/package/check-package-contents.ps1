@@ -6,7 +6,7 @@
 #
 
 param(
-    [string]$PackagesPath = "artifacts/packages",
+    [string]$PackagesPath = "artifacts/release/1.0.0-preview.6/packages",
     [int]$ExpectedCount = 28
 )
 

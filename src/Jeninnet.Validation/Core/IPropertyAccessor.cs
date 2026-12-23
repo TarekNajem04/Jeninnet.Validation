@@ -23,7 +23,7 @@ public interface IPropertyAccessor<in T, out TProperty> {
     /// </summary>
     string MemberName { get; }
     /// <summary>
-    /// Gets the compiled getter delegate for the property.
+    /// Extracts the property value from the specified instance.
     /// </summary>
     /// <param name="instance">The object instance to extract the value from.</param>
     TProperty GetValue(T instance);

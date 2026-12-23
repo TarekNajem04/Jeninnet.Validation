@@ -5,13 +5,6 @@
 // Licensed under the MIT License.
 //
 
-//
-// Copyright (c) Jeninnet.
-// Part of the Jeninnet Platform.
-// Repository: https://github.com/TarekNajem04/Jeninnet.Platform/
-// Licensed under the MIT License.
-//
-
 Console.WriteLine("=== E-COMMERCE SAMPLE ===");
 Console.WriteLine("Demonstrates SetValidator, RuleForEach, ChildRules, Include,");
 Console.WriteLine("and nested validation with full property paths.");

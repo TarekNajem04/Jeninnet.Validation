@@ -15,7 +15,7 @@ reporting (`coverage`). Anything it does not understand is left untouched with a
 ## Installation
 
 ```bash
-dotnet tool install --global Jeninnet.Validation.Migration --version 1.0.0-preview.5
+dotnet tool install --global Jeninnet.Validation.Migration --version 1.0.0-preview.6
 ```
 
 ## Analyze

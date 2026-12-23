@@ -11,8 +11,9 @@ namespace Jeninnet.Validation.Fluent;
 /// </summary>
 public static class RuleBuilderDictionaryFilterExtensions {
     /// <summary>
-    /// Filters the dictionary values validated by the immediately preceding <c>ForEach</c> rule.
-    /// Original keys are preserved in error paths, and the filter runs on both validation paths.
+    /// Filters the <see cref="IDictionary{TKey, TElement}"/> values validated by the immediately
+    /// preceding <c>ForEach</c> rule. Original keys are preserved in error paths, and the filter
+    /// runs on both validation paths.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>
@@ -33,8 +34,9 @@ public static class RuleBuilderDictionaryFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the dictionary values validated by the immediately preceding <c>ForEach</c> rule.
-    /// Original keys are preserved in error paths, and the filter runs on both validation paths.
+    /// Filters the <see cref="IReadOnlyDictionary{TKey, TElement}"/> values validated by the immediately
+    /// preceding <c>ForEach</c> rule. Original keys are preserved in error paths, and the filter
+    /// runs on both validation paths.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>
@@ -55,8 +57,9 @@ public static class RuleBuilderDictionaryFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the dictionary values validated by the immediately preceding <c>ForEach</c> rule.
-    /// Original keys are preserved in error paths, and the filter runs on both validation paths.
+    /// Filters the <see cref="Dictionary{TKey, TElement}"/> values validated by the immediately
+    /// preceding <c>ForEach</c> rule. Original keys are preserved in error paths, and the filter
+    /// runs on both validation paths.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>
@@ -78,9 +81,9 @@ public static class RuleBuilderDictionaryFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the dictionary values validated by the immediately preceding <c>ForEach</c> rule
-    /// using an asynchronous predicate. It runs on the asynchronous path only; when a synchronous
-    /// filter is also configured, both must pass.
+    /// Filters the <see cref="IDictionary{TKey, TElement}"/> values validated by the immediately
+    /// preceding <c>ForEach</c> rule using an asynchronous predicate. It runs on the
+    /// asynchronous path only; when a synchronous filter is also configured, both must pass.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>
@@ -101,9 +104,9 @@ public static class RuleBuilderDictionaryFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the dictionary values validated by the immediately preceding <c>ForEach</c> rule
-    /// using an asynchronous predicate. It runs on the asynchronous path only; when a synchronous
-    /// filter is also configured, both must pass.
+    /// Filters the <see cref="IReadOnlyDictionary{TKey, TElement}"/> values validated by the immediately
+    /// preceding <c>ForEach</c> rule using an asynchronous predicate. It runs on the
+    /// asynchronous path only; when a synchronous filter is also configured, both must pass.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>
@@ -124,9 +127,9 @@ public static class RuleBuilderDictionaryFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the dictionary values validated by the immediately preceding <c>ForEach</c> rule
-    /// using an asynchronous predicate. It runs on the asynchronous path only; when a synchronous
-    /// filter is also configured, both must pass.
+    /// Filters the <see cref="Dictionary{TKey, TElement}"/> values validated by the immediately
+    /// preceding <c>ForEach</c> rule using an asynchronous predicate. It runs on the
+    /// asynchronous path only; when a synchronous filter is also configured, both must pass.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TKey">The dictionary key type.</typeparam>

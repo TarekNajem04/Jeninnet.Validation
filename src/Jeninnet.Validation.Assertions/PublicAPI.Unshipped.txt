@@ -2,3 +2,11 @@
 Jeninnet.Validation.Assertions.TestValidationResult<T>.ShouldHaveValidationErrorFor<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! memberSelector) -> Jeninnet.Validation.Assertions.MemberAssertions!
 Jeninnet.Validation.Assertions.TestValidationResult<T>.ShouldNotHaveValidationErrorFor<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! memberSelector) -> Jeninnet.Validation.Assertions.TestValidationResult<T>!
 Jeninnet.Validation.Assertions.ValidationResultAssertions.ForMemberIndex(string! collectionMember, int index) -> Jeninnet.Validation.Assertions.MemberAssertions!
+Jeninnet.Validation.Assertions.ValidationSelectionException
+Jeninnet.Validation.Assertions.ValidationSelectionException.ValidationSelectionException() -> void
+Jeninnet.Validation.Assertions.ValidationSelectionException.ValidationSelectionException(string! message) -> void
+Jeninnet.Validation.Assertions.ValidationSelectionException.ValidationSelectionException(string! message, System.Exception! innerException) -> void
+static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidate<T>(this Jeninnet.Validation.Abstractions.ISyncValidator<T>! validator, T instance, Jeninnet.Validation.Core.IValidatorSelector! selector) -> Jeninnet.Validation.Assertions.TestValidationResult<T>!
+static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidate<T>(this Jeninnet.Validation.Abstractions.ISyncValidator<T>! validator, T instance, System.Collections.Generic.IEnumerable<string!>! ruleSets) -> Jeninnet.Validation.Assertions.TestValidationResult<T>!
+static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidateAsync<T>(this Jeninnet.Validation.Abstractions.IAsyncValidator<T>! validator, T instance, Jeninnet.Validation.Core.IValidatorSelector! selector, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.Assertions.TestValidationResult<T>!>
+static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidateAsync<T>(this Jeninnet.Validation.Abstractions.IAsyncValidator<T>! validator, T instance, System.Collections.Generic.IEnumerable<string!>! ruleSets, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.Assertions.TestValidationResult<T>!>

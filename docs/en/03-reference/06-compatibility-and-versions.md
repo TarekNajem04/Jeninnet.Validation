@@ -8,8 +8,8 @@
   DataAnnotations, Extensions.Validation, and OpenAPI packages additionally expose .NET 11-only
   APIs on those assets.
 - C# 15, built with the .NET 11 SDK.
-- The current preview is `1.0.0-preview.5`, implemented on the release branch; it is not yet
-  published. The latest published preview is `1.0.0-preview.2`.
+- The current preview is `1.0.0-preview.5`, published to NuGet on 2026-12-13. The latest
+  published preview is `1.0.0-preview.5`.
 
 ## Compatibility matrix
 
@@ -25,7 +25,7 @@
 | Native AOT / trimming | `Jeninnet.Validation`, `Abstractions`, `Assertions`, `ClientRules`, `Diagnostics`, `Extensions.Validation`, `JsonSchema`, `Localization`, `Rules.Domain` |
 | Host integration | `AspNetCore`, `Localization.AspNetCore`, `MediatR`, `OpenApi`, `DataAnnotations`, `Blazor` follow the host’s AOT posture; `DataAnnotations`, `Blazor`, and `Localization.AspNetCore` are not AOT targets |
 
-The repository ships 25 packable packages. See the [package map](../appendix/02-package-map.md).
+The repository ships 28 packable packages. See the [package map](../appendix/02-package-map.md).
 
 Async DataAnnotations (`Validator.ValidateObjectAsync`) is a `net11.0` capability. Async Options
 (`IAsyncValidateOptions<T>` through `ValidateOnStart`) is available on both `net10.0` and `net11.0`;
@@ -47,7 +47,7 @@ the `net10.0` asset uses the 10.0.x options surface and does not reference an 11
 The product version is centralized in `Directory.Build.props`:
 
 ```xml
-<Version>1.0.0-preview.5</Version>
+<Version>1.0.0-preview.6</Version>
 <FileVersion>1.0.0.0</FileVersion>
 <AssemblyVersion>1.0.0.0</AssemblyVersion>
 <PackageVersion>$(Version)</PackageVersion>
@@ -81,9 +81,9 @@ NuGet package version is the prerelease value.
 6. Re-generate JSON Schema, OpenAPI, and client rules; the descriptor shape can change.
 
 ```xml
-<PackageReference Include="Jeninnet.Validation" Version="1.0.0-preview.5" />
-<PackageReference Include="Jeninnet.Validation.AspNetCore" Version="1.0.0-preview.5" />
-<PackageReference Include="Jeninnet.Validation.Localization" Version="1.0.0-preview.5" />
+<PackageReference Include="Jeninnet.Validation" Version="1.0.0-preview.6" />
+<PackageReference Include="Jeninnet.Validation.AspNetCore" Version="1.0.0-preview.6" />
+<PackageReference Include="Jeninnet.Validation.Localization" Version="1.0.0-preview.6" />
 ```
 
 ## Public API baselines
@@ -111,6 +111,18 @@ that no longer exists (`RS0017`) fails `dotnet build` and the `api-baselines` CI
 - `scripts/api/README.md` documents the detailed add/remove workflow, and
   `pwsh scripts/api/test-public-api-gate.ps1` proves the `RS0016`/`RS0017` behavior in a throwaway
   project.
+
+## Binary API surface
+
+The source baselines are complemented by a package-level check:
+`pwsh scripts/api/compare-binary-api.ps1` compares the compiled public and protected surface of
+the packed packages with the packages published for the baseline release tag, per package and
+target framework. It fails on any removed member or changed signature, reports additions
+separately, and writes its report and per-package surface dumps under
+`artifacts/api-binary-diff/<version>/`. The baseline is always derived from the published packages
+(or a local package folder), never hand-written, and is refreshed by moving the baseline tag to the
+release that was just published. The release runner runs this as the `binary-api-diff` gate after
+packing.
 
 ## Obsolete and breaking changes
 

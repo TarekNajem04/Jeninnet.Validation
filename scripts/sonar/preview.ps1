@@ -817,6 +817,19 @@ try {
     }
 
 
+    # The same clean-checkout rule for the scanner's own state: an interrupted session leaves
+    # .sonarqube/conf without .sonarqube/bin/targets/SonarQube.Integration.targets, and the
+    # machine-level SonarQube ImportBefore then prints an "analysis targets file not found"
+    # line before every local build until the state is removed.
+    $sonarStateDirectory = Join-Path $repositoryRoot ".sonarqube"
+
+    if (Test-Path $sonarStateDirectory) {
+
+        Write-Step "Cleaning previous .sonarqube state (CI starts from a clean checkout)..."
+        Remove-Item -Path $sonarStateDirectory -Recurse -Force
+    }
+
+
     $beginArguments = @(
         "sonarscanner",
         "begin",
@@ -910,6 +923,12 @@ try {
                         " refresh the local object store with 'git repack -adf' and re-run."
                 }
             }
+        }
+        elseif (Test-Path $sonarStateDirectory) {
+
+            # begin failed midway: remove whatever partial state it left so later local builds
+            # do not inherit the missing-targets noise.
+            Remove-Item -Path $sonarStateDirectory -Recurse -Force
         }
     }
 

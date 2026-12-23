@@ -45,7 +45,9 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 - `IncludeProperties` / `ExcludeProperties` work on both fluent member groups and generated rules;
   generated rules expose their member name through `IValidationMemberRule`.
 - Property targeting matches ordinal member names; unknown names are a no-op. Nested sub-paths
-  (`Address.City`) are still targeted as a unit, not as individual leaf members.
+  target individual leaves (`Address.City`, `Lines[*].Name`); with `OverrideIndexer`, filter on
+  the displayed path (`Lines[id-2].Quantity`), and excluding a leaf leaves the containing
+  collection or object rule active.
 - Nested validation holds one collector while the outer call holds another; the inner call allocates
   one collector for the nesting duration. Bounded by nesting depth; a stack-based pool is future
   work.
@@ -136,9 +138,6 @@ These are deliberate boundaries or tracked follow-ups, not surprises.
 - Dynamic age rules are server-only (`reason: "timeDependent"`); a fixed `asOf` rule is
   client-capable. The browser evaluates the same calendar formula from the value's UTC date, so
   `DateOnly` is the exact-parity representation.
-- The `MinimumAge` and `MaximumAge` message templates are currently English in every built-in
-  culture pack; native translations are pending review. Provide a custom `message` or a catalog
-  override when localized text is required now.
 
 ## File uploads
 
@@ -439,11 +438,16 @@ override to change localized default text; the pack remains the fallback for non
 
 - The package ships 63 cultures; additional languages follow the contribution path and require a
   native-speaker review before merge.
+- Every message key is translated in all 63 culture packs, including the file, age,
+  business-format, and uniqueness keys introduced in `1.0.0-preview.6`. No non-English pack
+  ships English text.
 - Culture packs preserve script and region subtags (`zh-Hans`, `pt-BR`), while the pipeline still
   resolves regional requests such as `fr-FR` through the neutral `fr` pack.
 - `ar`, `he`, `ur`, and `fa` contain RTL text; the package does not set UI direction.
-- The catalog test enforces key completeness and placeholder consistency with English. A missing key or
-  changed placeholder fails the test rather than falling back silently.
+- The catalog test enforces key completeness and placeholder consistency with English, and the
+  pack tests fail when a non-English pack ships an English template; an allow-listed exception must
+  carry a written justification. A missing key, changed placeholder, or untranslated value fails the
+  test rather than falling back silently.
 - `jeninnet messages extract|diff|validate` provides the same checks for authoring, duplicate keys, and
   untranslated values. No compile-time diagnostic is emitted because custom message keys are valid and
   culture packs are data files; the CLI and `check-message-keys.ps1` are the gates.

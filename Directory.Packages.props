@@ -26,7 +26,7 @@
       The platform baseline is .NET 10 (LTS). The bridge and OpenAPI packages also target
       .NET 11 (STS), so the Roslyn and immutable stack stays on the current line.
     -->
-    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" /> <!-- pinned to the SDK compiler: 5.13 requires a newer Roslyn than SDK 11.0.101 ships (CS9057) -->
     <!-- 5.6.0 includes compiler-generated record members in RS0016; baselines are regenerated for the current analyzer. -->
     <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Common" Version="5.12.0" />
@@ -48,10 +48,10 @@
     <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerGen" Version="$(SwashbuckleSwaggerGenVersion)" />
     <PackageVersion Include="System.Collections.Immutable" Version="11.0.1" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
-    <!-- Roslynator 5.0.1 is the latest stable line and ships roslyn5.0 analyzer assets. -->
-    <PackageVersion Include="Roslynator.Analyzers" Version="5.0.1" />
-    <PackageVersion Include="Roslynator.CodeAnalysis.Analyzers" Version="5.0.1" />
-    <PackageVersion Include="Roslynator.Formatting.Analyzers" Version="5.0.1" />
+    <!-- Roslynator 5.1.0 is the latest stable line and ships roslyn5.0 analyzer assets (verified in the package: roslyn3.8, roslyn4.7, roslyn5.0). Every bump is proven against the zero-warning build gate before it lands. -->
+    <PackageVersion Include="Roslynator.Analyzers" Version="5.1.0" />
+    <PackageVersion Include="Roslynator.CodeAnalysis.Analyzers" Version="5.1.0" />
+    <PackageVersion Include="Roslynator.Formatting.Analyzers" Version="5.1.0" />
     <PackageVersion Include="MediatR" Version="15.0.0" />
     <PackageVersion Include="ErrorOr" Version="2.1.1" />
     <PackageVersion Include="FluentResults" Version="4.0.0" />
@@ -60,7 +60,7 @@
     <PackageVersion Include="Grpc.AspNetCore.Server" Version="2.85.0" />
     <PackageVersion Include="Grpc.Net.Client" Version="2.85.0" />
     <PackageVersion Include="Google.Api.CommonProtos" Version="2.17.0" />
-    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.8.2" />
+    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.8.3" />
   </ItemGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">

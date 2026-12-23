@@ -1,6 +1,6 @@
 ﻿# Samples
 
-The repository contains 26 sample projects across 23 project directories; 21 are in the solution. Use
+The repository contains 26 sample projects across 23 project directories; 24 are in the solution. Use
 them as executable documentation after reading the quick start. A separate tooling fixture set is
 documented below.
 
@@ -26,6 +26,9 @@ clone.
 | **MinimalApi** | `AddRequestValidation<T>`, ProblemDetails, `/client-rules` export. |
 | **Mvc** | `AddMvcValidation`, `ModelState`, rule sets per action. |
 | **MediatR** | `AddValidationPipeline`, aggregated errors, throw/continue strategies. |
+| **Authentication** | Request validators for an authentication flow, culture-aware message providers. |
+| **DtoVsDomain** | DTO validation at the boundary versus invariants on domain entities. |
+| **ErrorHandling** | Mapping validation errors to responses and ProblemDetails. |
 | **FullDemo** | Core + advanced: rule sets, nesting, inheritance, filtered collections, rule templates, localization. |
 | **Analyzers.Sample.Console** | Attribute-driven validation and the source generator. |
 | **Localization.\*** | Provider scenarios using the sibling `Jeninnet.Localization` packages. |
@@ -71,14 +74,11 @@ The `Localization.*` projects reference the sibling `Jeninnet.Localization.*` pa
 provider-specific configuration (file paths, SQLite databases, or embedded resources). Read the
 README in each sample before running it.
 
-## Standalone samples
+## Standalone sample
 
-These projects are not part of the solution build but can be run individually:
+This project is not part of the solution build but can be run individually:
 
-- **Authentication** — validation in an authentication flow.
-- **DtoVsDomain** — DTO validation versus domain invariants.
 - **ECommerce** — a larger end-to-end scenario.
-- **ErrorHandling** — mapping validation errors to responses.
 
 ## Tooling fixtures
 
@@ -99,7 +99,7 @@ dotnet test tests/Jeninnet.Validation.Analyzers.Tests/Jeninnet.Validation.Analyz
 dotnet test tests/Jeninnet.Validation.ArchitectureTests/Jeninnet.Validation.ArchitectureTests.csproj
 ```
 
-The full suite is 1,250 tests across 20 test assemblies on `net10.0` and `net11.0`;
+The full suite is 1,509 tests across 20 test assemblies on `net10.0` and `net11.0`;
 the baseline runs on `net10.0`, and the bridge/OpenAPI adapter tests also run on `net11.0`.
 Use `dotnet test Jeninnet.Validation.slnx` to run everything the solution includes.
 

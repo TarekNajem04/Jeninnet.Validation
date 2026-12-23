@@ -19,7 +19,7 @@ script from the publish workflow, so local and CI evidence have the same shape.
 Run every required gate and write the report under `artifacts/release/<version>/`:
 
 ```powershell
-pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.3
+pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.6
 ```
 
 Run a fast local iteration while keeping the report shape:
@@ -35,13 +35,16 @@ pwsh scripts/release/run-release-gates.ps1 `
   -SkipRestore -SkipBuild -SkipTests -SkipFormat `
   -SkipSourceHeaders -SkipApiBaselines -SkipApiGateSelfTest `
   -SkipApiDiff -SkipMessageKeys -SkipDocs -SkipClientSupport -SkipClient -SkipVulnerability `
-  -SkipPackages -SkipConsumer -SkipAotSupport -SkipAot -SkipCoverage -SkipSonar
+  -SkipPackages -SkipBinaryApi -SkipConsumer -SkipAotSupport -SkipAot -SkipCoverage -SkipSonar
 ```
 
 Run the external coverage/Sonar steps when their credentials and baselines exist:
 
 ```powershell
 pwsh scripts/release/run-release-gates.ps1 -IncludeCoverage -IncludeSonar
+
+# Local SonarQube instead of SonarCloud (token from SONAR_TOKEN_LOCAL)
+pwsh scripts/release/run-release-gates.ps1 -IncludeCoverage -IncludeSonar -LocalSonar
 ```
 
 ## Gates
@@ -62,26 +65,31 @@ pwsh scripts/release/run-release-gates.ps1 -IncludeCoverage -IncludeSonar
 | `localization-review-status` | `-SkipDocs` | — | Every culture has an explicit native-review status |
 | `docs-links` | `-SkipDocs` | — | Local Markdown links |
 | `readme-claims` | `-SkipDocs` | — | README project and packable-count claims |
+| `doc-consistency` | `-SkipDocs` | — | Package map, gate table, count claims, version stamps, and page reachability match the tree |
 | `analyzer-fix-coverage` | `-SkipAnalyzerFixes` | — | Diagnostic → fix → docs matrix and release tracking |
 | `diagnostic-gallery` | `-SkipDocs` | — | Generated diagnostic pages match the data source byte-for-byte |
+| `contract-fingerprint` | `-SkipContractFingerprint` | `build` | Deterministic descriptor fingerprints on `net10.0`/`net11.0` match the baseline |
 | `arabic-text` | `-SkipDocs` | — | Arabic text and hidden-control check |
 | `client-support` | `-SkipClientSupport` | — | C#/JS support lists match the manifest |
 | `client` | `-SkipClient` | — | JavaScript client runtime tests |
 | `vulnerability` | `-SkipVulnerability` | `restore` | NuGet vulnerability audit |
-| `package-pack` | `-SkipPackages` | `build` | Pack all 25 packages with package validation |
+| `package-pack` | `-SkipPackages` | `build` | Pack all 28 packages with package validation |
 | `package-contents` | — | `package-pack` | Package asset/content check |
 | `package-budget` | — | `package-pack` | Dependencies, assets, metadata, and reviewed size budgets |
 | `package-versions` | — | `package-pack` | Package file names match the product version |
+| `binary-api-diff` | `-SkipBinaryApi` | `package-pack` | Binary API surface of the packed packages against the published `v1.0.0-preview.5` packages |
 | `consumer-smoke` | `-SkipConsumer` | `package-pack` | Packed-package consumer smoke on `net10.0`/`net11.0` |
-| `consumer-matrix` | `-SkipConsumer` | `package-pack` | 25 packages × 2 TFMs, isolated feed, nine host scenarios, negative test |
+| `consumer-matrix` | `-SkipConsumer` | `package-pack` | 28 packages × 2 TFMs, isolated feed, ten host scenarios, negative test |
 | `aot-support` | `-SkipAotSupport` | — | Every package has an explicit AOT/trim position |
 | `aot-smoke` | `-SkipAot` | `build` | NativeAOT publish and run |
 | `coverage` | `-SkipCoverage` | `build` | Reported-only unless `-IncludeCoverage` |
-| `sonar` | `-SkipSonar` | `build` | Reported-only unless `-IncludeSonar` |
+| `sonar` | `-SkipSonar` | `build` | Reported-only unless `-IncludeSonar`; `-LocalSonar` targets a local SonarQube |
 
 A skipped dependency causes its dependants to be skipped with a reason. The final command succeeds
 only when no required gate failed; reported-only gates do not fail the command but are counted
-separately. The `api-diff` gate writes its own report under `artifacts/api-diff/<version>/`.
+separately. The `api-diff` gate writes its own report under `artifacts/api-diff/<version>/`, and the
+`binary-api-diff` gate writes its report and per-package surface dumps under
+`artifacts/api-binary-diff/<version>/`.
 
 ## Report
 

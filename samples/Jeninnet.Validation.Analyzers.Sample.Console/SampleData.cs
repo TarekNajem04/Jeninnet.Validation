@@ -66,6 +66,9 @@ public static class SampleData {
             TotalAmount = -10m,
         };
 
+    // S2068: the analyzer sample needs a deliberately invalid hard-coded password to demonstrate
+    // the rule it exists for; the fixture carries no real credentials, and deriving the literal at
+    // runtime would hide the very string the analyzer is meant to flag.
 #pragma warning disable S2068
     public static User CreateInvalidUser() =>
     new() {

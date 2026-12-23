@@ -76,6 +76,10 @@ jobs:
         shell: pwsh
         run: pwsh scripts/docs/check-readme-claims.ps1
 
+      - name: Check documentation consistency
+        shell: pwsh
+        run: pwsh scripts/docs/check-doc-consistency.ps1
+
       - name: Check analyzer fix coverage
         shell: pwsh
         run: pwsh scripts/quality/check-analyzer-fix-coverage.ps1
@@ -129,7 +133,7 @@ jobs:
         run: pwsh scripts/docs/check-api-reference.ps1
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: docs/_site
 

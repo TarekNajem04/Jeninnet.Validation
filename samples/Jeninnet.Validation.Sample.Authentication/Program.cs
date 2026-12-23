@@ -5,13 +5,6 @@
 // Licensed under the MIT License.
 //
 
-//
-// Copyright (c) Jeninnet.
-// Part of the Jeninnet Platform.
-// Repository: https://github.com/TarekNajem04/Jeninnet.Platform/
-// Licensed under the MIT License.
-//
-
 var baseDir = AppContext.BaseDirectory;
 
 Console.WriteLine("=== AUTHENTICATION SAMPLE ===");
@@ -30,8 +23,7 @@ var enProvider = new JsonMessageProvider(Path.Combine(baseDir, "Localization", "
 var arProvider = new JsonMessageProvider(Path.Combine(baseDir, "Localization", "ar.json"));
 
 services.AddSingleton<IInnerMessageProvider>(
-    new CultureAwareJsonWrapper(new Dictionary<string, JsonMessageProvider>
-    {
+    new CultureAwareJsonWrapper(new Dictionary<string, JsonMessageProvider> {
         ["en"] = enProvider,
         ["ar"] = arProvider,
     }));
@@ -58,8 +50,9 @@ var weakRegister = new RegisterRequest(
 var registerResult = await registerValidator.ValidateAsync(weakRegister);
 
 Console.WriteLine("Default RuleSet (identity fields):");
-foreach (var err in registerResult.Errors)
+foreach(var err in registerResult.Errors) {
     Console.WriteLine($"  [{err.MemberName}] {err.Message}");
+}
 
 Console.WriteLine();
 
@@ -68,8 +61,9 @@ var fullRegisterResult = await registerValidator.ValidateAsync(
     weakRegister, ruleSets: ["Default", RegisterRequestValidator.PasswordStrengthRuleSet]);
 
 Console.WriteLine("Default + PasswordStrength RuleSets:");
-foreach (var err in fullRegisterResult.Errors)
+foreach(var err in fullRegisterResult.Errors) {
     Console.WriteLine($"  [{err.MemberName}] {err.Message}");
+}
 
 Console.WriteLine();
 
@@ -84,8 +78,9 @@ var loginValidator = new LoginRequestValidator();
 var invalidLogin = new LoginRequest(Username: "", Password: "");
 var loginResult = await loginValidator.ValidateAsync(invalidLogin);
 
-foreach (var err in loginResult.Errors)
+foreach(var err in loginResult.Errors) {
     Console.WriteLine($"  [{err.MemberName}] {err.Message}");
+}
 
 Console.WriteLine();
 
@@ -102,14 +97,13 @@ var badChange = new ChangePasswordRequest(
     NewPassword: "short",
     ConfirmNewPassword: "different");
 
-try
-{
+try {
     await changeValidator.ValidateAndThrowAsync(badChange, ruleSets: ["Default", "PasswordMatch"]);
 }
-catch (ValidationException vex)
-{
-    foreach (var err in vex.Errors)
+catch(ValidationException vex) {
+    foreach(var err in vex.Errors) {
         Console.WriteLine($"  [{err.MemberName}] {err.Message}");
+    }
 }
 
 Console.WriteLine();
@@ -125,8 +119,9 @@ var forgotValidator = new ForgotPasswordRequestValidator();
 var invalidForgot = new ForgotPasswordRequest(Email: "");
 var forgotResult = await forgotValidator.ValidateAsync(invalidForgot);
 
-foreach (var err in forgotResult.Errors)
+foreach(var err in forgotResult.Errors) {
     Console.WriteLine($"  [{err.MemberName}] {err.Message}");
+}
 
 Console.WriteLine();
 
@@ -143,15 +138,12 @@ var invalidReset = new ResetPasswordRequest(
     NewPassword: "short",
     ConfirmNewPassword: "");
 
-async Task ShowLocalizedAsync(string label, CultureInfo culture)
-{
+async Task ShowLocalizedAsync(string label, CultureInfo culture) {
     var result = await resetValidator.ValidateAsync(invalidReset, ruleSets: ["Default", "Confirmation"]);
     Console.WriteLine($"Failures ({label}):");
-    foreach (var err in result.Errors)
-    {
+    foreach(var err in result.Errors) {
         var msg = err.Message;
-        if (err.MessageKey is not null)
-        {
+        if(err.MessageKey is not null) {
             var parameters = err.MessageParameters?.ToDictionary(
                 static kv => kv.Key, static kv => (object?)kv.Value) ?? [];
             parameters["PropertyName"] = err.MemberName;
@@ -160,17 +152,21 @@ async Task ShowLocalizedAsync(string label, CultureInfo culture)
                 parameters.TryAdd("From", p0);
                 parameters.TryAdd("MinLength", p0);
             }
+
             if(parameters.TryGetValue("1", out var p1)) {
                 parameters.TryAdd("To", p1);
                 parameters.TryAdd("MaxLength", p1);
             }
 
             var localized = await localizer.LocalizeAsync(err.MessageKey, parameters, culture);
-            if (!string.IsNullOrEmpty(localized))
+            if(!string.IsNullOrEmpty(localized)) {
                 msg = localized;
+            }
         }
+
         Console.WriteLine($"  [{err.MemberName}] {msg}");
     }
+
     Console.WriteLine();
 }
 
@@ -196,27 +192,3 @@ Console.WriteLine($"  Valid: {validResult.IsValid} ({(validResult.IsValid ? "PAS
 
 Console.WriteLine();
 Console.WriteLine("Done.");
-
-// ---- Culture-aware wrapper for JSON providers ----
-#pragma warning disable S3903 // Move into named namespace
-file sealed class CultureAwareJsonWrapper(IReadOnlyDictionary<string, JsonMessageProvider> providers)
-    : IInnerMessageProvider
-#pragma warning restore S3903
-{
-    public async ValueTask<string?> GetMessageTemplateAsync(string key, CultureInfo culture, CancellationToken cancellationToken = default)
-    {
-        var current = culture;
-        while (current is not null)
-        {
-            if (providers.TryGetValue(current.Name, out var provider) ||
-                providers.TryGetValue(current.TwoLetterISOLanguageName, out provider))
-            {
-                var result = await provider.GetMessageTemplateAsync(key, culture, cancellationToken).ConfigureAwait(false);
-                if (result is not null) return result;
-            }
-            if (current == CultureInfo.InvariantCulture) break;
-            current = current.Parent;
-        }
-        return null;
-    }
-}

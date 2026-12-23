@@ -183,6 +183,9 @@ internal sealed class JeninnetAsyncOptionsStartupValidator(
         }
 
         foreach(var target in targets.Targets) {
+            // The host contract is synchronous (IStartupValidator runs during host start), so the
+            // async validator is observed here by design: startup must not complete before every
+            // options validator finishes, and fire-and-forget would silently drop failures.
             target.ValidateAsync(services, CancellationToken.None).GetAwaiter().GetResult();
         }
     }

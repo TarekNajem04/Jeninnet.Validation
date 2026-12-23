@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "baselineRef": "v1.0.0-preview.2",
-  "targetVersion": "1.0.0-preview.5",
+  "targetVersion": "1.0.0-preview.6",
   "approvals": [
     {
       "package": "Jeninnet.Validation.DataAnnotations",
@@ -9920,6 +9920,310 @@
       "reason": "Shared calendar-age base for preview.5; additive and reviewed.",
       "approvedBy": "Maintainer",
       "approvedOn": "2026-12-12"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net10.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"Jeninnet.Validation.Assertions.ValidationSelectionException"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net10.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"Jeninnet.Validation.Assertions.ValidationSelectionException.ValidationSelectionException() -> void"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net10.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"Jeninnet.Validation.Assertions.ValidationSelectionException.ValidationSelectionException(string! message, System.Exception! innerException) -> void"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net10.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"Jeninnet.Validation.Assertions.ValidationSelectionException.ValidationSelectionException(string! message) -> void"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net10.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidate<T>(this Jeninnet.Validation.Abstractions.ISyncValidator<T>! validator, T instance, Jeninnet.Validation.Core.IValidatorSelector! selector) -> Jeninnet.Validation.Assertions.TestValidationResult<T>!"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net10.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidate<T>(this Jeninnet.Validation.Abstractions.ISyncValidator<T>! validator, T instance, System.Collections.Generic.IEnumerable<string!>! ruleSets) -> Jeninnet.Validation.Assertions.TestValidationResult<T>!"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net10.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidateAsync<T>(this Jeninnet.Validation.Abstractions.IAsyncValidator<T>! validator, T instance, Jeninnet.Validation.Core.IValidatorSelector! selector, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.Assertions.TestValidationResult<T>!>"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net10.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidateAsync<T>(this Jeninnet.Validation.Abstractions.IAsyncValidator<T>! validator, T instance, System.Collections.Generic.IEnumerable<string!>! ruleSets, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.Assertions.TestValidationResult<T>!>"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net11.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"Jeninnet.Validation.Assertions.ValidationSelectionException"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net11.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"Jeninnet.Validation.Assertions.ValidationSelectionException.ValidationSelectionException() -> void"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net11.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"Jeninnet.Validation.Assertions.ValidationSelectionException.ValidationSelectionException(string! message, System.Exception! innerException) -> void"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net11.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"Jeninnet.Validation.Assertions.ValidationSelectionException.ValidationSelectionException(string! message) -> void"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net11.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidate<T>(this Jeninnet.Validation.Abstractions.ISyncValidator<T>! validator, T instance, Jeninnet.Validation.Core.IValidatorSelector! selector) -> Jeninnet.Validation.Assertions.TestValidationResult<T>!"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net11.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidate<T>(this Jeninnet.Validation.Abstractions.ISyncValidator<T>! validator, T instance, System.Collections.Generic.IEnumerable<string!>! ruleSets) -> Jeninnet.Validation.Assertions.TestValidationResult<T>!"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net11.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidateAsync<T>(this Jeninnet.Validation.Abstractions.IAsyncValidator<T>! validator, T instance, Jeninnet.Validation.Core.IValidatorSelector! selector, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.Assertions.TestValidationResult<T>!>"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
+    },
+    {
+      "package": 
+"Jeninnet.Validation.Assertions"
+,
+      "tfm": 
+"net11.0"
+,
+      "kind": 
+"added"
+,
+      "signature": 
+"static Jeninnet.Validation.Assertions.ValidationAssertionExtensions.TestValidateAsync<T>(this Jeninnet.Validation.Abstractions.IAsyncValidator<T>! validator, T instance, System.Collections.Generic.IEnumerable<string!>! ruleSets, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Jeninnet.Validation.Assertions.TestValidationResult<T>!>"
+,
+      "reason": 
+"rule-set and selector overloads for the test assertions, with an explicit ValidationSelectionException for an empty selection; additive and reviewed."
+,
+      "approvedBy": "Maintainer",
+      "approvedOn": "2026-12-23"
     }
   ]
 }

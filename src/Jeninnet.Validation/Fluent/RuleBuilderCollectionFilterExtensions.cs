@@ -37,7 +37,8 @@ public static class RuleBuilderCollectionFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the elements validated by the immediately preceding <c>ForEach</c> rule.
+    /// Filters the elements of the <see cref="ICollection{TElement}"/> collection validated by
+    /// the immediately preceding <c>ForEach</c> rule.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -57,7 +58,8 @@ public static class RuleBuilderCollectionFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the elements validated by the immediately preceding <c>ForEach</c> rule.
+    /// Filters the elements of the <see cref="IList{TElement}"/> collection validated by
+    /// the immediately preceding <c>ForEach</c> rule.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -77,7 +79,8 @@ public static class RuleBuilderCollectionFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the elements validated by the immediately preceding <c>ForEach</c> rule.
+    /// Filters the elements of the <see cref="List{TElement}"/> collection validated by
+    /// the immediately preceding <c>ForEach</c> rule.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -97,7 +100,7 @@ public static class RuleBuilderCollectionFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the elements validated by the immediately preceding <c>ForEach</c> rule.
+    /// Filters the elements of the array validated by the immediately preceding <c>ForEach</c> rule.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -143,8 +146,8 @@ public static class RuleBuilderCollectionFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the elements validated by the immediately preceding <c>ForEach</c> rule using an
-    /// asynchronous predicate.
+    /// Filters the elements of the <see cref="ICollection{TElement}"/> collection validated by
+    /// the immediately preceding <c>ForEach</c> rule using an asynchronous predicate.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -164,8 +167,8 @@ public static class RuleBuilderCollectionFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the elements validated by the immediately preceding <c>ForEach</c> rule using an
-    /// asynchronous predicate.
+    /// Filters the elements of the <see cref="IList{TElement}"/> collection validated by
+    /// the immediately preceding <c>ForEach</c> rule using an asynchronous predicate.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -185,8 +188,8 @@ public static class RuleBuilderCollectionFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the elements validated by the immediately preceding <c>ForEach</c> rule using an
-    /// asynchronous predicate.
+    /// Filters the elements of the <see cref="List{TElement}"/> collection validated by
+    /// the immediately preceding <c>ForEach</c> rule using an asynchronous predicate.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>
@@ -206,8 +209,8 @@ public static class RuleBuilderCollectionFilterExtensions {
     }
 
     /// <summary>
-    /// Filters the elements validated by the immediately preceding <c>ForEach</c> rule using an
-    /// asynchronous predicate.
+    /// Filters the elements of the array validated by the immediately preceding <c>ForEach</c> rule
+    /// using an asynchronous predicate.
     /// </summary>
     /// <typeparam name="T">The type being validated.</typeparam>
     /// <typeparam name="TElement">The element type.</typeparam>

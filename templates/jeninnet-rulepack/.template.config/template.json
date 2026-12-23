@@ -16,8 +16,8 @@
     "productVersion": {
       "type": "parameter",
       "description": "The Jeninnet.Validation package version referenced by the generated pack.",
-      "defaultValue": "1.0.0-preview.3",
-      "replaces": "1.0.0-preview.3"
+      "defaultValue": "1.0.0-preview.6",
+      "replaces": "1.0.0-preview.6"
     },
     "repositoryUrl": {
       "type": "parameter",

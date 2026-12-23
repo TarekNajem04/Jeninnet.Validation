@@ -14,8 +14,8 @@ PowerShell tooling for repository maintenance. Each script is preview-first unle
 | `scripts/badges` | Generates the repository README badges | `generate.ps1` |
 | `scripts/assets` | Generates the brand icon master and the 128×128 NuGet package icon | `generate-icon.ps1` |
 | `scripts/quality` | Verifies source headers, the explicit AOT/trim support matrix, analyzer fix coverage, localization review status, and deterministic validation contract fingerprints | `check-source-headers.ps1`, `check-aot-support-matrix.ps1`, `check-analyzer-fix-coverage.ps1`, `check-localization-review-status.ps1`, `check-contract-fingerprints.ps1` |
-| `scripts/docs` | Verifies documentation links, README project/count/state claims, generated API coverage, Arabic text, and generates/checks the diagnostic gallery | `check-doc-links.ps1`, `check-readme-claims.ps1`, `check-api-reference.ps1`, `check-arabic-text.ps1`, `generate-diagnostic-gallery.ps1` |
-| `scripts/api` | Checks public-API baselines, diffs the surface against a release tag, proves the RS0016/RS0017 gate, and syncs Unshipped/Shipped entries | [README](api/README.md) |
+| `scripts/docs` | Verifies documentation links, README project/count/state claims, cross-file consistency of counts, versions, tables, and page reachability, generated API coverage, Arabic text, and generates/checks the diagnostic gallery | `check-doc-links.ps1`, `check-readme-claims.ps1`, `check-doc-consistency.ps1`, `check-api-reference.ps1`, `check-arabic-text.ps1`, `generate-diagnostic-gallery.ps1` |
+| `scripts/api` | Checks public-API baselines, diffs the source and binary surfaces against release packages and tags, proves the RS0016/RS0017 gate, and syncs Unshipped/Shipped entries | [README](api/README.md) |
 | `scripts/package` | Verifies package contents, dependency/asset/size budgets, and the consumer smoke test | [README](package/README.md) |
 | `scripts/localization` | Checks the message-key catalog (constants vs packs), with an allow-list and a deterministic report | [README](localization/README.md) |
 
@@ -24,6 +24,7 @@ The documentation scripts are part of the documentation gate:
 ```powershell
 pwsh scripts/docs/check-doc-links.ps1
 pwsh scripts/docs/check-readme-claims.ps1
+pwsh scripts/docs/check-doc-consistency.ps1
 pwsh scripts/docs/check-api-reference.ps1
 pwsh scripts/docs/generate-diagnostic-gallery.ps1 -Check
 ```
@@ -41,6 +42,16 @@ and the per-project `PublicAPI.Shipped.txt`/`PublicAPI.Unshipped.txt` baselines 
 generated `docs/api` and `docs/_site` folders are ignored.
 
 `check-readme-claims.ps1` enforces two rules: every backticked `Jeninnet.Validation.*` name in `README.md` must resolve to a project under `src/`, `integrations/`, `samples/`, `tests/`, or `consumers/`; and the "N packable projects" claim must match the number of `src/` projects that declare `<IsPackable>true</IsPackable>`.
+
+`check-doc-consistency.ps1` cross-checks statements that no single file can verify: the package
+map must table every packable `src` project and nothing else, the release README gate table must
+list exactly the gates `run-release-gates.ps1` defines, the packable/dual-target/host-scenario
+counts stated across the README, CONTRIBUTING, and the scripts READMEs must equal the counts
+computed from the tree, every current-state `1.0.0-preview.N` stamp must equal the `<Version>` in
+`Directory.Build.props` (historical records and `v`-prefixed tag references are exempt), and every
+`docs/en` page must be listed in `docs/toc.yml` or linked from another document.
+`test-doc-consistency-gate.ps1` proves the gate with five negative mutations against disposable
+fixture repositories.
 
 The coverage and formatting scripts are documented in their folders. They are not required to build the library unless you are reproducing the CI checks locally.
 

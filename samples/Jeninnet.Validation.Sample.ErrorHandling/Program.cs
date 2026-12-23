@@ -5,13 +5,6 @@
 // Licensed under the MIT License.
 //
 
-//
-// Copyright (c) Jeninnet.
-// Part of the Jeninnet Platform.
-// Repository: https://github.com/TarekNajem04/Jeninnet.Platform/
-// Licensed under the MIT License.
-//
-
 Console.WriteLine("=== ERROR HANDLING COOKBOOK SAMPLE ===");
 Console.WriteLine("Demonstrates ValidationResult, ValidateAndThrow,");
 Console.WriteLine("CustomState, Severity, ErrorCode, and multiple errors.");
@@ -38,8 +31,7 @@ Console.WriteLine($"IsValid: {result.IsValid}");
 Console.WriteLine($"Total errors: {result.Errors.Count}");
 Console.WriteLine();
 
-foreach (var err in result.Errors)
-{
+foreach(var err in result.Errors) {
     Console.WriteLine($"  [{err.MemberName}]");
     Console.WriteLine($"    Message:    {err.Message}");
     Console.WriteLine($"    Code:       {err.ErrorCode}");
@@ -55,16 +47,15 @@ Console.WriteLine("--- Part 2: ValidateAndThrow ---");
 Console.WriteLine("Throws ValidationException when validation fails.");
 Console.WriteLine();
 
-try
-{
+try {
     await validator.ValidateAndThrowAsync(badPayment);
     Console.WriteLine("  (No exception — valid)");
 }
-catch (ValidationException vex)
-{
+catch(ValidationException vex) {
     Console.WriteLine($"  Caught ValidationException — {vex.Errors.Count} error(s)");
-    foreach (var err in vex.Errors)
+    foreach(var err in vex.Errors) {
         Console.WriteLine($"    [{err.MemberName}] {err.Severity}: {err.Message}");
+    }
 }
 
 Console.WriteLine();
@@ -95,24 +86,23 @@ var validPayment = new PaymentRequest(
     Amount: 99.95m,
     Currency: "USD");
 
-try
-{
+try {
     await validator.ValidateAndThrowAsync(validPayment);
     Console.WriteLine("  ValidateAndThrowAsync completed (no exception).");
     var goodResult = await validator.ValidateAsync(validPayment);
     Console.WriteLine($"  IsValid: {goodResult.IsValid}");
 }
-catch (ValidationException)
-{
+catch(ValidationException) {
     Console.WriteLine("  Unexpected validation failure.");
 }
 
 Console.WriteLine();
 Console.WriteLine("Done.");
 
-static string FormatState(object? state)
-{
-    if (state is null) return " (none)";
+static string FormatState(object? state) {
+    if(state is null) {
+        return " (none)";
+    }
     // Simple formatting for anonymous types
     var str = state.ToString();
     return str is not null && str != state.GetType().ToString() ? $" {str}" : $" {state}";

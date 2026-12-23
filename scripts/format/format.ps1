@@ -22,6 +22,11 @@
     Runs dotnet format in verification mode.
     Useful for CI/CD pipelines.
 
+.PARAMETER IncludeCodeFixes
+    Also runs the format/style/analyzers phases, which apply analyzer code fixes.
+    These can rewrite or delete code (a partial method that the design-time
+    compilation cannot resolve looks unused), so they are opt-in.
+
 .PARAMETER Configuration
     Specifies the format configuration file.
 
@@ -67,6 +72,10 @@ param(
 
     [switch]
     $Verify,
+
+
+    [switch]
+    $IncludeCodeFixes,
 
 
     [string]
@@ -288,17 +297,21 @@ try {
 
 
     if ($config.commands.format) {
-
-        Invoke-FormatCommand `
-            -Arguments (
-                $commonArguments +
-                @(
-                    "--severity",
-                    $config.dotnet.severity,
-                    "--verbosity",
-                    $config.dotnet.verbosity
+        if ($IncludeCodeFixes) {
+            Invoke-FormatCommand `
+                -Arguments (
+                    $commonArguments +
+                    @(
+                        "--severity",
+                        $config.dotnet.severity,
+                        "--verbosity",
+                        $config.dotnet.verbosity
+                    )
                 )
-            )
+        }
+        else {
+            Write-Host "Skipped (code fixes): dotnet format - pass -IncludeCodeFixes to apply it." -ForegroundColor Yellow
+        }
     }
 
 
@@ -319,35 +332,43 @@ try {
 
 
     if ($config.commands.style) {
-
-        Invoke-FormatCommand `
-            -Arguments (
-                @(
-                    "style",
-                    $solutionPath,
-                    "--severity",
-                    $config.dotnet.severity,
-                    "--verbosity",
-                    $config.dotnet.verbosity
+        if ($IncludeCodeFixes) {
+            Invoke-FormatCommand `
+                -Arguments (
+                    @(
+                        "style",
+                        $solutionPath,
+                        "--severity",
+                        $config.dotnet.severity,
+                        "--verbosity",
+                        $config.dotnet.verbosity
+                    )
                 )
-            )
+        }
+        else {
+            Write-Host "Skipped (code fixes): dotnet format style - pass -IncludeCodeFixes to apply it." -ForegroundColor Yellow
+        }
     }
 
 
 
     if ($config.commands.analyzers) {
-
-        Invoke-FormatCommand `
-            -Arguments (
-                @(
-                    "analyzers",
-                    $solutionPath,
-                    "--severity",
-                    $config.dotnet.severity,
-                    "--verbosity",
-                    $config.dotnet.verbosity
+        if ($IncludeCodeFixes) {
+            Invoke-FormatCommand `
+                -Arguments (
+                    @(
+                        "analyzers",
+                        $solutionPath,
+                        "--severity",
+                        $config.dotnet.severity,
+                        "--verbosity",
+                        $config.dotnet.verbosity
+                    )
                 )
-            )
+        }
+        else {
+            Write-Host "Skipped (code fixes): dotnet format analyzers - pass -IncludeCodeFixes to apply it." -ForegroundColor Yellow
+        }
     }
 
 

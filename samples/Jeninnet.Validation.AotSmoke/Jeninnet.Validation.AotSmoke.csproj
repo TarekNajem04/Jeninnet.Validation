@@ -1,8 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <OutputType>Exe</OutputType>
-        <IsPackable>false</IsPackable>
         <PublishAot>true</PublishAot>
         <InvariantGlobalization>false</InvariantGlobalization>
         <!--
@@ -12,7 +10,6 @@
             suppression once the SDK's AOT pack references a patched version.
             Exception reviewed: 2026-11-09. Expiry: 2027-01-31.
         -->
-        <NoWarn>$(NoWarn);NU1903</NoWarn>
     </PropertyGroup>
 
     <ItemGroup>

@@ -28,17 +28,12 @@ on:
       - opened
       - synchronize
       - reopened
-    paths:
-      - "src/**"
-      - "tests/**"
-      - "samples/**"
-      - "client/**"
-      - "scripts/sonar/**"
-      - "**.csproj"
-      - "**.slnx"
-      - "Directory.Packages.props"
-      - "Directory.Build.props"
-      - ".github/workflows/sonarcloud.yml"
+    # Deliberately no paths filter: "Build, Test, Analyze" is a required status
+    # check on main, and a workflow that never triggers never reports it, so a
+    # pull request touching files outside the old list (for example another
+    # workflow) would wait forever for a check that cannot arrive. Every pull
+    # request runs this job whatever files it changes. The push trigger above
+    # keeps its paths filter because no required context depends on push runs.
 
 permissions:
   contents: read

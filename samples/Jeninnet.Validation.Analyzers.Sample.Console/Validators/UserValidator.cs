@@ -5,7 +5,7 @@
 // Licensed under the MIT License.
 //
 #pragma warning disable IDE0130 // Namespace does not match folder structure
-namespace Jeninnet.Validation.Sample.Domain.DataTransfareObjects.Validators;
+namespace Jeninnet.Validation.Analyzers.Sample.Console.Domain.DataTransferObjects.Validators;
 
 public sealed partial class UserValidator {
     partial void AddCustomValidators() {

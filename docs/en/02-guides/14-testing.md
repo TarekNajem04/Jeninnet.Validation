@@ -6,7 +6,7 @@ The `Jeninnet.Validation.Assertions` package provides stack-agnostic assertions;
 ## Install
 
 ```xml
-<PackageReference Include="Jeninnet.Validation.Assertions" Version="1.0.0-preview.5" />
+<PackageReference Include="Jeninnet.Validation.Assertions" Version="1.0.0-preview.6" />
 ```
 
 ## Assert a result
@@ -48,6 +48,23 @@ test.ShouldHaveValidationErrorFor(x => x.Email)
     .ContainsRule(ValidationMessageKeys.EMAIL);
 test.ShouldNotHaveValidationErrorFor(x => x.Address.City);
 ```
+
+## Rule sets and selectors
+
+The test entry points accept a rule-set selection or a validator selector, using the same
+selection the runtime applies:
+
+```csharp
+var adult = validator.TestValidate(model, ["adult"]);          // only the "adult" rule set
+var selected = validator.TestValidate(model, selector);        // only rules the selector allows
+
+var asyncTest = await validator.TestValidateAsync(model, ["async-rules"], cancellationToken);
+```
+
+A selection that matches nothing is a mistake, not a pass: `TestValidate` throws
+`ValidationSelectionException` when the rule sets match no rule or the selector approves no rule.
+An empty rule-set collection throws `ArgumentException`, and a validator that does not implement
+`IValidationOptionsValidator<T>` throws `NotSupportedException`.
 
 ## Collection elements
 

@@ -7,6 +7,29 @@
 
 namespace Jeninnet.Validation.Tests.Generator;
 
+internal sealed class StrictParityModel {
+    public string? Name { get; set; }
+    public string? Code { get; set; }
+    public string? Always { get; set; }
+}
+
+file sealed class StrictParityValidator : Validator<StrictParityModel> {
+    protected override void Configure(ValidatorRuleBuilder<StrictParityModel> builder) {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.RuleSet("Strict", strict => strict
+            .RuleFor(static x => x.Name, nameof(StrictParityModel.Name))
+            .NotEmpty());
+
+        builder.RuleSet("Admin", admin => admin
+            .RuleFor(static x => x.Code, nameof(StrictParityModel.Code))
+            .NotEmpty());
+
+        builder.RuleFor(static x => x.Always, nameof(StrictParityModel.Always))
+               .NotEmpty();
+    }
+}
+
 /// <summary>
 /// Verifies rule-set selection and metadata for attribute-generated validators.
 /// </summary>
@@ -141,6 +164,20 @@ public sealed class GeneratedRuleSetTests {
             .Single(static rule => rule!["rule"]!.GetValue<string>() == "NotEmpty")!;
 
         MSTestAssertions.That(() => nameClientRule["params"]!["RuleSets"]!.GetValue<string>().Should().Be("Strict"));
+    }
+
+    [TestMethod]
+    public void GeneratedAndFluent_SelectionParity() {
+        var generated = BuildValidator();
+        var model = generated.CreateModel();
+
+        var generatedStrict = generated.Validate(model, new ValidationCallOptions { RuleSets = ["Strict"] });
+        var fluentStrict = new StrictParityValidator()
+            .TestValidate(new StrictParityModel(), ["Strict"]);
+
+        ValidationAssert.ErrorCount(generatedStrict, 1);
+        ValidationAssert.HasError(generatedStrict, "Name");
+        fluentStrict.ShouldHaveValidationErrors().WithErrorCount(1).ForMember("Name");
     }
 
     private static GeneratedRuleSetValidator BuildValidator() {

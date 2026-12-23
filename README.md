@@ -13,13 +13,11 @@
 
 **📖 Documentation:** [tareknajem04.github.io/Jeninnet.Validation](https://tareknajem04.github.io/Jeninnet.Validation/) — the complete reference book, guides, API reference, and samples.
 
-- **Status:** `1.0.0-preview.5` — prepared on `v1.0.0-preview.5`; not yet
-  published. The latest published preview is `1.0.0-preview.2` on
-  [NuGet](https://www.nuget.org/packages/Jeninnet.Validation/1.0.0-preview.2).
+- **Status:** `1.0.0-preview.5` published to NuGet on 2026-12-13; the latest published preview is `1.0.0-preview.5` on [NuGet](https://www.nuget.org/packages/Jeninnet.Validation/1.0.0-preview.5).
 - **Documentation:** [Jeninnet.Validation reference book](https://tareknajem04.github.io/Jeninnet.Validation/)
   ([source](docs/en/README.md)) and the
   [Why Jeninnet?](docs/en/01-getting-started/00-why-jeninnet.md) decision page.
-- **Target frameworks:** Every shipping library targets `net10.0` and `net11.0`; the analyzer targets `netstandard2.0`; the Migration tool targets `net10.0` (with roll-forward). The `net10.0` asset is the LTS baseline; the `net11.0` asset adds .NET 11-only API surface where it exists.
+- **Target frameworks:** Every shipping library targets `net10.0` and `net11.0`; the analyzer targets `netstandard2.0`; the Migration tool targets `net10.0` (with roll-forward). The `net10.0` asset is the LTS baseline; the `net11.0` asset adds .NET 11-only API surface where it exists. The standard set is defined once as `RuntimeTargetFrameworks` in `Directory.Build.props`: projects that ship it reference `$(RuntimeTargetFrameworks)`, exceptions keep an explicit list with a comment, and an architecture test rejects a hardcoded standard set.
 - **Language:** C# 15 (`LangVersion=15.0`), built with the .NET 11 SDK; the `net10.0` assets are
   consumable from .NET 10 applications.
 - **Security:** report privately through [GitHub Security Advisories](.github/SECURITY.md); see
@@ -106,8 +104,8 @@ ignored; see [`scripts/clean/README.md`](scripts/clean/README.md) before deletin
 ## Quick start
 
 ```bash
-dotnet add package Jeninnet.Validation --version 1.0.0-preview.5
-dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.5
+dotnet add package Jeninnet.Validation --version 1.0.0-preview.6
+dotnet add package Jeninnet.Validation.Analyzers --version 1.0.0-preview.6
 ```
 
 ```csharp
@@ -164,7 +162,7 @@ dotnet test  Jeninnet.Validation.slnx -c Release
 dotnet format Jeninnet.Validation.slnx --verify-no-changes --no-restore --exclude samples/Jeninnet.Validation.Analyzers.Sample.Console samples/Jeninnet.Validation.AotSmoke
 ```
 
-The current suite runs **1,496 tests** across 20 test assemblies on `net10.0` and `net11.0`.
+The current suite runs **1,509 tests** across 20 test assemblies on `net10.0` and `net11.0`.
 Package validation uses the packed local feed:
 
 ```bash

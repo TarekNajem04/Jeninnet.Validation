@@ -1,4 +1,4 @@
-﻿#
+#
 # Copyright (c) Jeninnet.
 # Part of the Jeninnet Platform.
 # Repository: https://github.com/TarekNajem04/Jeninnet.Validation
@@ -83,6 +83,9 @@
 .PARAMETER SkipPackages
     Skip package packing and every package-dependent gate.
 
+.PARAMETER SkipBinaryApi
+    Skip the binary API surface diff against the published baseline packages.
+
 .PARAMETER SkipConsumer
     Skip only the packed-package consumer smoke test.
 
@@ -104,14 +107,18 @@
 .PARAMETER IncludeSonar
     Run the Sonar preview instead of marking it reported-only.
 
+.PARAMETER LocalSonar
+    Target a local SonarQube server (default http://localhost:9000, token from
+    SONAR_TOKEN_LOCAL) instead of SonarCloud when the Sonar gate runs.
+
 .EXAMPLE
-    pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.3
+    pwsh scripts/release/run-release-gates.ps1 -ExpectedVersion 1.0.0-preview.6
 
 .EXAMPLE
     pwsh scripts/release/run-release-gates.ps1 -SkipPackages -SkipAot
 
 .EXAMPLE
-    pwsh scripts/release/run-release-gates.ps1 -SkipRestore -SkipBuild -SkipTests -SkipFormat -SkipSourceHeaders -SkipApiBaselines -SkipApiGateSelfTest -SkipApiDiff -SkipMessageKeys -SkipAnalyzerFixes -SkipContractFingerprint -SkipClientSupport -SkipClient -SkipVulnerability -SkipPackages -SkipConsumer -SkipAotSupport -SkipAot -SkipCoverage -SkipSonar
+    pwsh scripts/release/run-release-gates.ps1 -SkipRestore -SkipBuild -SkipTests -SkipFormat -SkipSourceHeaders -SkipApiBaselines -SkipApiGateSelfTest -SkipApiDiff -SkipMessageKeys -SkipAnalyzerFixes -SkipContractFingerprint -SkipClientSupport -SkipClient -SkipVulnerability -SkipPackages -SkipBinaryApi -SkipConsumer -SkipAotSupport -SkipAot -SkipCoverage -SkipSonar
 #>
 
 [CmdletBinding()]
@@ -137,13 +144,15 @@ param(
     [switch]$SkipClient,
     [switch]$SkipVulnerability,
     [switch]$SkipPackages,
+    [switch]$SkipBinaryApi,
     [switch]$SkipConsumer,
     [switch]$SkipAotSupport,
     [switch]$SkipAot,
     [switch]$SkipCoverage,
     [switch]$SkipSonar,
     [switch]$IncludeCoverage,
-    [switch]$IncludeSonar
+    [switch]$IncludeSonar,
+    [switch]$LocalSonar
 )
 
 Set-StrictMode -Version Latest
@@ -773,6 +782,12 @@ try {
         $gate.LogPath = Join-Path $logsDirectory '10-readme-claims.log'
         [void]$gates.Add($gate)
 
+        $gate = New-Gate -Name 'doc-consistency' -Category 'Docs' -Command 'check-doc-consistency.ps1' -Evidence 'Package map, release gate table, count claims, version stamps, and documentation reachability match the tree.' -Skip:$SkipDocs -Action {
+            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/docs/check-doc-consistency.ps1')
+        }
+        $gate.LogPath = Join-Path $logsDirectory '10b-doc-consistency.log'
+        [void]$gates.Add($gate)
+
         $gate = New-Gate -Name 'analyzer-fix-coverage' -Category 'Quality' -Command 'check-analyzer-fix-coverage.ps1' -Evidence 'Every diagnostic has a fix status, every provider is reflected, and release tracking covers the catalog.' -Skip:$SkipAnalyzerFixes -Action {
             Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/quality/check-analyzer-fix-coverage.ps1')
         }
@@ -860,6 +875,16 @@ try {
         $gate.LogPath = Join-Path $logsDirectory '16-package-versions.log'
         [void]$gates.Add($gate)
 
+        $gate = New-Gate -Name 'binary-api-diff' -Category 'Quality' -Command 'compare-binary-api.ps1' -Evidence 'The packed binary surface keeps every published member with no signature changes; additions are reported separately.' -DependsOn @('package-pack') -Skip:$SkipBinaryApi -Action {
+            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/api/compare-binary-api.ps1') -Arguments @(
+                '-BaselineTag', 'v1.0.0-preview.5',
+                '-PackagesPath', $packagesDirectory,
+                '-OutputRoot', (Join-Path $repositoryRoot 'artifacts/api-binary-diff')
+            )
+        }
+        $gate.LogPath = Join-Path $logsDirectory '16a-binary-api-diff.log'
+        [void]$gates.Add($gate)
+
         $gate = New-Gate -Name 'consumer-smoke' -Category 'Packages' -Command 'check-consumer-smoke.ps1' -Evidence 'Packed packages restore and validate on net10.0/net11.0.' -DependsOn @('package-pack') -Skip:$SkipConsumer -Action {
             Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/package/check-consumer-smoke.ps1') -Arguments @('-PackagesPath', $packagesDirectory, '-Version', $productVersion)
         }
@@ -936,8 +961,14 @@ try {
         [void]$gates.Add($gate)
 
         $sonarReportedOnly = -not $IncludeSonar.IsPresent
-        $gate = New-Gate -Name 'sonar' -Category 'External' -Command 'sonar/preview.ps1 -FailOnQualityGate' -Evidence 'Sonar quality-gate evidence.' -DependsOn @('build') -Skip:$SkipSonar -ReportedOnly:$sonarReportedOnly -ReportedOnlyReason 'Reported-only: Sonar token/credentials are external; pass -IncludeSonar when configured.' -Action {
-            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/sonar/preview.ps1') -Arguments @('-FailOnQualityGate')
+        $sonarArguments = @('-FailOnQualityGate')
+
+        if ($LocalSonar) {
+            $sonarArguments += '-Local'
+        }
+
+        $gate = New-Gate -Name 'sonar' -Category 'External' -Command ('sonar/preview.ps1 ' + ($sonarArguments -join ' ')) -Evidence 'Sonar quality-gate evidence.' -DependsOn @('build') -Skip:$SkipSonar -ReportedOnly:$sonarReportedOnly -ReportedOnlyReason 'Reported-only: Sonar token/credentials are external; pass -IncludeSonar when configured.' -Action {
+            Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/sonar/preview.ps1') -Arguments $sonarArguments
         }
         $gate.LogPath = Join-Path $logsDirectory '20-sonar.log'
         [void]$gates.Add($gate)
