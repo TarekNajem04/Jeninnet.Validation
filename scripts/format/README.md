@@ -69,7 +69,7 @@ Example:
 
   "dotnet": {
     "verbosity": "diagnostic",
-    "severity": "info"
+    "severity": "warn"
   },
 
   "commands": {
@@ -114,14 +114,19 @@ Example:
 ```text
 Mode: Preview
 
-dotnet format Jeninnet.Validation.slnx --severity info --verbosity diagnostic
+dotnet format Jeninnet.Validation.slnx --severity warn --verbosity diagnostic
 
 dotnet format whitespace Jeninnet.Validation.slnx --verbosity diagnostic
 
-dotnet format style Jeninnet.Validation.slnx --severity info --verbosity diagnostic
+dotnet format style Jeninnet.Validation.slnx --severity warn --verbosity diagnostic
 
-dotnet format analyzers Jeninnet.Validation.slnx --severity info --verbosity diagnostic
+dotnet format analyzers Jeninnet.Validation.slnx --severity warn --verbosity diagnostic
 ```
+
+The severity is deliberately `warn`: it is exactly what the release format gate
+(`dotnet format --verify-no-changes`) requires. The code-fix phases are additionally opt-in
+(`-IncludeCodeFixes`): even at `warn`, a fixer can rewrite code when the workspace has compilation
+errors, so the default `-Execute` run stays on the whitespace phase.
 
 ---
 
@@ -134,6 +139,18 @@ To apply formatting changes:
 ```
 
 The script executes the configured formatting commands.
+
+By default `-Execute` applies only the `whitespace` phase: it normalizes spaces, indentation, and
+line endings and cannot change code. The `format`, `style`, and `analyzers` phases apply analyzer
+code fixes, which can rewrite or delete code when the design-time compilation is incomplete (a
+generated `partial` member whose other half is not loaded looks unused, and its fixer deletes it).
+Run them explicitly when you want that:
+
+```powershell
+.\scripts\format\format.ps1 -Execute -IncludeCodeFixes
+```
+
+The release gate remains `dotnet format --verify-no-changes`; use `-Verify` to reproduce it.
 
 ---
 
