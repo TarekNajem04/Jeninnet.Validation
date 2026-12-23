@@ -166,8 +166,25 @@ function Get-WorkingFileLines {
     return @(Get-Content -LiteralPath $Path)
 }
 
+function Get-RuntimeTargetFrameworks {
+    $propsPath = Join-Path $repositoryRoot 'Directory.Build.props'
+
+    if (-not (Test-Path -LiteralPath $propsPath)) {
+        return ''
+    }
+
+    $match = [regex]::Match([System.IO.File]::ReadAllText($propsPath), '<RuntimeTargetFrameworks>(?<tfms>[^<]+)</RuntimeTargetFrameworks>')
+
+    if (-not $match.Success) {
+        return ''
+    }
+
+    return $match.Groups['tfms'].Value.Trim()
+}
+
 function Get-PackageDefinitions {
     $definitions = [System.Collections.Generic.List[object]]::new()
+    $runtimeTargetFrameworks = Get-RuntimeTargetFrameworks
 
     foreach ($project in Get-ChildItem -LiteralPath (Join-Path $repositoryRoot 'src') -Recurse -Filter '*.csproj' -File) {
         $xml = Get-Content -LiteralPath $project.FullName -Raw
@@ -177,6 +194,11 @@ function Get-PackageDefinitions {
         }
 
         $targetFrameworks = [regex]::Match($xml, '<TargetFrameworks>([^<]+)</TargetFrameworks>').Groups[1].Value
+
+        if (-not [string]::IsNullOrWhiteSpace($targetFrameworks) -and -not [string]::IsNullOrWhiteSpace($runtimeTargetFrameworks)) {
+            $targetFrameworks = $targetFrameworks.Replace('$(RuntimeTargetFrameworks)', $runtimeTargetFrameworks)
+        }
+
         $targetFramework = [regex]::Match($xml, '<TargetFramework>([^<]+)</TargetFramework>').Groups[1].Value
         $tfms = if (-not [string]::IsNullOrWhiteSpace($targetFrameworks)) {
             @($targetFrameworks -split ';' | ForEach-Object { $_.Trim() } | Where-Object { $_ })

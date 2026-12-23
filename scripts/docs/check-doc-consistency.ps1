@@ -120,13 +120,23 @@ function ConvertFrom-ClaimNumber {
 $packableNames = [System.Collections.Generic.List[string]]::new()
 $packableCount = 0
 $dualTargetCount = 0
+$runtimeTargetFrameworks = ''
+$rootPropsPath = Join-Path $RepositoryRoot 'Directory.Build.props'
+if (Test-Path -LiteralPath $rootPropsPath) {
+    $runtimeMatch = [regex]::Match([System.IO.File]::ReadAllText($rootPropsPath), '<RuntimeTargetFrameworks>(?<tfms>[^<]+)</RuntimeTargetFrameworks>')
+    if ($runtimeMatch.Success) { $runtimeTargetFrameworks = $runtimeMatch.Groups['tfms'].Value.Trim() }
+}
+if ([string]::IsNullOrWhiteSpace($runtimeTargetFrameworks)) {
+    Add-Failure 'Directory.Build.props has no RuntimeTargetFrameworks value to resolve project target frameworks against'
+}
 foreach ($project in (Get-ScanFiles -Root (Join-Path $RepositoryRoot 'src') -Extensions @('.csproj'))) {
     $raw = [System.IO.File]::ReadAllText($project.FullName)
     if ($raw -notmatch '<IsPackable>true</IsPackable>') { continue }
     $packableCount++
     [void]$packableNames.Add($project.BaseName)
-    if ($raw -match '<TargetFrameworks>(?<tfms>[^<]+)</TargetFrameworks>' -and $Matches['tfms'] -like '*;*') {
-        $dualTargetCount++
+    if ($raw -match '<TargetFrameworks>(?<tfms>[^<]+)</TargetFrameworks>') {
+        $resolvedTfms = $Matches['tfms'].Replace('$(RuntimeTargetFrameworks)', $runtimeTargetFrameworks)
+        if ($resolvedTfms -like '*;*') { $dualTargetCount++ }
     }
 }
 

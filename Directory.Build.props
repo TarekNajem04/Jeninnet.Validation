@@ -2,11 +2,16 @@
 
     <PropertyGroup>
         <!--
-          .NET 10 (LTS) is the baseline. Every shipping library now opts in to net11.0 by
-          overriding TargetFrameworks in its own project file; the analyzer stays on
-          netstandard2.0 because it runs inside Roslyn.
+          .NET 10 (LTS) is the baseline. Every shipping library opts in to net11.0 through the
+          shared RuntimeTargetFrameworks property below; the analyzer stays on netstandard2.0
+          because it runs inside Roslyn.
         -->
         <TargetFramework>net10.0</TargetFramework>
+        <!--
+          Single source of truth for the standard supported runtime set.
+          Projects that need the standard set use $(RuntimeTargetFrameworks); projects that need
+          fewer or extra target frameworks keep an explicit list and explain the exception.
+        -->
         <RuntimeTargetFrameworks>net10.0;net11.0</RuntimeTargetFrameworks>
         <LangVersion>15.0</LangVersion>
         <!--<OutputPath>$(SolutionDir)output</OutputPath>-->

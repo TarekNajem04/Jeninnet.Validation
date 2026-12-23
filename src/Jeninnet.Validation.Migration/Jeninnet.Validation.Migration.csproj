@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <TargetFramework></TargetFramework>
-        <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+        <TargetFrameworks>$(RuntimeTargetFrameworks)</TargetFrameworks>
         <OutputType>Exe</OutputType>
         <IsPackable>true</IsPackable>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>

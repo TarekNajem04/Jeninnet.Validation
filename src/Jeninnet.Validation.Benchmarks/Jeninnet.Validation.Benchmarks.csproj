@@ -4,7 +4,7 @@
         <OutputType>Exe</OutputType>
         <IsPackable>false</IsPackable>
         <DisableGlobalFramework>true</DisableGlobalFramework>
-        <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+        <TargetFrameworks>$(RuntimeTargetFrameworks)</TargetFrameworks>
         <NoWarn>$(NoWarn);VAL0011;VAL0012</NoWarn>
     </PropertyGroup>
 
