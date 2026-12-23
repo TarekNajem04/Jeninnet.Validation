@@ -26,7 +26,7 @@
       The platform baseline is .NET 10 (LTS). The bridge and OpenAPI packages also target
       .NET 11 (STS), so the Roslyn and immutable stack stays on the current line.
     -->
-    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" /> <!-- pinned to the SDK compiler: 5.13 requires a newer Roslyn than SDK 11.0.101 ships (CS9057) -->
     <!-- 5.6.0 includes compiler-generated record members in RS0016; baselines are regenerated for the current analyzer. -->
     <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Common" Version="5.12.0" />
