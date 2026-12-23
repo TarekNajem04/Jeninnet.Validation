@@ -1,10 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <OutputType>Exe</OutputType>
         <UseLocalAnalyzers>true</UseLocalAnalyzers>
         <RootNamespace>Jeninnet.Validation.Sample.CleanArchitecture.Web</RootNamespace>
-        <NoWarn>$(NoWarn);1591</NoWarn>
     </PropertyGroup>
 
     <ItemGroup>

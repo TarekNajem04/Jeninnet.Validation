@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
+        <OutputType>Library</OutputType>
         <RootNamespace>Jeninnet.Validation.Sample.CleanArchitecture.Application</RootNamespace>
-        <NoWarn>$(NoWarn);1591</NoWarn>
     </PropertyGroup>
     <ItemGroup>
         <ProjectReference Include="..\Jeninnet.Validation.Sample.CleanArchitecture.Domain\Jeninnet.Validation.Sample.CleanArchitecture.Domain.csproj" />

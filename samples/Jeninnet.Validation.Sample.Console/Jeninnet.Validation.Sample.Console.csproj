@@ -8,7 +8,6 @@
         2.0.0  breaking change        
     -->
     <PropertyGroup>
-        <OutputType>Exe</OutputType>
         <UseLocalAnalyzers>true</UseLocalAnalyzers>
     </PropertyGroup>
 

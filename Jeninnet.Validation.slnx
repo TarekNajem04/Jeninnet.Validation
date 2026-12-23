@@ -107,6 +107,9 @@
     <Project Path="samples/Jeninnet.Validation.Sample.Console/Jeninnet.Validation.Sample.Console.csproj" />
     <Project Path="samples/Jeninnet.Validation.Sample.Customization/Jeninnet.Validation.Sample.Customization.csproj" />
     <Project Path="samples/Jeninnet.Validation.Sample.Domain/Jeninnet.Validation.Sample.Domain.csproj" Id="06961d90-5aa4-40c7-b61e-983395edc18e" />
+    <Project Path="samples/Jeninnet.Validation.Sample.Authentication/Jeninnet.Validation.Sample.Authentication.csproj" />
+    <Project Path="samples/Jeninnet.Validation.Sample.DtoVsDomain/Jeninnet.Validation.Sample.DtoVsDomain.csproj" />
+    <Project Path="samples/Jeninnet.Validation.Sample.ErrorHandling/Jeninnet.Validation.Sample.ErrorHandling.csproj" />
     <Project Path="samples/Jeninnet.Validation.Sample.MediatR/Jeninnet.Validation.Sample.MediatR.csproj" />
     <Project Path="samples/Jeninnet.Validation.Sample.MinimalApi/Jeninnet.Validation.Sample.MinimalApi.csproj" />
     <Project Path="samples/Jeninnet.Validation.Sample.Mvc/Jeninnet.Validation.Sample.Mvc.csproj" />

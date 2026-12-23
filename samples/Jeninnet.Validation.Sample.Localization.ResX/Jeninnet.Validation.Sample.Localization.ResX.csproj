@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     
     <PropertyGroup>
-        <OutputType>Exe</OutputType>
         <UseLocalAnalyzers>true</UseLocalAnalyzers>
         <NeutralLanguage>en</NeutralLanguage>
     </PropertyGroup>
