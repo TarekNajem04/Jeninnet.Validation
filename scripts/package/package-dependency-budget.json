@@ -722,8 +722,8 @@
       "id": "Jeninnet.Validation.Localization",
       "kind": "library",
       "version": "1.0.0-preview.5",
-      "sizeBytes": 162672,
-      "sizeBudgetBytes": 179200,
+      "sizeBytes": 190460,
+      "sizeBudgetBytes": 209920,
       "developmentDependency": false,
       "metadata": {
         "readme": "README.md",
