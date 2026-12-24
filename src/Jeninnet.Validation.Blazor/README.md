@@ -1,5 +1,9 @@
 # Jeninnet.Validation.Blazor
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=jeninnet-validation)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+
 Runs `Jeninnet.Validation` validators inside Blazor forms. The component
 subscribes to `EditContext`, validates the model, and maps errors to
 `FieldIdentifier` values so `ValidationMessage` components render next to the

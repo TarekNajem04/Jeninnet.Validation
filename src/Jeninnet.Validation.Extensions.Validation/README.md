@@ -1,5 +1,9 @@
 # Jeninnet.Validation.Extensions.Validation
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=jeninnet-validation)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+
 Bridges `Jeninnet.Validation` validators into the `Microsoft.Extensions.Validation`
 pipeline used by ASP.NET Core 10/11 minimal APIs and compatible hosts. On .NET 11 the bridge
 implements `IValidatableTypeInfo`/`IValidatableParameterInfo`, including minimal-API parameter

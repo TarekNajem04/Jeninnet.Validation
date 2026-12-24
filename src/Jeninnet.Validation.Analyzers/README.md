@@ -1,5 +1,9 @@
 # Jeninnet.Validation.Analyzers
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=jeninnet-validation)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+
 Roslyn incremental source generator and diagnostic analyzers for the Jeninnet validation framework. Targets `netstandard2.0` and ships as a NuGet analyzer.
 
 ## Requirements

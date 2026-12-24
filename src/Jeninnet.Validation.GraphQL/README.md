@@ -1,5 +1,9 @@
 # Jeninnet.Validation.GraphQL
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=jeninnet-validation)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+
 Validates HotChocolate GraphQL input objects before resolvers run. Invalid input adds GraphQL
 errors with `extensions.member` and `extensions.code` and skips the resolver.
 

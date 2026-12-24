@@ -1,5 +1,9 @@
 # Jeninnet.Validation.Rules.Domain
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=jeninnet-validation)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+
 Optional domain rule packs for `Jeninnet.Validation`: IBAN, VAT numbers, postal codes, national
 identifiers, password strength, UUID, ULID, and an opt-in async uniqueness helper. The structural
 rules are offline and never call an external registry or tax service. `UniqueAsync` performs no I/O

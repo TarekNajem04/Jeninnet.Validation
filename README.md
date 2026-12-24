@@ -9,6 +9,16 @@
 [![GitHub stars](https://img.shields.io/github/stars/TarekNajem04/Jeninnet.Validation)](https://github.com/TarekNajem04/Jeninnet.Validation/stargazers)
 [![GitHub contributors](https://img.shields.io/github/contributors/TarekNajem04/Jeninnet.Validation)](https://github.com/TarekNajem04/Jeninnet.Validation/graphs/contributors)
 
+[![SonarQube Cloud](https://sonarcloud.io/images/project_badges/sonarcloud-light.svg)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=jeninnet-validation)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+
 ![api stability: baselines ok](badges/api-stability.svg) ![architecture: invariants ok](badges/architecture.svg) ![target framework: net10.0/net11.0](badges/frameworks.svg) ![obsolete members: 0](badges/obsolete.svg) ![public surface: frozen ok](badges/public-surface.svg)
 
 **📖 Documentation:** [tareknajem04.github.io/Jeninnet.Validation](https://tareknajem04.github.io/Jeninnet.Validation/) — the complete reference book, guides, API reference, and samples.

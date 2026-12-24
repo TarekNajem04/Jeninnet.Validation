@@ -1,5 +1,9 @@
 # Jeninnet.Validation.Migration
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=jeninnet-validation)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+
 Migration assistant and diagnostics tool for `Jeninnet.Validation`. It scans C# sources for
 supported validator and attribute patterns, reports what converts cleanly and what needs a human,
 applies safe idempotent codemods, and can suggest a review-required validator skeleton from JSON

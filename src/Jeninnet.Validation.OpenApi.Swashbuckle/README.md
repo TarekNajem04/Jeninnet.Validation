@@ -1,5 +1,9 @@
 # Jeninnet.Validation.OpenApi.Swashbuckle
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=jeninnet-validation)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+
 Swashbuckle schema filter that turns `Jeninnet.Validation` validators into OpenAPI constraints
 (`required`, `format`, `pattern`, `minimum`/`maximum`, `minLength`/`maxLength`,
 `minItems`/`maxItems`, `enum`, and the `x-enum-type` extension).

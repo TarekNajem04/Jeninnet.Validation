@@ -1,5 +1,9 @@
 # Jeninnet.Validation.Observable
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=jeninnet-validation)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+
 Adapts `Jeninnet.Validation` validators to `INotifyDataErrorInfo` for WPF, MAUI, and Avalonia
 view models. The adapter is a decorator: delegate the interface members from your view model
 instead of inheriting a base class.

@@ -1,5 +1,9 @@
 # Jeninnet.Validation.JsonSchema
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=jeninnet-validation)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jeninnet-validation&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jeninnet-validation)
+
 Generates deterministic **JSON Schema (draft 2020-12)** from
 `Jeninnet.Validation` descriptors. It is standalone (no ASP.NET dependency) and
 AOT-safe: it consumes the frozen validation descriptor contract.
