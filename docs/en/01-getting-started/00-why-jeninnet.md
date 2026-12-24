@@ -68,8 +68,8 @@ Methodology and caveats: [Benchmarks](../04-operations/06-benchmarks.md).
 
 ## Try it in five minutes
 
-`1.0.0-preview.5` was published to NuGet on 2026-12-13. These commands install the latest
-published preview (`1.0.0-preview.5`):
+`1.0.0-preview.6` was published to NuGet on 2026-12-24. These commands install the latest
+published preview (`1.0.0-preview.6`):
 
 ```bash
 dotnet add package Jeninnet.Validation --version 1.0.0-preview.6

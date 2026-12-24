@@ -27,7 +27,7 @@
 
 .PARAMETER BaselineTag
     Release tag of the baseline. The leading "v" is stripped to obtain the package
-    version. Defaults to v1.0.0-preview.5.
+    version. Defaults to v1.0.0-preview.6.
 
 .PARAMETER BaselinePackagesPath
     Local folder that holds the baseline .nupkg files. When omitted, the packages are
@@ -54,7 +54,7 @@
 
 [CmdletBinding()]
 param(
-    [string]$BaselineTag = 'v1.0.0-preview.5',
+    [string]$BaselineTag = 'v1.0.0-preview.6',
     [string]$BaselinePackagesPath,
     [string]$PackagesPath = 'artifacts/packages',
     [string]$OutputRoot = 'artifacts/api-binary-diff',

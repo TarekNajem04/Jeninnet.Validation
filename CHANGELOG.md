@@ -6,6 +6,8 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 ## Unreleased
 
+## 1.0.0-preview.6 — 2026-12-24
+
 ### Added
 - `TestValidate` / `TestValidateAsync` overloads that run a validator against a rule set or an
   `IValidatorSelector`, with an explicit `ValidationSelectionException` when the selection matches
@@ -74,6 +76,7 @@ All notable changes to the Jeninnet.Validation solution are documented here.
 
 | Version | Status |
 |---|---|
+| `1.0.0-preview.6` | Released 2026-12-24 |
 | `1.0.0-preview.5` | Released 2026-12-13 |
 | `1.0.0-preview.4` | Released 2026-12-03 |
 | `1.0.0-preview.3` | Released 2026-11-27 |

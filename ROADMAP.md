@@ -25,7 +25,7 @@ and `Not planned`.
 
 | Release line | Status | Scope |
 |---|---|---|
-| `1.0.0-preview.6` | **Planned** | Post-publication truthfulness, deterministic zero-allocation gate, localization of the preview.5 message keys, dependency/CI governance; release gates and publication last. |
+| `1.0.0-preview.6` | **Released 2026-12-24** | Post-publication truthfulness, deterministic zero-allocation gate, localization of the preview.5 message keys, dependency/CI governance; release gates and publication last. |
 | `1.0.0-preview.5` | **Released 2026-12-13** | Daily-user rule pack, file/age/business formats, form schema, dispatch options, tooling; published to NuGet with all 28 packages. |
 | `1.0.0-preview.4` | **Released 2026-12-03** | Opt-in Quickstart meta-package, universal `net10.0`/`net11.0` dual-targeting, CodeQL, dictionary validation, advanced test assertions; full release gates green. |
 | `1.0.0-preview.3` | **Released 2026-11-27** | .NET 11 async DataAnnotations and Options bridges, opt-in rule decision trace, central Roslynator setup, release-gate runner, and the clean-feed consumer matrix. |
@@ -39,7 +39,7 @@ and `Not planned`.
 
 ---
 
-# 1.0.0-preview.6 — Planned
+# 1.0.0-preview.6 — Released 2026-12-24
 
 **Goal:** close the gaps the `1.0.0-preview.5` publication exposed — truthful documents, a
 deterministic zero-allocation gate on every CI runner, complete localization for the message keys
@@ -47,16 +47,16 @@ added in preview.5, and dependency/CI governance — before any new feature surf
 
 ## Planned scope
 
-- [ ] **Post-publication truthfulness.** Every public document describes the shipped state
+- [x] **Post-publication truthfulness.** Every public document describes the shipped state
   (`1.0.0-preview.5` published 2026-12-13), and the README-claims gate verifies publication
   statements instead of expecting pre-publication wording.
-- [ ] **Deterministic zero-allocation gate.** The happy-path allocation test reports the same
+- [x] **Deterministic zero-allocation gate.** The happy-path allocation test reports the same
   result on the Windows, Ubuntu, and macOS runners so the published hot-path claim is checked
   everywhere instead of failing intermittently on two of them.
 - [x] **Localization completeness.** The 18 message keys added in preview.5 are translated in the
   61 culture packs that still fall back to English, with a gate that rejects a future key shipping
   English-only across every pack.
-- [ ] **Dependency and CI governance.** Open dependency updates land through the same required
+- [x] **Dependency and CI governance.** Open dependency updates land through the same required
   checks as every other change; workflow path filters and the branch ruleset agree on which checks
   a pull request must report.
 
@@ -74,8 +74,8 @@ added in preview.5, and dependency/CI governance — before any new feature surf
 
 ## Release gates
 
-- [ ] Version alignment, release notes, and the full release-gate runner on `1.0.0-preview.6`.
-- [ ] Tag, GitHub Release, and all 28 packages published to NuGet.
+- [x] Version alignment, release notes, and the full release-gate runner on `1.0.0-preview.6`.
+- [x] Tag, GitHub Release, and all 28 packages published to NuGet.
 
 ---
 

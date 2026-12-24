@@ -877,7 +877,7 @@ try {
 
         $gate = New-Gate -Name 'binary-api-diff' -Category 'Quality' -Command 'compare-binary-api.ps1' -Evidence 'The packed binary surface keeps every published member with no signature changes; additions are reported separately.' -DependsOn @('package-pack') -Skip:$SkipBinaryApi -Action {
             Invoke-PwshScript -Path (Join-Path $repositoryRoot 'scripts/api/compare-binary-api.ps1') -Arguments @(
-                '-BaselineTag', 'v1.0.0-preview.5',
+                '-BaselineTag', 'v1.0.0-preview.6',
                 '-PackagesPath', $packagesDirectory,
                 '-OutputRoot', (Join-Path $repositoryRoot 'artifacts/api-binary-diff')
             )

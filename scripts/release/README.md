@@ -77,7 +77,7 @@ pwsh scripts/release/run-release-gates.ps1 -IncludeCoverage -IncludeSonar -Local
 | `package-contents` | — | `package-pack` | Package asset/content check |
 | `package-budget` | — | `package-pack` | Dependencies, assets, metadata, and reviewed size budgets |
 | `package-versions` | — | `package-pack` | Package file names match the product version |
-| `binary-api-diff` | `-SkipBinaryApi` | `package-pack` | Binary API surface of the packed packages against the published `v1.0.0-preview.5` packages |
+| `binary-api-diff` | `-SkipBinaryApi` | `package-pack` | Binary API surface of the packed packages against the published `v1.0.0-preview.6` packages |
 | `consumer-smoke` | `-SkipConsumer` | `package-pack` | Packed-package consumer smoke on `net10.0`/`net11.0` |
 | `consumer-matrix` | `-SkipConsumer` | `package-pack` | 28 packages × 2 TFMs, isolated feed, ten host scenarios, negative test |
 | `aot-support` | `-SkipAotSupport` | — | Every package has an explicit AOT/trim position |

@@ -38,8 +38,8 @@
 | `Jeninnet.Validation.MediatR.CSharpFunctionalExtensions` | MediatR failures as `CSharpFunctionalExtensions.Result<T>`. |
 | `Jeninnet.Validation.Migration` | `jeninnet` migration assistant and rule-suggestion tool (dotnet tool). |
 
-The current preview is `1.0.0-preview.5`, published to NuGet on 2026-12-13. The latest
-published preview is `1.0.0-preview.5`. The examples below use `1.0.0-preview.6`.
+The current preview is `1.0.0-preview.6`, published to NuGet on 2026-12-24. The latest
+published preview is `1.0.0-preview.6`. The examples below use `1.0.0-preview.6`.
 
 ```bash
 dotnet add package Jeninnet.Validation --version 1.0.0-preview.6
