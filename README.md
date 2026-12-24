@@ -211,7 +211,7 @@ details.
 | [Roadmap](ROADMAP.md) | Release plan by version |
 | [Changelog](CHANGELOG.md) | Work grouped by release |
 
-Release notes: [.github/release-notes/v1.0.0-preview.5.md](.github/release-notes/v1.0.0-preview.5.md).
+Release notes: [.github/release-notes/v1.0.0-preview.6.md](.github/release-notes/v1.0.0-preview.6.md).
 
 ## Using Validation with Jeninnet.CQRS
 
