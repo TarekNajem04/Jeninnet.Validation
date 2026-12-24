@@ -88,7 +88,11 @@ jobs:
         run: dotnet build Jeninnet.Validation.slnx --configuration Debug --no-restore
 
       - name: Verify formatting
-        run: dotnet format Jeninnet.Validation.slnx --verify-no-changes --no-restore --exclude samples/Jeninnet.Validation.Analyzers.Sample.Console samples/Jeninnet.Validation.AotSmoke
+        run: dotnet format Jeninnet.Validation.slnx --verify-no-changes --no-restore --severity info --exclude samples/Jeninnet.Validation.Analyzers.Sample.Console samples/Jeninnet.Validation.AotSmoke
+
+      - name: Analyzer messages gate
+        shell: pwsh
+        run: pwsh ./scripts/format/verify-analyzers.ps1
 
       - name: Check source headers
         shell: pwsh
