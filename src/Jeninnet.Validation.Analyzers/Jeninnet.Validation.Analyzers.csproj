@@ -30,9 +30,11 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
-        <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.Common" PrivateAssets="all" ExcludeAssets="runtime" />
-        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" ExcludeAssets="runtime" />
-        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" PrivateAssets="all" ExcludeAssets="runtime" />
+        <!-- Analyzer assemblies must stay on the SDK compiler's Roslyn (11.0.101 -> 5.12); 5.13 triggers CS9057 in consumers. -->
+        <PackageReference Include="Microsoft.CodeAnalysis.Common" VersionOverride="5.12.0" PrivateAssets="all" ExcludeAssets="runtime" />
+        <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.Common" VersionOverride="5.12.0" PrivateAssets="all" ExcludeAssets="runtime" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="5.12.0" PrivateAssets="all" ExcludeAssets="runtime" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" VersionOverride="5.12.0" PrivateAssets="all" ExcludeAssets="runtime" />
         <!--
             Microsoft.CodeAnalysis 5.12 targets System.Collections.Immutable 10.0.x. Keep the
             analyzer project on the same line so its ImmutableArray identity matches the Roslyn
