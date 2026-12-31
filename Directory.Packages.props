@@ -49,9 +49,9 @@
     <PackageVersion Include="System.Collections.Immutable" Version="11.0.1" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
     <!-- Roslynator 5.1.0 is the latest stable line and ships roslyn5.0 analyzer assets (verified in the package: roslyn3.8, roslyn4.7, roslyn5.0). Every bump is proven against the zero-warning build gate before it lands. -->
-    <PackageVersion Include="Roslynator.Analyzers" Version="5.1.0" />
-    <PackageVersion Include="Roslynator.CodeAnalysis.Analyzers" Version="5.1.0" />
-    <PackageVersion Include="Roslynator.Formatting.Analyzers" Version="5.1.0" />
+    <PackageVersion Include="Roslynator.Analyzers" Version="5.1.1" />
+    <PackageVersion Include="Roslynator.CodeAnalysis.Analyzers" Version="5.1.1" />
+    <PackageVersion Include="Roslynator.Formatting.Analyzers" Version="5.1.1" />
     <PackageVersion Include="MediatR" Version="15.0.0" />
     <PackageVersion Include="ErrorOr" Version="2.1.1" />
     <PackageVersion Include="FluentResults" Version="4.0.0" />
